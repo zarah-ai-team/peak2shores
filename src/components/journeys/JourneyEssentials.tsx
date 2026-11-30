@@ -1,4 +1,5 @@
 import { RateIcon, type RateIconName } from './RateIcon';
+import './card-tones.css';
 import './journey-editorial.css';
 import './journey-rates.css';
 

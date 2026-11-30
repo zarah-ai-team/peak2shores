@@ -380,7 +380,7 @@ const Place = memo(function Place({
             <div className="dz-cards">
               <div className="dz-scroll">
                 <ol className="dz-row" aria-label={`${place.country}: where the journeys stay`}>
-                  {/* The cards take navy, blue and stone in turn, as the
+                  {/* The cards take navy, blue and azure in turn, as the
                     journey cards do (cardTone), the stays then the journeys. */}
                   {place.stays.map((stay, i) => (
                     <li key={stay.name} className="dz-card" data-tone={cardTone(i)}>
@@ -431,7 +431,7 @@ const Place = memo(function Place({
                           <StatusTag
                             status={journey.tag.status}
                             limited={journey.tag.limited}
-                            tone={cardTone(place.stays.length + k) === 'stone' ? 'light' : 'dark'}
+                            tone="dark"
                             className="dz-j-tag"
                           />
                           <span className="dz-card-go">

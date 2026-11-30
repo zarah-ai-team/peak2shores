@@ -411,8 +411,10 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: var(--color-stone);
-  color: var(--color-brand-deep);
+  /* The azure of the journey cards (card-tones.css), not the light blue
+     (the owner's note of 30 November 2026), with a white icon. */
+  background: var(--card-azure);
+  color: #fff;
 }
 .jy .dpi-out .dpi-hi {
   background: #eef1f3;
@@ -674,8 +676,9 @@
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 50%;
-  background: var(--color-stone);
-  color: var(--color-brand-deep);
+  /* As the "What's included" icons above: azure with a white icon. */
+  background: var(--card-azure);
+  color: #fff;
 }
 .jy .ess-pdf-i svg {
   width: 1.5rem;

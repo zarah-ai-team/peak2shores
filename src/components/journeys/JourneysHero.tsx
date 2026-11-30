@@ -4,11 +4,11 @@ import './journeys-index.css';
 
 /**
  * The hero's photograph, by its key in the media registry (src/lib/media.ts).
- * To change it, change this one key: Marc's Valpolicella photograph (his
- * reply, point 42; Ishika's notes of 28 November 2026, item 4) goes here once
- * it has a registry key of its own.
+ * To change it, change this one key. Since 30 November 2026 it is Marc's
+ * Valpolicella photograph (his reply, point 42; Ishika's notes of 28 November
+ * 2026, item 4), in place of the Unsplash table under a tree (`jn-3`).
  */
-const HERO_MEDIA: MediaKey = 'jn-3';
+const HERO_MEDIA: MediaKey = 'jx-hero';
 
 /**
  * The Journeys page's opening, after Ishika's notes of 9 November 2026 (items
@@ -18,9 +18,9 @@ const HERO_MEDIA: MediaKey = 'jn-3';
  *
  * The words are the ones the page has carried since 3 November: the
  * "Journeys" label, the name, Marc's line and the short intro. The photograph
- * is a long table laid for a small party under a great tree (Jennifer Yung,
- * Unsplash, credited on /credits), shown nowhere else on the page. On a phone
- * the photograph comes first, then the words.
+ * is Marc's choice, guests at a long table above the Valpolicella vineyards
+ * (Shutterstock), shown nowhere else on the page. On a phone the photograph
+ * comes first, then the words.
  */
 export function JourneysHero() {
   const photo = getMedia(HERO_MEDIA);
@@ -41,12 +41,13 @@ export function JourneysHero() {
         </p>
       </div>
       <div className="jxh-photo">
-        {/* The half is taller than the photograph's 3:2, so the photograph
-            is drawn wider than the half to cover it: `sizes` asks for 60%
-            of the screen, which keeps it sharp. From 761 to 1100px wide the
-            half is narrow for the hero's height, and the photograph is drawn
-            about one and a half times that height across: at most 864px
-            (the hero is at most 36rem tall), so `sizes` asks for that. */}
+        {/* The photograph is square, so it is drawn as wide as the larger
+            of the half's width and height. Above 1100px wide that is the
+            half, so `sizes` asks for 50% of the screen. From 761 to 1100px
+            wide the half is narrow for the hero's height, and the photograph
+            is drawn as wide as the hero is tall: at most 576px (the hero is
+            at most 36rem tall), so `sizes` asks for that. The file is
+            1024px, so a 2x screen gets it at full size. */}
         {photo.src && (
           <Image
             src={photo.src}
@@ -56,7 +57,7 @@ export function JourneysHero() {
             // The page's largest paint: fetched ahead of everything.
             fetchPriority="high"
             quality={85}
-            sizes="(max-width: 760px) 100vw, (max-width: 1100px) 864px, 60vw"
+            sizes="(max-width: 760px) 100vw, (max-width: 1100px) 576px, 50vw"
           />
         )}
       </div>

@@ -5,6 +5,7 @@ import type { JourneyFlyer } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import { OpenJourneyForm } from './forms/JourneyForms';
 import { JourneyDays } from './JourneyDays';
+import './card-tones.css';
 import './itinerary.css';
 import './addon.css';
 

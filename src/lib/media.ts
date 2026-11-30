@@ -1305,6 +1305,16 @@ export const media = {
     tone: '#5e6e76',
     alt: 'A lakeside villa garden meeting the water at Varenna on Lake Como',
   },
+  // The Journeys page's opening photograph: the Shutterstock image Marc chose
+  // (his reply, point 42; Ishika's notes of 28 November 2026, item 4),
+  // Shutterstock AI image 4221711959, from the client's Google Drive.
+  'jx-hero': {
+    label: 'Journeys · the opening',
+    brief: 'Marc’s choice: guests at a long table under a pergola above the vineyards at dusk.',
+    tone: '#4f6875',
+    src: '/images/journeys/jx-hero-valpolicella-table.jpg',
+    alt: 'Guests raising their glasses at a long candlelit table under a pergola above the Valpolicella vineyards at dusk',
+  },
 
   /* ---- Journey: Amalfi, Slowly ----------------------------------------- */
   'am-hero': {

@@ -451,7 +451,7 @@ html[data-dz-open] {
   width: var(--dz-cw);
   overflow: hidden;
   border-radius: 0.625rem;
-  /* Navy, blue and stone in turn, as the journey cards (card-tones.css,
+  /* Navy, blue and azure in turn, as the journey cards (card-tones.css,
      `data-tone` from PlaceStory); their words follow each one below. */
   background: var(--card-navy);
   /* Each card fades on its own as it leaves the row (PlaceStory); its own
@@ -527,38 +527,28 @@ html[data-dz-open] {
   border-radius: 0.625rem;
 }
 /* The blue card: ice-blue labels (5.2:1) and its lines in white at 90%
-   (5.2:1). The stone card: navy words (10.6:1), lake-blue labels (5.5:1). */
+   (5.2:1). The azure card: ice-blue labels (4.5:1) and its lines in white at
+   95% (4.9:1). */
 .dz-card[data-tone='blue'] {
   background: var(--card-blue);
 }
-.dz-card[data-tone='blue'] .dz-card-k {
+.dz-card[data-tone='azure'] {
+  background: var(--card-azure);
+}
+.dz-card[data-tone='blue'] .dz-card-k,
+.dz-card[data-tone='azure'] .dz-card-k {
   color: var(--card-blue-label);
 }
 .dz-card[data-tone='blue'] .dz-card-f {
   color: rgb(255 255 255 / 0.9);
 }
-.dz-card[data-tone='stone'] {
-  background: var(--card-stone);
-}
-.dz-card[data-tone='stone'] .dz-card-k {
-  color: var(--card-stone-label);
-}
-.dz-card[data-tone='stone'] .dz-card-t,
-.hc .dz-card[data-tone='stone'] .dz-card-a {
-  color: var(--color-navy);
-}
-.dz-card[data-tone='stone'] .dz-card-f {
-  color: rgb(14 47 66 / 0.85);
-}
-.dz-card[data-tone='stone'] .dz-card-a:focus-visible {
-  outline-color: var(--color-navy);
+.dz-card[data-tone='azure'] .dz-card-f {
+  color: rgb(255 255 255 / 0.95);
 }
 @media (hover: hover) {
-  .dz-card[data-tone='blue'] .dz-card-a:hover .dz-card-t {
+  .dz-card[data-tone='blue'] .dz-card-a:hover .dz-card-t,
+  .dz-card[data-tone='azure'] .dz-card-a:hover .dz-card-t {
     color: var(--card-blue-label);
-  }
-  .dz-card[data-tone='stone'] .dz-card-a:hover .dz-card-t {
-    color: var(--color-acqua-text);
   }
 }
 /* Under the row, how far it has travelled. */

@@ -174,3 +174,12 @@ Marc's email of 28 November 2026 ("THE RHYTHM OF SOUTHERN AFRICA"; Ishika's item
 | `journeys/jy-africa-johannesburg.jpg` | Central Johannesburg from above | Wikimedia Commons, Mark Hillary, CC BY 2.0 | Hero (Johannesburg) | — |
 
 Still wanted, as Marc's email lists them: imagery from the sunset catamaran (from Mark), The Boma at Victoria Falls, the Elephant Café, Kapama's suite category for our guests, GOLD Restaurant from inside, and footage for a three-part hero film (Cape Town and the Atlantic coast; Kapama; Victoria Falls, elephants and the Zambezi).
+
+## Marc's two photographs for the Journeys page and the Swiss Elegance card, 30 Nov 2026
+
+Ishika's change list of 28 Nov 2026 (item 4, and Marc's points 42 and 18) asked for two photographs from the client's Google Drive. The user saved both from the Drive on 30 Nov.
+
+| File | Shows | Known origin | Where it is shown | To confirm with the client |
+| --- | --- | --- | --- | --- |
+| `journeys/jx-hero-valpolicella-table.jpg` | Guests at a long candlelit table under a pergola above the vineyards at dusk | Drive, "Valpolicella Shutterstock AI.jpg" (1024 x 1024): Shutterstock AI image 4221711959, licensor Shutterstock (from the file's own rights data). The same picture, more compressed, is `home/rh-pause-valpolicella.jpg` | Journeys page hero (slot `jx-hero`), in place of the Unsplash table under a tree (`jn-3`, which stays credited: a draft journal article uses it) | That the Shutterstock licence covers the website; a larger version if Shutterstock offers one (1024 px is soft on a 2x laptop screen) |
+| `drive/switzerland-montreux-chillon-castle.jpg` | Chillon Castle on Lake Geneva, a Swiss flag on a boat's stern | Drive, "Chillon Castle resized.jpg" (2730 x 1536); photographer unknown | 4th photograph of the Swiss Elegance card (Montreux), in place of `journeys/jy-montreux-chillon.jpg`, which stays the Montreux photograph elsewhere | Who took it, and how to credit it |

@@ -155,7 +155,7 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
  * not on show are hidden from a screen reader, which hears the one shown.
  *
  * `tone` is the card's colour, from its place in the list on show
- * (cardTone: navy, blue, stone in turn, Ishika's notes of 28 November 2026).
+ * (cardTone: navy, blue, azure in turn, Ishika's notes of 28 November 2026).
  * Without it the card keeps its journey's own colour (`tint`).
  */
 export function CollectionCard({

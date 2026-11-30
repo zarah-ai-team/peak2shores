@@ -768,5 +768,15 @@
     "height": 879,
     "driveId": "1esnFE1x5155NZNKudsiUFg8iMOuayVu7",
     "driveTitle": "Grand Park Outdoor Pool.png"
+  },
+  {
+    "file": "/images/drive/switzerland-montreux-chillon-castle.jpg",
+    "destination": "switzerland",
+    "topic": "Montreux",
+    "subject": "Chillon Castle on Lake Geneva, a Swiss flag on a boat's stern and a swan on the water",
+    "orientation": "landscape",
+    "width": 2730,
+    "height": 1536,
+    "driveTitle": "Chillon Castle resized.jpg"
   }
 ]

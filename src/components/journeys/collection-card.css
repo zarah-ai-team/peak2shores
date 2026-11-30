@@ -33,18 +33,17 @@
   box-sizing: border-box;
 }
 /* The card's colour, by its place in the list on show (CollectionCard's
-   `tone`; Ishika's notes of 28 November 2026): navy, blue and stone in turn,
-   the shades in card-tones.css. The words follow each one below (search
-   `data-tone`): white on the navy and the blue, the navy on the stone. */
+   `tone`; Ishika's notes of 28 November 2026): navy, blue and azure in turn,
+   the shades in card-tones.css. The words are white on all three, with the
+   small adjustments for the two lighter ones below (search `data-tone`). */
 .pc[data-tone='navy'] {
   --tint: var(--card-navy);
 }
 .pc[data-tone='blue'] {
   --tint: var(--card-blue);
 }
-.pc[data-tone='stone'] {
-  --tint: var(--card-stone);
-  color: var(--color-navy);
+.pc[data-tone='azure'] {
+  --tint: var(--card-azure);
 }
 @keyframes pc-rise {
   from {
@@ -201,19 +200,40 @@
   background: #9fb1bc;
 }
 .pc .pcb {
+  /* How far the words rise over the photograph's foot. */
+  --pc-lap: 2.75rem;
   position: relative;
   z-index: 3;
   display: flex;
   flex: 1;
   flex-direction: column;
-  margin-top: -2.75rem;
+  margin-top: calc(-1 * var(--pc-lap));
   padding: 0 1.625rem 1.625rem;
 }
 /* The compact card has no dots over the photograph's foot, so its name
    starts where The Collection's does: at the foot of the photograph, on the
    card's own colour, whatever the photograph. */
 .pc.compact .pcb {
-  margin-top: -0.5rem;
+  --pc-lap: 0.5rem;
+}
+/* A strip of the card's own colour over the join of the photograph and the
+   words (the owner's note of 30 November 2026: a thin line between them on
+   hover). The zooming photograph and the lifted card are drawn on their own
+   layers, and where the card sits between two screen pixels (a laptop at
+   125% or 150%, or mid-lift) the photograph's edge snaps a pixel past the
+   fade above it, so a sliver of the raw photograph showed as a line. The
+   strip is drawn above the photograph and its fade, where the fade has
+   already reached the card's colour, so nothing else changes. */
+.pc .pcb::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--pc-lap) - 2px);
+  height: 4px;
+  background: var(--tint);
+  z-index: -1;
+  pointer-events: none;
 }
 .pc .dots {
   display: flex;
@@ -339,8 +359,7 @@
   font-weight: 500;
 }
 /* The price, after A&K's cards: one line over a hairline, above the button
-   (white at 92%: 5.3:1 on the blue card, the lighter of the two dark ones;
-   navy on the stone card). */
+   (white at 92%: 5.3:1 on the blue card; 95% on the azure card, below). */
 .pc .pprice {
   margin: 0 0 1.125rem;
   padding-top: 0.875rem;
@@ -399,51 +418,20 @@
 .pc[data-tone='blue'] .ptags span {
   background: rgb(6 28 41 / 0.22);
 }
-/* The stone card: navy words (10.6:1), its tagline and line in navy tints
-   (7.2:1 and 7.1:1), the lake-blue label (5.5:1), navy hairlines and dots,
-   and a navy button with a white label, which turns brand blue under the
-   pointer as the white one does. */
-.pc[data-tone='stone'] .tl {
-  color: #1d4a66;
+/* The azure card (card-tones.css), the lightest of the three: its tagline
+   and "Itinerary" label ice-blue (4.5:1), its lines and price in white at
+   95% (4.9:1) and its pills a shade darker than the blue card's, so their
+   words read at 7.6:1. */
+.pc[data-tone='azure'] .d,
+.pc[data-tone='azure'] .pit,
+.pc[data-tone='azure'] .pprice {
+  color: rgb(255 255 255 / 0.95);
 }
-.pc[data-tone='stone'] .d {
-  color: rgb(14 47 66 / 0.85);
+.pc[data-tone='azure'] .pit small {
+  color: var(--card-blue-label);
 }
-.pc[data-tone='stone'] .pit {
-  color: rgb(14 47 66 / 0.92);
-}
-.pc[data-tone='stone'] .pit small {
-  color: var(--card-stone-label);
-}
-.pc[data-tone='stone'] .ptags span {
-  background: rgb(14 47 66 / 0.08);
-}
-.pc[data-tone='stone'] .pprice {
-  border-top-color: rgb(14 47 66 / 0.18);
-  color: var(--color-navy);
-}
-.pc[data-tone='stone'] .pbtn {
-  background: var(--color-navy);
-  color: #fff;
-}
-@media (hover: hover) {
-  .pc[data-tone='stone'] .pbtn:hover {
-    background: var(--color-brand-deep);
-  }
-}
-/* Its foot's hairline where the price stands beside the button (a phone
-   held sideways, below). */
-.pc[data-tone='stone'] .pfoot {
-  border-top-color: rgb(14 47 66 / 0.18);
-}
-.pc[data-tone='stone'] .dots i {
-  background: rgb(14 47 66 / 0.35);
-}
-.pc[data-tone='stone'] .dots .on i {
-  background: var(--color-navy);
-}
-.pc[data-tone='stone'] :focus-visible {
-  outline-color: var(--color-navy);
+.pc[data-tone='azure'] .ptags span {
+  background: rgb(6 28 41 / 0.3);
 }
 /* A phone held sideways (a short screen): there a photograph over the words
    leaves a card two screens tall, so the card is set out side by side, the
@@ -486,6 +474,11 @@
     min-width: 0;
     margin-top: 0;
     padding: 1.125rem 1.375rem 1.25rem;
+  }
+  /* Side by side, the words do not rise over the photograph: no join to
+     cover. */
+  .pc .pcb::before {
+    display: none;
   }
   .pc .dots {
     position: absolute;

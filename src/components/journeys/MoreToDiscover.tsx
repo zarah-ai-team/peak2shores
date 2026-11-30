@@ -30,7 +30,7 @@ const countriesOf = (j: Pick<Journey, 'country'>) => j.country.split(/\s*&\s*/);
  * Three cards across on a laptop and wider. On a tablet the row is swiped
  * sideways with two cards across, and on a phone with one card and the edge
  * of the next in view; each card fits within one screen (collection-card.css).
- * The cards take the three colours in turn, navy, blue and stone, as The
+ * The cards take the three colours in turn, navy, blue and azure, as The
  * Collection's do (cardTone; Ishika's notes of 28 November 2026).
  * Nothing renders when there is no other journey.
  */

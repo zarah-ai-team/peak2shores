@@ -68,9 +68,9 @@ const cardPhotos: Record<string, CardPhoto[]> = {
     placePhotos['Victoria Falls'],
   ],
   // Lucerne, Zermatt's lake and the Matterhorn, the Jungfrau region's train,
-  // Montreux, and Isola Bella off Stresa. Montreux keeps Chillon until a Lake
-  // Geneva photograph large enough for a card is supplied (the flyer prints
-  // its own, the Lavaux vineyards, at 946x458 under its label).
+  // Montreux, and Isola Bella off Stresa. Montreux, the 4th, is the Chillon /
+  // Lake Geneva photograph Marc chose from his Drive (point 18; Ishika's notes
+  // of 28 November 2026), cropped to keep the whole castle on a 5:4 card.
   'swiss-elegance': [
     placePhotos.Lucerne,
     {
@@ -78,7 +78,11 @@ const cardPhotos: Record<string, CardPhoto[]> = {
       alt: 'The Matterhorn mirrored in a still alpine lake above Zermatt',
     },
     placePhotos.Grindelwald,
-    placePhotos.Montreux,
+    {
+      src: '/images/drive/switzerland-montreux-chillon-castle.jpg',
+      alt: 'Chillon Castle on the shore of Lake Geneva near Montreux, a swan on the clear blue water',
+      pos: '78% 50%',
+    },
     placePhotos.Stresa,
   ],
   // The route in order. The first photograph was Sirmione's castle on Lake

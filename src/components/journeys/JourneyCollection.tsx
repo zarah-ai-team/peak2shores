@@ -71,7 +71,7 @@ const toggle = (v: string[], x: string) => (v.includes(x) ? v.filter((y) => y !=
  * Every option is read from the journeys themselves, and a filter with
  * nothing to choose is left out. Then the journeys as tall product cards
  * (CollectionCard), in the order they arrive (Marc's own), taking navy, blue
- * and stone in turn by their place among the cards on show (cardTone;
+ * and azure in turn by their place among the cards on show (cardTone;
  * Ishika's notes of 28 November 2026). The filters stand
  * above both views and hold in both: the Map view shows only the journeys
  * they let through (ShownSlugs).

@@ -25,6 +25,7 @@ import { JourneyDepartures, type DepartureFilter, type DepartureRow } from './Jo
 import { JourneyRatesTable, type RateRow } from './JourneyRatesTable';
 import { placePhotos } from './placePhotos';
 import { RateIcon, type RateIconName } from './RateIcon';
+import './card-tones.css';
 import './journey-editorial.css';
 import './journey-rates.css';
 
