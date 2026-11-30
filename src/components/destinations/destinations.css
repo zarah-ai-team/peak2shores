@@ -527,8 +527,8 @@ html[data-dz-open] {
   border-radius: 0.625rem;
 }
 /* The blue card: ice-blue labels (5.2:1) and its lines in white at 90%
-   (5.2:1). The azure card: ice-blue labels (4.5:1) and its lines in white at
-   95% (4.9:1). */
+   (5.2:1). The azure card: ice-blue labels (5.7:1) and its lines in white at
+   95% (6:1). */
 .dz-card[data-tone='blue'] {
   background: var(--card-blue);
 }

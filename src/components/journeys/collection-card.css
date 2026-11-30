@@ -359,7 +359,7 @@
   font-weight: 500;
 }
 /* The price, after A&K's cards: one line over a hairline, above the button
-   (white at 92%: 5.3:1 on the blue card; 95% on the azure card, below). */
+   (white at 92%: 5.3:1 on the blue card, the lightest of the three). */
 .pc .pprice {
   margin: 0 0 1.125rem;
   padding-top: 0.875rem;
@@ -418,10 +418,9 @@
 .pc[data-tone='blue'] .ptags span {
   background: rgb(6 28 41 / 0.22);
 }
-/* The azure card (card-tones.css), the lightest of the three: its tagline
-   and "Itinerary" label ice-blue (4.5:1), its lines and price in white at
-   95% (4.9:1) and its pills a shade darker than the blue card's, so their
-   words read at 7.6:1. */
+/* The azure card (card-tones.css): its tagline and "Itinerary" label
+   ice-blue (5.7:1), its lines and price in white at 95% (6:1) and its pills
+   a shade darker than the blue card's, so their words read at 9:1. */
 .pc[data-tone='azure'] .d,
 .pc[data-tone='azure'] .pit,
 .pc[data-tone='azure'] .pprice {

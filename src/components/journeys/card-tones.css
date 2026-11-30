@@ -8,15 +8,18 @@
  * - Blue: the logo blue (#018fc9) taken deeper, the same hue, so white text
  *   reads on it at 6:1 (white at 92%, the price, 5.3:1; the ice-blue labels
  *   5.2:1). The logo blue itself holds white at only 3.6:1.
- * - Azure: #0d72ac, the owner's choice of 30 November 2026 in place of the
- *   light stone, which read as washed out against the page. White text 5.2:1,
- *   its lines in white at 95% 4.9:1 and the ice-blue labels 4.5:1.
+ * - Azure: #1660a2, the owner's choice of 30 November 2026 in place of the
+ *   light stone, which read as washed out against the page (a first pick,
+ *   #0d72ac, sat too close to the blue beside it). White text 6.5:1, its
+ *   lines in white at 95% 6:1 and the ice-blue labels 5.7:1.
  */
 :root {
   --card-navy: #0e2f42;
   --card-blue: #0a6a97;
-  --card-azure: #0d72ac;
+  --card-azure: #1660a2;
+  /* A shade deeper, under the pointer (the itinerary's extension row). */
+  --card-azure-deep: #11508a;
   /* On the blue and azure cards, the small labels that are water-blue on the
-     navy (water-blue itself would be 3.4:1 and 3.0:1 there). */
+     navy (water-blue itself would be 3.4:1 and 3.7:1 there). */
   --card-blue-label: #dff2fc;
 }
