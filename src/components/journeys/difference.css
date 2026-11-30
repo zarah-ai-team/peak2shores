@@ -1,0 +1,245 @@
+/*
+ * "The Peaks2Shores Difference" on a journey's page (JyDifference), after
+ * the Journeys page's "details that make the difference" (`.xpd`): white
+ * ground between hairlines, the heading on the left (pinned while the points
+ * pass on a laptop), the points as a ruled grid, each with a large serif
+ * numeral in the brand blue, and the closing line set apart beneath them on
+ * the overview's blue rule. Scoped to `.jy.jdf`.
+ */
+
+.jy.jdf {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding: clamp(4.5rem, 8vw, 7.5rem) var(--gut);
+  background: #fff;
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.jy.jdf .lab {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--lake);
+}
+.jy.jdf .lab::before {
+  content: '';
+  flex: none;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+.jdf-head {
+  position: sticky;
+  top: calc(var(--nav-h-compact) + 5rem);
+}
+/* It rides up with the menu bar as the header steps aside (globals.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .jdf-head {
+    transition: top 0.45s var(--ease-editorial);
+  }
+}
+.jy.jdf h2 {
+  max-width: 14ch;
+  font-size: clamp(2.125rem, 3.2vw, 3.25rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.jdf-intro {
+  max-width: 30rem;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #3b464f;
+}
+.jdf-head::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 1.75rem;
+  background: var(--brand);
+}
+
+.jdf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.jdf-grid[data-cols='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.jdf-grid li {
+  position: relative;
+  padding: clamp(1.5rem, 2.2vw, 2rem) clamp(1.25rem, 2vw, 1.875rem) clamp(1.75rem, 2.6vw, 2.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+.jdf-grid[data-cols='3'] li:not(:nth-child(3n + 1)),
+.jdf-grid[data-cols='2'] li:nth-child(2n) {
+  border-left: 1px solid var(--rule);
+}
+.jdf-grid[data-cols='3'] li:nth-child(3n + 1),
+.jdf-grid[data-cols='2'] li:nth-child(2n + 1) {
+  padding-left: 0;
+}
+/* The point's rule draws across in blue as the pointer comes to it. */
+.jdf-grid li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+}
+@media (hover: hover) {
+  .jdf-grid li:hover::before {
+    transform: scaleX(1);
+  }
+}
+.jdf-grid .no {
+  display: block;
+  margin-bottom: clamp(1.25rem, 2.2vw, 2rem);
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 3.4vw, 3.25rem);
+  line-height: 0.9;
+  font-variant-numeric: lining-nums;
+  color: var(--brand);
+}
+.jdf-grid h3 {
+  margin: 0 0 0.625rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.1875rem, 1.45vw, 1.375rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.jdf-grid p {
+  margin: 0;
+  font-size: clamp(0.9375rem, 0.95vw, 1rem);
+  line-height: 1.65;
+  color: var(--muted);
+}
+/* A last point alone on its row (the seventh of seven) takes the row's
+   width: its numeral in the first column, its words beside it, so the grid
+   ends whole rather than on one cell. Three across from 900px, two across
+   from 521px (below). */
+@media (min-width: 900px) {
+  .jdf-grid[data-cols='3'] li:last-child:nth-child(3n + 1),
+  .jdf-grid[data-cols='2'] li:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.25rem, 2vw, 1.875rem);
+    align-items: start;
+  }
+  .jdf-grid[data-cols='2'] li:last-child:nth-child(2n + 1) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 521px) and (max-width: 899.98px) {
+  .jdf-grid[data-cols]:not([data-n='3']) li:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.25rem, 2vw, 1.875rem);
+    align-items: start;
+  }
+}
+.jdf-grid li:last-child:nth-child(odd) .no {
+  grid-row: 1 / span 2;
+}
+.jdf-grid li:last-child:nth-child(odd) > :not(.no) {
+  grid-column: 2;
+  max-width: 34rem;
+}
+/* The closing line, apart beneath the points: the overview's italic on its
+   blue rule. */
+.jdf-close {
+  max-width: 40ch;
+  margin: clamp(2.25rem, 4vw, 3.5rem) 0 0;
+  padding-left: clamp(1.25rem, 2vw, 1.75rem);
+  border-left: 2px solid var(--brand);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.45;
+  color: #24313b;
+  text-wrap: balance;
+}
+
+/* A tablet: the heading over the points, the width of the page. */
+@media (max-width: 1100px) {
+  .jy.jdf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jdf-head {
+    position: static;
+  }
+  .jy.jdf h2 {
+    max-width: 20ch;
+  }
+}
+/* Two across from three on a tablet held upright and a phone held sideways. */
+@media (max-width: 899.98px) {
+  .jdf-grid[data-cols='3'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jdf-grid[data-cols='3'] li:not(:nth-child(3n + 1)) {
+    border-left: 0;
+  }
+  .jdf-grid[data-cols='3'] li:nth-child(3n + 1) {
+    padding-left: clamp(1.25rem, 2vw, 1.875rem);
+  }
+  .jdf-grid[data-cols='3'] li:nth-child(2n) {
+    border-left: 1px solid var(--rule);
+  }
+  .jdf-grid[data-cols='3'] li:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+}
+/* Three points alone stand one under another there, rather than leave the
+   third alone on a row. */
+@media (max-width: 899.98px) {
+  .jdf-grid[data-n='3'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jdf-grid[data-cols][data-n='3'] li:nth-child(n) {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+  }
+}
+/* A phone: one point under another. */
+@media (max-width: 520px) {
+  .jdf-grid[data-cols] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jdf-grid[data-cols] li,
+  .jdf-grid[data-cols] li:nth-child(n) {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+  }
+  .jdf-grid .no {
+    margin-bottom: 1rem;
+    font-size: 2.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jdf-grid li::before {
+    transition: none;
+  }
+}

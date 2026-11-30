@@ -11,6 +11,42 @@
  * that (Milan, Split) is shown only in its stay on the itinerary (media.ts).
  */
 export const placePhotos: Record<string, { src: string; alt: string; pos?: string }> = {
+  // The Rhythm of Southern Africa: Marc's Drive (his journey with Liberty
+  // Southern Africa), the Palm River Hotel's aerial of Victoria Falls (supplied
+  // by Marc), and Wikimedia Commons where the Drive has no photograph of the
+  // place (the Winelands, Kapama, Johannesburg).
+  'Cape Town': {
+    src: '/images/drive/south-africa-lions-head-table-mountain.jpg',
+    alt: 'Lion’s Head and the Atlantic seaboard seen from the top of Table Mountain',
+  },
+  'Cape Peninsula': {
+    src: '/images/drive/south-africa-cape-point-cliffs.jpg',
+    alt: 'The cliffs of the Cape Peninsula near Cape Point above a turquoise bay',
+  },
+  'Cape Winelands': {
+    src: '/images/journeys/jy-africa-franschhoek-vineyard.jpg',
+    alt: 'Rows of vines in a Franschhoek vineyard below the mountains of the Cape Winelands',
+  },
+  Kapama: {
+    src: '/images/journeys/jy-africa-kapama-lion.jpg',
+    alt: 'A male lion resting in the long grass below acacia trees on Kapama Private Game Reserve',
+  },
+  'Victoria Falls': {
+    src: '/images/home/hotel-palm-river-victoria-falls.jpg',
+    alt: 'Victoria Falls and the Victoria Falls Bridge from the air, spray rising from the gorge',
+  },
+  Livingstone: {
+    src: '/images/drive/zambia-livingstone-elephants.jpg',
+    alt: 'Elephants in the shade of tall trees near Livingstone, Zambia',
+  },
+  Chobe: {
+    src: '/images/drive/botswana-chobe-wild-dogs.jpg',
+    alt: 'A pack of wild dogs on a sandy track in Chobe National Park, Botswana',
+  },
+  Johannesburg: {
+    src: '/images/journeys/jy-africa-johannesburg.jpg',
+    alt: 'The towers of central Johannesburg from above, the city stretching to the horizon',
+  },
   // The Soul of Sicily: Marc's Drive (Shutterstock photographs he licensed).
   Palermo: {
     src: '/images/drive/italy-palermo-cathedral.jpg',
@@ -28,6 +64,35 @@ export const placePhotos: Record<string, { src: string; alt: string; pos?: strin
   Taormina: {
     src: '/images/drive/italy-taormina-piazza-ix-aprile.jpg',
     alt: 'Piazza IX Aprile in Taormina, the clock tower and the church of San Giuseppe below the hill',
+  },
+  // La Dolce Vita in Southern Italy: licensed photographs (Unsplash; Lecce
+  // from Wikimedia Commons) until Liberty Italy's arrive. Fasano shows the
+  // Valle d'Itria countryside around the stay.
+  Fasano: {
+    src: '/images/journeys/jy-dolce-valle-ditria-trulli.jpg',
+    alt: 'Trulli among olive groves and dry-stone walls in the Valle d’Itria countryside near Locorotondo',
+    pos: '50% 55%',
+  },
+  Matera: {
+    src: '/images/journeys/jy-dolce-matera-sassi.jpg',
+    alt: 'The Sassi of Matera on the edge of its ravine, the cathedral bell tower above, under a blue sky',
+  },
+  'Polignano a Mare': {
+    src: '/images/journeys/jy-dolce-polignano.jpg',
+    alt: 'Polignano a Mare’s white houses on the cliffs above the turquoise water of the Lama Monachile cove',
+  },
+  Lecce: {
+    src: '/images/journeys/jy-dolce-lecce-duomo.jpg',
+    alt: 'The bell tower and Baroque facades of Lecce’s Piazza del Duomo under a deep blue sky',
+    pos: '30% 50%',
+  },
+  Sorrento: {
+    src: '/images/journeys/jy-dolce-sorrento.jpg',
+    alt: 'Sorrento on its cliffs above the harbor and its fishing boats, the bay and the coast of the peninsula beyond',
+  },
+  Capri: {
+    src: '/images/journeys/jy-dolce-capri-faraglioni-from-above-tragara.jpg',
+    alt: 'The Faraglioni rising from the blue sea off Capri, seen from the pine-clad cliffs, boats around them',
   },
   Lucerne: {
     src: '/images/drive/switzerland-lucerne-water-tower.jpg',

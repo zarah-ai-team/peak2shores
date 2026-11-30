@@ -2,15 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { PillarSymbol } from '@/components/ui/PillarSymbol';
 import { rhythm } from '@/lib/data/copy';
 import { HomeMedia } from './HomeMedia';
 import './why-home.css';
+import '@/components/experiences/experience-words.css';
 
 /**
- * 08b — The rhythm of every journey: Taste · Meet · Pause · Wander, set very
- * large down the left. Each word is a button; left alone they move on every
- * six seconds, a blue line filling under the one in play. Its photograph (or
- * film) fills the section, and on the right its line and a real example.
+ * 08b — The art of experiencing the world: the four pillars, Taste ·
+ * Connect · Discover · Adventure (Marc's point 45, 28 Nov 2026; they were
+ * Taste · Meet · Pause · Wander), each with its symbol, set very large down
+ * the left. Each word is a button; left alone they move on every six
+ * seconds, a blue line filling under the one in play. Its photograph (or
+ * film) fills the section, and on the right Marc's line and a real example.
  *
  * The line's own animation keeps the time: when it ends, the next word comes
  * in, so pausing the animation pauses the rotation. It pauses under the
@@ -58,7 +62,7 @@ export function ExperienceWords() {
 
       <div className="rin">
         <h2 className="lab" id="rh-title">
-          The Rhythm of Every Journey
+          The Art of Experiencing the World
         </h2>
         <ul>
           {rhythm.map((x, i) => (
@@ -70,9 +74,7 @@ export function ExperienceWords() {
                 aria-controls="rh-copy"
                 onClick={() => setCurrent(i)}
               >
-                <span className="rn" aria-hidden>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+                <PillarSymbol pillar={x.pillar} size="100%" className="rsym" />
                 <em>{x.word}</em>
                 {i === current && (
                   <span className="rprog" aria-hidden>

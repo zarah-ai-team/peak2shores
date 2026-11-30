@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
+  Fragment,
   memo,
   useEffect,
   useRef,
@@ -11,8 +12,12 @@ import {
   type MouseEvent,
   type SyntheticEvent,
 } from 'react';
+import { cardTone } from '@/components/journeys/cardTones';
 import { StatusTag } from '@/components/ui/StatusTag';
 import type { StoryPlace, StoryScene } from './story';
+
+/** The Circle's sign-up, on the homepage: where every "hear first" on the site leads. */
+const CIRCLE_HREF = '/#circle';
 
 /**
  * The countries as one story told by scrolling, after the reference film:
@@ -40,6 +45,11 @@ import type { StoryPlace, StoryScene } from './story';
  * the scroll position and the details by time, once a frame, by transform
  * and opacity only.
  *
+ * The places still to come (`soon`, "More to come": Ishika's notes of 28
+ * November 2026) are told the same way, each name with a small "Coming
+ * soon" above it and its journey's name beneath; they have no details, and
+ * the pill is "Hear first", to The Circle's sign-up.
+ *
  * Readers who ask for reduced motion get no pinning and no movement: each
  * country is its photograph with its name, then its details, in the flow. So
  * does a phone held sideways, whose screen is too short for a country's
@@ -50,10 +60,13 @@ import type { StoryPlace, StoryScene } from './story';
 export function PlaceStory({
   places,
   lead = false,
+  soon = false,
 }: {
   places: StoryPlace[];
   /** The story is the first thing on its page: the first country opens it, its name already standing. */
   lead?: boolean;
+  /** The places still to come: no details, and "Hear first" in place of "See details". */
+  soon?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   /** The country on screen, for the pill's name. */
@@ -104,14 +117,24 @@ export function PlaceStory({
       {/* Over the whole story and still while the countries change. */}
       <div className="dz-ui">
         <div className="dz-ui-in">
-          <button
-            type="button"
-            className="btn btn-light dz-see"
-            aria-label={`See details: ${places[current]?.country ?? ''}`}
-            onClick={seeDetails}
-          >
-            See details
-          </button>
+          {soon ? (
+            <Link
+              className="btn btn-light dz-see"
+              href={CIRCLE_HREF}
+              aria-label={`Hear first about ${places[current]?.country ?? 'our next journeys'}: join The Circle`}
+            >
+              Hear first
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-light dz-see"
+              aria-label={`See details: ${places[current]?.country ?? ''}`}
+              onClick={seeDetails}
+            >
+              See details
+            </button>
+          )}
           <span className="dz-rail" aria-hidden>
             <i style={{ '--dz-count': places.length } as CSSProperties} />
           </span>
@@ -173,6 +196,7 @@ const STATIC = [
   '.dz-h,.dz-copy-body,.dz-cards{opacity:1}',
   '.dz-scroll{padding-bottom:.75rem;scrollbar-width:auto}',
   '.dz-shut{display:none}',
+  '.hc .btn.dz-hear{display:inline-flex}',
 ].join('');
 
 /**
@@ -188,10 +212,11 @@ const Place = memo(function Place({
   eager: boolean;
   first: boolean;
 }) {
-  const { scene } = place;
+  const { scene, soon } = place;
   const titleId = `${place.slug}-title`;
   const loading = eager ? 'eager' : 'lazy';
   const sizes = stageSizes(scene);
+  const name = nameLines(place.country);
   const vars = {
     '--dz-ar': scene.height / scene.width,
     '--dz-px': scene.x,
@@ -199,15 +224,40 @@ const Place = memo(function Place({
     '--dz-py': scene.y,
     '--dz-sky': scene.skyline,
     '--dz-sink': scene.sink,
+    ...(scene.shade ? { '--dz-shade': scene.shade } : {}),
     // The name's width in em until the face has been measured (PlaceStory
-    // measures it once the font is in): its capitals run about 0.47em, I 0.22em.
-    '--dz-em': [...place.country.toUpperCase()]
-      .reduce((em, c) => em + (c === 'I' ? 0.22 : c === ' ' ? 0.25 : 0.47), 0)
-      .toFixed(3),
+    // measures it as soon as it runs, and again once the font is in): its
+    // widest line, or the whole name where it breaks on an upright screen
+    // only (the wider, so it never starts too large).
+    '--dz-em': (name.mode === 'two'
+      ? Math.max(...name.lines.map(capsEm))
+      : capsEm(place.country)
+    ).toFixed(3),
   } as CSSProperties;
 
   return (
-    <article id={place.slug} className="dz-place" aria-labelledby={titleId} style={vars}>
+    <article
+      id={place.slug}
+      className="dz-place"
+      aria-labelledby={titleId}
+      style={vars}
+      data-lines={name.mode}
+      data-soon={soon ? '' : undefined}
+    >
+      {/* The catalog's own countries gathered under this place land here too. */}
+      {place.aliases?.map((alias) => (
+        <span key={alias} id={alias} className="dz-alias" aria-hidden />
+      ))}
+      {/* A place still to come has no details: its name, and that it is
+          coming, for a screen reader (the scene is drawn for the eye). */}
+      {soon && (
+        <div className="sr-only">
+          <h3 id={titleId}>{place.country}</h3>
+          <p>
+            Coming soon: {soon.journey}. {soon.line}
+          </p>
+        </div>
+      )}
       <div className="dz-stage">
         <div className="dz-scene" aria-hidden>
           <div className="dz-media">
@@ -224,7 +274,15 @@ const Place = memo(function Place({
           </div>
           <span className="dz-dim" />
           <div className="dz-name">
-            <span>{place.country}</span>
+            <span>
+              <Name lines={name.lines} />
+            </span>
+            {soon && (
+              <>
+                <p className="dz-kick">Coming soon</p>
+                <p className="dz-line">{soon.journey}</p>
+              </>
+            )}
           </div>
           {scene.cutout && (
             <div className="dz-fgw">
@@ -242,124 +300,155 @@ const Place = memo(function Place({
           )}
         </div>
 
-        <div className="dz-detail">
-          <button
-            type="button"
-            className="dz-shut"
-            aria-label={`Close details: ${place.country}`}
-            data-shut
+        {/* Laid out in the flow (reduced motion, a phone held sideways, no
+            JavaScript) the story has no pill: each place still to come
+            carries its own way to hear first. */}
+        {soon && (
+          <Link
+            className="btn btn-light dz-hear"
+            href={CIRCLE_HREF}
+            aria-label={`Hear first about ${place.country}: join The Circle`}
           >
-            Close
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden
-            >
-              <path d="M1 1l10 10M11 1L1 11" />
-            </svg>
-          </button>
-          <div className="dz-copy">
-            <h3 id={titleId} className="dz-h" tabIndex={-1}>
-              {place.country}
-            </h3>
-            <div className="dz-copy-body">
-              {place.tagline && <p className="dz-tl">{place.tagline}</p>}
-              <ul className="dz-js" aria-label={`Journeys to ${place.country}`}>
-                {place.journeys.map((journey) => (
-                  <li key={journey.slug}>
-                    <Link href={`/journeys/${journey.slug}`} className="dz-j">
-                      <span className="dz-j-main">
-                        <span className="dz-j-title">{journey.title}</span>
-                        <span className="dz-j-facts">
-                          <span>{journey.region}</span>
-                          <span>{journey.days} days</span>
-                          <span>{journey.departureWindow}</span>
-                          <span>{journey.price}</span>
-                        </span>
-                        <StatusTag
-                          status={journey.tag.status}
-                          limited={journey.tag.limited}
-                          tone="dark"
-                          className="dz-j-tag"
-                        />
-                      </span>
-                      <Arrow />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+            Hear first
+          </Link>
+        )}
 
-          <div className="dz-cards">
-            <div className="dz-scroll">
-              <ol className="dz-row" aria-label={`${place.country}: where the journeys stay`}>
-                {place.stays.map((stay) => (
-                  <li key={stay.name} className="dz-card">
-                    <figure>
-                      <span className="dz-card-img">
-                        <Image
-                          src={stay.photo.src}
-                          alt={stay.photo.alt}
-                          fill
-                          sizes="(max-width: 900px) 72vw, 24vw"
-                          loading={loading}
-                        />
-                      </span>
-                      <figcaption className="dz-card-cap">
-                        <span className="dz-card-k">
-                          {stay.nights} · {stay.journey}
+        {!soon && (
+          <div className="dz-detail">
+            <button
+              type="button"
+              className="dz-shut"
+              aria-label={`Close details: ${place.country}`}
+              data-shut
+            >
+              Close
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden
+              >
+                <path d="M1 1l10 10M11 1L1 11" />
+              </svg>
+            </button>
+            <div className="dz-copy">
+              <h3 id={titleId} className="dz-h" tabIndex={-1}>
+                <Name lines={name.lines} />
+              </h3>
+              <div className="dz-copy-body">
+                {place.tagline && <p className="dz-tl">{place.tagline}</p>}
+                {/* More than three journeys (Italy) are listed by their short
+                  names alone, so the column stands within the screen; their
+                  facts and status are on their cards in the row. */}
+                <ul
+                  className="dz-js"
+                  aria-label={`Journeys to ${place.country}`}
+                  data-many={place.journeys.length > 3 ? '' : undefined}
+                >
+                  {place.journeys.map((journey) => (
+                    <li key={journey.slug}>
+                      <Link href={`/journeys/${journey.slug}`} className="dz-j">
+                        <span className="dz-j-main">
+                          <span className="dz-j-title">
+                            <span className="dz-j-full">{journey.title}</span>
+                            <span className="dz-j-short">{journey.short}</span>
+                          </span>
+                          <span className="dz-j-facts">
+                            <span>{journey.region}</span>
+                            <span>{journey.days} days</span>
+                            <span>{journey.departureWindow}</span>
+                            <span>{journey.price}</span>
+                          </span>
+                          <StatusTag
+                            status={journey.tag.status}
+                            limited={journey.tag.limited}
+                            tone="dark"
+                            className="dz-j-tag"
+                          />
                         </span>
-                        <span className="dz-card-t">{stay.name}</span>
-                        <span className="dz-card-f">{stay.tagline}</span>
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-                {place.journeys.map((journey) => (
-                  <li key={journey.slug} className="dz-card dz-card-j">
-                    <Link href={`/journeys/${journey.slug}`} className="dz-card-a">
-                      {journey.photo && (
+                        <Arrow />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="dz-cards">
+              <div className="dz-scroll">
+                <ol className="dz-row" aria-label={`${place.country}: where the journeys stay`}>
+                  {/* The cards take navy, blue and stone in turn, as the
+                    journey cards do (cardTone), the stays then the journeys. */}
+                  {place.stays.map((stay, i) => (
+                    <li key={stay.name} className="dz-card" data-tone={cardTone(i)}>
+                      <figure>
                         <span className="dz-card-img">
                           <Image
-                            src={journey.photo.src}
-                            alt=""
+                            src={stay.photo.src}
+                            alt={stay.photo.alt}
                             fill
                             sizes="(max-width: 900px) 72vw, 24vw"
                             loading={loading}
                           />
                         </span>
-                      )}
-                      <span className="dz-card-cap">
-                        <span className="dz-card-k">Journey · {journey.days} days</span>
-                        <span className="dz-card-t">{journey.title}</span>
-                        <span className="dz-card-f">
-                          {journey.region} · {journey.departureWindow} · {journey.price}
+                        <figcaption className="dz-card-cap">
+                          <span className="dz-card-k">
+                            {stay.nights} · {stay.journey}
+                          </span>
+                          <span className="dz-card-t">{stay.name}</span>
+                          <span className="dz-card-f">{stay.tagline}</span>
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                  {place.journeys.map((journey, k) => (
+                    <li
+                      key={journey.slug}
+                      className="dz-card dz-card-j"
+                      data-tone={cardTone(place.stays.length + k)}
+                    >
+                      <Link href={`/journeys/${journey.slug}`} className="dz-card-a">
+                        {journey.photo && (
+                          <span className="dz-card-img">
+                            <Image
+                              src={journey.photo.src}
+                              alt=""
+                              fill
+                              sizes="(max-width: 900px) 72vw, 24vw"
+                              loading={loading}
+                            />
+                          </span>
+                        )}
+                        <span className="dz-card-cap">
+                          <span className="dz-card-k">Journey · {journey.days} days</span>
+                          <span className="dz-card-t">{journey.title}</span>
+                          <span className="dz-card-f">
+                            {journey.region} · {journey.departureWindow} · {journey.price}
+                          </span>
+                          <StatusTag
+                            status={journey.tag.status}
+                            limited={journey.tag.limited}
+                            tone={cardTone(place.stays.length + k) === 'stone' ? 'light' : 'dark'}
+                            className="dz-j-tag"
+                          />
+                          <span className="dz-card-go">
+                            View journey <Arrow />
+                          </span>
                         </span>
-                        <StatusTag
-                          status={journey.tag.status}
-                          limited={journey.tag.limited}
-                          tone="dark"
-                          className="dz-j-tag"
-                        />
-                        <span className="dz-card-go">
-                          View journey <Arrow />
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <span className="dz-bar" aria-hidden>
+                <i />
+              </span>
             </div>
-            <span className="dz-bar" aria-hidden>
-              <i />
-            </span>
           </div>
-        </div>
+        )}
       </div>
       {/* Where the page is taken to: the country's last moment before the
           next one (snapping). */}
@@ -367,6 +456,52 @@ const Place = memo(function Place({
     </article>
   );
 });
+
+/**
+ * A name's width in em, in the face's capitals (about 0.47em, I 0.22em), until
+ * the face itself has been measured.
+ */
+const capsEm = (text: string) =>
+  [...text.toUpperCase()].reduce((em, c) => em + (c === 'I' ? 0.22 : c === ' ' ? 0.25 : 0.47), 0);
+
+/**
+ * A long name on two lines, so it stands as large as the short ones: one
+ * with "&" always breaks after it ("Andalusia & / Morocco"); another of
+ * several words and more than 12 letters breaks at its middle space on an
+ * upright screen only ("Southern / Africa"), where the width is short.
+ */
+function nameLines(name: string): { lines: string[]; mode?: 'two' | 'narrow' } {
+  const amp = name.indexOf(' & ');
+  if (amp > 0) return { lines: [name.slice(0, amp + 2), name.slice(amp + 3)], mode: 'two' };
+  const words = name.split(' ');
+  if (words.length < 2 || name.length <= 12) return { lines: [name] };
+  let at = 1;
+  for (let k = 1, best = Infinity; k < words.length; k++) {
+    const first = words.slice(0, k).join(' ').length;
+    const off = Math.abs(first - (name.length - first - 1));
+    if (off < best) [best, at] = [off, k];
+  }
+  return { lines: [words.slice(0, at).join(' '), words.slice(at).join(' ')], mode: 'narrow' };
+}
+
+/**
+ * The name's lines. Between two lines a space and a break (`.dz-br`) that
+ * only stands as a line of its own where the name is set on two lines
+ * (destinations.css): elsewhere the name runs on one line, the space between.
+ */
+function Name({ lines }: { lines: string[] }) {
+  return lines.map((line, i) => (
+    <Fragment key={line}>
+      {i > 0 && (
+        <>
+          {' '}
+          <span className="dz-br" />
+        </>
+      )}
+      {line}
+    </Fragment>
+  ));
+}
 
 /** Decodes a photograph as soon as it has loaded, so its first frame on screen does not wait for it. */
 const warm = (event: SyntheticEvent<HTMLImageElement>) => {
@@ -408,6 +543,8 @@ const span = (v: number, a: number, b: number) =>
 type Parts = {
   article: HTMLElement;
   stage: HTMLElement;
+  /** A place still to come: "Coming soon" above its name and its journey beneath, rising with it. */
+  extras: HTMLElement[];
   media: HTMLElement | null;
   fg: HTMLElement | null;
   dim: HTMLElement | null;
@@ -468,6 +605,7 @@ function drive(
       return {
         article,
         stage: q('.dz-stage')!,
+        extras: Array.from(article.querySelectorAll<HTMLElement>('.dz-kick, .dz-line')),
         media: q('.dz-media'),
         fg: q('.dz-fgw'),
         dim: q('.dz-dim'),
@@ -710,6 +848,10 @@ function drive(
       const nameIn = span(r, 0, 0.3);
       const swap = span(d, 0.47, 0.56);
       set(p.name, 'opacity', shown(Math.min(nameIn, 1 - swap)));
+      for (const el of p.extras) {
+        set(el, 'transform', `translate3d(0, ${lift.toFixed(2)}px, 0)`);
+        set(el, 'opacity', shown(nameIn));
+      }
       set(p.head, 'opacity', shown(swap));
 
       // The photograph darkens and drifts; its cut-out drifts with it (so the
@@ -744,8 +886,11 @@ function drive(
 
       // The pill: in as a country arrives, out as its details open.
       const arrived = span(s, g.pin - g.height * 0.35, g.pin);
-      pillOn = Math.max(pillOn, Math.min(arrived, 1 - span(d, 0, 0.2)));
+      pillOn = Math.max(pillOn, arrived);
     });
+    // Out as any country's details open: a country passed before it has
+    // arrived for good, and kept the pill on over the details of the next.
+    pillOn = Math.min(pillOn, 1 - span(Math.max(...amount), 0, 0.2));
 
     if (pill) {
       set(pill, 'opacity', pillOn.toFixed(3));
@@ -866,6 +1011,9 @@ function drive(
   };
 
   const onResize = () => {
+    // A name set on two lines on an upright screen only is on one once the
+    // screen is turned: its width is measured afresh.
+    fitNames();
     if (start() || !running) return;
     // A turn that keeps the story pinned (a tablet) brings the reader back to
     // the same moment; a change of height alone (a phone's toolbar) leaves

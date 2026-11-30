@@ -30,13 +30,15 @@ import './journey-forms.css';
 /**
  * One press of a button that opens a form: which form, the departure it named,
  * the button's own words when they title the pop-up ("Request your place"),
- * and what that departure's status means, shown at the top of the pop-up.
+ * what that departure's status means, shown at the top of the pop-up, and the
+ * journey's add-on it asks about (its id), ticked as the form opens.
  */
 export type FormRequest = {
   kind: JourneyFormKind;
   departure?: string;
   title?: string;
   note?: string;
+  addOn?: string;
   n: number;
 };
 
@@ -94,6 +96,8 @@ type Values = {
   departure: string;
   dates: string;
   room: RoomOption | '';
+  /** The ids of the journey's add-ons ticked (JourneyRef.addOns), carried to every form. */
+  addOns: string[];
   /** Each form's own note: what is written to one form is not carried to another. */
   notes: Record<JourneyFormKind, string>;
   consent: boolean;
@@ -163,8 +167,10 @@ function check(kind: JourneyFormKind, values: Values): Errors {
  * What is typed stays while the page is open: a form closed by mistake opens
  * again as it was. The name, email and phone carry to every form, and the
  * guests, dates and room between the two booking forms; each form keeps its
- * own note. After a request is sent the form keeps the name, email and phone,
- * and clears the rest of what was sent.
+ * own note. A journey with add-ons (its Rome extension) offers them in every
+ * form as tick boxes, carried between the forms too. After a request is sent
+ * the form keeps the name, email and phone, and clears the rest of what was
+ * sent.
  *
  * Checks run when the form is sent: the first field that needs attention
  * takes focus, each says what is wrong beneath it, and from then on each
@@ -189,6 +195,8 @@ export function JourneyFormDialog({
 }) {
   const departureOf = (value: string | undefined) =>
     journey.departures?.find((d) => d.value === value)?.value ?? '';
+  /** The add-on a button asked about, when it is one of the journey's. */
+  const addOnOf = (id: string | undefined) => journey.addOns?.find((a) => a.id === id)?.id;
 
   const [values, setValues] = useState<Values>(() => ({
     name: '',
@@ -199,6 +207,7 @@ export function JourneyFormDialog({
     departure: request.kind === 'group' ? departureOf(request.departure) : '',
     dates: '',
     room: '',
+    addOns: addOnOf(request.addOn) ? [request.addOn as string] : [],
     notes: { enquiry: '', group: '', private: '' },
     consent: false,
   }));
@@ -229,10 +238,13 @@ export function JourneyFormDialog({
     setServerError('');
     const departure = request.kind === 'group' ? departureOf(request.departure) : '';
     const otherForm = request.kind !== last.kind;
-    if (departure || otherForm) {
+    // A button that names an add-on ticks it; the others keep what is ticked.
+    const addOn = addOnOf(request.addOn);
+    if (departure || otherForm || addOn) {
       setValues((v) => ({
         ...v,
         departure: departure || v.departure,
+        addOns: addOn && !v.addOns.includes(addOn) ? [...v.addOns, addOn] : v.addOns,
         consent: otherForm ? false : v.consent,
       }));
     }
@@ -250,6 +262,7 @@ export function JourneyFormDialog({
     (kind === 'enquiry' && journey.cta ? journey.statusNote : undefined);
   const booking = kind !== 'enquiry';
   const departures = kind === 'group' ? (journey.departures ?? []) : [];
+  const addOns = journey.addOns ?? [];
   const sending = status === 'sending';
 
   const uid = useId();
@@ -318,6 +331,9 @@ export function JourneyFormDialog({
       ? (internationalPhone(fullPhone(values.country, values.phone)) ?? '')
       : '';
     const departure = departures.find((d) => d.value === values.departure)?.label ?? '';
+    // The add-ons ticked, in the journey's order: their ids for the payload,
+    // their names for the email.
+    const ticked = addOns.filter((a) => values.addOns.includes(a.id));
     const page = window.location.pathname;
     // The address of the page on screen, for the email's "Page" link: the site
     // answers at more than one. A page opened from a file has none of its own.
@@ -337,6 +353,7 @@ export function JourneyFormDialog({
         ['Departure', departure],
         ['Preferred dates', booking ? values.dates.trim() : ''],
         ['Room', booking ? values.room : ''],
+        ['Add-ons', ticked.map((a) => a.label).join(', ')],
         ['Note', values.notes[kind].trim()],
         ['Page', `${origin}${page}`],
       ] as [string, string][]
@@ -353,6 +370,7 @@ export function JourneyFormDialog({
         email: values.email.trim(),
         phone,
         notes: values.notes[kind].trim(),
+        ...(ticked.length ? { addOns: ticked.map((a) => a.id) } : {}),
         ...(booking
           ? {
               guests: Number(values.guests.trim()),
@@ -394,6 +412,7 @@ export function JourneyFormDialog({
           departure: '',
           dates: '',
           room: '',
+          addOns: [],
           notes: { ...v.notes, [kind]: '' },
           consent: false,
         }));
@@ -657,6 +676,38 @@ export function JourneyFormDialog({
                     <p id={`${id('room')}-hint`} className="jf-hint">
                       For more than one room, tell us the mix in your note.
                     </p>
+                  </fieldset>
+                )}
+
+                {addOns.length > 0 && (
+                  <fieldset className="jf-field jf-c6">
+                    <legend className="jf-label">
+                      Add to your journey<span className="jf-opt"> (optional)</span>
+                    </legend>
+                    <div className="jf-addons">
+                      {addOns.map((a) => (
+                        <label key={a.id} className="jf-addon">
+                          <input
+                            type="checkbox"
+                            name="addOns"
+                            value={a.id}
+                            checked={values.addOns.includes(a.id)}
+                            onChange={(e) =>
+                              set(
+                                'addOns',
+                                e.target.checked
+                                  ? [...values.addOns, a.id]
+                                  : values.addOns.filter((x) => x !== a.id),
+                              )
+                            }
+                          />
+                          <span>
+                            <b>{a.label}</b>
+                            {a.detail && <small>{a.detail}</small>}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
                   </fieldset>
                 )}
 

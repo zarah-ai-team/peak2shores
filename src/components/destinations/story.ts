@@ -24,6 +24,8 @@ export type StoryStay = {
 export type StoryJourney = {
   slug: string;
   title: string;
+  /** Its short name, as in the site menu: 'Swiss Elegance'. */
+  short: string;
   /** 'Lucerne to Milan' */
   region: string;
   days: number;
@@ -54,6 +56,12 @@ export type StoryScene = {
   skyline: number;
   /** How much of the name's height the foreground covers at that line. */
   sink: number;
+  /**
+   * A veil of the night blue over the whole photograph, 0 to 1, for a bright
+   * one that a white name would not hold against (the Journey Book's
+   * photographs of the places still to come). Absent: none.
+   */
+  shade?: number;
 };
 
 export type StoryPlace = {
@@ -63,6 +71,18 @@ export type StoryPlace = {
   scene: StoryScene;
   stays: StoryStay[];
   journeys: StoryJourney[];
+  /**
+   * Other addresses that land on this place: the catalog's own countries
+   * gathered under it ('south-africa' and the rest under Southern Africa),
+   * so a link to any of them (the site menu's) arrives here.
+   */
+  aliases?: string[];
+  /**
+   * A destination still to come (More to come, Ishika's notes of 28 November
+   * 2026): its journey's name in the Journey Book, shown under its own name
+   * with "Coming soon" above it. It has no details; its pill is "Hear first".
+   */
+  soon?: { journey: string; line: string };
 };
 
 /*
@@ -75,6 +95,8 @@ export type StoryPlace = {
  *   rising into the name.
  * - Croatia: Rovinj from the air (the client's photograph): the name stands
  *   out at sea, behind the wooded island's tree line.
+ * - Southern Africa: a game drive at sunset (the client's photograph), the
+ *   name in the warm sky, in front of the land (no cut-out yet).
  *
  * `width` and `height` are the photograph's own; `skyline` is read from the
  * skyline the cut-out script prints for it (where its land first rises, across
@@ -117,5 +139,103 @@ export const SCENES: Record<string, StoryScene> = {
     y: 0.45,
     skyline: 0.473,
     sink: 0.28,
+  },
+  // A game drive at sunset under an acacia (the client's own photograph,
+  // the Journey Book's "Rhythm of Southern Africa"): the name in the warm
+  // sky above the bush. No cut-out yet: the name stands in front.
+  'southern-africa': {
+    src: '/images/drive/south-africa-safari-game-drive-sunset.jpg',
+    cutout: null,
+    width: 3021,
+    height: 2748,
+    x: 0.5,
+    xNarrow: 0.42,
+    y: 0.42,
+    skyline: 0.4,
+    sink: 0,
+    shade: 0.14,
+  },
+};
+
+/*
+ * The places still to come (More to come), each with its photograph in the
+ * Journey Book (public/journey-book/img), as their cards had it: the name in
+ * front of the photograph, which a veil (`shade`) keeps from outshining it.
+ * Southern Italy and Southern Africa are here for as long as their journeys
+ * have no page; once they do, they stand among the countries open for booking.
+ */
+export const SOON_SCENES: Record<string, StoryScene> = {
+  'southern-italy': {
+    src: '/journey-book/img/positano.jpg',
+    cutout: null,
+    width: 1400,
+    height: 933,
+    x: 0.5,
+    xNarrow: 0.62,
+    y: 0.5,
+    skyline: 0.62,
+    sink: 0,
+    shade: 0.3,
+  },
+  'andalusia-morocco': {
+    src: '/journey-book/img/andalusia.jpg',
+    cutout: null,
+    width: 1600,
+    height: 1346,
+    x: 0.5,
+    xNarrow: 0.4,
+    // The dancer's face below the name, not behind it.
+    y: 0.1,
+    skyline: 0.42,
+    sink: 0,
+    shade: 0.38,
+  },
+  'southern-africa': {
+    src: '/images/drive/south-africa-safari-game-drive-sunset.jpg',
+    cutout: null,
+    width: 3021,
+    height: 2748,
+    x: 0.5,
+    xNarrow: 0.42,
+    y: 0.42,
+    skyline: 0.4,
+    sink: 0,
+    shade: 0.14,
+  },
+  'kenya-tanzania': {
+    src: '/journey-book/img/kenya_villa.jpg',
+    cutout: null,
+    width: 2079,
+    height: 1800,
+    x: 0.5,
+    xNarrow: 0.5,
+    y: 0.5,
+    skyline: 0.6,
+    sink: 0,
+    shade: 0.38,
+  },
+  china: {
+    src: '/journey-book/img/china.jpg',
+    cutout: null,
+    width: 1600,
+    height: 1066,
+    x: 0.5,
+    xNarrow: 0.6,
+    y: 0.5,
+    skyline: 0.6,
+    sink: 0,
+    shade: 0.32,
+  },
+  australia: {
+    src: '/journey-book/img/sydney.jpg',
+    cutout: null,
+    width: 1600,
+    height: 948,
+    x: 0.5,
+    xNarrow: 0.22,
+    y: 0.5,
+    skyline: 0.6,
+    sink: 0,
+    shade: 0.28,
   },
 };

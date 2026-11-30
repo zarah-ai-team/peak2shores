@@ -13,11 +13,19 @@ import './journeys-home.css';
    is shown twice (the Journeys index and each journey's page open on others).
    A journey without one falls back to its list frame, then its card frame. */
 const homeFrames: Record<string, MediaKey> = {
+  // The first "Now booking" slide (Marc's email of 28 Nov 2026): his own
+  // Zambezi sunset; his Chobe elephant is already the Safari tile above.
+  'rhythm-of-southern-africa': 'home-jr-africa',
   'swiss-elegance': 'home-jr-swiss',
   'italy-uncovered': 'home-jr-italy',
-  // Dubrovnik, the journey's finale, in golden light (8 Nov).
-  'adriatic-collection': 'home-jr-adriatic',
+  // Dubrovnik, the journey's finale: Marc's photograph with the turquoise
+  // water (his point 6, 28 Nov), in place of the golden-light stock (8 Nov).
+  // It is also the journey's hero, at Marc's request.
+  'adriatic-collection': 'home-jr-adriatic-turquoise',
   'soul-of-sicily': 'home-jr-sicily',
+  // A small boat beneath the arch of Capri's Faraglioni (the journey's page
+  // opens on the Faraglioni from above).
+  'dolce-vita-southern-italy': 'home-jr-dolce-vita',
 };
 
 /* The flipbook's journeys still to come, as slides. */
@@ -96,10 +104,12 @@ function PromiseIcon({ kind }: { kind: (typeof promises)[number]['icon'] }) {
    in place of a separate country label. A journey not listed here falls back
    to its countries, where they appear in its title. */
 const titlePlaces: Record<string, string[]> = {
+  'rhythm-of-southern-africa': ['Southern Africa'],
   'swiss-elegance': ['Swiss', 'Italian'],
   'italy-uncovered': ['Italy'],
   'adriatic-collection': ['Adriatic'],
   'soul-of-sicily': ['Sicily'],
+  'dolce-vita-southern-italy': ['Southern Italy'],
 };
 
 /* Where a wide crop of the frame centres, when the middle would cut a face. */

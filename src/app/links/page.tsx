@@ -11,6 +11,7 @@ import {
   getSiteSettings,
   pageMetadata,
 } from '@/lib/content';
+import { placesLabel } from '@/lib/destinationGroups';
 
 export const revalidate = 3600;
 
@@ -42,7 +43,7 @@ export default async function LinksPage() {
     ...journeys.map((journey) => ({
       href: `/journeys/${journey.slug}`,
       title: journey.title,
-      meta: [journey.country, `${journey.days} days`, journey.departure],
+      meta: [placesLabel(journey.country), `${journey.days} days`, journey.departure],
       tag: journeyBookingTag(journey.status, journey.availability),
     })),
     { href: '/plan', title: 'Plan your journey', meta: ['Inquire, or design a private trip'] },

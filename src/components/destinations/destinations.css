@@ -71,19 +71,57 @@ html[data-dz-open] {
   --dz-len: calc(var(--dz-h) * (1 + var(--dz-rest) + var(--dz-hold)));
   /* Where the photograph's skyline falls on this screen (object-fit: cover),
      and the name's size: as wide as the screen allows, no taller than a third
-     of it. Its letters are 0.71875em tall, so its line is set to exactly that. */
+     of it. Its letters are 0.71875em tall, so its line is set to exactly that.
+     A long name set on two lines (PlaceStory's nameLines: "Andalusia & /
+     Morocco") keeps the whole name within that third, each line half of it,
+     with a step of 0.12em between the lines. */
+  --dz-lines: 1;
   --dz-dh: max(calc(100vw * var(--dz-ar)), var(--dz-h));
   --dz-sky-y: calc((var(--dz-h) - var(--dz-dh)) * var(--dz-py) + var(--dz-dh) * var(--dz-sky));
   --dz-fs: min(
-    calc(var(--dz-hs) * 0.32 / 0.71875),
+    calc(var(--dz-hs) * 0.32 / 0.71875 / var(--dz-lines)),
     calc(26vw / 0.71875),
     calc(var(--dz-room) / var(--dz-em))
   );
   --dz-cap: calc(var(--dz-fs) * 0.71875);
+  --dz-lgap: calc(var(--dz-fs) * 0.12);
   position: relative;
   flex: none;
   height: var(--dz-len);
   padding-bottom: var(--dz-x);
+}
+/* A name on two lines: always where it has "&", and on an upright screen
+   where it is long (`data-lines`, PlaceStory). The break between its lines
+   (`.dz-br`) stands only then; elsewhere the name runs on one line. */
+.dz-place[data-lines='two'] {
+  --dz-lines: 2;
+}
+.dz-br {
+  display: none;
+}
+.dz-place[data-lines='two'] .dz-br {
+  display: block;
+  height: 0.12em;
+}
+@media (max-aspect-ratio: 1/1) {
+  .dz-place[data-lines='narrow'] {
+    --dz-lines: 2;
+  }
+  .dz-place[data-lines='narrow'] .dz-br {
+    display: block;
+    height: 0.12em;
+  }
+}
+/* Another address of the place (the catalog's own countries gathered under
+   it): where the place's own lands, at its top. */
+.dz-alias {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  overflow-anchor: none;
 }
 /* The first country starts below the pull, the layer above taking its own
    height back (see .dz-ui). */
@@ -142,12 +180,9 @@ html[data-dz-open] {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(11 26 36 / 0.26) 0%,
-    rgb(11 26 36 / 0.1) 38%,
-    rgb(11 26 36 / 0) 64%
-  );
+  background:
+    linear-gradient(rgb(11 26 36 / var(--dz-shade, 0)), rgb(11 26 36 / var(--dz-shade, 0))),
+    linear-gradient(180deg, rgb(11 26 36 / 0.26) 0%, rgb(11 26 36 / 0.1) 38%, rgb(11 26 36 / 0) 64%);
 }
 .dz-img {
   object-fit: cover;
@@ -175,13 +210,17 @@ html[data-dz-open] {
     linear-gradient(180deg, rgb(11 26 36 / 0) 55%, rgb(11 26 36 / 0.3) 100%);
   will-change: opacity;
 }
-/* The name, between the photograph and its cut-out, its foot set into the
-   skyline so the land covers its lower part. */
+/* The name, between the photograph and its cut-out, its foot (its last
+   line's, on two lines) set into the skyline so the land covers its lower
+   part. */
 .dz-name {
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(var(--dz-sky-y) - var(--dz-cap) * (1 - var(--dz-sink)));
+  top: calc(
+    var(--dz-sky-y) - var(--dz-cap) * (var(--dz-lines) - var(--dz-sink)) - var(--dz-lgap) *
+      (var(--dz-lines) - 1)
+  );
   z-index: 1;
   display: flex;
   justify-content: center;
@@ -202,8 +241,47 @@ html[data-dz-open] {
   display: block;
   flex: none;
   font-size: var(--dz-fs);
+  text-align: center;
   transform-origin: 0 0;
   will-change: transform, opacity;
+}
+/* A place still to come: a small "Coming soon" above its name and its
+   journey's name beneath, both rising with it (PlaceStory). */
+.dz-kick,
+.dz-line {
+  position: absolute;
+  left: var(--dz-side);
+  right: var(--dz-side);
+  margin: 0;
+  color: #fff;
+  text-align: center;
+  will-change: transform, opacity;
+}
+.dz-kick {
+  bottom: 100%;
+  width: fit-content;
+  margin: 0 auto clamp(1rem, 3vh, 2rem);
+  padding: 0.5rem 1.0625rem;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 999px;
+  background: rgb(11 26 36 / 0.34);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dz-line {
+  top: 100%;
+  margin-top: clamp(1rem, 3.2vh, 2.25rem);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.1875rem, 1.75vw, 2rem);
+  line-height: 1.3;
+  text-shadow: 0 1px 1.25rem rgb(11 26 36 / 0.5);
+  text-wrap: balance;
 }
 
 /* The details: the heading where the name lands, the words, the journeys,
@@ -310,6 +388,24 @@ html[data-dz-open] {
 .dz-j-tag {
   margin-top: 0.25rem;
 }
+/* A country of more than three journeys (Italy, since The Soul of Sicily):
+   each a single row, its short name and the arrow, so the column stands
+   within the screen on a laptop and a tablet. Its facts and its status are
+   on its card in the row beside. */
+.dz-j-short {
+  display: none;
+}
+.dz-js[data-many] .dz-j-full,
+.dz-js[data-many] .dz-j-facts,
+.dz-js[data-many] .dz-j-tag {
+  display: none;
+}
+.dz-js[data-many] .dz-j-short {
+  display: inline;
+}
+.dz-js[data-many] .dz-j {
+  padding: 0.625rem 0;
+}
 .dz-arrow {
   flex: none;
   transition: transform 0.5s var(--ease);
@@ -355,7 +451,9 @@ html[data-dz-open] {
   width: var(--dz-cw);
   overflow: hidden;
   border-radius: 0.625rem;
-  background: rgb(10 34 50 / 0.92);
+  /* Navy, blue and stone in turn, as the journey cards (card-tones.css,
+     `data-tone` from PlaceStory); their words follow each one below. */
+  background: var(--card-navy);
   /* Each card fades on its own as it leaves the row (PlaceStory); its own
      layer keeps that from repainting the row. */
   will-change: opacity;
@@ -427,6 +525,41 @@ html[data-dz-open] {
 .dz-card-a:focus-visible {
   outline-offset: -0.25rem;
   border-radius: 0.625rem;
+}
+/* The blue card: ice-blue labels (5.2:1) and its lines in white at 90%
+   (5.2:1). The stone card: navy words (10.6:1), lake-blue labels (5.5:1). */
+.dz-card[data-tone='blue'] {
+  background: var(--card-blue);
+}
+.dz-card[data-tone='blue'] .dz-card-k {
+  color: var(--card-blue-label);
+}
+.dz-card[data-tone='blue'] .dz-card-f {
+  color: rgb(255 255 255 / 0.9);
+}
+.dz-card[data-tone='stone'] {
+  background: var(--card-stone);
+}
+.dz-card[data-tone='stone'] .dz-card-k {
+  color: var(--card-stone-label);
+}
+.dz-card[data-tone='stone'] .dz-card-t,
+.hc .dz-card[data-tone='stone'] .dz-card-a {
+  color: var(--color-navy);
+}
+.dz-card[data-tone='stone'] .dz-card-f {
+  color: rgb(14 47 66 / 0.85);
+}
+.dz-card[data-tone='stone'] .dz-card-a:focus-visible {
+  outline-color: var(--color-navy);
+}
+@media (hover: hover) {
+  .dz-card[data-tone='blue'] .dz-card-a:hover .dz-card-t {
+    color: var(--card-blue-label);
+  }
+  .dz-card[data-tone='stone'] .dz-card-a:hover .dz-card-t {
+    color: var(--color-acqua-text);
+  }
 }
 /* Under the row, how far it has travelled. */
 .dz-bar {
@@ -531,6 +664,21 @@ html[data-dz-open] {
   outline: 2px solid #fff;
   outline-offset: 0.25rem;
 }
+/* A place still to come, laid out in the flow (below): its own "Hear
+   first" where the pill would be. Otherwise the pill stands for it. */
+.hc .btn.dz-hear {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.75rem, 6.5vh, 3.75rem);
+  z-index: 4;
+  min-width: 10rem;
+  translate: -50% 0;
+}
+.hc .dz-hear:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 0.25rem;
+}
 .dz-rail {
   position: absolute;
   right: var(--dz-side);
@@ -549,169 +697,38 @@ html[data-dz-open] {
   will-change: transform;
 }
 
-/* -- 03 On the horizon: the journeys in the making ------------------------ */
-/* Paper between the dark story and the dark closing band. Each destination
-   is its Journey Book photograph with "Coming soon", its name and its
-   journey's name, four to a row on a wide screen and two below 900px; the
-   eighth place, in the house navy, is the way to hear first. Nothing here is
-   a link but that one: the journeys have no pages yet. */
-.dz-soon {
+/* -- 03 More to come ----------------------------------------------------- */
+/* The heading the second group opens with (Ishika's notes of 28 November
+   2026): a pause on paper between the countries open for booking and the
+   places still to come, which follow full screen as the countries do. */
+.dz-next {
   background: var(--paper);
   color: var(--ink);
-  padding: clamp(4.5rem, 7vw, 8rem) var(--dz-side) clamp(5rem, 7.5vw, 8.75rem);
+  padding: clamp(5rem, 9vw, 9.5rem) var(--dz-side);
+  text-align: center;
 }
-.dz-soon-head,
-.dz-soon-list {
-  max-width: 100rem;
+.dz-next-in {
+  max-width: 46rem;
   margin-inline: auto;
 }
-.dz-soon-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.25rem 3.75rem;
-  margin-bottom: clamp(2.25rem, 3.5vw, 4rem);
-  padding-bottom: 1.375rem;
-  border-bottom: 1px solid rgb(20 29 36 / 0.14);
-}
-.dz-soon-head .lab {
+.dz-next h2 {
   margin: 0;
-  color: var(--lake);
-}
-.dz-soon-head h2 {
-  margin: 1rem 0 0;
-  max-width: 18ch;
   font-family: var(--serif);
   font-weight: var(--title-weight);
-  font-size: var(--h2);
-  line-height: 1.08;
-  letter-spacing: -0.008em;
+  font-size: clamp(2.5rem, 4.4vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
   color: var(--title);
+  text-wrap: balance;
 }
-.dz-soon-head > p {
-  margin: 0;
-  max-width: 34ch;
+.dz-next p {
+  margin: clamp(1rem, 1.6vw, 1.5rem) 0 0;
   font-family: var(--sans);
   font-weight: 300;
-  font-size: var(--sub);
-  line-height: 1.7;
+  font-size: clamp(1rem, 1.1vw, 1.1875rem);
+  line-height: 1.6;
   color: #3a434a;
-}
-.dz-soon-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.75rem, 2.4vw, 2.75rem) clamp(0.875rem, 1.2vw, 1.375rem);
-}
-.dz-soon-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-}
-.dz-soon-pic {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  margin-bottom: 0.625rem;
-  border-radius: 0.625rem;
-  background: var(--deep);
-}
-.dz-soon-k {
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--lake);
-}
-.dz-soon-t {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: var(--title-weight);
-  font-size: clamp(1.25rem, 1.45vw, 1.625rem);
-  line-height: 1.2;
-  color: var(--ink);
-}
-.dz-soon-f {
-  font-family: var(--sans);
-  font-weight: 300;
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: #3a434a;
-}
-.dz-soon-more {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  padding: clamp(1.25rem, 2vw, 2rem);
-  border-radius: 0.625rem;
-  background: var(--deep);
-  color: #fff;
-}
-.dz-soon-more .lab {
-  margin: 0;
-  color: var(--ice);
-}
-.dz-soon-more-t {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(1.375rem, 1.7vw, 2rem);
-  line-height: 1.15;
-}
-.dz-soon-more .tlink {
-  align-self: flex-start;
-}
-.dz-soon-more :focus-visible {
-  outline-color: var(--color-acqua);
-}
-@media (max-width: 899px) {
-  .dz-soon-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-/* A tablet: the photographs wide, so four rows stay short. */
-@media (min-width: 641px) and (max-width: 899px) {
-  .dz-soon-pic {
-    aspect-ratio: 4 / 3;
-  }
-}
-@media (max-width: 640px) {
-  .dz-soon-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .dz-soon-t {
-    font-size: 1.125rem;
-  }
-  .dz-soon-f {
-    font-size: 0.8125rem;
-  }
-  .dz-soon-more {
-    padding: 1rem;
-  }
-  .dz-soon-more-t {
-    font-size: 1.25rem;
-  }
-}
-/* To a finger, "Hear first in The Circle" is a 44px target, its underline
-   where it is. */
-@media (pointer: coarse) {
-  .dz-soon-more .tlink {
-    position: relative;
-  }
-  .dz-soon-more .tlink::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: 50%;
-    height: 44px;
-    transform: translateY(-50%);
-  }
+  text-wrap: balance;
 }
 
 /* -- 04 Closing ---------------------------------------------------------- */
@@ -802,7 +819,9 @@ html[data-dz-open] {
 }
 /* So does a short phone held upright (320 × 568), its words and row set a
    little closer, so that Italy's details, the longest, clear the header and
-   the bottom edge. */
+   the bottom edge. Since Italy gained The Soul of Sicily (27 Nov 2026) its row
+   fills the stage, and the country's line ran under Close: on this screen the
+   heading stands alone above the row, beside Close. */
 @media (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 640px) and (orientation: portrait) {
   .dz-detail {
     row-gap: 0.75rem;
@@ -810,7 +829,11 @@ html[data-dz-open] {
     padding-bottom: 0.75rem;
   }
   .dz-tl {
-    margin-top: 0.75rem;
+    display: none;
+  }
+  /* The longest name, Switzerland, ends clear of Close. */
+  .dz-h {
+    font-size: 2rem;
   }
   .dz-bar {
     margin-top: 0.75rem;
@@ -874,5 +897,8 @@ html[data-dz-open] {
   .dz-scroll {
     padding-bottom: 0.75rem;
     scrollbar-width: auto;
+  }
+  .hc .btn.dz-hear {
+    display: inline-flex;
   }
 }

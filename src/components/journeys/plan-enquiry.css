@@ -959,3 +959,10 @@
     transition: none !important;
   }
 }
+
+/* On the narrowest phones "Let's talk." keeps its last letters on screen. */
+@media (max-width: 380px) {
+  .pe-giant {
+    font-size: 24vw;
+  }
+}

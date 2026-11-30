@@ -8,8 +8,7 @@ import type { HomeVisual } from './home';
  * place around it on the turned side. Every front is a landscape photograph
  * in an upright card, which shows its full height and about half its width:
  * `pos` says which part. /where-we-stay crops the front to 4:3 at the same
- * point, and where the hotel stands right of the middle, the second
- * photograph overlaps the other corner of the first.
+ * point and shows it alone.
  *
  * The review's changes: The Omnia (Zermatt) takes the homepage card of the
  * Mandarin Oriental Palace (Lucerne), which is no longer on the journeys;
@@ -32,6 +31,16 @@ import type { HomeVisual } from './home';
  * Lodges subheading on the homepage, at the top of "Where you'll stay" on each
  * journey page, and under the title of /where-we-stay.
  */
+/*
+ * Marc's notes and Ishika's change list of 28 Nov 2026: the homepage keeps
+ * four cards and no arrows, and Villa e Palazzo Aminta stays off it (more may
+ * join later, Taormina for one); the Grand Park Hotel Rovinj card shifts its
+ * crop so the water is on the left and the town behind (point 11);
+ * /where-we-stay shows one photograph per hotel, with no second picture over
+ * it (point 47), so `back` is now the turned card's alone; and the journeys'
+ * new Venice hotel, the NH Collection Venezia Grand Hotel Palazzo dei Dogi,
+ * joins /where-we-stay (item 6).
+ */
 export const staysNote =
   'A curated selection of hotels and lodges that capture the spirit and standard of our stays. Final properties are thoughtfully chosen for each journey and may vary by departure.';
 
@@ -48,14 +57,13 @@ export type StayHotel = HomeVisual & {
   name: string;
   signature: string;
   nearby: string;
-  /** A second view of the place, on the turned-over side. Falls back to the front. */
+  /**
+   * A second view of the place, on the homepage card's turned-over side.
+   * Falls back to the front. /where-we-stay shows the front only (point 47).
+   */
   back?: string;
   backAlt?: string;
-  /**
-   * Where the second view's crop centres (CSS object-position). The vertical
-   * part places the band on the turned card; the horizontal part places the
-   * upright frame on /where-we-stay.
-   */
+  /** Where the second view's crop centres (CSS object-position) in the turned card's band. */
   backPos?: string;
   /** One of the homepage's cards, as well as a row on /where-we-stay. */
   home: boolean;
@@ -74,7 +82,7 @@ export const stayHotels: StayHotel[] = [
     name: 'Hotel Schweizerhof Luzern',
     home: false,
     signature:
-      'Nineteenth-century grandeur meets contemporary comfort on the shores of Lake Lucerne, where every room tells the story of a celebrated guest.',
+      'Gracing the shores of Lake Lucerne since 1845, this legendary five-star hotel embodies timeless Swiss elegance and generations of family hospitality. Once a retreat for Mark Twain, Leo Tolstoy and Richard Wagner, it remains an enchanting landmark at the heart of Lucerne’s vibrant cultural scene.',
     nearby:
       'Explore Lucerne’s charming Old Town, discover the “Queen of the Mountains,” or cruise across the lake into the heart of the Swiss Alps.',
     // The hotel's own photograph (hotels.ts, credited on /credits).
@@ -92,7 +100,7 @@ export const stayHotels: StayHotel[] = [
     name: 'The Omnia',
     home: true,
     signature:
-      'A contemporary mountain lodge perched on a rock above Zermatt, where Alpine design and warm, personal hospitality meet breathtaking views of the Matterhorn.',
+      'Perched high above the charming, car-free village of Zermatt, THE OMNIA is an exceptional mountain retreat where contemporary alpine elegance meets warm, intuitive hospitality.',
     nearby:
       'Wander Zermatt’s charming car-free village, ride the mountain railways to spectacular Matterhorn panoramas, or ski and hike among the highest peaks of the Swiss Alps.',
     // The lodge's outdoor whirlpool and the Matterhorn (its own photograph).
@@ -125,7 +133,7 @@ export const stayHotels: StayHotel[] = [
   },
   {
     place: 'Victoria Falls | Zimbabwe',
-    name: 'The Palm River Hotel',
+    name: 'Palm River Hotel',
     home: true,
     signature:
       'Understated riverside luxury on the banks of the Zambezi, where lush gardens meet the wilderness and elephants occasionally wander past.',
@@ -141,6 +149,25 @@ export const stayHotels: StayHotel[] = [
       'Victoria Falls and the Victoria Falls Bridge from the air, spray rising from the gorge',
   },
   {
+    place: 'Venice | Italy',
+    name: 'NH Collection Venezia Grand Hotel Palazzo dei Dogi',
+    home: false,
+    // Drafted from the hotel's own facts (hotels.ts), for Marc to approve.
+    signature:
+      'A restored 17th-century palazzo on a quiet canal in Cannaregio, where original frescoes and Murano glass meet the city’s oldest private botanical garden.',
+    nearby:
+      'Wander the quiet canals and artisan workshops of Cannaregio, take a boat from the hotel’s private pier to St. Mark’s Square, or cross the lagoon to Murano.',
+    // The hotel's own photographs (hotels.ts, credited on /credits): the
+    // palazzo on its canal, the Secret Garden on the turned side.
+    img: '/images/hotels/nh-collection-venezia-palazzo-dei-dogi/01-palazzo-on-the-canal.jpg',
+    alt: 'The hotel’s white palazzo on a Cannaregio canal, a burgundy awning over its door and striped mooring poles at the water’s edge',
+    pos: '30% 50%',
+    back: '/images/hotels/nh-collection-venezia-palazzo-dei-dogi/03-secret-garden.jpg',
+    backAlt:
+      'The Secret Garden: a lawn with loungers and parasols, palms and tall trees around a white villa',
+    backPos: '50% 60%',
+  },
+  {
     place: 'Rovinj | Croatia',
     name: 'Grand Park Hotel Rovinj',
     home: true,
@@ -149,10 +176,11 @@ export const stayHotels: StayHotel[] = [
     nearby:
       'Wander Rovinj’s charming cobblestone streets, explore the beautiful Istrian countryside with its vineyards and truffle treasures, or sail along the Adriatic coast.',
     // The hotel from outside and the Old Town from the air (9 Nov), in place
-    // of the room and the pool (8 Nov). The card holds the glass canopy and
-    // the garden terraces; the hotel fills only the lower half of this frame.
+    // of the room and the pool (8 Nov). Marc's point 11 (28 Nov): the photo
+    // moves right in the card, so the marina's water is on the left with the
+    // Old Town behind it, then the glass canopy and the first terraces.
     ...still('client-hotel-rovinj'),
-    pos: '72% 50%',
+    pos: '42% 50%',
     back: '/images/home/hotel-grand-park-rovinj-aerial.jpg',
     backAlt:
       'The Old Town of Rovinj and the bell tower of St. Euphemia from the air, wooded islands in the Adriatic beyond',
@@ -178,5 +206,5 @@ export const stayHotels: StayHotel[] = [
   },
 ];
 
-/** The homepage's cards: four while Villa e Palazzo Aminta awaits larger photographs. */
+/** The homepage's cards: four, with no arrows (Marc, 28 Nov 2026). */
 export const homeHotels = stayHotels.filter((hotel) => hotel.home);

@@ -19,7 +19,10 @@
    laptop, whose type steps down to 90%, and 1280px on a touch screen. A
    card there keeps "Victoria Falls | Zimbabwe" on one line, and turned it
    still holds its notes (the band of its second photograph gives up the
-   room). Below that the rail of home.css stays, with its arrows. */
+   room). Between the tablet and that width the four stand two by two
+   (below), so the section has no arrows at any width (Marc's reply of 28
+   Nov 2026, point 11: "Keep 4 cards, no arrows"); on a phone and an upright
+   tablet the rail is swiped, as before, with no arrows either. */
 @media (min-width: 1140px) and (pointer: fine), (min-width: 1280px) {
   .hc .hc-hot .flips[data-count='4'] {
     display: grid;
@@ -28,6 +31,27 @@
     margin-inline: 0;
     padding-inline: 0;
     scroll-snap-type: none;
+  }
+  .hc .hc-hot .flips[data-count='4'] + .flip-foot .fnav {
+    display: none;
+  }
+}
+
+/* Two by two from a landscape tablet up to the width of the row of four:
+   every card in view, none behind an arrow. The cards turn landscape here,
+   which leaves the turned side more room for its notes than the rail gave. */
+@media (min-width: 900.02px) and (max-width: 1139.98px),
+  (min-width: 1140px) and (max-width: 1279.98px) and (pointer: coarse) {
+  .hc .hc-hot .flips[data-count='4'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-snap-type: none;
+  }
+  .hc .hc-hot .flips[data-count='4'] .flip {
+    height: clamp(22.5rem, 36vw, 27.5rem);
   }
   .hc .hc-hot .flips[data-count='4'] + .flip-foot .fnav {
     display: none;

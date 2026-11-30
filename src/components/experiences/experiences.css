@@ -359,9 +359,10 @@
   color: #fff;
   transition: transform 0.9s var(--ease);
 }
-/* The four (Marc's decision, 24 Nov 2026): Taste leads, tall; Meet and
-   Discover stand one above the other beside it, a step down; Move rises tall
-   at the right (its bridge runs up the frame), all four ending on one line. */
+/* The four (Marc's decision, 24 Nov 2026): Taste leads, tall; Connect and
+   Discover stand one above the other beside it, a step down; Adventure rises
+   tall at the right, all four ending on one line. (The collage the
+   Experiences page used until 28 Nov; the page is now drawn by art.css.) */
 .xp-print-1 {
   grid-column: 1 / 6;
   grid-row: 1 / 11;

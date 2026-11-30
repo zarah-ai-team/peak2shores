@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
-import { filterGroups, type JourneySummary } from '@/lib/journeys';
+import { DESTINATION_GROUPS, destinationGroupOf } from '@/lib/destinationGroups';
+import { filterGroups, goesTo, type JourneySummary } from '@/lib/journeys';
 import { andList } from '@/lib/site';
 import { Reveal } from '@/components/motion/Reveal';
 import { SectionLabel } from '@/components/ui/Editorial';
@@ -29,8 +30,18 @@ const Globe = dynamic(
   { ssr: false, loading: () => <GlobeGround /> },
 );
 
-const destinations =
-  filterGroups.find((group) => group.key === 'country')?.options ?? ([] as string[]);
+const choices = filterGroups.find((group) => group.key === 'country')?.options ?? ([] as string[]);
+
+/* The globe paints and names map countries, so a place the filter offers as
+   one choice ('Southern Africa') stands there for its countries, and choosing
+   one of them on the globe chooses the place (DESTINATION_GROUPS). */
+const mapCountriesOf = (choice: string) => {
+  const group = DESTINATION_GROUPS.find((g) => g.country === choice);
+  const own = group?.countries.filter((c) => c !== group.country) ?? [];
+  return own.length ? own : [choice];
+};
+const destinations = choices.flatMap(mapCountriesOf);
+const choiceOf = (country: string) => destinationGroupOf(country)?.country ?? country;
 
 /** Journeys within this many km of each other share a region button. */
 const REGION_KM = 3000;
@@ -96,6 +107,11 @@ export function JourneyGlobe({
     return { counts, pins, regions };
   }, [journeys]);
 
+  // The chosen place as the globe knows it: the country of its journey's pin.
+  const selectedOnMap = selected
+    ? (mapCountriesOf(selected).find((c) => pins.some((p) => p.country === c)) ??
+      mapCountriesOf(selected)[0])
+    : selected;
   const lit = hover ?? pinHover;
   // What the globe frames: a hovered journey, else a chosen country (the globe
   // finds it), else the region chosen here.
@@ -117,7 +133,7 @@ export function JourneyGlobe({
           <ul className="m-0 list-none border-t border-line p-0">
             {journeys.map((journey) => {
               const on = lit === journey.slug;
-              const dim = selected && !journey.country.includes(selected);
+              const dim = selected && !goesTo(journey, selected);
               return (
                 <li key={journey.slug} className="border-b border-line">
                   <Link
@@ -185,8 +201,8 @@ export function JourneyGlobe({
               destinations={destinations}
               counts={counts}
               pins={pins}
-              selected={selected}
-              onSelect={onSelect}
+              selected={selectedOnMap}
+              onSelect={(country) => onSelect(choiceOf(country))}
               highlight={hover}
               onHoverPin={setPinHover}
               frame={frame}
@@ -199,7 +215,7 @@ export function JourneyGlobe({
               className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2"
             >
               {regions.map((region, i) => {
-                const names = andList.format([...new Set(region.map((p) => p.country))]);
+                const names = andList.format([...new Set(region.map((p) => choiceOf(p.country)))]);
                 const on = i === framedRegion;
                 return (
                   <button

@@ -1,0 +1,281 @@
+/*
+ * A journey's own optional extension (JyAddOn: the Rome extension of La Dolce
+ * Vita in Southern Italy), after the itinerary: a lighter blue band (the
+ * house stone, never sand), so it reads as a choice apart from the journey.
+ * Its heading set as the page's others, its photographs in a row, then its
+ * days on a white sheet in the itinerary's style (`.jr-days`, itinerary.css)
+ * beside its hotel, what it adds and its dates. Scoped to `.jy.jao`.
+ */
+
+.jy.jao {
+  padding: clamp(4.5rem, 8vw, 7.5rem) var(--gut);
+  background: var(--color-stone);
+  color: var(--ink);
+}
+.jy.jao .lab {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--lake);
+}
+.jy.jao .lab::before {
+  content: '';
+  flex: none;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+.jao-head {
+  max-width: 52rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+.jy.jao h2 {
+  max-width: 20ch;
+  font-size: clamp(2.125rem, 3.6vw, 3.5rem);
+  text-wrap: balance;
+}
+.jy.jao .sub {
+  margin: 0.75rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.4;
+  color: var(--lake);
+}
+.jao-intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+  margin-top: 1.5rem;
+}
+.jao-intro p {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #2f3c46;
+}
+
+/* -- The photographs, in a row ---------------------------------------------- */
+.jao-rail {
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+.jao-rail:focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 0.5rem;
+  border-radius: 1rem;
+}
+.jao-ph {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 0.75rem;
+  height: clamp(15rem, 26vw, 24rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jao-ph[data-n='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jao-ph[data-n='2'] {
+  grid-template-columns: 1.5fr 1fr;
+}
+.jao-ph[data-n='4'] {
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+}
+.jao-ph li {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0.875rem;
+}
+.jao-ph img {
+  object-fit: cover;
+}
+/* The place's name on a small dark pill, as in the extension's collage. */
+.jao-ph span {
+  position: absolute;
+  left: 0.625rem;
+  bottom: 0.625rem;
+  max-width: calc(100% - 1.25rem);
+  padding: 0.3125rem 0.625rem;
+  border-radius: 999px;
+  background: rgb(8 20 28 / 0.6);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* -- The days, beside the hotel and the facts -------------------------------- */
+.jao-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+.jao-days {
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  border-radius: 1.25rem;
+  background: #fff;
+}
+.jao-days .jr-days {
+  gap: 1.5rem;
+}
+.jao-days .jr-days > li + li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.jao-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+/* Pinned beside the days on a laptop tall enough to show it whole. */
+@media (min-width: 1101px) and (min-height: 760px) {
+  .jao-aside {
+    position: sticky;
+    top: calc(var(--nav-h-compact) + 5rem);
+  }
+}
+@media (min-width: 1101px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .jao-aside {
+    transition: top 0.45s var(--ease-editorial);
+  }
+}
+.jao-hotel {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #fff;
+}
+.jao-hotel .ph {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: var(--color-panel);
+}
+.jao-hotel .ph img {
+  object-fit: cover;
+}
+.jao-hotel .tx {
+  padding: 1.25rem 1.5rem 1.375rem;
+}
+.jao-hotel .k {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lake);
+}
+.jao-hotel .nm {
+  margin: 0.375rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.jao-hotel .ds {
+  margin: 0.625rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #2f3c46;
+}
+.jao-hotel .tlink {
+  margin-top: 0.25rem;
+}
+.jao-facts {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid rgb(20 29 36 / 0.18);
+}
+.jao-facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgb(20 29 36 / 0.18);
+}
+.jao-facts dt {
+  padding-top: 0.3125rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.jao-facts dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.jao-facts ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jao-cta {
+  margin: 0;
+}
+
+/* A tablet: the days the width of the page, then the hotel beside the facts. */
+@media (max-width: 1100px) {
+  .jao-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jao-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .jao-aside .jao-hotel {
+    grid-row: span 2;
+  }
+  .jao-cta {
+    justify-self: start;
+  }
+}
+/* A phone: the photographs in a row swiped sideways, one and the edge of the
+   next, running to the screen's edges; everything else one under another. */
+@media (max-width: 760px) {
+  .jao-rail {
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .jao-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .jao-ph,
+  .jao-ph[data-n] {
+    height: auto;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+  }
+  .jao-ph[data-n='1'] {
+    grid-auto-columns: 100%;
+  }
+  .jao-ph li {
+    aspect-ratio: 4 / 3;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 600px) {
+  .jao-aside {
+    display: flex;
+  }
+}

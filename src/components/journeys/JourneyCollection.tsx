@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { CollectionCardData } from '@/lib/journeyCards';
+import { cardTone } from './cardTones';
 import { CollectionCard } from './CollectionCard';
 import { preloadHeroCarousel, useIdleHeroCarousel } from './HeroCarouselLazy';
 import { ShownSlugs } from './shownSlugs';
@@ -69,7 +70,9 @@ const toggle = (v: string[], x: string) => (v.includes(x) ? v.filter((y) => y !=
  * none, a Clear link while any filter is on, and the count at the row's end.
  * Every option is read from the journeys themselves, and a filter with
  * nothing to choose is left out. Then the journeys as tall product cards
- * (CollectionCard), in the order they arrive (Marc's own). The filters stand
+ * (CollectionCard), in the order they arrive (Marc's own), taking navy, blue
+ * and stone in turn by their place among the cards on show (cardTone;
+ * Ishika's notes of 28 November 2026). The filters stand
  * above both views and hold in both: the Map view shows only the journeys
  * they let through (ShownSlugs).
  *
@@ -325,9 +328,12 @@ export function JourneyCollection({
           {/* The cards start below the page's hero, so none of their
               photographs is loaded ahead of the hero's. */}
           <ul className="grid">
-            {shown.map((c) => (
+            {/* Each card's colour by its place among the cards on show, so
+                none matches the one beside it, however the list is
+                filtered (cardTone). */}
+            {shown.map((c, i) => (
               <li key={c.slug}>
-                <CollectionCard card={c} />
+                <CollectionCard card={c} tone={cardTone(i)} />
               </li>
             ))}
             {shown.length === 0 && (

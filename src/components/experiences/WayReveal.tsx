@@ -18,11 +18,14 @@ import { useEffect, useRef, type ReactNode } from 'react';
  */
 export function WayReveal({
   className,
+  id,
   labelledBy,
   label,
   children,
 }: {
   className: string;
+  /** The section's anchor (a pillar of the Experiences page: #taste…). */
+  id?: string;
   labelledBy?: string;
   label?: string;
   children: ReactNode;
@@ -74,7 +77,13 @@ export function WayReveal({
   }, []);
 
   return (
-    <section ref={ref} className={className} aria-labelledby={labelledBy} aria-label={label}>
+    <section
+      ref={ref}
+      id={id}
+      className={className}
+      aria-labelledby={labelledBy}
+      aria-label={label}
+    >
       {children}
     </section>
   );

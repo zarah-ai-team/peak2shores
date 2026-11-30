@@ -17,6 +17,7 @@ import {
   pageMetadata,
   type JourneySummary,
 } from '@/lib/content';
+import { placesLabel } from '@/lib/destinationGroups';
 
 /* Rebuilt hourly, so a journey scheduled with `publishAt` appears on time
    (while the page reads the address, below, it is drawn for each visit). */
@@ -170,7 +171,7 @@ function Ledger({ journeys }: { journeys: JourneySummary[] }) {
                 >
                   {journey.title}
                 </Link>
-                <span className="kicker-sm mt-1.5 block">{journey.country}</span>
+                <span className="kicker-sm mt-1.5 block">{placesLabel(journey.country)}</span>
               </th>
               <td className="meta py-6 pr-6 text-body">{journey.departureWindow}</td>
               <td className="meta py-6 pr-6 text-body">{journey.days}</td>

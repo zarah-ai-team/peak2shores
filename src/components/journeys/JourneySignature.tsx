@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { PillarSymbol, pillarName } from '@/components/ui/PillarSymbol';
 import type { JourneyFlyer } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import './signature.css';
@@ -8,6 +9,9 @@ import './signature.css';
  * apart from a conventional tour (Marc's brief for The Soul of Sicily, 27
  * November 2026, chosen by the owner the same day). After the overview, three
  * across on a laptop, two on a tablet, and on a phone a row swiped sideways.
+ * An experience tagged with one of the four pillars (Taste, Connect,
+ * Discover, Adventure: Marc's point 45, 28 Nov 2026) carries its symbol and
+ * name beside its number, as on the Experiences page.
  */
 export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer['signature']> }) {
   const items = signature.items.map((x) => ({ ...x, m: getMedia(x.media) })).filter((x) => x.m.src);
@@ -34,8 +38,16 @@ export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer
                   sizes="(max-width: 760px) 82vw, (max-width: 1100px) 46vw, 30vw"
                 />
               </span>
-              <span className="n" aria-hidden>
-                {String(i + 1).padStart(2, '0')}
+              <span className="sig-meta">
+                <span className="n" aria-hidden>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {x.pillar && (
+                  <span className="sig-pillar">
+                    <PillarSymbol pillar={x.pillar} size="100%" />
+                    {pillarName(x.pillar)}
+                  </span>
+                )}
               </span>
               <h3>{x.title}</h3>
               <p>{x.text}</p>

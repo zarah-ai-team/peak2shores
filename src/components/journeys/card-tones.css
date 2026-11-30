@@ -1,0 +1,22 @@
+/*
+ * The journey cards' three colours, taken in turn by their place in the list
+ * (cardTones.ts; Ishika's notes of 28 November 2026). Blues only, as the
+ * journey cards have always been: no sand, beige or brown (the owner's
+ * decision of 19 November 2026).
+ *
+ * - Navy: the house navy, the cards' colour until now. White text 14:1.
+ * - Blue: the logo blue (#018fc9) taken deeper, the same hue, so white text
+ *   reads on it at 6:1 (white at 92%, the price, 5.3:1; the ice-blue labels
+ *   5.2:1). The logo blue itself holds white at only 3.6:1.
+ * - Stone: a light grey-blue, the cool stone of the brand's posts, with navy
+ *   text at 10.6:1 (the lake-blue labels 5.5:1).
+ */
+:root {
+  --card-navy: #0e2f42;
+  --card-blue: #0a6a97;
+  --card-stone: #d8e2e8;
+  /* On the blue card, the small labels that are water-blue on the navy. */
+  --card-blue-label: #dff2fc;
+  /* On the stone card, the same labels as text on a light ground. */
+  --card-stone-label: var(--color-acqua-text);
+}

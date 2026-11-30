@@ -32,6 +32,20 @@
 .pc * {
   box-sizing: border-box;
 }
+/* The card's colour, by its place in the list on show (CollectionCard's
+   `tone`; Ishika's notes of 28 November 2026): navy, blue and stone in turn,
+   the shades in card-tones.css. The words follow each one below (search
+   `data-tone`): white on the navy and the blue, the navy on the stone. */
+.pc[data-tone='navy'] {
+  --tint: var(--card-navy);
+}
+.pc[data-tone='blue'] {
+  --tint: var(--card-blue);
+}
+.pc[data-tone='stone'] {
+  --tint: var(--card-stone);
+  color: var(--color-navy);
+}
 @keyframes pc-rise {
   from {
     opacity: 0;
@@ -325,7 +339,8 @@
   font-weight: 500;
 }
 /* The price, after A&K's cards: one line over a hairline, above the button
-   (white at 92%: 7.2:1 on the lightest of the card colours). */
+   (white at 92%: 5.3:1 on the blue card, the lighter of the two dark ones;
+   navy on the stone card). */
 .pc .pprice {
   margin: 0 0 1.125rem;
   padding-top: 0.875rem;
@@ -370,6 +385,65 @@
     background: #fff;
     color: var(--pc-ink);
   }
+}
+/* The blue card (card-tones.css): its line a little whiter than on the navy
+   (90%: 5.2:1), its "Itinerary" label ice-blue (5.2:1; the water-blue of the
+   navy card would be 3.4:1 here) and its pills a shade darker, so their
+   words read at 7.6:1. */
+.pc[data-tone='blue'] .d {
+  color: rgb(255 255 255 / 0.9);
+}
+.pc[data-tone='blue'] .pit small {
+  color: var(--card-blue-label);
+}
+.pc[data-tone='blue'] .ptags span {
+  background: rgb(6 28 41 / 0.22);
+}
+/* The stone card: navy words (10.6:1), its tagline and line in navy tints
+   (7.2:1 and 7.1:1), the lake-blue label (5.5:1), navy hairlines and dots,
+   and a navy button with a white label, which turns brand blue under the
+   pointer as the white one does. */
+.pc[data-tone='stone'] .tl {
+  color: #1d4a66;
+}
+.pc[data-tone='stone'] .d {
+  color: rgb(14 47 66 / 0.85);
+}
+.pc[data-tone='stone'] .pit {
+  color: rgb(14 47 66 / 0.92);
+}
+.pc[data-tone='stone'] .pit small {
+  color: var(--card-stone-label);
+}
+.pc[data-tone='stone'] .ptags span {
+  background: rgb(14 47 66 / 0.08);
+}
+.pc[data-tone='stone'] .pprice {
+  border-top-color: rgb(14 47 66 / 0.18);
+  color: var(--color-navy);
+}
+.pc[data-tone='stone'] .pbtn {
+  background: var(--color-navy);
+  color: #fff;
+}
+@media (hover: hover) {
+  .pc[data-tone='stone'] .pbtn:hover {
+    background: var(--color-brand-deep);
+  }
+}
+/* Its foot's hairline where the price stands beside the button (a phone
+   held sideways, below). */
+.pc[data-tone='stone'] .pfoot {
+  border-top-color: rgb(14 47 66 / 0.18);
+}
+.pc[data-tone='stone'] .dots i {
+  background: rgb(14 47 66 / 0.35);
+}
+.pc[data-tone='stone'] .dots .on i {
+  background: var(--color-navy);
+}
+.pc[data-tone='stone'] :focus-visible {
+  outline-color: var(--color-navy);
 }
 /* A phone held sideways (a short screen): there a photograph over the words
    leaves a card two screens tall, so the card is set out side by side, the

@@ -63,21 +63,34 @@ const names = (a: string, b: string) => {
   return x.includes(y) || y.includes(x);
 };
 
-/** Each place on the route once, with its nights and its photograph. */
+/**
+ * Each place on the route once, with its nights and its photograph. A place
+ * with no night of its own that the route leaves and returns to the same
+ * place around (Cape Town, the Cape Peninsula, Cape Town) is a day trip.
+ */
 function placesOf(j: Journey): HeroPlace[] {
   const stays = j.flyer?.parts.flatMap((p) => p.stays) ?? [];
+  const route = j.route ?? [];
   const seen = new Set<string>();
-  return (j.route ?? []).flatMap((stop) => {
+  return route.flatMap((stop, i) => {
     if (seen.has(stop.name)) return [];
     seen.add(stop.name);
     const n = stays
       .filter((s) => names(s.place, stop.name))
       .reduce((t, s) => t + (s.nights ?? 0), 0);
+    const dayTrip = i > 0 && route[i - 1].name === route[i + 1]?.name;
+    /* A place with no night at either end of the route is where the journey
+       begins or ends (Johannesburg, for the onward flights home). */
+    const end = i === route.length - 1 ? 'Journey ends' : i === 0 ? 'Journey begins' : null;
     const photo = placePhotos[stop.name];
     return [
       {
         name: stop.name,
-        stay: n ? `${n} ${n === 1 ? 'night' : 'nights'}` : 'Along the way',
+        stay: n
+          ? `${n} ${n === 1 ? 'night' : 'nights'}`
+          : dayTrip
+            ? 'Day trip'
+            : (end ?? 'Along the way'),
         img: photo?.src,
         alt: photo?.alt ?? stop.name,
         pos: photo?.pos,
@@ -197,7 +210,8 @@ export function JyHero({ journey }: { journey: Journey }) {
           {journey.eyebrow ?? `${journey.region} · ${journey.country}`}
         </p>
         <h1 id="jy-h1">{titleOf(journey)}</h1>
-        <p className="tag">{journey.lead}</p>
+        {/* The journey's tagline where Marc gives one, else its lead line. */}
+        <p className="tag">{journey.flyer?.tagline ?? journey.lead}</p>
       </HeroStage>
       <dl className="facts" data-fab-clear>
         {facts.map((f) => (
@@ -226,8 +240,16 @@ export function JyHero({ journey }: { journey: Journey }) {
 
 export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFlyer }) {
   const stays = flyer.parts.flatMap((p) => p.stays);
-  const tagline = flipbook[journey.slug]?.tagline ?? journey.lead;
+  /* The heading: the Journey Book's line, or the lead where the hero already
+     shows the journey's own line (flyer.tagline), so the two never repeat
+     each other (Southern Africa's "Four Countries. Three Extraordinary
+     Retreats…" stood twice). */
+  const tagline = flyer.tagline ? journey.lead : (flipbook[journey.slug]?.tagline ?? journey.lead);
   const highlights = flyer.highlights ?? [];
+  /* Marc's introduction, where he has written one, opens the overview in
+     place of the blurb: its first paragraph in the overview's italic, the
+     rest as body text, before the highlights. */
+  const [lede, ...more] = flyer.intro?.length ? flyer.intro : [journey.blurb];
   const note = flyer.marcNote;
   const countries = journey.country.split(/\s*&\s*/).length;
   const places = stays.filter((s) => s.nights).length;
@@ -241,11 +263,33 @@ export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFl
   return (
     <section className="jy intro" id="overview" aria-labelledby="jy-intro-h">
       <div className="ov-head">
-        <p className="lab">The journey · {journey.lead}</p>
+        {/* The lead beside the label, unless the heading is the lead itself. */}
+        <p className="lab">
+          {tagline === journey.lead ? 'The journey' : `The journey · ${journey.lead}`}
+        </p>
         <h2 id="jy-intro-h">{tagline}</h2>
       </div>
-      <div className="ov-body">
-        <p className="it">{journey.blurb}</p>
+      {/* A long introduction keeps the figures beside it as it is read. */}
+      <div className={more.length > 1 ? 'ov-body long' : 'ov-body'}>
+        {more.length > 0 ? (
+          <div className="ov-intro">
+            <p className="it">{lede}</p>
+            {more.map((p, k) => (
+              // Its last line, where short, is Marc's closing thought: set
+              // apart in the italic ("It is a place you feel.").
+              <p
+                key={p}
+                className={
+                  k === more.length - 1 && more.length > 1 && p.length <= 100 ? 'ip end' : 'ip'
+                }
+              >
+                {p}
+              </p>
+            ))}
+          </div>
+        ) : (
+          <p className="it">{lede}</p>
+        )}
         <div className="side">
           <dl className="nums">
             {nums.map(([n, k]) => (

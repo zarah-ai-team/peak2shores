@@ -204,11 +204,15 @@ export const ways: (HomeVisual & {
     title: 'Private Villas',
     line: 'Handpicked villas in extraordinary settings — where privacy, personalized service and unforgettable moments come together.',
     href: '/experiences/villas',
-    // Pexels 24807132 (8 Nov): a private infinity pool at sunset, kept until
-    // Marc sends another (Le Collectionist declined the use of its photos).
-    img: '/images/home/way-villas-sunset-pool.jpg',
-    alt: 'Loungers beside a private infinity pool above the sea at sunset',
-    pos: '70% 50%',
+    // Marc's point 4 (Ishika's change list of 28 Nov 2026): the photograph of
+    // an earlier version again, "the one with the large pool", which he
+    // thought was in Africa: Unsplash, a lodge in the Serengeti, Tanzania (the
+    // card's first photograph, 22 Oct, restored from git as a new file). It
+    // replaces Pexels 24807132, the pool at sunset (8 Nov), which stays on
+    // the Private Villas page.
+    img: '/images/home/way-villas-serengeti-pool.jpg',
+    alt: 'An infinity pool curving along a lodge terrace, wooded hills and the Serengeti beyond, Tanzania',
+    pos: '40% 60%',
     wide: true,
   },
 ];
@@ -304,30 +308,34 @@ export const founderStory = {
   },
 };
 
-/* 08b — Experiences & connections. */
+/* 08b — Experiences & connections: the four pillars, Taste · Connect ·
+   Discover · Adventure (Marc's point 45, 28 Nov 2026; Connect was Meet and
+   Adventure was Move), with Marc's lines. The Experiences page and the
+   homepage's four words now take theirs from copy.ts (`experiences`,
+   `rhythm`); this list keeps the films for any section that wants them. */
 export const experiences: (HomeVisual & { word: string; line: string })[] = [
   {
     word: 'Taste',
-    line: 'Food, wine, markets and chefs — and tables worth booking.',
+    line: 'Savor the soul of each destination through extraordinary flavors, exceptional wines and authentic culinary traditions.',
     img: '/images/home/xp-taste.jpg',
     alt: 'Friends dining by candlelight on a lakeside terrace at dusk, the lights of a village across the water',
   },
   {
-    word: 'Meet',
-    line: 'Local people, artisans and historians — the people who make a place.',
+    word: 'Connect',
+    line: 'Share meaningful moments with remarkable people whose stories, passions and traditions bring each destination to life.',
     video: '/video/home/xp-meet.mp4',
     img: '/images/home/xp-meet.jpg',
     alt: 'A musician playing a street piano beside the Chapel Bridge in Lucerne, Switzerland',
   },
   {
     word: 'Discover',
-    line: 'Culture, architecture, history and the places between the sights.',
+    line: 'Immerse yourself in fascinating cultures, extraordinary heritage, architectural treasures and hidden gems.',
     img: '/images/home/xp-discover.jpg',
     alt: 'A fisherman rowing a wooden boat off Positano, Italy, at sunset',
   },
   {
-    word: 'Move',
-    line: 'Hiking, sailing, cycling and skiing — the outdoors, at your own pace.',
+    word: 'Adventure',
+    line: 'Embrace extraordinary moments in nature, from breathtaking alpine landscapes and secluded coastlines to unforgettable wildlife encounters.',
     video: '/video/home/xp-move.mp4',
     img: '/images/home/xp-move.jpg',
     alt: 'Skiers on a sunny slope above a snow-covered Alpine village',

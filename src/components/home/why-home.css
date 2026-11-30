@@ -1,6 +1,6 @@
 /*
  * The why, the what and the rhythm: How we travel (.hc-hw), the Peaks2Shores
- * Experience (.hc-xpi) and Taste · Meet · Pause · Wander (.hc-rh). Every rule
+ * Experience (.hc-xpi) and the four pillars, Taste · Connect · Discover · Adventure (.hc-rh). Every rule
  * is scoped to one of the three, and they read the home tokens set on .hc.
  * Brand blue is the accent here: a caps label over each heading, the
  * 18, the closing card's button and the strip's progress line.
@@ -509,7 +509,7 @@
   margin: 0;
 }
 
-/* -- The rhythm of every journey: Taste · Meet · Pause · Wander ----------- */
+/* -- The rhythm of every journey: the four pillars ---------------------------- */
 .hc-rh {
   position: relative;
   height: min(56.25rem, 100svh);

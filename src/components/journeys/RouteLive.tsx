@@ -9,6 +9,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import type { FlyerDay, RouteMode } from '@/lib/journeys';
+import { JourneyDays } from './JourneyDays';
 
 export type RouteStep = {
   /** The marker the stay is at; -1 when it is not on the route. */
@@ -25,7 +27,7 @@ export type RouteStep = {
   tagline: string;
   text: string;
   /** The stay's days in Marc's words, listed in place of `text` where he has written them. */
-  program?: { n: number; title: string; text: string }[];
+  program?: FlyerDay[];
   moment?: string;
   img?: string;
   alt: string;
@@ -33,12 +35,14 @@ export type RouteStep = {
   part?: { title: string; sub?: string };
 };
 
-type Leg = { d: string; mode: 'road' | 'rail' | 'boat' };
+/** A leg of the route: its path, how it is traveled and the marker it reaches. */
+type Leg = { d: string; mode: RouteMode; to?: number };
 type Marker = { name: string; x: number; y: number; side: 'l' | 'r' };
 /** Where a place's name sits: right or left of its dot (chosen on the server), or above or below it. */
 type Side = Marker['side'] | 't' | 'b';
 /** A name's side, and how far a name above or below its dot is slid along to stay on the map (px). */
-type Name = { side: Side; nx: number };
+/** A name's side and slide; `hide` for a day visit's name that finds no clear place. */
+type Name = { side: Side; nx: number; hide?: boolean };
 /** A box on the map, in px from the frame's top left corner. */
 type Box = { l: number; t: number; r: number; b: number };
 
@@ -75,6 +79,7 @@ export function RouteLive({
   ends,
   legend,
   after,
+  crowded = false,
   children,
 }: {
   W: number;
@@ -85,9 +90,16 @@ export function RouteLive({
   label: string;
   summary: string;
   ends: string;
-  legend: { mode: Leg['mode']; label: string }[];
+  /** Each way of traveling the route takes, with its sample line (`d`, a short line by default). */
+  legend: { mode: Leg['mode']; label: string; d?: string }[];
   /** A row under the stays (the optional extension). */
   after?: ReactNode;
+  /**
+   * Places close together on the map (days out from a stay at the scale of
+   * a continent: The Rhythm of Southern Africa): their names are kept clear
+   * of each other at every size, as on a small map, not on a phone alone.
+   */
+  crowded?: boolean;
   children: ReactNode;
 }) {
   // The stay the map is on (-1: the whole route), and the one opened in the list.
@@ -281,10 +293,16 @@ export function RouteLive({
     '--s': s,
   } as CSSProperties;
 
-  // The route so far: up to the stay shown, or all of it.
+  // The route so far: up to the stay shown, or all of it; the places it has
+  // reached are the stays up to this one and the places its legs reach.
   const drawn = step ? step.legs : legs.length;
   const reached = new Set(
-    step ? steps.slice(0, active + 1).map((x) => x.at) : markers.map((_, i) => i),
+    step
+      ? [
+          ...steps.slice(0, active + 1).map((x) => x.at),
+          ...legs.slice(0, drawn).map((l) => l.to ?? -1),
+        ]
+      : markers.map((_, i) => i),
   );
   // Between rounds the traveller waits, unseen, at the first place.
   const tr = here ?? markers[Math.max(0, steps[0]?.at ?? 0)];
@@ -298,7 +316,8 @@ export function RouteLive({
      the play button, the credit), goes to the other side, or above or below
      its dot (slid along to stay on the map), wherever it is most whole and
      clear. A place just off the map turns its name away from it, so that no
-     name, or part of one ("ontreux"), shows without its dot. */
+     name, or part of one ("ontreux"), shows without its dot. A map whose
+     places crowd (`crowded`) is placed so at every size. */
   useEffect(() => {
     const el = frame.current;
     const layer = pins.current;
@@ -309,7 +328,7 @@ export function RouteLive({
     const place = () => {
       if (!live) return;
       const next: Name[] = markers.map((m) => ({ side: m.side, nx: 0 }));
-      if (small.matches) {
+      if (crowded || small.matches) {
         const fw = el.clientWidth;
         const fh = el.clientHeight;
         // The camera's box is centred in the frame (on a laptop it is the frame).
@@ -389,9 +408,16 @@ export function RouteLive({
               low = c;
             }
           }
+          // A place visited for the day (no stay of its own) whose name is
+          // still cut by the frame or lies on another keeps its dot and gives
+          // up its name: the stays below name it (Livingstone beside
+          // Victoria Falls, Cape Peninsula beside Cape Town on a phone).
+          if (low > 40 && i !== hereAt && !steps.some((x) => x.at === i)) {
+            next[i] = { ...next[i], hide: true };
+          }
         }
       }
-      const key = (a: Name[]) => a.map((x) => x.side + x.nx).join();
+      const key = (a: Name[]) => a.map((x) => x.side + x.nx + (x.hide ? 'h' : '')).join();
       setNames((was) => (key(was) === key(next) ? was : next));
     };
     place();
@@ -405,7 +431,7 @@ export function RouteLive({
       ro.disconnect();
       small.removeEventListener('change', place);
     };
-  }, [markers, W, H, s, tx, ty, hereAt, active]);
+  }, [markers, steps, W, H, s, tx, ty, hereAt, active, crowded]);
 
   return (
     <section className="jy jr" id="itinerary" aria-labelledby="jr-h">
@@ -477,6 +503,7 @@ export function RouteLive({
                       tabIndex={-1}
                       className={`jr-pin${here === m ? ' here' : ''}${reached.has(i) ? ' seen' : ''}`}
                       data-side={names[i]?.side ?? m.side}
+                      data-hide={names[i]?.hide ? '' : undefined}
                       style={
                         {
                           left: `${(m.x / W) * 100}%`,
@@ -528,7 +555,7 @@ export function RouteLive({
               {legend.map((l) => (
                 <span key={l.mode}>
                   <svg aria-hidden viewBox="0 0 28 6" width="28" height="6">
-                    <path className={`is-${l.mode}`} d="M1 3 H27" />
+                    <path className={`is-${l.mode}`} d={l.d ?? 'M1 3 H27'} />
                   </svg>
                   {l.label}
                 </span>
@@ -590,19 +617,7 @@ export function RouteLive({
                   <div>
                     <div className="in">
                       <div className="tx">
-                        {x.program?.length ? (
-                          <ol className="jr-days">
-                            {x.program.map((d) => (
-                              <li key={d.n}>
-                                <span className="dn">Day {d.n}</span>
-                                <span className="dh">{d.title}</span>
-                                <p>{d.text}</p>
-                              </li>
-                            ))}
-                          </ol>
-                        ) : (
-                          <p>{x.text}</p>
-                        )}
+                        {x.program?.length ? <JourneyDays days={x.program} /> : <p>{x.text}</p>}
                         {x.moment && (
                           <p className="mo">
                             <b>A Peaks2Shores moment</b>

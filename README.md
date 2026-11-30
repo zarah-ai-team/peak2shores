@@ -233,7 +233,7 @@ canonical URLs, Open Graph and the sitemap all read from it.
 | `/journeys`        | Filterable index (destination / when / who / what inspires)   |
 | `/journeys/[slug]` | Statically generated per journey                              |
 | `/destinations`    | Includes the Peaks → Shores signature section                 |
-| `/experiences`     | Taste · Meet · Discover · Move · Stay                         |
+| `/experiences`     | Taste · Connect · Discover · Adventure; the ways to travel   |
 | `/our-story`       | Marc, and the four pillars                                    |
 | `/journal`         | Editorial index, entries marked in preparation                |
 | `/plan`            | Private travel, this year's departures, the enquiry form      |

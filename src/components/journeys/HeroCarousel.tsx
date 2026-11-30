@@ -442,8 +442,14 @@ export function HeroCarousel({
       // whole route at once, so no name moves as the line arrives.
       type Side = 'left' | 'right' | 'below' | 'above';
       const placed = new Map<number, { side: Side; withNights: boolean }>();
+      // Then the places the group sleeps, before the day visits near them
+      // (Victoria Falls before Livingstone, ten kilometres away).
       const order = spots.length > 1 ? [0, spots.length - 1] : [0];
-      for (let i = 1; i < spots.length - 1; i++) order.push(i);
+      const middle = spots.map((_, i) => i).slice(1, -1);
+      order.push(
+        ...middle.filter((i) => spots[i].s.nights > 0),
+        ...middle.filter((i) => !(spots[i].s.nights > 0)),
+      );
       for (const i of order) {
         const { s, xy } = spots[i];
         const [x, y] = xy;

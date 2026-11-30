@@ -1,0 +1,38 @@
+/*
+ * Marc's invitation after the itinerary (JyInvite): his words in the serif
+ * beside one button, on the house stone (a light blue, never sand). Stacks on
+ * a phone. Scoped to `.jy.jiv`.
+ */
+
+.jy.jiv {
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gut);
+  background: var(--color-stone);
+  color: var(--ink);
+}
+.jiv-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  max-width: 88rem;
+  margin: 0 auto;
+}
+.jiv-t {
+  max-width: 44rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.jiv-cta {
+  flex: none;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .jiv-in {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

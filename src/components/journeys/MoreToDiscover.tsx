@@ -1,6 +1,7 @@
 import { getJourneys, type Journey } from '@/lib/content';
 import { journeyRank } from '@/lib/data/flipbook';
 import { toCollectionCard } from '@/lib/journeyCards';
+import { cardTone } from './cardTones';
 import { CollectionCard } from './CollectionCard';
 import './more-to-discover.css';
 
@@ -29,6 +30,8 @@ const countriesOf = (j: Pick<Journey, 'country'>) => j.country.split(/\s*&\s*/);
  * Three cards across on a laptop and wider. On a tablet the row is swiped
  * sideways with two cards across, and on a phone with one card and the edge
  * of the next in view; each card fits within one screen (collection-card.css).
+ * The cards take the three colours in turn, navy, blue and stone, as The
+ * Collection's do (cardTone; Ishika's notes of 28 November 2026).
  * Nothing renders when there is no other journey.
  */
 export async function MoreToDiscover({ current }: { current: Journey }) {
@@ -49,9 +52,9 @@ export async function MoreToDiscover({ current }: { current: Journey }) {
           More journeys to&nbsp;discover
         </h2>
         <ul className="mtd-row">
-          {others.map((j) => (
+          {others.map((j, i) => (
             <li key={j.slug}>
-              <CollectionCard card={toCollectionCard(j)} compact />
+              <CollectionCard card={toCollectionCard(j)} compact tone={cardTone(i)} />
             </li>
           ))}
         </ul>

@@ -29,6 +29,7 @@ import { getMedia, media, type MediaKey } from '../media';
 import { isLive, isNew, journeyLabel, rankRelated, toSummary } from '../journeys';
 import { pageMetadata, jsonLd } from '../seo';
 import { journeyRank } from '../data/flipbook';
+import { destinationGroupOf, destinationRank, placesLabel } from '../destinationGroups';
 import { ways } from '../data/home';
 import { source } from './source';
 import type {
@@ -248,7 +249,39 @@ function menuPhoto(key: MediaKey): MenuPhoto | null {
 
 /** A journey's short name, as on the homepage cards: its title up to the first comma or colon. */
 function shortName(title: string) {
-  return title.split(/[,:]/)[0].trim();
+  return title
+    .split(/[,:]/)[0]
+    .replace(/^Experience\s+/, '')
+    .trim();
+}
+
+/**
+ * The catalog's countries gathered as the Destinations page shows them
+ * (DESTINATION_GROUPS): the four countries of The Rhythm of Southern Africa
+ * are one place, Southern Africa, with the first one's photograph. Groups
+ * come first, in their order; any other country follows as the catalog
+ * reaches it.
+ */
+function menuPlaces(destinations: Destination[]): Destination[] {
+  const places = new Map<string, Destination>();
+  for (const dest of destinations) {
+    const group = destinationGroupOf(dest.country);
+    const slug = group?.slug ?? dest.slug;
+    const place = places.get(slug);
+    if (!place) {
+      places.set(slug, {
+        ...dest,
+        slug,
+        country: group?.country ?? dest.country,
+        journeys: [...dest.journeys],
+      });
+      continue;
+    }
+    for (const journey of dest.journeys)
+      if (!place.journeys.some((j) => j.slug === journey.slug)) place.journeys.push(journey);
+    place.regions = [...new Set([...place.regions, ...dest.regions])];
+  }
+  return [...places.values()].sort((a, b) => destinationRank(a.slug) - destinationRank(b.slug));
 }
 
 /**
@@ -271,7 +304,8 @@ export async function getSiteMenu(opts?: ContentQueryOptions): Promise<SiteMenu>
       name: shortName(journey.title),
       route: journey.region,
       days: journey.days,
-      country: journey.country,
+      // Its countries by place, once: 'Southern Africa', not its four countries.
+      country: placesLabel(journey.country),
       departure: journey.departure,
       label: journeyLabel({ status: journey.status, isNew: isNew(journey) }),
       photo: menuPhoto(journey.cardMedia),
@@ -282,7 +316,7 @@ export async function getSiteMenu(opts?: ContentQueryOptions): Promise<SiteMenu>
   return {
     journeys,
     datesNote: journeys.length > 0 && departures.size === 1 ? journeys[0].departure : null,
-    destinations: destinations.map((place) => ({
+    destinations: menuPlaces(destinations).map((place) => ({
       slug: place.slug,
       href: `/destinations#${place.slug}`,
       country: place.country,

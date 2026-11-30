@@ -1,10 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import '@/components/home/home.css';
+import '@/components/journeys/card-tones.css';
 import '@/components/destinations/destinations.css';
 import { PlaceStory } from '@/components/destinations/PlaceStory';
 import {
   SCENES,
+  SOON_SCENES,
   type StoryPhoto,
   type StoryPlace,
   type StoryScene,
@@ -18,7 +20,9 @@ import {
   type Destination,
   type Journey,
 } from '@/lib/content';
-import { horizon } from '@/lib/data/copy';
+import { horizon, type HorizonJourney } from '@/lib/data/copy';
+import { journeyRank } from '@/lib/data/flipbook';
+import { destinationGroupOf, destinationRank } from '@/lib/destinationGroups';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { getMedia, type MediaKey } from '@/lib/media';
 import { journeyAvailabilityOf, RATES_TBA } from '@/lib/journeys';
@@ -35,19 +39,31 @@ export const metadata = pageMetadata({
 export const revalidate = 3600;
 
 /**
- * Destinations, in the homepage's language: the countries as one story told
- * by scrolling, starting with the first country on the first screen
- * (PlaceStory: each country's photograph with its name standing in it, then
- * its journeys and places), the destinations of the journeys in the making
- * (coming soon, after the Journey Book) and a closing invitation over a
- * photograph. Every fact is derived from the catalog or the Journey Book —
- * nothing here is invented.
+ * Destinations, in the homepage's language, after Ishika's notes of 28
+ * November 2026 (item 2): every destination full screen, its photograph with
+ * its name standing in it (PlaceStory), in two groups.
+ *
+ * 1. Open for booking now: the countries the journeys go to, starting with
+ *    the first country on the first screen (the owner's note of 18 Nov 2026).
+ *    "See details" opens each one's journeys and the places they stay.
+ * 2. More to come: a short heading with one line under it, then the
+ *    destinations of the journeys in the making, the same way, each with
+ *    "Coming soon" above its name and "Hear first", to The Circle's sign-up,
+ *    in place of "See details".
+ *
+ * Then a closing invitation over a photograph. Every fact is derived from the
+ * catalog or the Journey Book: a destination opens for booking as soon as a
+ * journey of the catalog goes there (Southern Africa with The Rhythm of
+ * Southern Africa), and its place among those to come is given up then.
  */
 export default async function DestinationsPage() {
   const [places, journeys] = await Promise.all([getDestinations(), getJourneys()]);
-  const story = [...places]
-    .sort((a, b) => order(a.slug) - order(b.slug))
-    .map((place) => storyPlace(place, journeys));
+  const open = openPlaces(places).map((place) => storyPlace(place, journeys));
+  const live = new Set(journeys.map((journey) => journey.slug));
+  const opened = new Set(open.map((place) => place.slug));
+  const coming = horizon
+    .filter((place) => !(place.journey && live.has(place.journey)) && !opened.has(place.slug))
+    .map(soonPlace);
   const closing = getMedia('dest-private');
 
   return (
@@ -56,56 +72,26 @@ export default async function DestinationsPage() {
           is the first country itself (owner's note of 18 Nov 2026). */}
       <h1 className="sr-only">Destinations: where mountains meet water</h1>
 
-      {/* The countries as one story, opening the page on the first of them:
-          each photograph slides up with the last, the country's name rising
-          from behind its land; then its journeys and the places they stay. */}
-      <PlaceStory places={story} lead />
+      {/* Open for booking now: the countries as one story, opening the page
+          on the first of them. Each photograph slides up with the last, the
+          country's name rising from behind its land; then its journeys and
+          the places they stay. */}
+      <h2 className="sr-only">Open for booking now</h2>
+      <PlaceStory places={open} lead />
 
-      {/* On the horizon: the destinations of the journeys in the making
-          (Ishika's notes of 24 Nov 2026), each with its Journey Book
-          photograph and marked coming soon. They have no page yet, so
-          nothing here is a link but the last place: the way to hear first. */}
-      <section className="dz-soon" aria-labelledby="dz-soon-title">
-        <div className="dz-soon-head">
-          <div>
-            <p className="lab">On the horizon</p>
-            <h2 id="dz-soon-title">Journeys in the making.</h2>
-          </div>
-          <p>The places our next journeys will take you. Each one is coming soon.</p>
-        </div>
-        <ul className="dz-soon-list">
-          {horizon.map((journey) => (
-            <li key={journey.slug} className="dz-soon-card">
-              <span className="dz-soon-pic">
-                <Image
-                  src={journey.photo.src}
-                  alt={journey.photo.alt}
-                  fill
-                  // An upright 4:5 crop of a landscape photograph is drawn
-                  // by its height, nearly twice the card's width: the file is
-                  // chosen at about 1.4 times the card (four to a row from
-                  // 900px; two below, 4:3 on a tablet, 4:5 on a phone).
-                  sizes="(min-width: 900px) 34vw, (min-width: 641px) 50vw, 64vw"
-                  className="fill photo-grade"
-                  style={journey.photo.pos ? { objectPosition: journey.photo.pos } : undefined}
-                />
-              </span>
-              <span className="dz-soon-k">Coming soon</span>
-              <h3 className="dz-soon-t">{journey.place}</h3>
-              <span className="dz-soon-f">{journey.title}</span>
-            </li>
-          ))}
-          <li className="dz-soon-more">
-            <p className="lab">And more</p>
-            <p className="dz-soon-more-t">More journeys are taking shape.</p>
-            {/* `data-fab-clear`: the floating "Connect with our team" steps
-                aside rather than sit over the link at the foot of the screen. */}
-            <Link className="tlink light" href="/#circle" data-fab-clear>
-              Hear first in The Circle →
-            </Link>
-          </li>
-        </ul>
-      </section>
+      {coming.length > 0 && (
+        <>
+          {/* More to come: the heading the second group opens with, a pause
+              on paper between the two stories. */}
+          <section className="dz-next" aria-labelledby="dz-next-title">
+            <div className="dz-next-in">
+              <h2 id="dz-next-title">More to come</h2>
+              <p>The places our next journeys will take you. Each one is coming soon.</p>
+            </div>
+          </section>
+          <PlaceStory places={coming} soon />
+        </>
+      )}
 
       {/* The closing invitation, over a photograph. Up to 700px wide the band
           is narrower than the photograph's shape, so the photograph is drawn
@@ -145,27 +131,68 @@ export default async function DestinationsPage() {
   );
 }
 
-/** The countries in the story's order (owner's note of 23 Nov 2026); any other after them. */
-const ORDER = ['switzerland', 'italy', 'croatia'];
-const order = (slug: string) => {
-  const i = ORDER.indexOf(slug);
-  return i < 0 ? ORDER.length : i;
+/* The destinations open for booking and the countries each gathers:
+   DESTINATION_GROUPS (src/lib/destinationGroups.ts), shared with the site menu. */
+
+/** A destination of the page: one or more of the catalog's countries, and its journeys. */
+type OpenPlace = Destination & {
+  /** The catalog's countries it gathers. */
+  countries: string[];
+  /** Their own addresses, other than the place's (the site menu links to them). */
+  aliases: string[];
 };
+
+/** The catalog's countries gathered into the page's destinations, in the page's order. */
+function openPlaces(catalog: Destination[]): OpenPlace[] {
+  const places = new Map<string, OpenPlace>();
+  for (const dest of catalog) {
+    const group = destinationGroupOf(dest.country) ?? {
+      slug: dest.slug,
+      country: dest.country,
+      countries: [dest.country],
+    };
+    const place = places.get(group.slug) ?? {
+      ...dest,
+      slug: group.slug,
+      country: group.country,
+      countries: group.countries,
+      regions: [],
+      journeys: [],
+      aliases: [],
+    };
+    for (const journey of dest.journeys)
+      if (!place.journeys.some((j) => j.slug === journey.slug)) place.journeys.push(journey);
+    place.regions = [...new Set([...place.regions, ...dest.regions])];
+    if (dest.slug !== group.slug) place.aliases.push(dest.slug);
+    places.set(group.slug, place);
+  }
+  const rank = destinationRank;
+  return [...places.values()]
+    .filter((place) => place.journeys.length > 0)
+    .sort((a, b) => rank(a.slug) - rank(b.slug))
+    .map((place) => ({
+      ...place,
+      // Each country's journeys in Marc's order, as on the Journeys page.
+      journeys: [...place.journeys].sort((a, b) => journeyRank(a.slug) - journeyRank(b.slug)),
+    }));
+}
 
 /** A line under each country's name, in the journeys' own voice. */
 const TAGLINE: Record<string, string> = {
-  italy: 'Lakes, kitchens, the lagoon and Sicily’s temples, unhurried.',
+  italy: 'Lakes, kitchens, the lagoon, the Amalfi Coast and Sicily’s temples, unhurried.',
   switzerland: 'Marc’s home country, shown to a friend.',
   spain: 'The island after the season leaves.',
-  'south-africa': 'Wine, sea and long tables.',
   croatia: 'The Adriatic, from Venice down to Dubrovnik.',
+  // Marc's main message for the journey (his email of 28 November 2026).
+  'southern-africa': 'Four countries, just three hotels.',
 };
 
 /**
  * Which country each stop of a journey that crosses a border lies in. A
- * journey within one country (Italy Uncovered) needs no entry: all its stops
- * are there. This only decides under which country a place is shown; its
- * name, nights and photograph come from the catalog.
+ * journey whose countries all lie in one destination (Italy Uncovered; The
+ * Rhythm of Southern Africa) needs no entry: all its stops are there. This
+ * only decides under which country a place is shown; its name, nights and
+ * photograph come from the catalog.
  */
 const STOP_COUNTRY: Record<string, string> = {
   Lucerne: 'Switzerland',
@@ -191,7 +218,7 @@ function photoOf(key: MediaKey | undefined): StoryPhoto | null {
   return slot.src ? { src: slot.src, alt: slot.alt ?? slot.label } : null;
 }
 
-/** A country with no scene of its own (none today): its photograph, no cut-out. */
+/** A country with no scene of its own: its photograph, no cut-out. */
 function sceneFor(place: Destination): StoryScene {
   return (
     SCENES[place.slug] ?? {
@@ -209,12 +236,12 @@ function sceneFor(place: Destination): StoryScene {
 }
 
 /**
- * One country for the story, from the catalog: the journeys that go there,
- * and the places they sleep in that lie there (in route order, with their
- * nights and the stay's own photograph, or the route's photograph of the
- * place), each photograph shown once in the country's view.
+ * One destination for the story, from the catalog: the journeys that go
+ * there, and the places they sleep in that lie there (in route order, with
+ * their nights and the stay's own photograph, or the route's photograph of
+ * the place), each photograph shown once in the country's view.
  */
-function storyPlace(place: Destination, catalog: Journey[]): StoryPlace {
+function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
   const scene = sceneFor(place);
   const used = new Set([scene.src]);
   const fresh = (...photos: (StoryPhoto | null | undefined)[]) => {
@@ -228,15 +255,18 @@ function storyPlace(place: Destination, catalog: Journey[]): StoryPlace {
   for (const summary of place.journeys) {
     const journey = catalog.find((j) => j.slug === summary.slug);
     if (!journey) continue;
-    const within = !journey.country.includes(' & ');
+    // Every stop counts where all the journey's countries lie here.
+    const within = journey.country
+      .split(/\s*&\s*/)
+      .every((country) => place.countries.includes(country));
     for (const stay of (journey.flyer?.parts ?? []).flatMap((part) => part.stays)) {
       if (!stay.nights) continue;
       const stop = journey.route?.find(
         (s) => stay.place === s.name || stay.place.startsWith(`${s.name} `),
       )?.name;
-      const country = within ? journey.country : stop ? STOP_COUNTRY[stop] : undefined;
+      const country = within ? place.country : stop ? STOP_COUNTRY[stop] : undefined;
       const key = stop ?? stay.place;
-      if (country !== place.country || seen.has(key)) continue;
+      if (!country || !place.countries.includes(country) || seen.has(key)) continue;
       const photo = fresh(photoOf(stay.media), stop ? placePhotos[stop] : undefined);
       if (!photo) continue;
       seen.add(key);
@@ -253,6 +283,7 @@ function storyPlace(place: Destination, catalog: Journey[]): StoryPlace {
   const journeys = place.journeys.map((journey) => ({
     slug: journey.slug,
     title: journey.title,
+    short: shortName(journey.title),
     region: journey.region,
     days: journey.days,
     departureWindow: journey.departureWindow,
@@ -272,5 +303,33 @@ function storyPlace(place: Destination, catalog: Journey[]): StoryPlace {
     scene,
     stays,
     journeys,
+    ...(place.aliases.length ? { aliases: place.aliases } : {}),
+  };
+}
+
+/**
+ * A destination still to come, from the Journey Book: its name, its
+ * journey's name and line, and its photograph (SOON_SCENES, or the Journey
+ * Book's photograph as it is).
+ */
+function soonPlace(place: HorizonJourney): StoryPlace {
+  return {
+    slug: place.slug,
+    country: place.place,
+    scene: SOON_SCENES[place.slug] ?? {
+      src: place.photo.src,
+      cutout: null,
+      width: 3,
+      height: 2,
+      x: 0.5,
+      xNarrow: 0.5,
+      y: 0.5,
+      skyline: 0.6,
+      sink: 0,
+      shade: 0.3,
+    },
+    stays: [],
+    journeys: [],
+    soon: { journey: place.title, line: place.line },
   };
 }

@@ -31,44 +31,29 @@
 .wws-item:nth-child(even) .wws-photos {
   order: 2;
 }
+/* The photograph's column keeps the wider share on either side, so every
+   hotel's photograph is the same size down the page. */
+@media (min-width: 560px) {
+  .wws-item:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
 
+/* One photograph per hotel (Marc's point 47, 28 Nov 2026): the 4:3 frame
+   fills its column, with no second picture over its corner. */
 .wws-photos {
   position: relative;
-  padding-bottom: 12%;
 }
 .wws-main {
   position: relative;
   aspect-ratio: 4 / 3;
-  width: 86%;
+  width: 100%;
   overflow: hidden;
   border-radius: 6px;
   background: #dfe5ea;
 }
-.wws-second {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 40%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 6px;
-  border: 6px solid #fff;
-  background: #dfe5ea;
-  box-shadow: 0 18px 40px -24px rgb(20 29 36 / 0.45);
-}
-.wws-main img,
-.wws-second img {
+.wws-main img {
   object-fit: cover;
-}
-/* The second view sits over the main frame's lower right corner. Where the
-   hotel stands on the right of its own photograph, that would hide it, so the
-   pair is mirrored: main frame to the right, second view over its lower left. */
-.wws-photos.mirrored .wws-main {
-  margin-left: auto;
-}
-.wws-photos.mirrored .wws-second {
-  right: auto;
-  left: 0;
 }
 
 .wws-num {

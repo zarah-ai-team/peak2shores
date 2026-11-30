@@ -1,6 +1,14 @@
 import Image from 'next/image';
-import { getMedia } from '@/lib/media';
+import { getMedia, type MediaKey } from '@/lib/media';
 import './journeys-index.css';
+
+/**
+ * The hero's photograph, by its key in the media registry (src/lib/media.ts).
+ * To change it, change this one key: Marc's Valpolicella photograph (his
+ * reply, point 42; Ishika's notes of 28 November 2026, item 4) goes here once
+ * it has a registry key of its own.
+ */
+const HERO_MEDIA: MediaKey = 'jn-3';
 
 /**
  * The Journeys page's opening, after Ishika's notes of 9 November 2026 (items
@@ -15,7 +23,7 @@ import './journeys-index.css';
  * the photograph comes first, then the words.
  */
 export function JourneysHero() {
-  const photo = getMedia('jn-3');
+  const photo = getMedia(HERO_MEDIA);
 
   return (
     <section className="jxh" data-hero aria-labelledby="jxh-h1">

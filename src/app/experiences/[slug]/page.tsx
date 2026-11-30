@@ -47,6 +47,14 @@ export default async function WayPage({ params }: Params) {
   if (!way) notFound();
   const others = wayPages.filter((w) => w.slug !== way.slug);
   const journeys = way.slug === 'small-group' ? await getJourneys() : [];
+  /* The journeys of the catalog booking now this way (the safaris: The
+     Rhythm of Southern Africa), in the way's order, before those to come. */
+  const booking = way.booking ?? [];
+  const bookingNow = booking.length
+    ? (await getJourneys())
+        .filter((journey) => booking.includes(journey.slug))
+        .sort((a, b) => booking.indexOf(a.slug) - booking.indexOf(b.slug))
+    : [];
   const soon = (way.soon?.journeys ?? [])
     .map((slug) => horizon.find((journey) => journey.slug === slug))
     .filter((journey): journey is HorizonJourney => Boolean(journey));
@@ -177,10 +185,12 @@ export default async function WayPage({ params }: Params) {
         </WayReveal>
       )}
 
-      {/* 04b — The journeys in the making this way, as coming soon (the
-          safaris: Southern Africa, Kenya & Tanzania), with the Journey Book's
-          photographs. No page yet, so no link: The Circle hears first. */}
-      {way.soon && soon.length > 0 && (
+      {/* 04b — The journeys of this way (the safaris): first those booking
+          now, each leading to its page (The Rhythm of Southern Africa), then
+          those in the making, as coming soon with the Journey Book's
+          photographs (Kenya & Tanzania): no page yet, so no link, and The
+          Circle hears first. */}
+      {way.soon && soon.length + bookingNow.length > 0 && (
         <WayReveal className="wy-journeys wy-soon" labelledBy="wy-soon-title">
           <div className="xp-head">
             <div>
@@ -192,6 +202,33 @@ export default async function WayPage({ params }: Params) {
             </Link>
           </div>
           <ul className="wy-jlist wy-jlist-soon">
+            {/* Booking now: the journey's own card photograph, and a link
+                straight to its page (Marc's email of 28 Nov 2026). */}
+            {bookingNow.map((journey) => {
+              const photo = getMedia(journey.cardMedia ?? journey.listMedia);
+              return (
+                <li key={journey.slug}>
+                  <Link href={`/journeys/${journey.slug}`} className="wy-jcard">
+                    <span className="pic">
+                      {photo.src && (
+                        <Image
+                          src={photo.src}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1100px) 40rem, (min-width: 641px) 50vw, 100vw"
+                          className="fill photo-grade"
+                        />
+                      )}
+                    </span>
+                    <span className="k">Booking now · {journey.days} days</span>
+                    <span className="t">{journey.title}</span>
+                    <span className="f">
+                      {journey.lead} · {journey.departureWindow}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
             {soon.map((journey) => (
               <li key={journey.slug}>
                 <article

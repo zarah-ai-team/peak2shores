@@ -61,6 +61,103 @@ export type JourneyRates = {
 };
 
 export const journeyRates: Record<string, JourneyRates> = {
+  /*
+   * The Rhythm of Southern Africa: Marc's primary departure (his email of 28
+   * November 2026), not a sample. The selling price and single supplement are
+   * to be provided separately; further departures in May and June may be
+   * added once the hotels and lodges are reconfirmed. No guest count is ever
+   * shown. What's included and not, and the booking terms, are his lists.
+   */
+  'rhythm-of-southern-africa': {
+    currency: 'USD',
+    departures: [
+      {
+        start: '2027-07-10',
+        end: '2027-07-21',
+        price: 'To be announced',
+        single: 'To be announced',
+        confirmed: 0,
+        notes: [
+          'July 10–15: Cape Town · July 15–17: Kapama Private Game Reserve · July 17–21: Victoria Falls, including Botswana and Zambia.',
+          'Arrive in Cape Town; depart from Victoria Falls via Johannesburg.',
+        ],
+      },
+    ],
+    priceNotes: [
+      { icon: 'tag', text: 'The final selling price and single supplement are to be announced.' },
+      {
+        icon: 'single',
+        text: 'Prices will be per person in US dollars, sharing a double or twin room, with a supplement for a room of one’s own.',
+      },
+      {
+        icon: 'route',
+        text: 'The journey arrives in Cape Town and ends with a regional flight from Victoria Falls to Johannesburg for your onward connections.',
+      },
+      {
+        icon: 'group',
+        text: 'Each departure travels with a minimum of 10 and a maximum of 18 guests.',
+      },
+      {
+        icon: 'check',
+        text: 'Booking Now: the journey is open for reservations but is not yet guaranteed to operate. Once the minimum of 10 paying guests has been reached and the supplier arrangements are confirmed, the departure is guaranteed.',
+      },
+    ],
+    included: [
+      {
+        icon: 'hotel',
+        text: 'Eleven nights at our three handpicked luxury hotels and safari lodge: Cape Grace, Kapama River Lodge and Palm River Hotel',
+      },
+      { icon: 'meal', text: 'Daily breakfast, beginning on Day 2' },
+      { icon: 'meal', text: 'Selected lunches and dinners as featured in the itinerary' },
+      {
+        icon: 'hotel',
+        text: 'All-inclusive safari accommodation and lodge activities at Kapama, according to the final lodge package',
+      },
+      { icon: 'compass', text: 'Scheduled safari game drives with expert rangers' },
+      {
+        icon: 'plane',
+        text: 'Planned regional flights within the journey, including the final flight to Johannesburg',
+      },
+      { icon: 'car', text: 'Comfortable ground transportation and scheduled airport transfers' },
+      { icon: 'ticket', text: 'Scheduled guided experiences and applicable entrance fees' },
+      { icon: 'wine', text: 'Wine tastings and selected culinary experiences' },
+      { icon: 'boat', text: 'Cape Town and Zambezi sunset cruises' },
+      { icon: 'ticket', text: 'Zambia excursion, including the Elephant Café experience' },
+      { icon: 'boat', text: 'Botswana excursion, including Chobe land and river safaris' },
+      { icon: 'guide', text: 'Guided Victoria Falls experience' },
+      { icon: 'meal', text: 'GOLD Restaurant and Boma dining experiences' },
+      { icon: 'guide', text: 'Dedicated Peaks2Shores Journey Director throughout the journey' },
+      { icon: 'guide', text: 'Expert local guides and destination specialists' },
+    ],
+    excluded: [
+      { icon: 'plane', text: 'International flights to Cape Town and from Johannesburg' },
+      { icon: 'sparkle', text: 'Optional activities during leisure time' },
+      { icon: 'glass', text: 'Meals and beverages not specified in the itinerary' },
+      { icon: 'sparkle', text: 'Personal expenses and spa treatments' },
+      { icon: 'shield', text: 'Travel and medical insurance' },
+      {
+        icon: 'passport',
+        text: 'Applicable visa and entry fees, subject to final inclusion review',
+      },
+      { icon: 'gratuity', text: 'Gratuities not specifically included' },
+    ],
+    payment: [
+      { icon: 'card', text: 'Secure your place with a USD 500 per person booking deposit.' },
+      {
+        icon: 'check',
+        text: 'Should the journey not move forward, you may receive a full refund of your booking deposit or choose to apply it as a credit toward a personalized private journey.',
+      },
+      {
+        icon: 'calendar',
+        text: 'Our proposed decision deadline is 120 days before departure, subject to the final supplier and booking conditions.',
+      },
+      {
+        icon: 'info',
+        text: 'Final selling prices, single supplements, exact flight arrangements, visa-related costs, gratuities and detailed payment and cancellation conditions will be communicated separately once finalized.',
+      },
+    ],
+  },
+
   'swiss-elegance': {
     sample: true,
     currency: 'USD',
@@ -294,14 +391,14 @@ export const journeyRates: Record<string, JourneyRates> = {
     included: [
       {
         icon: 'hotel',
-        text: '8 nights at Grand Hotel Majestic già Baglioni, Quellenhof Luxury Resort Lazise and JW Marriott Venice Resort & Spa',
+        text: '8 nights at Grand Hotel Majestic già Baglioni, Quellenhof Luxury Resort Lazise and NH Collection Venezia Grand Hotel Palazzo dei Dogi',
       },
       {
         icon: 'meal',
         text: 'Daily breakfast, 4 lunches and 5 dinners, including a welcome and a farewell dinner',
       },
       { icon: 'car', text: 'Private transfers throughout, including arrival and departure' },
-      { icon: 'boat', text: 'Private water taxi to your island hotel in Venice' },
+      { icon: 'boat', text: 'Private water taxi to your palazzo hotel in Venice' },
       { icon: 'guide', text: 'Private guiding and a Peaks2Shores journey director throughout' },
       {
         icon: 'meal',
@@ -425,7 +522,7 @@ export const journeyRates: Record<string, JourneyRates> = {
     included: [
       {
         icon: 'hotel',
-        text: '10 nights at JW Marriott Venice Resort & Spa, Grand Park Hotel Rovinj, Hotel Ambasador Split and Hotel Excelsior Dubrovnik',
+        text: '10 nights at NH Collection Venezia Grand Hotel Palazzo dei Dogi, Grand Park Hotel Rovinj, Hotel Ambasador Split and Hotel Excelsior Dubrovnik',
       },
       {
         icon: 'meal',
@@ -435,7 +532,7 @@ export const journeyRates: Record<string, JourneyRates> = {
         icon: 'car',
         text: 'Private transfers throughout, including the coastal drive from Istria to Split',
       },
-      { icon: 'boat', text: 'Private water taxi to your island hotel in Venice' },
+      { icon: 'boat', text: 'Private water taxi to your palazzo hotel in Venice' },
       { icon: 'guide', text: 'Private guiding and a Peaks2Shores journey director throughout' },
       { icon: 'guide', text: 'A gondola workshop visit with Venice’s master craftsmen' },
       {
@@ -474,6 +571,124 @@ export const journeyRates: Record<string, JourneyRates> = {
       {
         icon: 'cancel',
         text: 'Cancellation charges rise as the departure nears; see the Booking Terms.',
+      },
+    ],
+  },
+
+  /*
+   * La Dolce Vita in Southern Italy: Marc's two departures (his email of 27
+   * November 2026), not samples. Pricing is to be finalized after the hotel
+   * selection and costing review with Liberty Italy, so no rate is shown, and
+   * no guest count ever is. What's included follows his day-by-day (meals,
+   * transfers, experiences) and his decisions of 28 November (Ishika's change
+   * list, item 7): the transfer from Naples port to Naples Airport on Day 10
+   * is included. The booking terms are his section 9.
+   */
+  'dolce-vita-southern-italy': {
+    currency: 'USD',
+    departures: [
+      {
+        start: '2027-05-08',
+        end: '2027-05-17',
+        price: 'To be announced',
+        single: 'To be announced',
+        confirmed: 0,
+        notes: [
+          'Arrive in Bari; depart from Naples Airport.',
+          'Optional Rome extension: May 17 – 20, 2027. Optional continuation to The Soul of Sicily: May 22 – 29, 2027.',
+        ],
+      },
+      {
+        start: '2027-10-02',
+        end: '2027-10-11',
+        price: 'To be announced',
+        single: 'To be announced',
+        confirmed: 0,
+        notes: [
+          'Arrive in Bari; depart from Naples Airport.',
+          'Optional Rome extension: October 11 – 14, 2027. Optional continuation to The Soul of Sicily: dates to be announced.',
+        ],
+      },
+    ],
+    priceNotes: [
+      { icon: 'tag', text: 'Rates for both departures are to be announced.' },
+      {
+        icon: 'single',
+        text: 'Prices will be per person in US dollars, sharing a double or twin room, with a supplement for a room of one’s own.',
+      },
+      {
+        icon: 'route',
+        text: 'The journey is one way, from Bari to Naples. Guests joining the Rome extension depart from Rome.',
+      },
+      {
+        icon: 'group',
+        text: 'Each departure travels with a minimum of 10 and a maximum of 18 guests.',
+      },
+      {
+        icon: 'check',
+        text: 'Booking Now: the journey is open for reservations but is not yet guaranteed to operate. Once the minimum of 10 paying guests has been reached and the supplier arrangements are confirmed, the departure is guaranteed.',
+      },
+    ],
+    included: [
+      {
+        icon: 'hotel',
+        text: '9 nights at our featured hotels: Borgo Egnazia, Patria Palace, Hilton Sorrento Palace and Hotel Punta Tragara',
+      },
+      {
+        icon: 'meal',
+        text: 'Breakfast daily from Day 2, 4 lunches and 4 dinners, including a welcome dinner in Puglia and a farewell dinner on Capri',
+      },
+      {
+        icon: 'car',
+        text: 'Transfers throughout, from Bari on arrival to Naples Airport on departure, including the transfer from Naples port to the airport',
+      },
+      {
+        icon: 'boat',
+        text: 'Private motorboat crossings to and from Capri, with luggage handling',
+      },
+      {
+        icon: 'guide',
+        text: 'A dedicated Peaks2Shores Journey Director throughout, supported by expert local guides and specialists',
+      },
+      {
+        icon: 'ticket',
+        text: 'Alberobello, Ostuni and the Valle d’Itria, and Matera’s Sassi with an expert local guide',
+      },
+      {
+        icon: 'meal',
+        text: 'Lunch at a traditional masseria, a gourmet lunch in Matera and a seafood lunch on the Adriatic',
+      },
+      {
+        icon: 'sparkle',
+        text: 'A papier-mâché artisan experience in Lecce, with pasticciotto and Leccese coffee',
+      },
+      {
+        icon: 'ticket',
+        text: 'Amalfi, Positano and Ravello, with Amalfi’s papermaking traditions and the Roman villa beneath Positano',
+      },
+      { icon: 'boat', text: 'Capri from the sea aboard traditional private gozzo boats' },
+      { icon: 'glass', text: 'A farewell aperitivo and dinner on Capri' },
+    ],
+    excluded: [
+      { icon: 'plane', text: 'International flights to Bari and from Naples' },
+      {
+        icon: 'route',
+        text: 'The optional Rome extension and The Soul of Sicily, each available as an addition',
+      },
+      { icon: 'shield', text: 'Travel insurance, which we strongly recommend' },
+      { icon: 'glass', text: 'Meals and drinks not listed as included' },
+      { icon: 'sparkle', text: 'Optional activities and personal expenses' },
+      { icon: 'passport', text: 'Passport and visa fees' },
+    ],
+    payment: [
+      { icon: 'card', text: 'Secure your place with a USD 500 per person booking deposit.' },
+      {
+        icon: 'check',
+        text: 'Should the journey not move forward, you may receive a full refund of your booking deposit or choose to apply it as a credit toward a personalized private journey.',
+      },
+      {
+        icon: 'info',
+        text: 'Final selling prices, payment schedules and cancellation conditions will be communicated once finalized.',
       },
     ],
   },

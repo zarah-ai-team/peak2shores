@@ -34,7 +34,29 @@ const modeLabel: Record<RouteMode, string> = {
   road: 'By road',
   rail: 'By rail',
   boat: 'By boat',
+  air: 'By air',
 };
+
+/**
+ * A leg of the route as a path, from one place to the next on the canvas: a
+ * gentle curve, bowed to alternate sides leg by leg; a flight (`air`) as a
+ * higher arc, bowed upward (north) whichever way it flies, so it reads as a
+ * flight beside the roads. The route maps (JourneyMap, JyItinerary) share it.
+ */
+export function legPath(
+  [x0, y0]: [number, number],
+  [x1, y1]: [number, number],
+  i: number,
+  mode: RouteMode = 'road',
+) {
+  const bend = mode === 'air' ? (x1 >= x0 ? -0.3 : 0.3) : (i % 2 ? -1 : 1) * 0.16;
+  const cx = (x0 + x1) / 2 - (y1 - y0) * bend;
+  const cy = (y0 + y1) / 2 + (x1 - x0) * bend;
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
+
+/** The key's sample of a leg: a short line, or a small arc for a flight. */
+export const legKey = (mode: RouteMode) => (mode === 'air' ? 'M1 5.5 Q14 -2 27 5.5' : 'M1 3 H27');
 
 /* The 1:50m atlas the globe uses, read once per server process. */
 let countries: Country[] | null = null;
@@ -171,12 +193,9 @@ export function JourneyMap({ journey }: { journey: Journey }) {
     const [x0, y0] = at(route[i].coords);
     const [x1, y1] = at(stop.coords);
     const len = Math.hypot(x1 - x0, y1 - y0);
-    const bend = (i % 2 ? -1 : 1) * 0.16;
-    const cx = (x0 + x1) / 2 - (y1 - y0) * bend;
-    const cy = (y0 + y1) / 2 + (x1 - x0) * bend;
     const t = Math.min(LEG_S[1], Math.max(LEG_S[0], (len / W) * 2.4));
     const leg = {
-      d: `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+      d: legPath([x0, y0], [x1, y1], i, stop.by),
       mode: stop.by ?? 'road',
       delay: clock,
       t,
@@ -352,7 +371,7 @@ export function JourneyMap({ journey }: { journey: Journey }) {
                 {modes.map((mode) => (
                   <span key={mode}>
                     <svg aria-hidden viewBox="0 0 28 6" width="28" height="6">
-                      <path className={`route-key is-${mode}`} d="M1 3 H27" />
+                      <path className={`route-key is-${mode}`} d={legKey(mode)} />
                     </svg>
                     {modeLabel[mode]}
                   </span>

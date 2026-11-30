@@ -4,11 +4,17 @@
  * homepage slider and the Journeys page, so the two always agree.
  */
 
-/** Switzerland first, then the Adriatic, then Italy, then Sicily. A journey not listed follows. */
+/**
+ * The Rhythm of Southern Africa first (Marc's email of 28 November 2026: "a
+ * particularly prominent position"), then Switzerland, Italy, the Adriatic,
+ * Southern Italy and Sicily. A journey not listed follows.
+ */
 export const journeyOrder = [
+  'rhythm-of-southern-africa',
   'swiss-elegance',
-  'adriatic-collection',
   'italy-uncovered',
+  'adriatic-collection',
+  'dolce-vita-southern-italy',
   'soul-of-sicily',
 ];
 
@@ -20,6 +26,11 @@ export const journeyRank = (slug: string) => {
 
 /** Each journey's headline and tagline as in the flipbook. */
 export const flipbook: Record<string, { title: string; short?: string; tagline: string }> = {
+  // Marc's email of 28 November 2026: his homepage and collection line.
+  'rhythm-of-southern-africa': {
+    title: 'The Rhythm of Southern Africa',
+    tagline: 'Four Countries. Three Extraordinary Retreats. Twelve Unforgettable Days.',
+  },
   'swiss-elegance': {
     title: 'Swiss Elegance, Italian Lakes & Milanese Flair',
     tagline: 'Where Storybook Villages Meet Italy’s Stunning Contrasts',
@@ -31,6 +42,12 @@ export const flipbook: Record<string, { title: string; short?: string; tagline: 
   'italy-uncovered': {
     title: 'Italy Uncovered',
     tagline: 'Emilia-Romagna · Lake Garda & Venice',
+  },
+  // Marc's email of 27 November 2026.
+  'dolce-vita-southern-italy': {
+    title: 'Experience La Dolce Vita in Southern Italy',
+    short: 'La Dolce Vita in Southern Italy',
+    tagline: 'From Puglia to the Amalfi Coast and the Allure of Capri',
   },
   // Marc's brief of 27 November 2026.
   'soul-of-sicily': {
@@ -49,11 +66,15 @@ export const flipbook: Record<string, { title: string; short?: string; tagline: 
  * The coming journeys carry their own.
  */
 export const journeyTint: Record<string, string> = {
+  // The house navy-deep, the night over the bush (its tint as a journey to come).
+  'rhythm-of-southern-africa': '#0a2232',
   'swiss-elegance': '#1d4a66',
   'adriatic-collection': '#0f5767',
   'italy-uncovered': '#0e2f42',
   // The Ionian Sea below Taormina, deeper than the Adriatic's.
   'soul-of-sicily': '#123f58',
+  // The deep water off Capri (the tint it carried as a journey to come).
+  'dolce-vita-southern-italy': '#16526a',
 };
 
 export type ComingJourney = {
@@ -83,49 +104,6 @@ export type ComingJourney = {
  * at full size where the client's Drive has it (public/images/drive).
  */
 export const comingSoon: ComingJourney[] = [
-  {
-    slug: 'southern-italy',
-    title: 'Experience La Dolce Vita in Southern Italy',
-    short: 'La Dolce Vita in Southern Italy',
-    places: ['Southern Italy'],
-    region: 'Italy',
-    tagline: 'From Puglia to the Amalfi Coast and the Allure of Capri',
-    tint: '#16526a',
-    dest: ['Italy'],
-    inspire: ['Coast & Islands', 'Food & Wine'],
-    photo: {
-      src: '/journey-book/img/positano.jpg',
-      alt: 'Positano on the cliffs of the Amalfi Coast above a sea dotted with boats',
-      tone: '#4f8aa0',
-    },
-  },
-  {
-    slug: 'southern-africa',
-    title: 'The Rhythm of Southern Africa',
-    short: 'The Rhythm of Southern Africa',
-    places: ['Southern Africa'],
-    region: 'Southern Africa',
-    tagline: 'Cape Town · Kruger · Victoria Falls · Botswana · Zambia',
-    // The house navy-deep, the night over the bush.
-    tint: '#0a2232',
-    dest: ['Southern Africa'],
-    inspire: ['Nature', 'Culture'],
-    // The Journey Book's game drive, Zambezi sunset and Chobe elephant, at
-    // full size from the client's Drive.
-    photo: {
-      src: '/images/drive/south-africa-safari-game-drive-sunset.jpg',
-      alt: 'A safari vehicle under an acacia at sunset',
-      tone: '#5d6b70',
-    },
-    more: [
-      {
-        src: '/images/drive/zimbabwe-zambezi-sunset-cruise.jpg',
-        alt: 'A river boat on the Zambezi at sunset',
-      },
-      {
-        src: '/images/drive/botswana-chobe-elephant-river.jpg',
-        alt: 'An elephant drinking in the Chobe River in Botswana',
-      },
-    ],
-  },
+  // La Dolce Vita in Southern Italy has its page now (dolce-vita-southern-italy).
+  // The Rhythm of Southern Africa has its page now (rhythm-of-southern-africa).
 ];

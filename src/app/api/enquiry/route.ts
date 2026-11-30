@@ -20,7 +20,8 @@ import {
  * - a journey page's three pop-ups, which send `form`: 'enquiry' ("Make an
  *   inquiry"), 'group' ("Book this journey") or 'private' ("Book as a
  *   private journey"), with the journey's `slug`, the `page` they were sent
- *   from and `consent: true` for the Privacy Policy tick box.
+ *   from and `consent: true` for the Privacy Policy tick box; for a journey
+ *   with add-ons (its `flyer.addOns`), the ids of those ticked as `addOns`.
  *
  * Each is validated, bounded and rate-limited here, then handed to `deliver()`
  * in src/lib/delivery.ts, which forwards it to ENQUIRY_WEBHOOK_URL when that is
@@ -52,6 +53,17 @@ type JourneyFormKind = keyof typeof JOURNEY_FORMS;
 
 function isJourneyForm(value: unknown): value is JourneyFormKind {
   return typeof value === 'string' && Object.hasOwn(JOURNEY_FORMS, value);
+}
+
+/**
+ * The add-ons a journey form ticked: the ids it sent that are the journey's
+ * own (`flyer.addOns`), each once, in the journey's order. Anything else is
+ * dropped rather than refused: a tick box is never a reason to lose a request.
+ */
+function addOnsOf(value: unknown, offered: { id: string; label: string }[] | undefined) {
+  if (!Array.isArray(value) || !offered?.length) return [];
+  const sent = new Set(value.filter((v): v is string => typeof v === 'string'));
+  return offered.filter((a) => sent.has(a.id));
 }
 
 /** A path on this site (`/journeys/swiss-elegance`), or undefined. */
@@ -229,6 +241,7 @@ async function journeyRequest(
   const notes = text(data.notes, limits.notes) ?? '';
   const page = sitePath(data.page);
   const source = readSource(data.source);
+  const addOns = addOnsOf(data.addOns, journey?.flyer?.addOns);
 
   if (!journey) {
     return refuse(`This journey can’t be requested here just now. Please email ${site.email}.`);
@@ -271,6 +284,9 @@ async function journeyRequest(
     departure,
     travelWindow,
     room: booking ? room : undefined,
+    ...(addOns.length
+      ? { addOns: addOns.map((a) => a.id), addOnLabels: addOns.map((a) => a.label) }
+      : {}),
     notes,
     page,
     pageUrl: page ? `${requestOrigin(request, site.url)}${page}` : undefined,
@@ -285,6 +301,7 @@ async function journeyRequest(
     journey: journey.slug,
     guests,
     room: booking ? room : undefined,
+    addOns: addOns.length ? addOns.map((a) => a.id) : undefined,
     hasDeparture: Boolean(departure),
     hasDates: Boolean(travelWindow),
     hasNotes: notes.length > 0,

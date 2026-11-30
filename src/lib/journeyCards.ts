@@ -1,6 +1,7 @@
 import { placePhotos } from '@/components/journeys/placePhotos';
 import { availabilityText, type DepartureAvailability } from '@/lib/availability';
 import { flipbook, journeyTint } from '@/lib/data/flipbook';
+import { placesLabel } from '@/lib/destinationGroups';
 import { fromPriceLabel } from '@/lib/journeyPrice';
 import { DATES_TBA, journeyAvailabilityOf, type Journey } from '@/lib/journeys';
 
@@ -52,6 +53,20 @@ export type CardPhoto = { src: string; alt: string; pos?: string };
    we have them (the journey flyers, the Journey Book, Marc's Drive). Most are
    the place's own (placePhotos); a card that shows another names it here. */
 const cardPhotos: Record<string, CardPhoto[]> = {
+  // Marc's Zambezi at sunset (the journey's page opens on his elephant, so
+  // the card does not repeat it), then the route in order: Cape Town, the
+  // Winelands, Kapama and Victoria Falls.
+  'rhythm-of-southern-africa': [
+    {
+      src: '/images/drive/zimbabwe-zambezi-sunset-cruise.jpg',
+      alt: 'Boats on the Zambezi as the sun sets red over the river',
+      pos: '55% 50%',
+    },
+    placePhotos['Cape Town'],
+    placePhotos['Cape Winelands'],
+    placePhotos.Kapama,
+    placePhotos['Victoria Falls'],
+  ],
   // Lucerne, Zermatt's lake and the Matterhorn, the Jungfrau region's train,
   // Montreux, and Isola Bella off Stresa. Montreux keeps Chillon until a Lake
   // Geneva photograph large enough for a card is supplied (the flyer prints
@@ -111,6 +126,21 @@ const cardPhotos: Record<string, CardPhoto[]> = {
       alt: 'The Teatro Antico of Taormina on its hilltop above the coast and Isola Bella',
     },
   ],
+  // The route in order, Puglia to Capri: Alberobello's trulli (from the
+  // Fasano stay), Matera, Polignano a Mare, Positano and the Faraglioni.
+  'dolce-vita-southern-italy': [
+    {
+      src: '/images/journeys/jy-dolce-alberobello-trulli.jpg',
+      alt: 'A row of whitewashed trulli in Alberobello, symbols painted on their conical stone roofs',
+    },
+    placePhotos.Matera,
+    placePhotos['Polignano a Mare'],
+    {
+      src: '/images/journeys/jy-dolce-positano.jpg',
+      alt: 'Positano’s colorful houses climbing the cliff above its beach, boats on the blue sea',
+    },
+    placePhotos.Capri,
+  ],
 };
 
 /** A departure month, '2027-06', as the Month filter names it: "June 2027". */
@@ -145,10 +175,13 @@ export function toCollectionCard(j: Journey): CollectionCardData {
   return {
     slug: j.slug,
     title: book?.title ?? j.title,
-    region: j.country,
+    // Its countries by place: 'Southern Africa' for the four of its journey.
+    region: placesLabel(j.country),
     tagline: book?.tagline ?? j.lead,
     blurb: j.blurb,
-    dest: j.country.split(' & '),
+    // The Destination filter's choices, as the Destinations page names them:
+    // Southern Africa once, not its four countries (DESTINATION_GROUPS).
+    dest: placesLabel(j.country).split(' & '),
     inspire: j.inspire,
     days: j.days,
     when: departureMonths(j),

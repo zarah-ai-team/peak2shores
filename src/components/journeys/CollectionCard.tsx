@@ -6,6 +6,8 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { Arrow } from '@/components/ui/Button';
 import { useSwipe } from '@/components/ui/useDrag';
 import type { CollectionCardData } from '@/lib/journeyCards';
+import type { CardTone } from './cardTones';
+import './card-tones.css';
 import './collection-card.css';
 
 /** A no-break space, by its code: typed as a character it cannot be seen in the source. */
@@ -151,16 +153,22 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
  * is never left empty on a slow connection. Every photograph carries its
  * words (Ishika's notes of 24 November 2026: 12 of 15 were empty); the ones
  * not on show are hidden from a screen reader, which hears the one shown.
+ *
+ * `tone` is the card's colour, from its place in the list on show
+ * (cardTone: navy, blue, stone in turn, Ishika's notes of 28 November 2026).
+ * Without it the card keeps its journey's own colour (`tint`).
  */
 export function CollectionCard({
   card: c,
   priority = false,
   compact = false,
+  tone,
 }: {
   card: CollectionCardData;
   /** Load the lead photograph first: the cards seen as the page opens. */
   priority?: boolean;
   compact?: boolean;
+  tone?: CardTone;
 }) {
   /** The photograph shown. */
   const [shot, setShot] = useState(0);
@@ -241,7 +249,8 @@ export function CollectionCard({
     <article
       ref={self}
       className={`pc${c.soon ? ' soon' : ''}${compact ? ' compact' : ''}`}
-      style={{ ['--tint' as string]: c.tint }}
+      data-tone={tone}
+      style={tone ? undefined : { ['--tint' as string]: c.tint }}
       aria-labelledby={`pc-${c.slug}`}
     >
       <div

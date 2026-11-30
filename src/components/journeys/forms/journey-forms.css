@@ -344,6 +344,65 @@ textarea.jf-control {
   line-height: 1.5;
   color: var(--jf-muted);
 }
+/* The journey's add-ons (its Rome extension): a tick box for each, its name
+   over its short line, on a white row with the fields' edge; the row turns
+   to the navy's edge once ticked. */
+.jf-addons {
+  display: grid;
+  gap: 0.5rem;
+}
+.jf-addon {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--jf-edge);
+  border-radius: 0.75rem;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-editorial);
+}
+@media (hover: hover) {
+  .jf-addon:hover {
+    border-color: var(--jf-edge-hover);
+  }
+}
+.jf-addon:has(input:checked) {
+  border-color: var(--color-navy);
+  box-shadow: inset 0 0 0 1px var(--color-navy);
+}
+.jf-addon input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.0625rem 0 0;
+  accent-color: var(--color-navy);
+  cursor: pointer;
+}
+.jf-addon span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--jf-body);
+}
+.jf-addon b {
+  font-weight: 500;
+  color: var(--jf-ink);
+}
+.jf-addon small {
+  font-size: 0.8125rem;
+  color: var(--jf-muted);
+}
+@media (forced-colors: active) {
+  .jf-addon:has(input:checked) {
+    border-color: Highlight;
+  }
+}
 
 /* -- Errors --------------------------------------------------------------- */
 .jf-error {

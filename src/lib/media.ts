@@ -137,7 +137,7 @@ export const media = {
     alt: 'A long table laid for lunch beneath a pergola in the Tuscan hills',
   },
   'ex-2': {
-    label: 'Meet',
+    label: 'Connect',
     brief: 'An artisan at work in a small workshop.',
     tone: '#778890',
     alt: 'An artisan’s hands shaping a clay bowl on a potter’s wheel',
@@ -149,7 +149,7 @@ export const media = {
     alt: 'A quiet stone lane in an old Tuscan village, lined with potted plants',
   },
   'ex-4': {
-    label: 'Move',
+    label: 'Adventure',
     brief: 'A ridge trail or a sailboat, two people, wide.',
     tone: '#7b8b93',
     // Marc's own photograph (Drive), in place of the stock sailboat.
@@ -243,7 +243,7 @@ export const media = {
     alt: 'Two guests among the Lavaux vineyards above Lake Geneva',
   },
   'exp-meet': {
-    label: 'Meet',
+    label: 'Connect',
     brief: 'A local host, artisan or guide at work. Wide.',
     tone: '#778890',
     src: '/images/drive/switzerland-alpine-cheesemaker.jpg',
@@ -257,7 +257,7 @@ export const media = {
     alt: 'Chapel Bridge and Water Tower on the clear Reuss, Lucerne',
   },
   'exp-move': {
-    label: 'Move',
+    label: 'Adventure',
     brief: 'On foot, on the water or on safari — the outdoors. Wide.',
     tone: '#7b8b93',
     src: '/images/drive/botswana-chobe-wild-dogs.jpg',
@@ -460,6 +460,14 @@ export const media = {
     tone: '#3f6f80',
     src: '/images/home/jr-adriatic-dubrovnik-walls.jpg',
     alt: 'Dubrovnik’s old town walls and the Lovrijenac fortress above the Adriatic in golden light',
+  },
+  'home-jr-adriatic-turquoise': {
+    label: 'Home slider · The Adriatic Collection (Marc’s choice)',
+    brief:
+      'Drive — Marc’s point 6 (28 Nov): the photo with the turquoise water, Dubrovnik’s walls and Lovrijenac above a clear cove. Wide. Also The Adriatic Collection’s hero (ac-hero).',
+    tone: '#3f6f80',
+    src: '/images/drive/croatia-dubrovnik-old-town-walls.jpg',
+    alt: 'Dubrovnik’s walls and the Lovrijenac fortress above clear turquoise Adriatic water',
   },
   'home-xp-photo': {
     label: 'Home · The Peaks2Shores Experience',
@@ -762,6 +770,173 @@ export const media = {
     alt: 'Tables set on the terrace of the Panorama Restaurant on Mount Srđ, Dubrovnik’s old town and harbor far below',
   },
   /*
+   * The Rhythm of Southern Africa (Marc's email of 28 Nov 2026). Marc's own
+   * photographs of his journey with Liberty Southern Africa earlier this year
+   * (public/images/drive: south-africa-*, botswana-chobe-*, zambia-*,
+   * zimbabwe-*), and, where he has none of an experience, licensed photographs
+   * of the real place from Wikimedia Commons (public/images/journeys/jy-africa-*,
+   * credited in credits.json). His first choice for the hero: elephants; a
+   * three-part film (Cape Town, Kapama, Victoria Falls) waits for footage.
+   */
+  'sa-hero': {
+    label: 'Hero · The Rhythm of Southern Africa',
+    brief:
+      'Marc’s first choice: elephants in a beautiful natural landscape, ideally in golden evening light. Marc’s Drive: an elephant drinking in the Chobe River. Wide.',
+    tone: '#5a7486',
+    src: '/images/drive/botswana-chobe-elephant-river.jpg',
+    alt: 'An elephant standing in the Chobe River, raising its trunk to drink, the floodplain and a wide sky beyond',
+  },
+  'sa-list': {
+    label: 'The Rhythm of Southern Africa',
+    brief: 'Marc’s Drive: a giraffe on a sandy track in the South African bush. Upright.',
+    tone: '#6a7a86',
+    src: '/images/drive/south-africa-safari-giraffe-track.jpg',
+    alt: 'A giraffe standing on a red sandy track in the South African bush, hills beyond',
+  },
+  'sa-card': {
+    label: 'Card · The Rhythm of Southern Africa',
+    brief: 'Marc’s Drive: Victoria Falls from the Zimbabwean side.',
+    tone: '#5d7a8c',
+    src: '/images/drive/zimbabwe-victoria-falls-curtain.jpg',
+    alt: 'The curtain of Victoria Falls in its mist, seen from the rainforest on the Zimbabwean side',
+  },
+  'home-jr-africa': {
+    label: 'Home slider · The Rhythm of Southern Africa',
+    brief: 'Marc’s Drive: boats on the Zambezi at sunset. Wide.',
+    tone: '#3c5a70',
+    src: '/images/drive/zimbabwe-zambezi-sunset-cruise.jpg',
+    alt: 'Boats on the Zambezi as the sun sets red over the river',
+  },
+  'sa-cape-town': {
+    label: 'The Rhythm of Southern Africa · Cape Town',
+    brief: 'Marc’s Drive: his group in the colorful streets of Bo-Kaap.',
+    tone: '#7a8794',
+    src: '/images/drive/south-africa-guests-bo-kaap.jpg',
+    alt: 'A small group of travelers before a bright pink house painted with the word Bo-Kaap, Cape Town',
+  },
+  'sa-kapama': {
+    label: 'The Rhythm of Southern Africa · Kapama',
+    brief: 'A lion on Kapama Private Game Reserve (Wikimedia Commons, credited).',
+    tone: '#7a8a8e',
+    src: '/images/journeys/jy-africa-kapama-lion.jpg',
+    alt: 'A male lion resting in the long grass below acacia trees on Kapama Private Game Reserve',
+  },
+  'sa-victoria-falls': {
+    label: 'The Rhythm of Southern Africa · Victoria Falls',
+    brief: 'Marc’s Drive: Victoria Falls from the bridge between Zimbabwe and Zambia.',
+    tone: '#5f7e8e',
+    src: '/images/drive/zimbabwe-victoria-falls-bridge.jpg',
+    alt: 'Victoria Falls and its spray seen past the yellow railing of the Victoria Falls Bridge',
+  },
+  'sa-table-mountain': {
+    label: 'The Rhythm of Southern Africa · Cape Town from above',
+    brief: 'Marc’s Drive: Lion’s Head and the Atlantic seaboard from Table Mountain.',
+    tone: '#5b7d94',
+    src: '/images/drive/south-africa-lions-head-table-mountain.jpg',
+    alt: 'Lion’s Head and the Atlantic seaboard seen from the top of Table Mountain',
+  },
+  'sa-catamaran': {
+    label: 'The Rhythm of Southern Africa · Cape Town from the sea',
+    brief:
+      'Table Mountain from a sunset cruise in Table Bay (Wikimedia Commons, credited), until Mark’s photographs of the catamaran arrive.',
+    tone: '#5e7f98',
+    src: '/images/journeys/jy-africa-table-mountain-from-the-sea.jpg',
+    alt: 'Table Mountain above Cape Town seen from the water of Table Bay, a red buoy in the foreground',
+  },
+  'sa-peninsula': {
+    label: 'The Rhythm of Southern Africa · The Cape Peninsula',
+    brief: 'Marc’s Drive: the African penguins of Boulders Beach.',
+    tone: '#6f8ea4',
+    src: '/images/drive/south-africa-boulders-beach-penguins.jpg',
+    alt: 'African penguins on the sand of Boulders Beach among granite boulders, the sea beyond',
+  },
+  'sa-winelands': {
+    label: 'The Rhythm of Southern Africa · The Cape Winelands',
+    brief: 'Marc’s Drive: the barrel cellar of Lanzerac, Stellenbosch.',
+    tone: '#4e5f6c',
+    src: '/images/drive/south-africa-winelands-barrel-cellar.jpg',
+    alt: 'Oak barrels marked Lanzerac lining a vaulted wine cellar in Stellenbosch',
+  },
+  'sa-gold': {
+    label: 'The Rhythm of Southern Africa · The Spirit of Africa',
+    brief: 'The drums of GOLD Restaurant, Cape Town (Wikimedia Commons, credited).',
+    tone: '#4b5866',
+    src: '/images/journeys/jy-africa-gold-restaurant-drums.jpg',
+    alt: 'Rows of carved djembe drums stacked at GOLD Restaurant, Cape Town',
+  },
+  'sa-safari': {
+    label: 'The Rhythm of Southern Africa · Into the wild',
+    brief: 'A white rhino on Kapama Private Game Reserve (Wikimedia Commons, credited).',
+    tone: '#6c7a72',
+    src: '/images/journeys/jy-africa-kapama-white-rhino.jpg',
+    alt: 'A white rhino in the warm evening light among the bushes of Kapama Private Game Reserve',
+  },
+  'sa-sundowners': {
+    label: 'The Rhythm of Southern Africa · Sundowners',
+    brief: 'Marc’s Drive: an open game-drive vehicle under an acacia in the golden light.',
+    tone: '#6a7480',
+    src: '/images/drive/south-africa-safari-game-drive-sunset.jpg',
+    alt: 'An open game-drive vehicle under an acacia in the golden light of the South African bush',
+  },
+  'sa-zambezi': {
+    label: 'The Rhythm of Southern Africa · Sunset on the Zambezi',
+    brief: 'Marc’s Drive: boats on the Zambezi at sunset.',
+    tone: '#3c5a70',
+    src: '/images/drive/zimbabwe-zambezi-sunset-cruise.jpg',
+    alt: 'River boats on the Zambezi as the sun sets red over the water',
+  },
+  'sa-elephant-cafe': {
+    label: 'The Rhythm of Southern Africa · Zambia',
+    brief: 'Marc’s Drive: elephants under the trees near Livingstone, Zambia.',
+    tone: '#6a7d78',
+    src: '/images/drive/zambia-livingstone-elephants.jpg',
+    alt: 'Elephants in the shade of tall trees near Livingstone, Zambia, a lawn before them',
+  },
+  'sa-chobe': {
+    label: 'The Rhythm of Southern Africa · Chobe',
+    brief: 'Marc’s Drive: elephants grazing the Chobe floodplain.',
+    tone: '#6d8794',
+    src: '/images/drive/botswana-chobe-elephants-floodplain.jpg',
+    alt: 'Two elephants grazing the green floodplain of the Chobe River, Botswana',
+  },
+  'sa-falls': {
+    label: 'The Rhythm of Southern Africa · The Smoke That Thunders',
+    brief: 'Marc’s Drive: Victoria Falls through the rainforest.',
+    tone: '#5f7e8e',
+    src: '/images/drive/zimbabwe-victoria-falls-gorge.jpg',
+    alt: 'Victoria Falls plunging into its gorge, mist rising past the rainforest trees',
+  },
+  'sa-farewell': {
+    label: 'The Rhythm of Southern Africa · A farewell celebration',
+    brief: 'Marc’s Drive: his group at an evening of African food and music.',
+    tone: '#4c5662',
+    src: '/images/drive/south-africa-guests-african-feast.jpg',
+    alt: 'Guests in colorful African print shirts sharing a long dinner table at an African feast',
+  },
+  // The journey's countries on the Destinations page and in the menu, each
+  // with a photograph of its own rather than the journey's list photograph.
+  'dest-zimbabwe': {
+    label: 'Destination · Zimbabwe',
+    brief: 'Marc’s Drive: a hippo in the Zambezi.',
+    tone: '#5f7686',
+    src: '/images/drive/zimbabwe-zambezi-hippo.jpg',
+    alt: 'A hippo yawning in the Zambezi, the evening light on the water',
+  },
+  'dest-botswana': {
+    label: 'Destination · Botswana',
+    brief: 'Marc’s Drive: giraffes in Chobe National Park.',
+    tone: '#7a8a90',
+    src: '/images/drive/botswana-chobe-giraffes.jpg',
+    alt: 'Two giraffes among the dry bush of Chobe National Park, Botswana',
+  },
+  'dest-zambia': {
+    label: 'Destination · Zambia',
+    brief: 'Marc’s Drive: elephants near Livingstone.',
+    tone: '#6a7d78',
+    src: '/images/drive/zambia-livingstone-elephants.jpg',
+    alt: 'Elephants in the shade of tall trees near Livingstone, Zambia',
+  },
+  /*
    * The Soul of Sicily (Marc's brief of 27 Nov 2026). Two sources: Marc's
    * Drive (Destinations / Italy / Sicily: Shutterstock photographs he
    * licensed; web copies in public/images/drive and sc-card, sc-list), and the
@@ -865,6 +1040,168 @@ export const media = {
     tone: '#3f7c96',
     src: '/images/home/jr-sicily-cefalu.jpg',
     alt: 'Cefalù on its headland below the cliffs of La Rocca, the turquoise sea around it',
+  },
+  /*
+   * La Dolce Vita in Southern Italy (Marc's email of 27 Nov 2026). No client
+   * photographs exist yet (Ishika will source them from Liberty Italy), so
+   * every slot holds a licensed photograph of the real place: Unsplash, and
+   * Lecce from Wikimedia Commons (public/images/journeys/jy-dolce-*, author
+   * and licence in public/images/credits.json).
+   */
+  'dv-hero': {
+    label: 'Hero · La Dolce Vita in Southern Italy',
+    brief:
+      'Marc’s first choice: Capri’s Faraglioni and turquoise water, ideally with a traditional boat. Wide.',
+    tone: '#2f7f95',
+    src: '/images/journeys/jy-dolce-capri-faraglioni-turquoise.jpg',
+    alt: 'Capri’s Faraglioni at the end of a turquoise bay below wooded cliffs, small boats on the water',
+  },
+  'dv-list': {
+    label: 'La Dolce Vita in Southern Italy',
+    brief: 'Polignano a Mare above the Adriatic. Upright.',
+    tone: '#4f8aa0',
+    src: '/images/journeys/jy-dolce-polignano-upright.jpg',
+    alt: 'The whitewashed old town of Polignano a Mare on its limestone cliff above the Adriatic',
+  },
+  'dv-card': {
+    label: 'Card · La Dolce Vita in Southern Italy',
+    brief: 'Positano on the Amalfi Coast. Wide.',
+    tone: '#3f7891',
+    src: '/images/journeys/jy-dolce-positano.jpg',
+    alt: 'Positano’s colorful houses climbing the cliff above its beach, boats on the blue sea',
+  },
+  'home-jr-dolce-vita': {
+    label: 'Home slider · La Dolce Vita in Southern Italy',
+    brief: 'Capri from the water: a small boat beneath the arch of the Faraglioni. Wide.',
+    tone: '#3d7f98',
+    src: '/images/journeys/jy-dolce-capri-faraglioni-arch-boat.jpg',
+    alt: 'A small yellow boat passing beneath the arch of one of Capri’s Faraglioni, the island’s cliffs beyond',
+  },
+  'dv-fasano': {
+    label: 'La Dolce Vita in Southern Italy · Fasano & the Valle d’Itria',
+    brief: 'The trulli of Alberobello.',
+    tone: '#5f86a0',
+    src: '/images/journeys/jy-dolce-alberobello-trulli.jpg',
+    alt: 'A row of whitewashed trulli in Alberobello, symbols painted on their conical stone roofs, cypresses behind',
+  },
+  'dv-monopoli': {
+    label: 'La Dolce Vita in Southern Italy · Monopoli & Polignano a Mare',
+    brief: 'Monopoli’s old town and harbor from above.',
+    tone: '#2f7f95',
+    src: '/images/journeys/jy-dolce-monopoli-aerial.jpg',
+    alt: 'Monopoli’s white old town on its point from above, the harbor and turquoise Adriatic around it',
+  },
+  'dv-lecce': {
+    label: 'La Dolce Vita in Southern Italy · Lecce',
+    brief: 'Lecce’s Piazza del Duomo.',
+    tone: '#3d6f95',
+    src: '/images/journeys/jy-dolce-lecce-duomo.jpg',
+    alt: 'The bell tower and Baroque facades of Lecce’s Piazza del Duomo under a deep blue sky',
+  },
+  'dv-amalfi-coast': {
+    label: 'La Dolce Vita in Southern Italy · Sorrento & the Amalfi Coast',
+    brief: 'The Amalfi Coast from Ravello.',
+    tone: '#3a6f8e',
+    src: '/images/journeys/jy-dolce-ravello-view.jpg',
+    alt: 'The Amalfi Coast from a garden terrace in Ravello, an umbrella pine above the blue sea and the mountains',
+  },
+  'dv-capri': {
+    label: 'La Dolce Vita in Southern Italy · Capri',
+    brief: 'Capri from above, the Faraglioni and the boats. Upright.',
+    tone: '#3a9bb5',
+    src: '/images/journeys/jy-dolce-capri-from-above.jpg',
+    alt: 'Capri’s cliffs and the Faraglioni from high above, boats crossing the turquoise sea',
+  },
+  'dv-sig-puglia': {
+    label: 'La Dolce Vita in Southern Italy · The timeless charm of Puglia',
+    brief: 'Ostuni, the White City.',
+    tone: '#6a8ea6',
+    src: '/images/journeys/jy-dolce-ostuni.jpg',
+    alt: 'Ostuni, the White City, its whitewashed houses and cathedral crowning the hill under a cloud-dappled sky',
+  },
+  'dv-sig-matera': {
+    label: 'La Dolce Vita in Southern Italy · Matera, a city carved in stone',
+    brief: 'The Sassi of Matera in the evening.',
+    tone: '#4a5f7e',
+    src: '/images/journeys/jy-dolce-matera-blue-hour.jpg',
+    alt: 'The Sassi of Matera at dusk, lamps lit along the stone lanes and a bell tower against the evening sky',
+  },
+  'dv-sig-adriatic': {
+    label: 'La Dolce Vita in Southern Italy · Along the Adriatic',
+    brief: 'Polignano a Mare above the Adriatic.',
+    tone: '#3a8ea5',
+    src: '/images/journeys/jy-dolce-polignano.jpg',
+    alt: 'Polignano a Mare’s white houses on the cliffs above the turquoise water of the Lama Monachile cove',
+  },
+  'dv-sig-lecce': {
+    label: 'La Dolce Vita in Southern Italy · Lecce',
+    brief: 'Lecce’s Baroque in the evening light.',
+    tone: '#3b62a0',
+    src: '/images/journeys/jy-dolce-lecce-baroque.jpg',
+    alt: 'A carved Baroque crown of Lecce stone glowing in the late sun against a deep blue sky, on the Piazza del Duomo',
+  },
+  'dv-sig-sorrento': {
+    label: 'La Dolce Vita in Southern Italy · An evening in Sorrento',
+    brief: 'Sorrento’s Marina Grande at sunset.',
+    tone: '#5a7896',
+    src: '/images/journeys/jy-dolce-sorrento-evening.jpg',
+    alt: 'Wooden fishing boats at Sorrento’s Marina Grande as the sun sets over the bay',
+  },
+  'dv-sig-amalfi': {
+    label: 'La Dolce Vita in Southern Italy · Beyond the icons of the Amalfi Coast',
+    brief: 'The town of Amalfi from its pier.',
+    tone: '#4f7f98',
+    src: '/images/journeys/jy-dolce-amalfi.jpg',
+    alt: 'Amalfi from its pier, the waterfront and cathedral bell tower below green mountains',
+  },
+  'dv-sig-capri-arrival': {
+    label: 'La Dolce Vita in Southern Italy · Arriving in Capri in style',
+    brief: 'Capri’s Marina Grande from the water.',
+    tone: '#3a92ad',
+    src: '/images/journeys/jy-dolce-capri-marina-grande.jpg',
+    alt: 'Boats in the turquoise harbor of Capri’s Marina Grande, white and colored houses below the island’s cliffs',
+  },
+  'dv-sig-capri-sea': {
+    label: 'La Dolce Vita in Southern Italy · Capri from the sea',
+    brief: 'A traditional wooden boat at the Faraglioni.',
+    tone: '#4f7e95',
+    src: '/images/journeys/jy-dolce-capri-boat-faraglioni.jpg',
+    alt: 'A wooden motorboat cutting across the sea toward the Faraglioni of Capri',
+  },
+  'dv-sig-farewell': {
+    label: 'La Dolce Vita in Southern Italy · A farewell to remember',
+    brief: 'Capri in the evening.',
+    tone: '#5a6f8e',
+    src: '/images/journeys/jy-dolce-capri-marina-dusk.jpg',
+    alt: 'Capri’s Marina Grande at dusk, the waterfront lit beneath the island’s cliffs and boats moored in the harbor',
+  },
+  'dv-rome-colosseum': {
+    label: 'La Dolce Vita in Southern Italy · Rome extension · The Colosseum',
+    brief: 'The Colosseum at blue hour.',
+    tone: '#4a6f95',
+    src: '/images/journeys/jy-dolce-rome-colosseum.jpg',
+    alt: 'The Colosseum in Rome in the blue hour before dawn, its arches lit from within under a cloudy sky',
+  },
+  'dv-rome-pompeii': {
+    label: 'La Dolce Vita in Southern Italy · Rome extension · Pompeii',
+    brief: 'The Forum of Pompeii and Mount Vesuvius.',
+    tone: '#4a6f9e',
+    src: '/images/journeys/jy-dolce-pompeii-forum.jpg',
+    alt: 'The Forum of Pompeii, its ruined columns and arches below Mount Vesuvius',
+  },
+  'dv-rome-piazza': {
+    label: 'La Dolce Vita in Southern Italy · Rome extension · Piazza Navona',
+    brief: 'Piazza Navona.',
+    tone: '#5a7186',
+    src: '/images/journeys/jy-dolce-rome-piazza-navona.jpg',
+    alt: 'Piazza Navona in Rome, its fountains, obelisk and the church of Sant’Agnese in Agone',
+  },
+  'dv-rome-vatican': {
+    label: 'La Dolce Vita in Southern Italy · Rome extension · The Vatican',
+    brief: 'St. Peter’s Basilica from the outside (no interiors without clear licence).',
+    tone: '#5d82a8',
+    src: '/images/journeys/jy-dolce-rome-st-peters.jpg',
+    alt: 'St. Peter’s Basilica and the obelisk of St. Peter’s Square under a clear blue sky',
   },
   'dep-adriatic': {
     label: 'Departures · The Adriatic Collection',

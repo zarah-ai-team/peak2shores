@@ -9,7 +9,7 @@ calm light, no crowds, the right destination) and its provenance read from the
 source page itself. None of it was shot for Peaks2Shores; see
 `PHOTOGRAPHY-BRIEF.md` for what a commissioned shoot should replace first.
 
-- **100** frames from Unsplash under the
+- **126** frames from Unsplash under the
   [Unsplash License](https://unsplash.com/license): free for commercial use, no
   attribution required (credited here and on `/credits` anyway). The licence
   does not allow selling the photos unaltered or compiling them into a
@@ -17,8 +17,8 @@ source page itself. None of it was shot for Peaks2Shores; see
 - **7** frames and films from Pexels under the
   [Pexels License](https://www.pexels.com/license/) (credited here and on
   `/credits`).
-- **5** frames remain from Wikimedia Commons.
-  5 of them are CC BY / CC BY-SA and **require visible
+- **16** frames remain from Wikimedia Commons.
+  16 of them are CC BY / CC BY-SA and **require visible
   attribution** while in use (the `/credits` page provides it).
 
 ## Before launch
@@ -101,9 +101,11 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `home-reel-safari` | video/home/reel-safari-giraffes.mp4 | [Pexels](https://www.pexels.com/video/giraffe-s-standing-on-a-grass-field-5214180/) | Taryn Elliott | Pexels License |
 | `home-way-cruises` | home-way-cruises.jpg | [Unsplash](https://unsplash.com/photos/a-boat-speeds-through-crystal-blue-waters-C0iBeLnhuLU) | Héctor Mavare | Unsplash License |
 | `home-way-villas` | home/way-villas-sunset-pool.jpg | [Pexels](https://www.pexels.com/photo/luxury-villa-with-private-pool-and-sea-view-24807132/) | Ahmet ÇÖTÜR | Pexels License |
+| `home-way-villas-serengeti` | home/way-villas-serengeti-pool.jpg | [Unsplash](https://unsplash.com/photos/a-pool-with-a-patio-and-chairs-Ti9XCg6QOn4) | Uzuri Safaris Tanzania | Unsplash License |
 | `hotel-1` | hotel-1.jpg | [Unsplash](https://unsplash.com/photos/coastal-town-buildings-overlooking-a-vibrant-blue-sea-with-boats-GasM0nsuews) | Rafael Peier | Unsplash License |
 | `hotel-2` | hotel-2.jpg | [Unsplash](https://unsplash.com/photos/brown-and-white-concrete-building-beside-body-of-water-during-daytime-CNVYC8IR4tY) | Simon Schwyter | Unsplash License |
 | `hotel-3` | hotel-3.jpg | [Unsplash](https://unsplash.com/photos/a-courtyard-with-a-tree-in-the-middle-of-it-sjB6J6113l0) | Max Harlynking | Unsplash License |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-10` | hotels/nh-collection-venezia-palazzo-dei-dogi/10-rio-madonna-dell-orto.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Rio_Madonna_dell%27Orto_(Venice)_East_exposure.jpg) | Didier Descouens | CC BY-SA 4.0 |
 | `ie-bologna` | ie-bologna.jpg | [Unsplash](https://unsplash.com/photos/historic-orange-and-yellow-portico-with-people-walking-r07cnoOYIe0) | Florian Klassen | Unsplash License |
 | `ie-card` | ie-card.jpg | [Unsplash](https://unsplash.com/photos/town-and-buildnigs-2PWiM7LaMJA) | Julia Solonina | Unsplash License |
 | `ie-garda` | ie-garda.jpg | [Unsplash](https://unsplash.com/photos/a-city-on-the-water-wjZML-7fiKI) | Grant Van Cleemput | Unsplash License |
@@ -118,9 +120,44 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `jn-2` | jn-2.jpg | [Unsplash](https://unsplash.com/photos/landscape-photo-of-village-houses-near-ocean-kAE6Kd7W2UA) | silvia trigo | Unsplash License |
 | `jn-3` | jn-3.jpg | [Unsplash](https://unsplash.com/photos/a-table-set-up-for-a-formal-dinner-under-a-tree-vOx6oJFCb9w) | Jennifer Yung | Unsplash License |
 | `jn-4` | jn-4.jpg | [Unsplash](https://unsplash.com/photos/wooden-chairs-on-seaside-terrace-V-znk3SS474) | Taras Terletskyy | Unsplash License |
+| `jy-africa-franschhoek-vineyard` | journeys/jy-africa-franschhoek-vineyard.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Franschhoek_vineyard,_Western_Cape,_South_Africa_(20497533902).jpg) | South African Tourism from South Africa | CC BY 2.0 |
+| `jy-africa-gold-restaurant-drums` | journeys/jy-africa-gold-restaurant-drums.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Bongo_drums_in_GOLD_restaurant,_Cape_Town.jpg) | Srishti Sethi | CC BY-SA 4.0 |
+| `jy-africa-johannesburg` | journeys/jy-africa-johannesburg.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Johannesburg_skyline_2017.jpg) | Mark Hillary | CC BY 2.0 |
+| `jy-africa-kapama-lion` | journeys/jy-africa-kapama-lion.jpg | [Commons](https://commons.wikimedia.org/wiki/File:A_Lion_in_the_Kapama,_Limpopo,_South_Africa_(2418531028).jpg) | South African Tourism from South Africa | CC BY 2.0 |
+| `jy-africa-kapama-white-rhino` | journeys/jy-africa-kapama-white-rhino.jpg | [Commons](https://commons.wikimedia.org/wiki/File:A_White_Rhino_in_the_Kapama_Game_Reserve,_Limpopo,_South_Africa_(2418529296).jpg) | South African Tourism from South Africa | CC BY 2.0 |
+| `jy-africa-table-mountain-from-the-sea` | journeys/jy-africa-table-mountain-from-the-sea.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Table_Mountain_(6253256984).jpg) | South African Tourism from South Africa | CC BY 2.0 |
+| `jy-dolce-alberobello-trulli` | journeys/jy-dolce-alberobello-trulli.jpg | [Unsplash](https://unsplash.com/photos/a-row-of-white-houses-with-thatched-roofs-cMMC3Nxc8xI) | Mathilde Ro | Unsplash License |
+| `jy-dolce-amalfi` | journeys/jy-dolce-amalfi.jpg | [Unsplash](https://unsplash.com/photos/amalfi-coast-town-with-colorful-buildings-mountains-and-a-pier-p4yOXvNGUaY) | Michael Hamments | Unsplash License |
+| `jy-dolce-capri-boat-faraglioni` | journeys/jy-dolce-capri-boat-faraglioni.jpg | [Unsplash](https://unsplash.com/photos/three-gray-rock-formation-taken-at-daytime-bxCc-GPe1JY) | Josh Feiber | Unsplash License |
+| `jy-dolce-capri-faraglioni-arch-boat` | journeys/jy-dolce-capri-faraglioni-arch-boat.jpg | [Unsplash](https://unsplash.com/photos/boat-near-island-swJhB7hq2XA) | Letizia Agosta | Unsplash License |
+| `jy-dolce-capri-faraglioni-from-above-tragara` | journeys/jy-dolce-capri-faraglioni-from-above-tragara.jpg | [Unsplash](https://unsplash.com/photos/a-rocky-coast-line-with-faraglioni-in-the-background-bcZLfIGvMe8) | Alessio Maffeis | Unsplash License |
+| `jy-dolce-capri-faraglioni-turquoise` | journeys/jy-dolce-capri-faraglioni-turquoise.jpg | [Unsplash](https://unsplash.com/photos/a-group-of-boats-floating-on-top-of-a-body-of-water-qkhbz3YbsAU) | Look Up Look Down Photography | Unsplash License |
+| `jy-dolce-capri-from-above` | journeys/jy-dolce-capri-from-above.jpg | [Unsplash](https://unsplash.com/photos/a-group-of-boats-floating-on-top-of-a-large-body-of-water-K3k7f05fGbc) | XENON | Unsplash License |
+| `jy-dolce-capri-marina-dusk` | journeys/jy-dolce-capri-marina-dusk.jpg | [Unsplash](https://unsplash.com/photos/boats-in-a-harbor-with-a-coastal-town-at-dusk-bfprcSYG85o) | Manou Azadi | Unsplash License |
+| `jy-dolce-capri-marina-grande` | journeys/jy-dolce-capri-marina-grande.jpg | [Unsplash](https://unsplash.com/photos/white-and-blue-boat-on-body-of-water-near-buildings-during-daytime-W6DWLWR1DUE) | Ellena McGuinness | Unsplash License |
+| `jy-dolce-lecce-baroque` | journeys/jy-dolce-lecce-baroque.jpg | [Unsplash](https://unsplash.com/photos/brown-concrete-building-under-blue-sky-during-daytime-NWFWMslN_w8) | Davide Perrone | Unsplash License |
+| `jy-dolce-lecce-duomo` | journeys/jy-dolce-lecce-duomo.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Lecce_(29078095500).jpg) | Sam Wise | CC BY-SA 2.0 |
+| `jy-dolce-matera-blue-hour` | journeys/jy-dolce-matera-blue-hour.jpg | [Unsplash](https://unsplash.com/photos/a-large-stone-building-with-a-tower-a1v_rVGcbzE) | Teodor Kuduschiev | Unsplash License |
+| `jy-dolce-matera-sassi` | journeys/jy-dolce-matera-sassi.jpg | [Unsplash](https://unsplash.com/photos/aerial-photo-of-a-city-0vHwXA42NzU) | Giulia Gasperini | Unsplash License |
+| `jy-dolce-monopoli-aerial` | journeys/jy-dolce-monopoli-aerial.jpg | [Unsplash](https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-body-of-water-a9NLLsCAknM) | Luca Dimola | Unsplash License |
+| `jy-dolce-ostuni` | journeys/jy-dolce-ostuni.jpg | [Unsplash](https://unsplash.com/photos/an-aerial-view-of-a-city-with-white-buildings-DqFMDsdQhXc) | Freysteinn G. Jonsson | Unsplash License |
+| `jy-dolce-polignano` | journeys/jy-dolce-polignano.jpg | [Unsplash](https://unsplash.com/photos/white-concrete-building-beside-body-of-water-during-daytime-yAn892ej5kQ) | Vincenzo De Simone | Unsplash License |
+| `jy-dolce-polignano-upright` | journeys/jy-dolce-polignano-upright.jpg | [Unsplash](https://unsplash.com/photos/white-concrete-building-near-body-of-water-during-daytime-ag-2vUYJLpM) | Vincenzo De Simone | Unsplash License |
+| `jy-dolce-pompeii-forum` | journeys/jy-dolce-pompeii-forum.jpg | [Unsplash](https://unsplash.com/photos/brown-concrete-building-near-mountain-under-blue-sky-during-daytime-y2plB8AMtEM) | D Jonez | Unsplash License |
+| `jy-dolce-positano` | journeys/jy-dolce-positano.jpg | [Unsplash](https://unsplash.com/photos/colorful-town-on-a-steep-hillside-overlooking-the-blue-ocean-RpZ70IXS4DQ) | Rafael Peier | Unsplash License |
+| `jy-dolce-ravello-view` | journeys/jy-dolce-ravello-view.jpg | [Unsplash](https://unsplash.com/photos/a-scenic-view-of-a-body-of-water-Tes07FiG7_Y) | Desert Morocco Adventure | Unsplash License |
+| `jy-dolce-rome-colosseum` | journeys/jy-dolce-rome-colosseum.jpg | [Unsplash](https://unsplash.com/photos/colosseum-arena-photography-VFRTXGw1VjU) | David Köhler | Unsplash License |
+| `jy-dolce-rome-piazza-navona` | journeys/jy-dolce-rome-piazza-navona.jpg | [Unsplash](https://unsplash.com/photos/a-canal-with-buildings-along-it-with-piazza-navona-in-the-background-y6nWuocbW4w) | Fernando Mola-Davis | Unsplash License |
+| `jy-dolce-rome-st-peters` | journeys/jy-dolce-rome-st-peters.jpg | [Unsplash](https://unsplash.com/photos/st-peters-basilica-in-vatican-city-61rBB5NXuUw) | Fabio Fistarol | Unsplash License |
+| `jy-dolce-sorrento` | journeys/jy-dolce-sorrento.jpg | [Unsplash](https://unsplash.com/photos/aerial-view-of-city-buildings-near-body-of-water-during-daytime-a61Cp6eFkPg) | Nick Fewings | Unsplash License |
+| `jy-dolce-sorrento-evening` | journeys/jy-dolce-sorrento-evening.jpg | [Unsplash](https://unsplash.com/photos/assorted-color-canoe-lot-docked-near-building-mDnvJvsrbUc) | Nick Fewings | Unsplash License |
+| `jy-dolce-valle-ditria-trulli` | journeys/jy-dolce-valle-ditria-trulli.jpg | [Unsplash](https://unsplash.com/photos/traditional-conical-roof-houses-in-a-rural-landscape-ep_AoZTfy_M) | Tania Lyahnovich | Unsplash License |
+| `jy-lazise-harbor` | journeys/jy-lazise-harbor.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Harbour_Lazise_2015-09-06_n2.jpg) | Marie-Lan Nguyen | CC BY 3.0 |
 | `jy-montreux-chillon` | journeys/jy-montreux-chillon.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon(Chillon_Castle)_on_the_Lake_Geneva_Shore_(Ank_Kumar)_05.jpg) | Ank Kumar | CC BY-SA 4.0 |
 | `jy-motor-valley-ferrari` | journeys/jy-motor-valley-ferrari.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Ferrari-Museum_Maranello_8.JPG) | Wistula | CC BY-SA 3.0 |
+| `jy-palermo-quattro-canti` | journeys/jy-palermo-quattro-canti.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Palermo_0613_2013.jpg) | Bengt Nyman | CC BY 2.0 |
 | `jy-rovinj` | journeys/jy-rovinj.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Rovinj-drone-2022.jpg) | Tom Salmon | CC BY-SA 4.0 |
+| `jy-taormina-teatro-antico` | journeys/jy-taormina-teatro-antico.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Teatro_Antico_di_Taormina_(44895386195).jpg) | Radek Kucharski | CC BY 2.0 |
 | `ma-1` | ma-1.jpg | [Unsplash](https://unsplash.com/photos/a-view-of-the-mountains-from-a-high-point-of-view-hiabrcnKUJ0) | Muzykalne Podróże | Unsplash License |
 | `ma-2` | ma-2.jpg | [Unsplash](https://unsplash.com/photos/a-picturesque-village-nestled-amidst-majestic-mountains-F6JYz0q_hKE) | Raymond Petrik | Unsplash License |
 | `ma-3` | ma-3.jpg | [Unsplash](https://unsplash.com/photos/green-trees-near-blue-sea-under-blue-sky-and-white-clouds-during-daytime-ncca-EipewU) | Carlos Coronado | Unsplash License |
@@ -165,87 +202,217 @@ The Hotel Excelsior Dubrovnik shows the licensed Pexels frame
 
 | Slot | File | Source | Credit |
 | --- | --- | --- | --- |
-| `hotel-ambasador-split-01` | hotels/ambasador-split/01-rooftop-pool.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/dining) | Ambasador Split |
 | `hotel-ambasador-split-02` | hotels/ambasador-split/02-sea-view-suite.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/rooms-and-suites) | Ambasador Split |
 | `hotel-ambasador-split-03` | hotels/ambasador-split/03-room-at-dusk.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/rooms-and-suites) | Ambasador Split |
-| `hotel-ambasador-split-04` | hotels/ambasador-split/04-waterfront-dining.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en) | Ambasador Split |
 | `hotel-ambasador-split-05` | hotels/ambasador-split/05-hacelia-spa.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/hacelia-spa) | Ambasador Split |
 | `hotel-ambasador-split-06` | hotels/ambasador-split/06-split-from-above.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/our-story) | Ambasador Split |
+| `hotel-ambasador-split-07` | hotels/ambasador-split/07-pool-terrace.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en) | Ambasador Split |
+| `hotel-ambasador-split-08` | hotels/ambasador-split/08-hotel-on-the-harbor.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/our-story) | Ambasador Split |
+| `hotel-ambasador-split-09` | hotels/ambasador-split/09-sea-view-room.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/rooms-and-suites) | Ambasador Split |
+| `hotel-ambasador-split-10` | hotels/ambasador-split/10-waterfront-dining.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/dining) | Ambasador Split |
+| `hotel-ambasador-split-11` | hotels/ambasador-split/11-terrace-restaurant.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/experiences) | Ambasador Split |
+| `hotel-ambasador-split-12` | hotels/ambasador-split/12-bar.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/dining) | Ambasador Split |
+| `hotel-ambasador-split-13` | hotels/ambasador-split/13-salt-wall-lounge.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/hacelia-spa) | Ambasador Split |
+| `hotel-ambasador-split-14` | hotels/ambasador-split/14-diocletians-palace-from-above.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/our-story) | Ambasador Split |
+| `hotel-anantara-palazzo-naiadi-rome-01` | hotels/anantara-palazzo-naiadi-rome/01-facade-at-dusk.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
+| `hotel-anantara-palazzo-naiadi-rome-02` | hotels/anantara-palazzo-naiadi-rome/02-facade-and-fountain.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/234821/) | Minor Hotels |
+| `hotel-anantara-palazzo-naiadi-rome-03` | hotels/anantara-palazzo-naiadi-rome/03-junior-suite.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
+| `hotel-anantara-palazzo-naiadi-rome-04` | hotels/anantara-palazzo-naiadi-rome/04-junior-suite-piazza-view.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
+| `hotel-anantara-palazzo-naiadi-rome-05` | hotels/anantara-palazzo-naiadi-rome/05-lobby-bar.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
+| `hotel-anantara-palazzo-naiadi-rome-06` | hotels/anantara-palazzo-naiadi-rome/06-seen-rooftop-bar.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
+| `hotel-anantara-palazzo-naiadi-rome-07` | hotels/anantara-palazzo-naiadi-rome/07-rooftop-pool.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
+| `hotel-anantara-palazzo-naiadi-rome-08` | hotels/anantara-palazzo-naiadi-rome/08-anantara-spa.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
+| `hotel-anantara-palazzo-naiadi-rome-09` | hotels/anantara-palazzo-naiadi-rome/09-rome-by-vespa.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
 | `hotel-bergwelt-grindelwald-01` | hotels/bergwelt-grindelwald/01-chalets-and-pool.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-02` | hotels/bergwelt-grindelwald/02-lounge.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-03` | hotels/bergwelt-grindelwald/03-grill-restaurant.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-04` | hotels/bergwelt-grindelwald/04-pinte.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-05` | hotels/bergwelt-grindelwald/05-spa-fireplace.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-06` | hotels/bergwelt-grindelwald/06-eiger-view.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/) | Bergwelt Grindelwald |
+| `hotel-bergwelt-grindelwald-07` | hotels/bergwelt-grindelwald/07-room-with-mountain-view.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/rooms-suites/) | Bergwelt Grindelwald |
+| `hotel-bergwelt-grindelwald-08` | hotels/bergwelt-grindelwald/08-suite-with-fireplace.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/rooms-suites/) | Bergwelt Grindelwald |
+| `hotel-bergwelt-grindelwald-09` | hotels/bergwelt-grindelwald/09-residence-living-room.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/rooms-suites/) | Bergwelt Grindelwald |
+| `hotel-bergwelt-grindelwald-10` | hotels/bergwelt-grindelwald/10-spa-pool.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/fire-ice-spa/) | Bergwelt Grindelwald |
+| `hotel-bergwelt-grindelwald-11` | hotels/bergwelt-grindelwald/11-bar.jpg | [bergwelt-grindelwald.com](https://bergwelt-grindelwald.com/en/) | Bergwelt Grindelwald |
+| `hotel-borgo-egnazia-01` | hotels/borgo-egnazia/01-il-borgo-at-sunset.jpg | [egnazia-press.vercel.app](https://egnazia-press.vercel.app/en/gallery) | Borgo Egnazia |
+| `hotel-borgo-egnazia-02` | hotels/borgo-egnazia/02-la-corte-from-above.jpg | [egnazia-press.vercel.app](https://egnazia-press.vercel.app/en/gallery) | Borgo Egnazia |
+| `hotel-borgo-egnazia-03` | hotels/borgo-egnazia/03-la-corte-room.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/rooms/la-corte/) | Borgo Egnazia |
+| `hotel-borgo-egnazia-04` | hotels/borgo-egnazia/04-casetta-magnifica.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/rooms/il-borgo/) | Borgo Egnazia |
+| `hotel-borgo-egnazia-05` | hotels/borgo-egnazia/05-bar-and-lounge.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/food-and-drink/) | Borgo Egnazia |
+| `hotel-borgo-egnazia-06` | hotels/borgo-egnazia/06-restaurant.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/food-and-drink/) | Borgo Egnazia |
+| `hotel-borgo-egnazia-07` | hotels/borgo-egnazia/07-vair-spa-pool.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/?section=time-for-you&t=sport&rn=vair-spa) | Borgo Egnazia |
+| `hotel-borgo-egnazia-08` | hotels/borgo-egnazia/08-among-the-olive-groves.jpg | [egnazia-press.vercel.app](https://egnazia-press.vercel.app/en/gallery) | Borgo Egnazia |
+| `hotel-borgo-egnazia-09` | hotels/borgo-egnazia/09-puglian-countryside.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/altri-servizi/) | Borgo Egnazia |
+| `hotel-cape-grace-cape-town-01` | hotels/cape-grace-cape-town/01-hotel-on-the-marina.jpg | [capegrace.com](https://www.capegrace.com/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-02` | hotels/cape-grace-cape-town/02-lobby-lounge.jpg | [capegrace.com](https://www.capegrace.com/media-centre/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-03` | hotels/cape-grace-cape-town/03-room-with-table-mountain-view.jpg | [capegrace.com](https://www.capegrace.com/media-centre/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-04` | hotels/cape-grace-cape-town/04-fairmont-harbour-view-room.jpg | [capegrace.com](https://www.capegrace.com/rooms/fairmont-harbour-view/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-05` | hotels/cape-grace-cape-town/05-heirloom-restaurant.jpg | [capegrace.com](https://www.capegrace.com/restaurant/heirloom-restaurant/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-06` | hotels/cape-grace-cape-town/06-bascule-bar.jpg | [capegrace.com](https://www.capegrace.com/media-centre/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-07` | hotels/cape-grace-cape-town/07-pool.jpg | [capegrace.com](https://www.capegrace.com/hotel-facilities/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-08` | hotels/cape-grace-cape-town/08-fairmont-spa.jpg | [capegrace.com](https://www.capegrace.com/media-centre/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-cape-grace-cape-town-09` | hotels/cape-grace-cape-town/09-waterfront-and-table-mountain.jpg | [capegrace.com](https://www.capegrace.com/) | Cape Grace, A Fairmont Managed Hotel |
+| `hotel-excelsior-dubrovnik-01` | hotels/excelsior-dubrovnik/01-hotel-and-old-town.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/gallery/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-02` | hotels/excelsior-dubrovnik/02-facade.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/gallery/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-03` | hotels/excelsior-dubrovnik/03-room-with-old-town-view.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/rooms-and-suites/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-04` | hotels/excelsior-dubrovnik/04-villa-odak-balcony-room.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/rooms-and-suites/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-05` | hotels/excelsior-dubrovnik/05-tower-suite.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/rooms-and-suites/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-06` | hotels/excelsior-dubrovnik/06-dinner-by-the-sea.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/restaurants-and-bars/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-07` | hotels/excelsior-dubrovnik/07-terrace-at-dusk.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/gallery/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-08` | hotels/excelsior-dubrovnik/08-restaurant.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/restaurants-and-bars/) | Adriatic Luxury Hotels |
+| `hotel-excelsior-dubrovnik-09` | hotels/excelsior-dubrovnik/09-indoor-pool.jpg | [adriaticluxuryhotels.com](https://www.adriaticluxuryhotels.com/hotel-excelsior-dubrovnik/wellness-and-spa/) | Adriatic Luxury Hotels |
 | `hotel-fairmont-montreux-01` | hotels/fairmont-montreux/01-belle-epoque-facade.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html) | Fairmont Hotels & Resorts, part of Accor |
 | `hotel-fairmont-montreux-02` | hotels/fairmont-montreux/02-grand-hall.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html) | Fairmont Hotels & Resorts, part of Accor |
 | `hotel-fairmont-montreux-03` | hotels/fairmont-montreux/03-lake-view-room.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/rooms.html) | Fairmont Hotels & Resorts, part of Accor |
 | `hotel-fairmont-montreux-04` | hotels/fairmont-montreux/04-glass-roofed-restaurant.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html) | Fairmont Hotels & Resorts, part of Accor |
 | `hotel-fairmont-montreux-05` | hotels/fairmont-montreux/05-indoor-pool.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/wellness.html) | Fairmont Hotels & Resorts, part of Accor |
 | `hotel-fairmont-montreux-06` | hotels/fairmont-montreux/06-balcony-lake-view.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html) | Fairmont Hotels & Resorts, part of Accor |
+| `hotel-fairmont-montreux-07` | hotels/fairmont-montreux/07-palace-on-the-lake.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html) | Fairmont Hotels & Resorts, part of Accor |
+| `hotel-fairmont-montreux-08` | hotels/fairmont-montreux/08-suite-living-room.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html) | Fairmont Hotels & Resorts, part of Accor |
+| `hotel-fairmont-montreux-09` | hotels/fairmont-montreux/09-funky-claudes-bar.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/dining.html) | Fairmont Hotels & Resorts, part of Accor |
+| `hotel-fairmont-montreux-10` | hotels/fairmont-montreux/10-fitness-lake-view.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/wellness.html) | Fairmont Hotels & Resorts, part of Accor |
+| `hotel-fairmont-montreux-11` | hotels/fairmont-montreux/11-boat-on-lake-geneva.jpg | [fairmont.com](https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html) | Fairmont Hotels & Resorts, part of Accor |
 | `hotel-grand-hotel-des-palmes-palermo-01` | hotels/grand-hotel-des-palmes-palermo/01-marble-hall.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en) | Grand Hotel et Des Palmes |
 | `hotel-grand-hotel-des-palmes-palermo-02` | hotels/grand-hotel-des-palmes-palermo/02-richard-wagner-suite.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en/rooms-and-suites) | Grand Hotel et Des Palmes |
 | `hotel-grand-hotel-des-palmes-palermo-03` | hotels/grand-hotel-des-palmes-palermo/03-junior-suite.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en/rooms-and-suites) | Grand Hotel et Des Palmes |
 | `hotel-grand-hotel-des-palmes-palermo-04` | hotels/grand-hotel-des-palmes-palermo/04-salone-degli-specchi-bar.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en/restaurants) | Grand Hotel et Des Palmes |
 | `hotel-grand-hotel-des-palmes-palermo-05` | hotels/grand-hotel-des-palmes-palermo/05-piano-salon.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en) | Grand Hotel et Des Palmes |
 | `hotel-grand-hotel-des-palmes-palermo-06` | hotels/grand-hotel-des-palmes-palermo/06-ouverture-terrace.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en/restaurants) | Grand Hotel et Des Palmes |
+| `hotel-grand-hotel-des-palmes-palermo-07` | hotels/grand-hotel-des-palmes-palermo/07-grand-hall.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en) | Grand Hotel et Des Palmes |
+| `hotel-grand-hotel-des-palmes-palermo-08` | hotels/grand-hotel-des-palmes-palermo/08-deluxe-room-terrace.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en/rooms-and-suites) | Grand Hotel et Des Palmes |
+| `hotel-grand-hotel-des-palmes-palermo-09` | hotels/grand-hotel-des-palmes-palermo/09-ouverture-terrace-lounge.jpg | [despalmes.mangias.com](https://despalmes.mangias.com/en/restaurants) | Grand Hotel et Des Palmes |
 | `hotel-grand-park-rovinj-01` | hotels/grand-park-rovinj/01-terraces-and-marina.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
 | `hotel-grand-park-rovinj-02` | hotels/grand-park-rovinj/02-sea-view-room.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
 | `hotel-grand-park-rovinj-03` | hotels/grand-park-rovinj/03-restaurant-terrace.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
 | `hotel-grand-park-rovinj-04` | hotels/grand-park-rovinj/04-indoor-pool.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
 | `hotel-grand-park-rovinj-05` | hotels/grand-park-rovinj/05-infinity-pool.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
 | `hotel-grand-park-rovinj-06` | hotels/grand-park-rovinj/06-rovinj-bay.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
-| `hotel-jw-marriott-venice-01` | hotels/jw-marriott-venice/01-isola-delle-rose.jpg | [traveler.marriott.com](https://traveler.marriott.com/venice/jw-venice-design/) | Marriott International |
-| `hotel-jw-marriott-venice-02` | hotels/jw-marriott-venice/02-arrival-by-boat.jpg | [traveler.marriott.com](https://traveler.marriott.com/venice/jw-venice-design/) | Marriott International |
-| `hotel-jw-marriott-venice-03` | hotels/jw-marriott-venice/03-rooftop-dining.jpg | [traveler.marriott.com](https://traveler.marriott.com/venice/jw-venice-design/) | Marriott International |
-| `hotel-jw-marriott-venice-04` | hotels/jw-marriott-venice/04-spa-pool.jpg | [traveler.marriott.com](https://traveler.marriott.com/venice/jw-venice-design/) | Marriott International |
-| `hotel-jw-marriott-venice-05` | hotels/jw-marriott-venice/05-olive-grove.jpg | [traveler.marriott.com](https://traveler.marriott.com/venice/jw-venice-design/) | Marriott International |
-| `hotel-jw-marriott-venice-06` | hotels/jw-marriott-venice/06-venice-across-the-lagoon.jpg | [traveler.marriott.com](https://traveler.marriott.com/venice/jw-venice-design/) | Marriott International |
+| `hotel-grand-park-rovinj-08` | hotels/grand-park-rovinj/08-suite-balcony.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
+| `hotel-grand-park-rovinj-09` | hotels/grand-park-rovinj/09-restaurant-view.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
+| `hotel-grand-park-rovinj-10` | hotels/grand-park-rovinj/10-marina-terrace.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
+| `hotel-grand-park-rovinj-11` | hotels/grand-park-rovinj/11-lungomare.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
+| `hotel-grand-park-rovinj-12` | hotels/grand-park-rovinj/12-rovinj-old-town.jpg | [maistra.com](https://www.maistra.com/properties/grand-park-hotel-rovinj/) | Maistra Hospitality Group |
+| `hotel-hilton-sorrento-palace-01` | hotels/hilton-sorrento-palace/01-hotel-at-dusk.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/gallery/) | Hilton Sorrento Palace |
+| `hotel-hilton-sorrento-palace-02` | hotels/hilton-sorrento-palace/02-hotel-and-pools.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/gallery/) | Hilton Sorrento Palace |
+| `hotel-hilton-sorrento-palace-03` | hotels/hilton-sorrento-palace/03-deluxe-room.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/stay/) | Hilton Sorrento Palace |
+| `hotel-hilton-sorrento-palace-04` | hotels/hilton-sorrento-palace/04-garden-suite.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/stay/) | Hilton Sorrento Palace |
+| `hotel-hilton-sorrento-palace-05` | hotels/hilton-sorrento-palace/05-ristorante-sorrento.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/dine/) | Hilton Sorrento Palace |
+| `hotel-hilton-sorrento-palace-06` | hotels/hilton-sorrento-palace/06-terrace.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/dine/) | Hilton Sorrento Palace |
+| `hotel-hilton-sorrento-palace-07` | hotels/hilton-sorrento-palace/07-indoor-pool.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/about/) | Hilton Sorrento Palace |
+| `hotel-hilton-sorrento-palace-08` | hotels/hilton-sorrento-palace/08-rooftop-pool.jpg | [hiltonsorrentopalace.it](https://www.hiltonsorrentopalace.it/en/about/) | Hilton Sorrento Palace |
+| `hotel-kapama-river-lodge-01` | hotels/kapama-river-lodge/01-entrance-at-dusk.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-02` | hotels/kapama-river-lodge/02-entrance-lounge.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-03` | hotels/kapama-river-lodge/03-tamboti-superior-suite.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-04` | hotels/kapama-river-lodge/04-suite.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-05` | hotels/kapama-river-lodge/05-boma.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-06` | hotels/kapama-river-lodge/06-siyadla.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-07` | hotels/kapama-river-lodge/07-main-pool-and-cocktail-bar.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-08` | hotels/kapama-river-lodge/08-spa-pool.jpg | [kapama.com](https://kapama.com/kapama-river-lodge/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-09` | hotels/kapama-river-lodge/09-elephant-on-the-reserve.jpg | [kapama.com](https://kapama.com/) | Kapama Private Game Reserve |
+| `hotel-kapama-river-lodge-10` | hotels/kapama-river-lodge/10-rhinos-on-a-game-drive.jpg | [kapama.com](https://kapama.com/game-drives/) | Kapama Private Game Reserve |
 | `hotel-majestic-bologna-01` | hotels/majestic-bologna/01-terrace-over-bologna.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/rooms-suites) | Grand Hotel Majestic già Baglioni |
 | `hotel-majestic-bologna-02` | hotels/majestic-bologna/02-junior-suite.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/rooms-suites) | Grand Hotel Majestic già Baglioni |
 | `hotel-majestic-bologna-03` | hotels/majestic-bologna/03-frescoed-ceiling.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/hotel) | Grand Hotel Majestic già Baglioni |
 | `hotel-majestic-bologna-04` | hotels/majestic-bologna/04-i-carracci.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/i-carracci-restaurant) | Grand Hotel Majestic già Baglioni |
 | `hotel-majestic-bologna-05` | hotels/majestic-bologna/05-majestic-terraces.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/majestic-terraces) | Grand Hotel Majestic già Baglioni |
 | `hotel-majestic-bologna-06` | hotels/majestic-bologna/06-bologna-from-above.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/hotel) | Grand Hotel Majestic già Baglioni |
+| `hotel-majestic-bologna-07` | hotels/majestic-bologna/07-hall-fireplace.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/hotel) | Grand Hotel Majestic già Baglioni |
+| `hotel-majestic-bologna-08` | hotels/majestic-bologna/08-suite.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/rooms-suites) | Grand Hotel Majestic già Baglioni |
+| `hotel-majestic-bologna-09` | hotels/majestic-bologna/09-cafe-marinetti.jpg | [grandhotelmajestic.duetorrihotels.com](https://grandhotelmajestic.duetorrihotels.com/en/luxury-hotel-italy-5-stars-bologna/cafe-marinetti) | Grand Hotel Majestic già Baglioni |
 | `hotel-nh-collection-taormina-01` | hotels/nh-collection-taormina/01-infinity-pool.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242047/) | Minor Hotels |
 | `hotel-nh-collection-taormina-02` | hotels/nh-collection-taormina/02-entrance.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242047/) | Minor Hotels |
 | `hotel-nh-collection-taormina-03` | hotels/nh-collection-taormina/03-presidential-suite.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242047/) | Minor Hotels |
 | `hotel-nh-collection-taormina-04` | hotels/nh-collection-taormina/04-zefiro-restaurant.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242047/) | Minor Hotels |
 | `hotel-nh-collection-taormina-05` | hotels/nh-collection-taormina/05-lobby-lounge.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242047/) | Minor Hotels |
 | `hotel-nh-collection-taormina-06` | hotels/nh-collection-taormina/06-terrace-over-taormina.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242047/) | Minor Hotels |
+| `hotel-nh-collection-taormina-07` | hotels/nh-collection-taormina/07-junior-suite.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242047/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-01` | hotels/nh-collection-venezia-palazzo-dei-dogi/01-palazzo-on-the-canal.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-02` | hotels/nh-collection-venezia-palazzo-dei-dogi/02-private-pier.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-03` | hotels/nh-collection-venezia-palazzo-dei-dogi/03-secret-garden.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-04` | hotels/nh-collection-venezia-palazzo-dei-dogi/04-sala-nobile.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-05` | hotels/nh-collection-venezia-palazzo-dei-dogi/05-presidential-suite-salon.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-06` | hotels/nh-collection-venezia-palazzo-dei-dogi/06-presidential-suite-bedroom.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-07` | hotels/nh-collection-venezia-palazzo-dei-dogi/07-bar.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-08` | hotels/nh-collection-venezia-palazzo-dei-dogi/08-da-lorenzo.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
+| `hotel-nh-collection-venezia-palazzo-dei-dogi-09` | hotels/nh-collection-venezia-palazzo-dei-dogi/09-da-lorenzo-dessert.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/242051/) | Minor Hotels |
 | `hotel-palazzo-cordusio-milan-01` | hotels/palazzo-cordusio-milan/01-palazzo-facade.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
 | `hotel-palazzo-cordusio-milan-02` | hotels/palazzo-cordusio-milan/02-junior-suite.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
 | `hotel-palazzo-cordusio-milan-03` | hotels/palazzo-cordusio-milan/03-giardino-cordusio.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
 | `hotel-palazzo-cordusio-milan-04` | hotels/palazzo-cordusio-milan/04-rooftop-terrace.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
 | `hotel-palazzo-cordusio-milan-05` | hotels/palazzo-cordusio-milan/05-spa-pool.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
 | `hotel-palazzo-cordusio-milan-06` | hotels/palazzo-cordusio-milan/06-piazza-cordusio.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
+| `hotel-palazzo-cordusio-milan-07` | hotels/palazzo-cordusio-milan/07-lobby-mosaic.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
+| `hotel-palazzo-cordusio-milan-08` | hotels/palazzo-cordusio-milan/08-duomo-view-suite.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
+| `hotel-palazzo-cordusio-milan-09` | hotels/palazzo-cordusio-milan/09-cordusio-suite.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
+| `hotel-palazzo-cordusio-milan-10` | hotels/palazzo-cordusio-milan/10-isola-bar.jpg | [melia.com](https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia) | Meliá Hotels International |
+| `hotel-palm-river-hotel-victoria-falls-01` | hotels/palm-river-hotel-victoria-falls/01-hotel-on-the-zambezi.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-02` | hotels/palm-river-hotel-victoria-falls/02-entrance.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/gallery/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-03` | hotels/palm-river-hotel-victoria-falls/03-deluxe-room.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/deluxe-rooms/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-04` | hotels/palm-river-hotel-victoria-falls/04-deluxe-room-balcony.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/deluxe-rooms/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-05` | hotels/palm-river-hotel-victoria-falls/05-riverside-dining-deck.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-06` | hotels/palm-river-hotel-victoria-falls/06-restaurant-veranda.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/dining/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-07` | hotels/palm-river-hotel-victoria-falls/07-pool.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-08` | hotels/palm-river-hotel-victoria-falls/08-spa.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/facilities/) | The Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-09` | hotels/palm-river-hotel-victoria-falls/09-sunset-cruise.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/experiences/) | The Palm River Hotel |
+| `hotel-patria-palace-lecce-01` | hotels/patria-palace-lecce/01-facade.jpg | [patriapalace.com](https://patriapalace.com/en/hotel-lecce) | Patria Palace |
+| `hotel-patria-palace-lecce-02` | hotels/patria-palace-lecce/02-entrance-hall.jpg | [patriapalace.com](https://patriapalace.com/en/gallery) | Patria Palace |
+| `hotel-patria-palace-lecce-03` | hotels/patria-palace-lecce/03-room-with-frieze.jpg | [patriapalace.com](https://patriapalace.com/en/gallery) | Patria Palace |
+| `hotel-patria-palace-lecce-04` | hotels/patria-palace-lecce/04-room-facing-santa-croce.jpg | [patriapalace.com](https://patriapalace.com/en/gallery) | Patria Palace |
+| `hotel-patria-palace-lecce-05` | hotels/patria-palace-lecce/05-atenze-restaurant.jpg | [patriapalace.com](https://patriapalace.com/en/restaurant) | Patria Palace |
+| `hotel-patria-palace-lecce-06` | hotels/patria-palace-lecce/06-rooftop-at-dusk.jpg | [patriapalace.com](https://patriapalace.com/en/restaurant) | Patria Palace |
+| `hotel-patria-palace-lecce-07` | hotels/patria-palace-lecce/07-idume-spa.jpg | [patriapalace.com](https://patriapalace.com/en/spa/idume) | Patria Palace |
+| `hotel-patria-palace-lecce-08` | hotels/patria-palace-lecce/08-basilica-di-santa-croce.jpg | [patriapalace.com](https://patriapalace.com/en/gallery) | Patria Palace |
 | `hotel-quellenhof-lazise-01` | hotels/quellenhof-lazise/01-resort-pool.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
 | `hotel-quellenhof-lazise-02` | hotels/quellenhof-lazise/02-suite-oliva.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
 | `hotel-quellenhof-lazise-03` | hotels/quellenhof-lazise/03-suite-terrace-bathing-lake.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
 | `hotel-quellenhof-lazise-04` | hotels/quellenhof-lazise/04-panorama-restaurant.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
 | `hotel-quellenhof-lazise-05` | hotels/quellenhof-lazise/05-onda-spa.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
 | `hotel-quellenhof-lazise-06` | hotels/quellenhof-lazise/06-bathing-lake.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
+| `hotel-quellenhof-lazise-07` | hotels/quellenhof-lazise/07-arrival.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
+| `hotel-quellenhof-lazise-08` | hotels/quellenhof-lazise/08-reception.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
+| `hotel-quellenhof-lazise-09` | hotels/quellenhof-lazise/09-penthouse-pool-villa.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
+| `hotel-quellenhof-lazise-10` | hotels/quellenhof-lazise/10-bistro-la-piazza.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
 | `hotel-schweizerhof-luzern-01` | hotels/schweizerhof-luzern/01-hotel-at-blue-hour.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en) | Hotel Schweizerhof Luzern |
 | `hotel-schweizerhof-luzern-02` | hotels/schweizerhof-luzern/02-lucerne-luxury-suite.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/rooms/lucerne-luxury-suite) | Hotel Schweizerhof Luzern |
 | `hotel-schweizerhof-luzern-03` | hotels/schweizerhof-luzern/03-lifestyle-junior-suite.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/rooms/lifestyle-junior-suite) | Hotel Schweizerhof Luzern |
 | `hotel-schweizerhof-luzern-04` | hotels/schweizerhof-luzern/04-brasserie-vico.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/restaurants-bar) | Hotel Schweizerhof Luzern |
 | `hotel-schweizerhof-luzern-05` | hotels/schweizerhof-luzern/05-staircase.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en) | Hotel Schweizerhof Luzern |
 | `hotel-schweizerhof-luzern-06` | hotels/schweizerhof-luzern/06-chapel-bridge.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/luzern) | Hotel Schweizerhof Luzern |
+| `hotel-schweizerhof-luzern-07` | hotels/schweizerhof-luzern/07-hotel-from-the-air.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en) | Hotel Schweizerhof Luzern |
+| `hotel-schweizerhof-luzern-08` | hotels/schweizerhof-luzern/08-schweizerhof-bar.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/restaurants-bar/schweizerhof-bar) | Hotel Schweizerhof Luzern |
+| `hotel-schweizerhof-luzern-09` | hotels/schweizerhof-luzern/09-sauna.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/wellness/fitness-sauna) | Hotel Schweizerhof Luzern |
+| `hotel-schweizerhof-luzern-10` | hotels/schweizerhof-luzern/10-fitness-room.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/wellness/fitness-sauna) | Hotel Schweizerhof Luzern |
+| `hotel-schweizerhof-luzern-11` | hotels/schweizerhof-luzern/11-lucerne-from-above.jpg | [schweizerhof-luzern.ch](https://www.schweizerhof-luzern.ch/en/luzern) | Hotel Schweizerhof Luzern |
 | `hotel-the-omnia-zermatt-01` | hotels/the-omnia-zermatt/01-lodge-above-zermatt.jpg | [the-omnia.com](https://the-omnia.com/en/gallery) | THE OMNIA AG |
 | `hotel-the-omnia-zermatt-02` | hotels/the-omnia-zermatt/02-whirlpool-and-matterhorn.jpg | [the-omnia.com](https://the-omnia.com/en/relax) | THE OMNIA AG |
 | `hotel-the-omnia-zermatt-03` | hotels/the-omnia-zermatt/03-suite-living-room.jpg | [the-omnia.com](https://the-omnia.com/en/gallery) | THE OMNIA AG |
 | `hotel-the-omnia-zermatt-04` | hotels/the-omnia-zermatt/04-restaurant.jpg | [the-omnia.com](https://the-omnia.com/en/dine) | THE OMNIA AG |
 | `hotel-the-omnia-zermatt-05` | hotels/the-omnia-zermatt/05-indoor-pool.jpg | [the-omnia.com](https://the-omnia.com/en/relax) | THE OMNIA AG |
 | `hotel-the-omnia-zermatt-06` | hotels/the-omnia-zermatt/06-zermatt-at-night.jpg | [the-omnia.com](https://the-omnia.com/en/gallery) | THE OMNIA AG |
+| `hotel-the-omnia-zermatt-07` | hotels/the-omnia-zermatt/07-lodge-and-matterhorn.jpg | [the-omnia.com](https://the-omnia.com/en/contact) | THE OMNIA AG |
+| `hotel-the-omnia-zermatt-08` | hotels/the-omnia-zermatt/08-design-double-room.jpg | [the-omnia.com](https://the-omnia.com/en/stay) | THE OMNIA AG |
+| `hotel-the-omnia-zermatt-09` | hotels/the-omnia-zermatt/09-lounge.jpg | [the-omnia.com](https://the-omnia.com/en/dine) | THE OMNIA AG |
+| `hotel-the-omnia-zermatt-10` | hotels/the-omnia-zermatt/10-matterhorn.jpg | [the-omnia.com](https://the-omnia.com/en) | THE OMNIA AG |
 | `hotel-villa-aminta-stresa-01` | hotels/villa-aminta-stresa/01-villa-and-isola-bella.jpg | [villa-aminta.it](https://www.villa-aminta.it/) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-02` | hotels/villa-aminta-stresa/02-junior-suite-lake-view.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/luxury-hotel-rooms-lake-maggiore-view/junior-suite-lake-view) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-03` | hotels/villa-aminta-stresa/03-veranda.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-04` | hotels/villa-aminta-stresa/04-i-mori-restaurant.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-05` | hotels/villa-aminta-stresa/05-pool.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-06` | hotels/villa-aminta-stresa/06-isola-bella-at-night.jpg | [villa-aminta.it](https://www.villa-aminta.it/) | Villa e Palazzo Aminta |
+| `hotel-villa-aminta-stresa-07` | hotels/villa-aminta-stresa/07-villa-from-the-lake.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
+| `hotel-villa-aminta-stresa-08` | hotels/villa-aminta-stresa/08-borromea-suite.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
+| `hotel-villa-aminta-stresa-09` | hotels/villa-aminta-stresa/09-liz-taylor-suite.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
+| `hotel-villa-aminta-stresa-10` | hotels/villa-aminta-stresa/10-le-isole-terrace.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
+| `hotel-villa-aminta-stresa-11` | hotels/villa-aminta-stresa/11-grotta-aminta-spa.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
 | `hotel-villa-athena-agrigento-01` | hotels/villa-athena-agrigento/01-villa-and-temple-of-concordia.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/location-in-agrigento) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-02` | hotels/villa-athena-agrigento/02-villa-suite.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/rooms-suites-temple-view-agrigento/villa-suite) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-03` | hotels/villa-athena-agrigento/03-terrazza-degli-dei.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/terrazza-degli-dei-restaurant-agrigento) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-04` | hotels/villa-athena-agrigento/04-pool.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-05` | hotels/villa-athena-agrigento/05-spa.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/private-spa-agrigento-valley-of-temples) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-06` | hotels/villa-athena-agrigento/06-temple-of-concordia.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/private-access-valley-of-temples-agrigento) | Villa Athena Resort |
+| `hotel-villa-athena-agrigento-07` | hotels/villa-athena-agrigento/07-villa-among-palms.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en) | Villa Athena Resort |
+| `hotel-villa-athena-agrigento-08` | hotels/villa-athena-agrigento/08-temple-view-room.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/rooms-suites-temple-view-agrigento/temple-view-room) | Villa Athena Resort |
+| `hotel-villa-athena-agrigento-09` | hotels/villa-athena-agrigento/09-temple-view-window.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/rooms-suites-temple-view-agrigento/temple-view-room) | Villa Athena Resort |
+| `hotel-villa-athena-agrigento-10` | hotels/villa-athena-agrigento/10-terrazza-at-night.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/terrazza-degli-dei-restaurant-agrigento) | Villa Athena Resort |
+| `hotel-villa-athena-agrigento-11` | hotels/villa-athena-agrigento/11-federico-ii.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/federico-ii-restaurant-temples-terrace) | Villa Athena Resort |
+| `hotel-villa-athena-agrigento-12` | hotels/villa-athena-agrigento/12-private-entrance.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/private-access-valley-of-temples-agrigento) | Villa Athena Resort |

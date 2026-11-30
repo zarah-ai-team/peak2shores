@@ -14,7 +14,9 @@ export type CollageItem = {
  * different sizes and heights, each with its name and line. Nothing
  * moves but a slow lift under the pointer, and each print rises into place
  * as it scrolls in where the browser can tie that to the scroll. Each print
- * is its own article, so an anchor (#taste, #meet…) lands on it.
+ * is its own article, so an anchor (#taste, #connect…) lands on it.
+ *
+ * No longer on the Experiences page (redesigned 28 Nov 2026: art.css).
  */
 export function ExperienceCollage({ items }: { items: CollageItem[] }) {
   return (

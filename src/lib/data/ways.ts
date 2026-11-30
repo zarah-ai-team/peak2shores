@@ -49,6 +49,12 @@ export type WayPage = {
    * (copy.ts, after the Journey Book).
    */
   soon?: { label: string; title: string; journeys: string[] };
+  /**
+   * The journeys of the catalog booking now this way, by their slug: shown
+   * first in the same section as those in the making, each "Booking now" and
+   * leading straight to its page.
+   */
+  booking?: string[];
   /** Where the page's call to action goes. */
   cta: { label: string; href: string };
 };
@@ -182,8 +188,9 @@ export const wayPages: WayPage[] = [
             alt: 'A Lucerne Luxury Suite at Hotel Schweizerhof Luzern, balcony doors open to the lake',
           },
           {
-            src: '/images/hotels/jw-marriott-venice/02-arrival-by-boat.jpg',
-            alt: 'Arriving by wooden water taxi along a green canal to a hotel in Venice',
+            // The journeys' Venice hotel since 28 Nov 2026 (hotels.ts).
+            src: '/images/hotels/nh-collection-venezia-palazzo-dei-dogi/02-private-pier.jpg',
+            alt: 'A wooden water taxi drawing up at a palazzo hotel’s pier on a canal in Venice',
           },
         ],
       },
@@ -295,11 +302,14 @@ export const wayPages: WayPage[] = [
         ],
       },
     ],
-    // Marc's review of 23 Nov 2026: the safaris among our journeys, here.
+    // Marc's review of 23 Nov 2026: the safaris among our journeys, here. The
+    // Rhythm of Southern Africa is booking now (Marc's email of 28 Nov 2026),
+    // so it leads to its page; Kenya & Tanzania is still in the making.
+    booking: ['rhythm-of-southern-africa'],
     soon: {
-      label: 'Upcoming safari journeys',
-      title: 'Two safari journeys in the making.',
-      journeys: ['southern-africa', 'kenya-tanzania'],
+      label: 'Our safari journeys',
+      title: 'One booking now, one in the making.',
+      journeys: ['kenya-tanzania'],
     },
     cta: { label: 'Plan a safari', href: PRIVATE_TRAVEL_HREF },
   },
@@ -373,8 +383,9 @@ export const wayPages: WayPage[] = [
             alt: 'A terraced hotel above the marina in Rovinj at dusk',
           },
           {
-            src: '/images/hotels/jw-marriott-venice/02-arrival-by-boat.jpg',
-            alt: 'Arriving by wooden water taxi along a green canal to a hotel in Venice',
+            // The journeys' Venice hotel since 28 Nov 2026 (hotels.ts).
+            src: '/images/hotels/nh-collection-venezia-palazzo-dei-dogi/02-private-pier.jpg',
+            alt: 'A wooden water taxi drawing up at a palazzo hotel’s pier on a canal in Venice',
           },
         ],
       },
@@ -459,10 +470,12 @@ export const wayPages: WayPage[] = [
     short: 'Handpicked villas, privacy, personal service.',
     line: 'Handpicked villas in extraordinary settings — where privacy, personalized service and unforgettable moments come together.',
     lead: 'Houses with a strong sense of place, for families and friends: chosen for their setting and their character, and looked after so the time is entirely yours.',
+    // The homepage card's photograph, as for every way: Marc's choice of
+    // 28 Nov 2026 (point 4), the large pool of a Serengeti lodge (home.ts).
     hero: {
-      src: '/images/home/way-villas-sunset-pool.jpg',
-      alt: 'Loungers beside a private infinity pool above the sea at sunset',
-      pos: '70% 50%',
+      src: '/images/home/way-villas-serengeti-pool.jpg',
+      alt: 'An infinity pool curving along a lodge terrace, wooded hills and the Serengeti beyond, Tanzania',
+      pos: '40% 60%',
     },
     parts: [
       {
@@ -479,8 +492,8 @@ export const wayPages: WayPage[] = [
             alt: 'A lakeside villa among the trees on Lake Como, mountains behind',
           },
           {
-            src: '/images/home-way-villas.jpg',
-            alt: 'An infinity pool on a villa terrace among olive trees and hills',
+            src: '/images/home/way-villas-sunset-pool.jpg',
+            alt: 'Loungers beside a private infinity pool above the sea at sunset',
           },
           {
             src: '/images/home/way-villas-pool.jpg',

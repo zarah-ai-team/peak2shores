@@ -657,6 +657,8 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: 0.875rem;
+  /* "Day trip" under a short name (Chobe) stays on one line. */
+  white-space: nowrap;
   color: #dbe6ec;
   text-shadow: 0 1px 8px rgb(8 20 28 / 0.6);
 }
@@ -706,6 +708,29 @@
 .jy .hfoot .hroute {
   flex: 0 1 48rem;
   min-width: 0;
+}
+/* On a laptop too the words stand in the flow above the facts, as on a
+   tablet: a journey whose facts run to more lines (Southern Africa's four
+   countries, Southern Italy's two departures) pushes its words up rather
+   than lie over the places' nights. A screen too short for it all scrolls. */
+@media (min-width: 1100.02px) {
+  .jy.hero {
+    height: auto;
+    min-height: max(40rem, 100svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .jy .hero-c {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 8rem var(--gut) clamp(1.75rem, 3.5vh, 2.5rem);
+  }
+  .jy .facts {
+    position: relative;
+  }
 }
 
 /* -- 2. Overview, after the notes of 5 November 2026 --------------------------
@@ -759,6 +784,48 @@
   font-size: clamp(1.3125rem, 1.8vw, 1.625rem);
   line-height: 1.45;
   color: #24313b;
+}
+/* Marc's introduction (`flyer.intro`): its first paragraph as the italic
+   above, the rest as body text in line with the italic's words. */
+.jy.intro .ov-intro {
+  display: grid;
+  gap: 1.25rem;
+}
+.jy.intro .ov-intro .it {
+  max-width: 38ch;
+  margin-bottom: 0.25rem;
+}
+.jy.intro .ip {
+  max-width: 38rem;
+  margin: 0;
+  padding-left: calc(clamp(1.25rem, 2vw, 1.75rem) + 2px);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #3b464f;
+}
+.jy.intro .ip.end {
+  margin-top: 0.5rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* Beside a long introduction the figures and the private-journey line stay
+   in view as it is read (laptop and tablet held sideways). */
+@media (min-width: 801px) {
+  .jy.intro .ov-body.long .side {
+    position: sticky;
+    top: calc(var(--nav-h-compact) + 5.5rem);
+  }
+}
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .jy.intro .ov-body.long .side {
+    transition: top 0.45s var(--ease-editorial);
+  }
 }
 .jy.intro .nums {
   display: grid;

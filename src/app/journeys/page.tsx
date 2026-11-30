@@ -41,8 +41,11 @@ export const metadata = pageMetadata({
  * 6. Good to know: the questions. No button of its own since the chat notes
  *    of 9 November 2026: it repeated the floating "Connect with our team".
  *
- * Only the journeys with a page are shown (Marc's three, for launch); the
- * flipbook's coming journeys wait until he confirms them.
+ * Only the journeys with a page are shown, in Marc's order (`journeyOrder`
+ * in data/flipbook.ts: The Rhythm of Southern Africa first since Ishika's
+ * notes of 28 November 2026); the flipbook's coming journeys wait until he
+ * confirms them. The cards take navy, blue and stone in turn by their place
+ * on show (JourneyCollection).
  */
 export default async function JourneysPage() {
   // The full journeys stay on the server: the cards and the map take only

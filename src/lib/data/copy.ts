@@ -205,9 +205,11 @@ export const included = [
   },
 ] as const;
 
-/* -- Home: the rhythm of every journey ------------------------------------ */
+/* -- Home: the four pillars, word by word --------------------------------- */
 
 export type Rhythm = {
+  /** The pillar, for its symbol (components/ui/PillarSymbol). */
+  pillar: 'taste' | 'connect' | 'discover' | 'adventure';
   word: string;
   line: string;
   example: string;
@@ -217,34 +219,44 @@ export type Rhythm = {
   video?: string;
 };
 
-/** Taste · Meet · Pause · Wander: each word's line and a real example. */
+/**
+ * Taste · Connect · Discover · Adventure (Marc's point 45, 28 Nov 2026; they
+ * were Taste · Meet · Pause · Wander): each pillar's line in Marc's words and
+ * a real example from the journeys, the examples in his own words too (the
+ * Discover one from The Soul of Sicily's signature experiences).
+ */
 export const rhythm: Rhythm[] = [
   {
+    pillar: 'taste',
     word: 'Taste',
-    line: 'Discover the flavors of each destination through exceptional dining, local traditions, and memorable culinary encounters.',
+    line: 'Savor the soul of each destination through extraordinary flavors, exceptional wines and authentic culinary traditions.',
     example:
       'Join a local truffle hunter and his dog in the forests of Istria, followed by a memorable lunch celebrating the region’s culinary treasures.',
     img: '/images/home/xp-taste.jpg',
     alt: 'Friends dining by candlelight on a lakeside terrace at dusk, the lights of a village across the water',
   },
   {
-    word: 'Meet',
-    line: 'Meet the people who bring each destination to life — local artisans, passionate experts, and remarkable personalities who share their stories and traditions.',
+    pillar: 'connect',
+    word: 'Connect',
+    line: 'Share meaningful moments with remarkable people whose stories, passions and traditions bring each destination to life.',
     example:
       'Step inside a traditional Venetian workshop and meet a master craftsman preserving the centuries-old art of gondola making.',
     img: '/images/home/rh-meet-gondola-workshop.jpg',
     alt: 'A master craftsman shaping the hull of a gondola in a Venetian boatyard, the domes of the city across the water',
   },
   {
-    word: 'Pause',
-    line: 'The luxury of time to savor exceptional places, embrace spontaneous moments, and enjoy each destination at your own pace.',
-    example: 'A wine-paired lunch overlooking the Valpolicella vineyards.',
-    img: '/images/home/rh-pause-valpolicella.jpg',
-    alt: 'Guests at a long candlelit table under a pergola, raising glasses over the Valpolicella vineyards at dusk',
+    pillar: 'discover',
+    word: 'Discover',
+    line: 'Immerse yourself in fascinating cultures, extraordinary heritage, architectural treasures and hidden gems.',
+    example:
+      'Explore the magnificent Valley of the Temples in Agrigento as the setting sun casts its golden light across one of the Mediterranean’s most extraordinary archaeological landscapes.',
+    img: '/images/drive/italy-agrigento-valley-of-the-temples.jpg',
+    alt: 'The Temple of Concordia above the olive groves of the Valley of the Temples, Agrigento',
   },
   {
-    word: 'Wander',
-    line: 'Explore extraordinary landscapes, captivating towns, and spectacular coastlines through thoughtfully curated adventures and authentic discoveries.',
+    pillar: 'adventure',
+    word: 'Adventure',
+    line: 'Embrace extraordinary moments in nature, from breathtaking alpine landscapes and secluded coastlines to unforgettable wildlife encounters.',
     example:
       'Explore the magic of Croatia’s Dalmatian Coast on a private speedboat adventure through Šolta, the Pakleni Islands, and Hvar.',
     img: '/images/drive/croatia-hvar-harbour.jpg',
@@ -314,40 +326,140 @@ export const peaksToShores = {
   ],
 };
 
-/* -- Experiences --------------------------------------------------------- */
+/* -- Experiences: the four pillars --------------------------------------- */
 
-export type Experience = {
-  slug: string;
-  title: string;
-  body: string;
-  media: MediaKey;
+/**
+ * The Experiences page's opening and introduction, in Marc's words (point
+ * 45 of his reply, Ishika's change list of 28 Nov 2026). The headline is set
+ * in capitals by the page's style, as Marc wrote it.
+ */
+export const experiencesIntro = {
+  headline: 'The Art of Experiencing the World',
+  subline: 'More than places. Moments that stay with you.',
+  body: 'Every Peaks2Shores journey is thoughtfully woven together through extraordinary flavors, meaningful human connections, fascinating cultural discoveries and unforgettable adventures. It is this beautiful balance that transforms travel into something truly personal.',
 };
 
-/** Four, as Marc decided (Ishika's notes of 24 Nov 2026): Taste, Meet, Discover, Move. */
+/** A photograph of a pillar, with the place it was taken where it is known. */
+export type ExperiencePhoto = {
+  src: string;
+  alt: string;
+  /** "Stellenbosch, South Africa": the caption beside it. */
+  place?: string;
+  /** Where its frame crops it (CSS object-position). */
+  pos?: string;
+};
+
+/**
+ * One of the four pillars of every journey (Marc's point 45, 28 Nov 2026),
+ * each with its symbol (components/ui/PillarSymbol, by `slug`), Marc's line
+ * and its imagery: a leading photograph from the journeys themselves, a short
+ * film (a light 4:5 cut, muted and looping) and one more photograph.
+ */
+export type Experience = {
+  /** The pillar: 'taste', 'connect', 'discover' or 'adventure'. Also its anchor. */
+  slug: string;
+  title: string;
+  /** Marc's line. */
+  body: string;
+  lead: ExperiencePhoto;
+  /** The film and the still it opens on (the same 4:5 crop of the frame). */
+  film: { src: string; still: string; alt: string };
+  photo: ExperiencePhoto;
+};
+
+/**
+ * Taste, Connect (was Meet), Discover and Adventure (was Move), in Marc's
+ * order and of equal weight (point 45, 28 Nov 2026). The imagery he asked
+ * for: Taste, vineyard dining and wine tastings; Connect, guests with local
+ * artisans and winemakers; Discover, Egyptian temples, Italian villages and
+ * landmarks; Adventure, safaris, the Alps, Mediterranean sailing and
+ * Victoria Falls. The leading photographs are Marc's own from the journeys
+ * (Drive), but for the temple at Karnak.
+ */
 export const experiences: Experience[] = [
   {
     slug: 'taste',
     title: 'Taste',
-    body: 'Food, wine, markets, chefs, private dining.',
-    media: 'ex-1',
+    body: 'Savor the soul of each destination through extraordinary flavors, exceptional wines and authentic culinary traditions.',
+    lead: {
+      src: '/images/drive/south-africa-winelands-barrel-cellar.jpg',
+      alt: 'Oak barrels lining a Stellenbosch wine cellar',
+      place: 'Stellenbosch, South Africa',
+      pos: '50% 60%',
+    },
+    film: {
+      src: '/video/experiences/taste.mp4',
+      still: '/images/home/way-group.jpg',
+      alt: 'Friends raising their glasses over a long table laid for lunch',
+    },
+    photo: {
+      src: '/images/drive/switzerland-lucerne-mandarin-oriental-terrace.jpg',
+      alt: 'A terrace table above Lake Lucerne at dusk, Mount Pilatus beyond',
+      place: 'Lucerne, Switzerland',
+    },
   },
   {
-    slug: 'meet',
-    title: 'Meet',
-    body: 'Local people, artisans, historians, personalities.',
-    media: 'ex-2',
+    slug: 'connect',
+    title: 'Connect',
+    body: 'Share meaningful moments with remarkable people whose stories, passions and traditions bring each destination to life.',
+    lead: {
+      src: '/images/drive/south-africa-guests-african-feast.jpg',
+      alt: 'Guests in colorful shirts sharing a long dinner table at an African feast',
+      place: 'Cape Town, South Africa',
+      pos: '45% 50%',
+    },
+    film: {
+      src: '/video/experiences/connect.mp4',
+      still: '/images/home/xp-meet.jpg',
+      alt: 'A musician playing a street piano beside the Chapel Bridge in Lucerne',
+    },
+    photo: {
+      src: '/images/drive/switzerland-alpine-cheesemaker.jpg',
+      alt: 'An alpine cheesemaker in his white apron beside the copper cauldron of his dairy',
+      place: 'Switzerland',
+      pos: '50% 35%',
+    },
   },
   {
     slug: 'discover',
     title: 'Discover',
-    body: 'Culture, architecture, history, hidden places.',
-    media: 'ex-3',
+    body: 'Immerse yourself in fascinating cultures, extraordinary heritage, architectural treasures and hidden gems.',
+    lead: {
+      src: '/images/home/jr-horizon-karnak-temple.jpg',
+      alt: 'A traveler in a flowing white dress among the carved columns of the temple at Karnak',
+      place: 'Karnak, Egypt',
+      pos: '55% 50%',
+    },
+    film: {
+      src: '/video/experiences/discover.mp4',
+      still: '/images/home/reel-capri.jpg',
+      alt: 'Capri’s harbor and the white houses of the island climbing the hill above it, from the air',
+    },
+    photo: {
+      src: '/images/drive/italy-monreale-cloister.jpg',
+      alt: 'The arcaded cloister of Monreale Cathedral, its paired columns inlaid with mosaic, the bell tower above the palms',
+      place: 'Monreale, Sicily',
+    },
   },
   {
-    slug: 'move',
-    title: 'Move',
-    body: 'Hiking, sailing, cycling, nature, the outdoors.',
-    media: 'ex-4',
+    slug: 'adventure',
+    title: 'Adventure',
+    body: 'Embrace extraordinary moments in nature, from breathtaking alpine landscapes and secluded coastlines to unforgettable wildlife encounters.',
+    lead: {
+      src: '/images/drive/zimbabwe-victoria-falls-gorge.jpg',
+      alt: 'Spray rising from Victoria Falls beyond the green forest of the gorge',
+      place: 'Victoria Falls, Zimbabwe',
+    },
+    film: {
+      src: '/video/experiences/adventure.mp4',
+      still: '/images/home/reel-safari-giraffes.jpg',
+      alt: 'Giraffes on golden grassland in the afternoon sun',
+    },
+    photo: {
+      src: '/images/drive/croatia-hvar-sailing.jpg',
+      alt: 'A yacht at anchor over turquoise water off Hvar',
+      place: 'Hvar, Croatia',
+    },
   },
 ];
 
@@ -364,13 +476,21 @@ export type HorizonJourney = {
   line: string;
   /** Its photograph in the Journey Book (public/journey-book/img). */
   photo: { src: string; alt: string; pos?: string };
+  /**
+   * The slug of its journey page, for a journey that has or is getting one
+   * (Ishika's notes of 28 November 2026): once that journey is in the
+   * catalog, the place is no longer "coming soon" (the Destinations page
+   * shows it among the countries open for booking).
+   */
+  journey?: string;
 };
 
 /**
  * The journeys in the making, in the Journey Book's order ("Our curated
  * collection", pages 21-28), each with the Journey Book's own photograph.
- * Shown as coming soon on /destinations (Ishika's notes of 24 Nov 2026), the
- * safaris among them on /experiences/safari.
+ * Shown as coming soon on /destinations, full screen under "More to come"
+ * (Ishika's notes of 24 and 28 Nov 2026), each until its journey (`journey`)
+ * is in the catalog; the safaris among them on /experiences/safari.
  */
 export const horizon: HorizonJourney[] = [
   {
@@ -378,6 +498,7 @@ export const horizon: HorizonJourney[] = [
     place: 'Southern Italy',
     title: 'Experience La Dolce Vita in Southern Italy',
     line: 'From Puglia to the Amalfi Coast and the allure of Capri.',
+    journey: 'dolce-vita-southern-italy',
     photo: {
       src: '/journey-book/img/positano.jpg',
       alt: 'Positano on the Amalfi Coast from the sea',
@@ -395,17 +516,8 @@ export const horizon: HorizonJourney[] = [
       pos: '40% 40%',
     },
   },
-  {
-    slug: 'southern-africa',
-    place: 'Southern Africa',
-    title: 'The Rhythm of Southern Africa',
-    line: 'Cape Town, Kruger National Park, Zimbabwe, Botswana and Zambia.',
-    photo: {
-      src: '/journey-book/img/gamedrive.jpg',
-      alt: 'An open game-drive vehicle under an acacia at golden sunrise',
-      pos: '40% 50%',
-    },
-  },
+  // The Rhythm of Southern Africa is no longer in the making: it has its page
+  // (rhythm-of-southern-africa) and is booking now (Marc's email of 28 Nov 2026).
   {
     slug: 'kenya-tanzania',
     place: 'Kenya & Tanzania',

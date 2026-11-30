@@ -766,8 +766,16 @@
   .jy .ess-g h3 {
     margin-top: 0.5rem;
   }
+  /* On a phone the box's words keep the width beside the icon, and "Coming
+     soon" goes under them, rather than squeezing them to a word a line. */
   .jy .ess-pdf {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .jy .ess-pdf .ess-soon {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 
@@ -776,6 +784,14 @@
    reads as the fact it is. */
 .jy .facts dd.live .jy-avl {
   font-size: 0.8125rem;
+}
+/* On the narrowest phones the status keeps its whole word in its column
+   ("Booking now" was cut to "Booking nov" at 320 px). */
+@media (max-width: 23.75rem) {
+  .jy .facts dd.live .jy-avl {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
 }
 .jy .rate .rate-st {
   display: grid;

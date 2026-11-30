@@ -58,6 +58,12 @@ export type EnquiryPayload = {
   /** When the traveler would like to go, in their words ("June 2027, or flexible"). */
   travelWindow?: string;
   room?: RoomOption;
+  /**
+   * The journey's add-ons the traveler ticked (its `flyer.addOns`: the Rome
+   * extension), by id, and the same by name for the team's email.
+   */
+  addOns?: string[];
+  addOnLabels?: string[];
   heardFrom?: string;
   notes: string;
   /**

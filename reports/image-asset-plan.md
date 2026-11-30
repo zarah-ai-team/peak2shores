@@ -90,7 +90,7 @@ Two Wikimedia Commons photographs these replaced are no longer shown on any page
 
 Five more points on the credits:
 
-- **Private Villas.** The Le Collectionist photograph has neither approval nor a file yet. The tile keeps its Pexels picture, and that row stays.
+- **Private Villas.** The Le Collectionist photograph has neither approval nor a file yet. Since 28 Nov 2026 (Marc's point 4) the tile and the Private Villas page's hero show the tile's first photograph again, the Serengeti lodge pool (Unsplash, Uzuri Safaris Tanzania; `home/way-villas-serengeti-pool.jpg`, restored from git commit 26ae5d1 at 2560 px, row `home-way-villas-serengeti`). The Pexels picture moved into the page's "The house" photographs, so its row (`home-way-villas`) stays.
 - **Fallback clips.** The Pexels rows for the giraffe, Amalfi and Hvar clips stay while those clips remain the fallbacks of the lion, Positano and Seville films in `src/lib/data/home.ts`. The Hvar clip (Pexels video 16114872) has no author on record: the Pexels page answers scripts with a bot check, so the name has to be copied from a browser by hand. Until then `/credits` and `CREDITS.md` read "Pexels contributor" for it.
 - **Seamless by Nature.** The card now shows the Kipalo Hills picture, so the Pexels row for the alpine hotel (`home-hw-seamless`) is gone from `credits.json`, `CREDITS.md` and `/credits`. The file it described, `public/images/home/hw-seamless-dolomites-hotel.jpg` (Pexels photo 32740215), is no longer shown on any page and was left in place. Owner action: keep or delete.
 - **The Circle.** The band now shows the Kipalo Hills waterhole picture, so the Unsplash row for the Positano photograph (`home-circle`) is gone from `credits.json`, `CREDITS.md` and `/credits`, and its slot from `src/lib/media.ts` and `scripts/photography-manifest.json`. The file it described, `public/images/home-circle.jpg` ("A view of a beach with boats in the water" by Simon Nham, https://unsplash.com/photos/a-view-of-a-beach-with-boats-in-the-water-F88j1nmoHLk, Unsplash License), is no longer shown on any page and was left in place. Until it goes, `npm run images` names it as a file that matches no slot. Owner action: keep or delete.
@@ -122,4 +122,55 @@ Marc's brief of 27 November 2026 (his email with the Liberty Sicily itinerary of
 | `drive/italy-taormina-piazza-ix-aprile.jpg` | Piazza IX Aprile, Taormina | Drive, Shutterstock 1377258734 | Hero (Taormina) | The same |
 | `drive/italy-taormina-corso.jpg` | A lane off Corso Umberto, Taormina | Drive, Shutterstock 268686761 | Taormina stay | The same; it shows passers-by, so an editorial-only licence would not do |
 
+Marc's point 6 (Ishika's change list of 28 Nov 2026): the home slider's Adriatic Collection slide shows his Drive photograph with the turquoise water, `drive/croatia-dubrovnik-old-town-walls.jpg` (slot `home-jr-adriatic-turquoise`), also the journey's hero. Its origin is still unknown (the "Drive · Croatia aerials" row above): owner and licence to confirm. The Pexels Dubrovnik it replaced on the slide (`home/jr-adriatic-dubrovnik-walls.jpg`) keeps its row: it is the Nearby photograph in the Hotel Excelsior Dubrovnik's pop-up, which now shows the hotel's own photographs (from adriaticluxuryhotels.com) in its other tabs.
+
 Not used yet: Drive › Monreale town, and Drive › People Scenes (a guest with pasta alla Norma). Still wanted from Liberty Sicily (Helena), as Marc asks: Palazzo Gangi, the cooking class and limoncello, the temples at sunset, the boat and lunch on board, the granita making and the winery, in high resolution, landscape and upright, with the right to use them; and the three hotels' media kits.
+
+## The Experiences page, 28 Nov 2026
+
+Ishika's item 3 and Marc's point 45: the page redesigned around the four pillars (Taste, Connect, Discover, Adventure). No new photograph was added; it uses files already on the site. Four light films were cut from films already on the site (4:5, 544x680, silent, about 0.6-0.9 MB each, so the page stays light); their sources keep whatever licence they came with.
+
+| File | Cut from | Shows | Where it is shown | To confirm with the client |
+| --- | --- | --- | --- | --- |
+| `video/experiences/taste.mp4` | `video/home/way-group.mp4` (design reference of 22 Oct; origin not recorded) | Friends raising glasses over a lunch table | Taste | Origin and licence of the source film |
+| `video/experiences/connect.mp4` | `video/home/xp-meet.mp4` (design reference of 22 Oct; origin not recorded) | A street pianist by the Chapel Bridge, Lucerne | Connect | The same |
+| `video/experiences/discover.mp4` | `video/home/reel-capri.mp4` (30 Oct; origin not recorded) | Capri's harbor from the air | Discover | The same |
+| `video/experiences/adventure.mp4` | `video/home/reel-safari-giraffes.mp4` (Pexels, `home-reel-safari` in `credits.json`) | Giraffes on golden grassland | Adventure | — |
+
+The opening film is `video/home/reel-positano.mp4` (its 720px cut on a phone), on the site since 30 Oct with no recorded origin. The pillars' photographs: Marc's Drive (`drive/south-africa-winelands-barrel-cellar.jpg`, `drive/south-africa-guests-african-feast.jpg`, `drive/switzerland-alpine-cheesemaker.jpg`, `drive/zimbabwe-victoria-falls-gorge.jpg`, `drive/croatia-hvar-sailing.jpg`, `drive/switzerland-lucerne-mandarin-oriental-terrace.jpg` (Drive › Hotels, 24 Oct), and the Shutterstock `drive/italy-monreale-cloister.jpg` above), and `home/jr-horizon-karnak-temple.jpg` (30 Oct, origin not recorded) for Marc's "Egyptian temples".
+
+## The Rhythm of Southern Africa, 28 Nov 2026
+
+Marc's email of 28 November 2026 ("THE RHYTHM OF SOUTHERN AFRICA"; Ishika's item 5). Three kinds of photograph:
+
+- **Marc's Drive** (`public/images/drive/`, placed 5 Nov): his photographs of his journey with Liberty Southern Africa. The phone originals are the client's own (see "Supplied by the client" above); none is in `credits.json`. The Drive's lion photographs and the Hout Bay aerial, whose origin is unknown ("Still open" above), were not used for this journey.
+- **The hotels' own photographs**, from each hotel's official website: Cape Grace's media centre (capegrace.com), kapama.com and palmriverhotel.com, saved under `public/images/hotels/cape-grace-cape-town/`, `kapama-river-lodge/` and `palm-river-hotel-victoria-falls/` and credited in `credits.json` (source `hotel`). Marc writes that the hotels have sent their marketing photographs to Ishika: once they reach us, theirs should replace these where better, and Kapama's should show the suite category offered to our guests (to confirm with Mark De Villiers' team).
+- **Wikimedia Commons**, where Marc has no photograph of the experience or the place: `public/images/journeys/jy-africa-*.jpg`, credited in `credits.json` (source `wikimedia`).
+
+| File | Shows | Known origin | Where it is shown | To confirm with the client |
+| --- | --- | --- | --- | --- |
+| `drive/botswana-chobe-elephant-river.jpg` | An elephant drinking in the Chobe River | Drive, phone original | Hero (`sa-hero`, Marc's first choice: elephants) | — (a golden-light elephant, or the three-part film Marc describes, would be better still: no footage yet) |
+| `drive/zimbabwe-zambezi-sunset-cruise.jpg` | Boats on the Zambezi at sunset | Drive, phone original | Home slider, first "Now booking" slide (`home-jr-africa`); 1st photograph of the journey card; "Sunset on the Mighty Zambezi" | — |
+| `drive/zimbabwe-victoria-falls-curtain.jpg` | Victoria Falls in its mist | Drive, phone original | Card (`sa-card`: menu, map view, Plan form, Safari page) | — |
+| `drive/south-africa-safari-giraffe-track.jpg` | A giraffe on a sandy track | Drive, phone original | List photograph (`sa-list`) | — |
+| `drive/south-africa-guests-bo-kaap.jpg` | Marc's group in Bo-Kaap | Drive, phone original | Cape Town stay | That the guests agree to be shown (already on /our-story) |
+| `drive/zimbabwe-victoria-falls-bridge.jpg` | The falls from the bridge | Drive, phone original | Victoria Falls stay | — |
+| `drive/south-africa-lions-head-table-mountain.jpg` | Lion's Head from Table Mountain | Drive, phone original | "Cape Town from Above"; hero (Cape Town); 2nd card photograph | — |
+| `drive/south-africa-boulders-beach-penguins.jpg` | Penguins at Boulders Beach | Drive, phone original | "The Spectacular Cape Peninsula" | — |
+| `drive/south-africa-cape-point-cliffs.jpg` | The cliffs near Cape Point | Drive, phone original | Hero (Cape Peninsula) | — |
+| `drive/south-africa-winelands-barrel-cellar.jpg` | Lanzerac's barrel cellar | Drive, phone original | "The Cape Winelands" | — |
+| `drive/south-africa-safari-game-drive-sunset.jpg` | A game-drive vehicle in the golden light | Drive, phone original | "Sundowners in the African Wilderness" | — |
+| `drive/zambia-livingstone-elephants.jpg` | Elephants under the trees near Livingstone | Drive, phone original | "Zambia – An Extraordinary Elephant Encounter"; hero (Livingstone); Destination · Zambia | That it is the Elephant Café |
+| `drive/botswana-chobe-elephants-floodplain.jpg` | Elephants on the Chobe floodplain | Drive, phone original | "Botswana – Chobe by Land & Water" | — |
+| `drive/botswana-chobe-wild-dogs.jpg` | Wild dogs in Chobe | Drive, phone original | Hero (Chobe) | — |
+| `drive/zimbabwe-victoria-falls-gorge.jpg` | The falls through the rainforest | Drive, phone original | "Victoria Falls – The Smoke That Thunders" | — |
+| `drive/south-africa-guests-african-feast.jpg` | Marc's group at an African feast | Drive, phone original | "A Farewell Celebration Beneath the African Sky", until a photograph of The Boma comes | Where it was taken (GOLD Restaurant?); that the guests agree to be shown |
+| `drive/zimbabwe-zambezi-hippo.jpg`, `drive/botswana-chobe-giraffes.jpg` | A hippo in the Zambezi; giraffes in Chobe | Drive, phone originals | Destination · Zimbabwe, Destination · Botswana | — |
+| `home/hotel-palm-river-victoria-falls.jpg` | Victoria Falls from the air | Supplied 9 Nov, "provided by The Palm River Hotel Library" (row above) | Hero (Victoria Falls); 5th card photograph | The hotel's permission and credit line, as above |
+| `journeys/jy-africa-table-mountain-from-the-sea.jpg` | Table Mountain from a sunset cruise | Wikimedia Commons, South African Tourism, CC BY 2.0 (1024 px) | "Cape Town from the Sea", until Mark sends photographs of the catamaran, as Marc asks | — |
+| `journeys/jy-africa-gold-restaurant-drums.jpg` | Drums at GOLD Restaurant | Wikimedia Commons, Srishti Sethi, CC BY-SA 4.0 | "The Spirit of Africa" | — |
+| `journeys/jy-africa-kapama-white-rhino.jpg`, `journeys/jy-africa-kapama-lion.jpg` | A white rhino and a lion at Kapama | Wikimedia Commons, South African Tourism, CC BY 2.0 | "Into the Wild"; Kapama stay and hero (Kapama) | — |
+| `journeys/jy-africa-franschhoek-vineyard.jpg` | A Franschhoek vineyard | Wikimedia Commons, South African Tourism, CC BY 2.0 | Hero (Cape Winelands); 3rd card photograph | — |
+| `journeys/jy-africa-johannesburg.jpg` | Central Johannesburg from above | Wikimedia Commons, Mark Hillary, CC BY 2.0 | Hero (Johannesburg) | — |
+
+Still wanted, as Marc's email lists them: imagery from the sunset catamaran (from Mark), The Boma at Victoria Falls, the Elephant Café, Kapama's suite category for our guests, GOLD Restaurant from inside, and footage for a three-part hero film (Cape Town and the Atlantic coast; Kapama; Victoria Falls, elephants and the Zambezi).

@@ -380,6 +380,33 @@ export function JourneyTabs({
     };
   }, [tabs]);
 
+  /* Where the tabs overflow, a mouse wheel over the strip moves it sideways
+     (while it can still move that way), and a tab reached by the keyboard
+     is brought into view, so no tab is out of reach without a touch screen. */
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const onWheel = (e: WheelEvent) => {
+      if (list.scrollWidth <= list.clientWidth + 1) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = list.scrollWidth - list.clientWidth;
+      const room = e.deltaY > 0 ? list.scrollLeft < max - 1 : list.scrollLeft > 1;
+      if (!room) return;
+      e.preventDefault();
+      list.scrollLeft += e.deltaY;
+    };
+    const onFocus = (e: FocusEvent) => {
+      const item = (e.target as HTMLElement).closest('li');
+      item?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    list.addEventListener('wheel', onWheel, { passive: false });
+    list.addEventListener('focusin', onFocus);
+    return () => {
+      list.removeEventListener('wheel', onWheel);
+      list.removeEventListener('focusin', onFocus);
+    };
+  }, []);
+
   // The current tab is brought into the strip's view, sideways only.
   useEffect(() => {
     const list = listRef.current;
@@ -450,6 +477,7 @@ export function JourneyTabs({
           <ul
             ref={listRef}
             data-edge={edge ?? undefined}
+            data-many={tabs.length > 8 ? '' : undefined}
             className={`jt-tabs relative -mx-1 m-0 flex min-w-0 list-none scroll-px-10 gap-1 overflow-x-auto p-0 [scrollbar-width:none] ${
               // On a journey's page the tabs sit closer below 1280px: there
               // they share the bar with the booking block, or (on a tablet)

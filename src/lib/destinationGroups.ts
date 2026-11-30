@@ -1,0 +1,40 @@
+/**
+ * The destinations open for booking, in the order of Ishika's notes of 28
+ * November 2026, each with the catalog countries it gathers: Southern Africa
+ * takes in the four countries of its journey, however the catalog names them.
+ * The Destinations page and the site menu both read this list, so a country
+ * the catalog names on its own ('Zimbabwe') is shown under the one place
+ * ('Southern Africa') in both. A country no group names stands on its own.
+ */
+export const DESTINATION_GROUPS: readonly { slug: string; country: string; countries: string[] }[] =
+  [
+    { slug: 'switzerland', country: 'Switzerland', countries: ['Switzerland'] },
+    { slug: 'italy', country: 'Italy', countries: ['Italy'] },
+    { slug: 'croatia', country: 'Croatia', countries: ['Croatia'] },
+    {
+      slug: 'southern-africa',
+      country: 'Southern Africa',
+      countries: ['Southern Africa', 'South Africa', 'Zimbabwe', 'Botswana', 'Zambia'],
+    },
+  ];
+
+/** The group a catalog country belongs to, if any. */
+export function destinationGroupOf(country: string) {
+  return DESTINATION_GROUPS.find((g) => g.countries.includes(country));
+}
+
+/** A group's place in the order (groups first, then any other country). */
+export function destinationRank(slug: string) {
+  const i = DESTINATION_GROUPS.findIndex((g) => g.slug === slug);
+  return i < 0 ? DESTINATION_GROUPS.length : i;
+}
+
+/**
+ * A journey's countries as the menu and cards name them: each country by its
+ * group, once ('South Africa & Zimbabwe & Botswana & Zambia' reads 'Southern
+ * Africa'; 'Switzerland & Italy' stays as it is).
+ */
+export function placesLabel(country: string) {
+  const names = country.split(/\s*&\s*/).map((c) => destinationGroupOf(c)?.country ?? c);
+  return [...new Set(names)].join(' & ');
+}

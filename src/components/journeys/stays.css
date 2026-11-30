@@ -233,6 +233,15 @@
   transition:
     opacity 0.45s var(--ease-editorial),
     visibility 0s linear 0s;
+  animation: hpop-in 0.45s var(--ease-editorial);
+}
+/* Each tab has its own photographs (Ishika's change list of 28 Nov 2026,
+   item 8): a newly chosen tab's first photograph fades in over the frame,
+   as a turned photograph does. */
+@keyframes hpop-in {
+  from {
+    opacity: 0;
+  }
 }
 .hpop-img {
   object-fit: cover;
@@ -424,6 +433,20 @@
   line-height: 1.5;
   color: var(--color-muted);
 }
+/* Where the pop-up is a card (a laptop or tablet), its foot stays in view at
+   the card's bottom while a long text (Marc's hotel descriptions) scrolls
+   above it, so "Visit hotel website" is never cut off. It reaches down over
+   the card's own bottom padding (2rem, Dialog.tsx). */
+@media (min-width: 40rem) and (min-height: 31.25rem) {
+  .hpop-foot {
+    position: sticky;
+    bottom: -2rem;
+    z-index: 2;
+    margin-bottom: -2rem;
+    padding-bottom: 2rem;
+    background: var(--color-ivory);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .jst-card,
@@ -438,5 +461,8 @@
   }
   .jst-card[data-opens]:hover .jst-img {
     transform: none;
+  }
+  .hpop-slide[data-on] {
+    animation: none;
   }
 }

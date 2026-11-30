@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Journey, JourneyFlyer } from '@/lib/content';
 import type { RouteMode } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
-import { frameRoute } from './JourneyMap';
+import { frameRoute, legKey, legPath } from './JourneyMap';
 import { RouteLive, type RouteStep } from './RouteLive';
 import './itinerary.css';
 
@@ -25,6 +25,7 @@ const modeLabel: Record<RouteMode, string> = {
   road: 'By road',
   rail: 'By rail',
   boat: 'By boat',
+  air: 'By air',
 };
 
 /** Does a stay ("Stresa & Lake Maggiore") name a stop on the route ("Stresa")? */
@@ -64,18 +65,6 @@ export function JyItinerary({
   ]);
   const at = (c: [number, number]) => projection(c) ?? [W / 2, H / 2];
 
-  const legs = route.slice(1).map((stop, i) => {
-    const [x0, y0] = at(route[i].coords);
-    const [x1, y1] = at(stop.coords);
-    const bend = (i % 2 ? -1 : 1) * 0.16;
-    const cx = (x0 + x1) / 2 - (y1 - y0) * bend;
-    const cy = (y0 + y1) / 2 + (x1 - x0) * bend;
-    return {
-      d: `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`,
-      mode: stop.by ?? 'road',
-    };
-  });
-
   /* One marker per place; a place visited twice (Split) keeps one. Its name
      sits on the side with more room. */
   const markers: { name: string; x: number; y: number; side: 'l' | 'r' }[] = [];
@@ -86,11 +75,23 @@ export function JyItinerary({
     markers.push({ name: stop.name, x, y, side: 'r' });
     return markers.length - 1;
   });
+
+  // Each leg a gentle curve, a flight a higher arc (legPath), and the place it reaches.
+  const legs = route.slice(1).map((stop, i) => ({
+    d: legPath(at(route[i].coords), at(stop.coords), i, stop.by),
+    mode: stop.by ?? 'road',
+    to: markerOf[i + 1],
+  }));
+  /* Places within 40 canvas units of each other (about 40px on a laptop):
+     their names are placed in the browser at every size (RouteLive). */
+  const crowded = markers.some((m, k) =>
+    markers.slice(k + 1).some((o) => Math.hypot(o.x - m.x, o.y - m.y) < 40),
+  );
   for (const m of markers) {
-    const crowded = markers.some(
+    const besideIt = markers.some(
       (o) => o !== m && o.x > m.x && o.x - m.x < 150 && Math.abs(o.y - m.y) < 30,
     );
-    m.side = m.x > W * 0.64 || crowded ? 'l' : 'r';
+    m.side = m.x > W * 0.64 || besideIt ? 'l' : 'r';
   }
 
   /* The stays, in the order the route takes them. */
@@ -106,6 +107,14 @@ export function JyItinerary({
 
   // Parts are headings only while the route takes them in turn.
   const inTurn = stays.every((s, k) => k === 0 || s.p >= stays[k - 1].p);
+  /* How much of the route a stay draws: the legs that lead to it, and the
+     days out from it, to places with no stay of their own (the Cape
+     Peninsula from Cape Town, Hvar from Split), up to the leg that leaves for
+     the next stay; the last stay on the route draws the rest of it. */
+  const drawnTo = (k: number, i: number) => {
+    const next = stays.slice(k + 1).find((s) => s.i > i)?.i;
+    return next === undefined ? legs.length : Math.max(i, next - 1);
+  };
   const last = stays.findLastIndex((s) => s.stay.nights);
   let day = 1;
   const steps: RouteStep[] = stays.map(({ stay, p, i }, k) => {
@@ -120,7 +129,7 @@ export function JyItinerary({
     const part = flyer.parts[p];
     return {
       at: i >= 0 ? markerOf[i] : -1,
-      legs: i >= 0 ? i : legs.length,
+      legs: i >= 0 ? drawnTo(k, i) : legs.length,
       name: stay.place,
       pin: i >= 0 ? route[i].name : stay.place,
       days,
@@ -172,8 +181,9 @@ export function JyItinerary({
       label={`Map of ${journey.region}, ${journey.country}: the route from ${route[0].name} to ${route[route.length - 1].name}`}
       summary={`${slept} stays · ${nights} nights`}
       ends={`${route[0].name} → ${route[route.length - 1].name}`}
-      legend={modes.map((mode) => ({ mode, label: modeLabel[mode] }))}
+      legend={modes.map((mode) => ({ mode, label: modeLabel[mode], d: legKey(mode) }))}
       after={after}
+      crowded={crowded}
     >
       {/* The ground the tiles load over, as .jr-frame's: a calm blue-grey. */}
       <rect x={0} y={0} width={W} height={H} fill="#dde6eb" />

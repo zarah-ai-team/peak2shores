@@ -25,6 +25,11 @@ import {
   JyIntro,
 } from '@/components/journeys/JourneyEditorial';
 import { JySignature } from '@/components/journeys/JourneySignature';
+import { JyAddOn, JyAddOnRow } from '@/components/journeys/JourneyAddOn';
+import { COMBINATIONS_TAB, JyCombinations } from '@/components/journeys/JourneyCombinations';
+import { JyDifference } from '@/components/journeys/JourneyDifference';
+import { JyLink } from '@/components/journeys/JourneyLink';
+import { JyInvite } from '@/components/journeys/JourneyInvite';
 import { preloadJourneyFonts } from './fontPreloads';
 import { JyEssentials } from '@/components/journeys/JourneyEssentials';
 import { MoreToDiscover } from '@/components/journeys/MoreToDiscover';
@@ -191,7 +196,8 @@ export default async function JourneyPage({ params }: Params) {
   const detail = journey.detail;
   const flyer = journey.flyer;
 
-  /* The A&K menu: Overview │ Itinerary │ (extension) │ Stays │ Dates & Rates │
+  /* The A&K menu: Overview │ Itinerary │ (extension) │ (the journey's own
+     extension) │ Stays │ (The Difference) │ (Combinations) │ Dates & Rates │
      Essential information. A tab whose section has nothing to show yet is
      left out rather than linking nowhere. The bar's booking block carries the
      journey's days, group size and from-price, and the button its status
@@ -200,15 +206,33 @@ export default async function JourneyPage({ params }: Params) {
   const hasStays = flyer
     ? flyer.hotels.length > 0
     : !!detail || !!journey.itinerary?.some((d) => d.stay && d.stay !== '—');
-  const tabs: JourneyTab[] = [
+  const allTabs: JourneyTab[] = [
     { id: 'overview', label: 'Overview' },
     ...(days.length || flyer ? [{ id: 'itinerary', label: 'Itinerary' }] : []),
     ...(flyer?.extension ? [{ id: 'extension', label: flyer.extension.tab }] : []),
+    ...(flyer?.addOn ? [{ id: flyer.addOn.id, label: flyer.addOn.tab }] : []),
     ...(hasStays ? [{ id: 'stays', label: 'Stays' }] : []),
+    ...(flyer?.difference?.items.length
+      ? [{ id: 'difference', label: flyer.difference.tab ?? 'The Difference' }]
+      : []),
+    ...(flyer?.combinations
+      ? [{ id: 'combinations', label: flyer.combinations.tab ?? COMBINATIONS_TAB }]
+      : []),
     { id: 'dates', label: 'Dates & Prices' },
     ...(ratesOf(journey.slug) ? [{ id: 'information', label: 'Additional information' }] : []),
     { id: 'essentials', label: 'Essential information' },
   ];
+  /* A menu of more than eight (La Dolce Vita in Southern Italy has nine)
+     takes the short names, so every tab fits beside the booking block on a
+     laptop. */
+  const SHORT: Record<string, string> = {
+    'Additional information': 'Information',
+    'Essential information': 'Essentials',
+    'The Difference': 'Difference',
+    'Rome extension': 'Rome',
+  };
+  const tabs =
+    allTabs.length > 8 ? allTabs.map((t) => ({ ...t, label: SHORT[t.label] ?? t.label })) : allTabs;
   // A journey that has run offers no booking: its button leads to the others.
   const past = journey.status === 'past';
   const bookable = !past && status.status !== 'sold-out';
@@ -222,7 +246,11 @@ export default async function JourneyPage({ params }: Params) {
 
   /* The page in the order of Ishika's notes of 9 November 2026: hero, menu,
      overview, itinerary, extension (if any), stays, dates and rates,
-     essential information, more to discover, footer. The provider holds the
+     essential information, more to discover, footer. A journey written from
+     Marc's PDFs of 28 November 2026 may add its signature experiences after
+     the overview, its own extension after the itinerary (`addOn`), and "The
+     Peaks2Shores Difference" and the ways to combine it after its stays,
+     before the dates. The provider holds the
      page's pop-up forms: the inquiry (titled with the status's call to
      action, as the menu bar's button that opens it), and the group and
      private booking requests, each already knowing the journey. A journey written before the
@@ -242,6 +270,8 @@ export default async function JourneyPage({ params }: Params) {
         statusNote: bookable
           ? `${availability[status.status].wording}${status.limited ? ` ${limitedAvailability.wording}` : ''}`
           : undefined,
+        // Its add-ons, ticked in any of its forms and sent with it.
+        addOns: flyer?.addOns?.length ? flyer.addOns : undefined,
       }}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(trip) }} />
@@ -257,9 +287,25 @@ export default async function JourneyPage({ params }: Params) {
         <>
           <JyIntro journey={journey} flyer={flyer} />
           {flyer.signature && <JySignature signature={flyer.signature} />}
-          <JyItinerary journey={journey} flyer={flyer} after={<JyExtensionRow flyer={flyer} />} />
+          <JyItinerary
+            journey={journey}
+            flyer={flyer}
+            after={
+              <>
+                <JyExtensionRow flyer={flyer} />
+                {flyer.addOn && <JyAddOnRow addOn={flyer.addOn} />}
+              </>
+            }
+          />
           <JyExtension flyer={flyer} slug={journey.slug} />
-          <HotelStays journey={journey} />
+          {flyer.addOn && <JyAddOn addOn={flyer.addOn} />}
+          {flyer.invite && <JyInvite invite={flyer.invite} />}
+          {/* The journey's own hotel note, where it has one, in place of the shared one. */}
+          <HotelStays journey={journey} note={flyer.hotelsNote} />
+          {flyer.difference && <JyDifference difference={flyer.difference} />}
+          {flyer.combinations && <JyCombinations combinations={flyer.combinations} />}
+          {/* The paired journey, for one without an extension banner of its own. */}
+          {flyer.link && !flyer.extension && <JyLink link={flyer.link} />}
         </>
       ) : (
         <div id="overview">

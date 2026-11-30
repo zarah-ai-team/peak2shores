@@ -1,12 +1,16 @@
 'use client';
 
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { preload } from 'react-dom';
 import { Dialog } from '@/components/ui/Dialog';
 import { useSwipe } from '@/components/ui/useDrag';
 import {
   hotelByName,
+  hotelCardPhoto,
+  hotelShownTabs,
   hotelTabLabels,
+  hotelTabPhotos,
   type HotelPhoto,
   type HotelRecord,
   type HotelTabId,
@@ -24,6 +28,14 @@ import './stays.css';
  * the write-ups come from src/lib/data/hotels.ts. Marc's note that the final
  * hotels may vary by departure opens the section (his review of 23 Nov 2026),
  * and a hotel still to be confirmed is no longer marked on the page.
+ *
+ * Ishika's change list of 28 Nov 2026, item 8, and Marc's voice note: each
+ * tab has its own photographs, so The Rooms shows rooms, Dining the
+ * restaurants and bars and Spa & Wellness the spa, and choosing a tab turns
+ * the gallery to that tab's photographs, from its first. A tab with no
+ * photographs, or a facility the hotel does not have, is not listed at all.
+ * A journey may carry its own hotel note (`hotelsNote`), shown in place of
+ * the shared one.
  */
 
 type StayCard = {
@@ -31,7 +43,7 @@ type StayCard = {
   name: string;
   /** "Lucerne · 3 nights" */
   where: string;
-  /** The hotel's own first photograph, else the photograph of its town. */
+  /** The hotel's card photograph (`hotelCardPhoto`), else the photograph of its town. */
   photo?: { src: string; alt: string };
   url?: string;
   /** The hotel's record; without one the card does not open a pop-up. */
@@ -39,6 +51,13 @@ type StayCard = {
 };
 
 const nights = (n?: number) => (n ? `${n} ${n === 1 ? 'night' : 'nights'}` : '');
+
+/**
+ * The gallery's photographs' sizes. The frame is 3:2, so a wider photograph
+ * is drawn wider than the frame to cover it: 44rem leaves room for one up to
+ * 16:9.
+ */
+const GALLERY_SIZES = '(min-width: 640px) 44rem, 100vw';
 
 /** Each hotel of the journey, with its stay's nights and its photograph. */
 function cardsOf(journey: Journey): StayCard[] {
@@ -48,7 +67,7 @@ function cardsOf(journey: Journey): StayCard[] {
   return flyer.hotels.map((h) => {
     const stay = stays.find((s) => s.place.toLowerCase().includes(h.place.toLowerCase()));
     const hotel = hotelByName(h.name);
-    const lead = hotel?.photos[0];
+    const lead = hotel && hotelCardPhoto(hotel);
     const length = nights(stay?.nights);
     return {
       key: `${h.place}-${h.name}`,
@@ -69,8 +88,13 @@ function creditLine(photos: HotelPhoto[]) {
   return [...own.map((credit) => `${label} ${credit}`), ...town].join(' · ');
 }
 
-export function Stays({ journey }: { journey: Journey }) {
+/**
+ * `note`: the journey's own hotel note, in place of the shared one; without
+ * it, the journey's `hotelsNote` (JourneyFlyer), else the shared note.
+ */
+export function Stays({ journey, note }: { journey: Journey; note?: string }) {
   const cards = cardsOf(journey);
+  const ownNote = note ?? journey.flyer?.hotelsNote;
   const [active, setActive] = useState<StayCard | null>(null);
   const [open, setOpen] = useState(false);
   /** Counts the openings, so a hotel opened again starts on its first tab and photograph. */
@@ -96,12 +120,10 @@ export function Stays({ journey }: { journey: Journey }) {
           <h2 id="jy-stay-h">Where you’ll stay</h2>
         </div>
         <p className="say">
-          Handpicked luxury properties, selected for their character, outstanding hospitality, and
-          sense of place.
+          {journey.flyer?.staysIntro ??
+            'Handpicked luxury properties, selected for their character, outstanding hospitality, and sense of place.'}
         </p>
-        <p className="jst-note">
-          {staysNote} {staysIntended}
-        </p>
+        <p className="jst-note">{ownNote ? ownNote : `${staysNote} ${staysIntended}`}</p>
       </div>
       <ul className="jst-grid">
         {cards.map((card) => (
@@ -183,7 +205,11 @@ export function Stays({ journey }: { journey: Journey }) {
   );
 }
 
-/** A hotel's pop-up: where it is, its photographs, its tabs and its foot. */
+/**
+ * A hotel's pop-up: where it is, the chosen tab's photographs, the tabs and
+ * the foot. Only the tabs with photographs are listed (`hotelShownTabs`), and
+ * each tab's gallery holds its own photographs only, from its first.
+ */
 function HotelPopup({
   card,
   hotel,
@@ -193,20 +219,36 @@ function HotelPopup({
   hotel: HotelRecord;
   whereId: string;
 }) {
-  const { tabs, photos } = hotel;
+  const tabs = hotelShownTabs(hotel);
   const [tab, setTab] = useState<HotelTabId | undefined>(tabs[0]?.id);
   const [index, setIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
   const current = tabs.find((t) => t.id === tab);
+  const photos = current ? hotelTabPhotos(hotel, current.id) : [];
+
+  /* The other tabs' first photographs are fetched quietly once the pop-up
+     opens, so choosing a tab shows its photograph at once (the gallery holds
+     only the chosen tab's). `preload` places each one only once. */
+  for (const t of tabs) {
+    const first = t.id === tab ? undefined : hotelTabPhotos(hotel, t.id)[0];
+    if (!first) continue;
+    const { props } = getImageProps({ src: first.src, alt: '', fill: true, sizes: GALLERY_SIZES });
+    preload(props.src, {
+      as: 'image',
+      imageSrcSet: props.srcSet,
+      imageSizes: props.sizes,
+      fetchPriority: 'low',
+    });
+  }
 
   const go = (i: number) => setIndex((i + photos.length) % photos.length);
 
-  /** A tab is chosen: its text shows, and the gallery turns to its photograph if it has one. */
+  /** A tab is chosen: its text shows, and the gallery turns to its own photographs, from the first. */
   const choose = (next: HotelTabId) => {
+    if (next === tab) return;
     setTab(next);
-    const at = photos.findIndex((p) => p.tab === next);
-    if (at >= 0) setIndex(at);
+    setIndex(0);
   };
 
   /* A tab list: the arrow keys, Home and End move between the tabs and choose them. */
@@ -232,7 +274,17 @@ function HotelPopup({
         {card.where}
       </p>
 
-      {photos.length > 0 && <Gallery photos={photos} index={index} go={go} name={hotel.name} />}
+      {/* Keyed by the tab, so a new tab's photographs fade in from its first. */}
+      {current && photos.length > 0 && (
+        <Gallery
+          key={current.id}
+          id={`${id}-gallery`}
+          photos={photos}
+          index={index}
+          go={go}
+          label={`Photographs of ${hotel.name}: ${hotelTabLabels[current.id]}`}
+        />
+      )}
 
       {tabs.length > 0 && (
         <>
@@ -252,7 +304,8 @@ function HotelPopup({
                 role="tab"
                 id={`${id}-tab-${t.id}`}
                 aria-selected={t.id === tab}
-                aria-controls={`${id}-panel`}
+                // A tab governs both the gallery above and the text below.
+                aria-controls={`${id}-gallery ${id}-panel`}
                 tabIndex={t.id === tab ? 0 : -1}
                 className="hpop-tab"
                 onClick={() => choose(t.id)}
@@ -278,6 +331,8 @@ function HotelPopup({
           Visit hotel website <span aria-hidden>↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
+        {/* The credits of the chosen tab's photographs: a town's photographer
+            under Nearby only, not under the rooms. */}
         {photos.length > 0 && <p className="hpop-credit">{creditLine(photos)}</p>}
       </div>
     </div>
@@ -290,18 +345,22 @@ function HotelPopup({
  * start anywhere on the gallery, its round buttons included (on a phone they
  * cover much of the photograph's middle, where a thumb starts a swipe); a
  * press on a button that does not travel stays a press on it. The count below
- * is read out as the photograph changes.
+ * is read out as the photograph changes. It holds the chosen tab's
+ * photographs only.
  */
 function Gallery({
+  id,
   photos,
   index,
   go,
-  name,
+  label,
 }: {
+  id: string;
   photos: HotelPhoto[];
   index: number;
   go: (i: number) => void;
-  name: string;
+  /** "Photographs of Hotel Schweizerhof Luzern: The Rooms" */
+  label: string;
 }) {
   const gallery = useRef<HTMLDivElement>(null);
   const many = photos.length > 1;
@@ -322,10 +381,11 @@ function Gallery({
   return (
     <div
       ref={gallery}
+      id={id}
       className="hpop-gal"
       role="group"
       aria-roledescription="carousel"
-      aria-label={`Photographs of ${name}`}
+      aria-label={label}
       onKeyDown={onKey}
     >
       <div className="hpop-frame">
@@ -344,9 +404,7 @@ function Gallery({
               src={photo.src}
               alt={photo.alt}
               fill
-              // The frame is 3:2, so a wider photograph is drawn wider than the
-              // frame to cover it: 44rem leaves room for one up to 16:9.
-              sizes="(min-width: 640px) 44rem, 100vw"
+              sizes={GALLERY_SIZES}
               draggable={false}
             />
           </div>

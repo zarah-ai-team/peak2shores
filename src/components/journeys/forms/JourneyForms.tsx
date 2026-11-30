@@ -45,12 +45,17 @@ export type JourneyRef = {
    * guests required…"), at the top of the pop-up its booking button opens.
    */
   statusNote?: string;
+  /**
+   * The choices a guest can tick in this journey's forms (its `flyer.addOns`:
+   * the Rome extension), sent with the form as `addOns`, the ids ticked.
+   */
+  addOns?: { id: string; label: string; detail?: string }[];
 };
 
 type FormsApi = {
   open: (
     kind: JourneyFormKind,
-    opts?: { departure?: string; title?: string; note?: string },
+    opts?: { departure?: string; title?: string; note?: string; addOn?: string },
   ) => void;
 };
 
@@ -76,6 +81,7 @@ export function JourneyFormsProvider({
       departure: opts?.departure,
       title: opts?.title,
       note: opts?.note,
+      addOn: opts?.addOn,
       n: (last?.n ?? 0) + 1,
     }));
     setOpen(true);
@@ -108,13 +114,15 @@ export function useJourneyForms(): FormsApi | null {
  * JourneyFormsProvider. Outside one it goes to the plan page's form instead.
  * `dialogTitle` titles the pop-up with the button's own words, so that
  * "Request your place" opens "Request your place"; `dialogNote` (what the
- * departure's status means) stands at the top of the pop-up.
+ * departure's status means) stands at the top of the pop-up; `addOn` (one of
+ * the journey's `addOns`, by id) opens it with that choice already ticked.
  */
 export function OpenJourneyForm({
   kind,
   departure,
   dialogTitle,
   dialogNote,
+  addOn,
   className,
   children,
 }: {
@@ -122,6 +130,7 @@ export function OpenJourneyForm({
   departure?: string;
   dialogTitle?: string;
   dialogNote?: string;
+  addOn?: string;
   className?: string;
   children: ReactNode;
 }) {
@@ -139,7 +148,7 @@ export function OpenJourneyForm({
         // Safari does not focus a button it clicks; focus has to be here to
         // come back here when the dialog closes.
         event.currentTarget.focus({ preventScroll: true });
-        forms.open(kind, { departure, title: dialogTitle, note: dialogNote });
+        forms.open(kind, { departure, title: dialogTitle, note: dialogNote, addOn });
       }}
     >
       {children}

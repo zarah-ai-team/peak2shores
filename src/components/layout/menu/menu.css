@@ -457,6 +457,13 @@ html[data-nav-open] {
 .menu-nowrap {
   white-space: nowrap;
 }
+/* On a phone a name too long for the column (La Dolce Vita in Southern
+   Italy) wraps rather than run under the arrow or off the screen. */
+@media (max-width: 420px) {
+  .menu-nowrap {
+    white-space: normal;
+  }
+}
 /* The whole row is one link: photograph, words and arrow. */
 .menu-row {
   --thumb: 120px;
@@ -490,6 +497,12 @@ html[data-nav-open] {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+/* On the narrowest phones "Switzerland & Italy" keeps to one line. */
+@media (max-width: 359px) {
+  .menu-row-kicker {
+    letter-spacing: 0.07em;
+  }
 }
 /* 'New', 'Waitlist' or 'Sold out'. */
 .menu-status {

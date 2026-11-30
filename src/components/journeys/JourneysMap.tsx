@@ -5,6 +5,7 @@ import { getMedia, type MediaKey } from '@/lib/media';
 import type { HeroJourney } from './HeroCarousel';
 import { HeroCarouselLazy } from './HeroCarouselLazy';
 import './journeys-index.css';
+import { placesLabel } from '@/lib/destinationGroups';
 
 /** Does a stay ("Stresa & Lake Maggiore") name a stop on the route ("Stresa")? */
 const names = (a: string, b: string) => {
@@ -52,7 +53,7 @@ export function JourneysMap({ journeys }: { journeys: Journey[] }) {
     return {
       slug: j.slug,
       title: flipbook[j.slug]?.title ?? j.title,
-      country: j.country,
+      country: placesLabel(j.country),
       availability: journeyAvailabilityOf(j),
       // One line under the name: how long, and from where to where.
       facts: [`${j.days} days`, j.region],
