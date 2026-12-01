@@ -877,6 +877,11 @@
   -webkit-mask-image: none;
   mask-image: none;
 }
+/* Closed with "Show less", it folds away at once, while the page moves by
+   what it lost (IntroMore), so the button stays where it was pressed. */
+.jy.intro .ov-rest[data-snap] {
+  transition: none;
+}
 .jy.intro .ov-rest > div {
   /* The fold keeps the first paragraph's margin inside it. */
   padding-top: 0.0625rem;
@@ -928,6 +933,18 @@
   .jy.intro .ov-toggle {
     min-height: 44px;
     align-items: flex-end;
+  }
+}
+/* On paper the introduction prints whole, without its button (after the
+   fold's and the button's own rules, which it overrides). */
+@media print {
+  .jy.intro .ov-rest {
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .jy.intro .ov-toggle {
+    display: none;
   }
 }
 /* Beside a long introduction the figures and the private-journey line stay

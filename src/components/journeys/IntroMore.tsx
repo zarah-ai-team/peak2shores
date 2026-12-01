@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { keepPlace } from '@/lib/keepPlace';
 
 /** How many of the paragraphs after the opening one show before "Read more". */
 const KEEP = 1;
@@ -12,9 +13,10 @@ const KEEP = 1;
  * description"). A long introduction shows its first paragraph whole and the
  * start of the next fading out, then a button that opens the rest in place;
  * open, the same button closes it again. Every word is in the page from the
- * start, for search engines and screen readers alike; the button only
- * changes what is drawn. An introduction of two paragraphs or fewer shows
- * whole, without the button.
+ * start, for search engines; while folded, the rest is out of reach of
+ * screen readers and the keyboard too (`inert`), so that "collapsed" is true
+ * for them as well. An introduction of two paragraphs or fewer shows whole,
+ * without the button.
  *
  * Marc's last line, where short, is his closing thought ("It is a place you
  * feel."): set apart in the serif's italic (`ip end`).
@@ -22,9 +24,13 @@ const KEEP = 1;
 export function IntroMore({ paras }: { paras: string[] }) {
   const [open, setOpen] = useState(false);
   const [full, setFull] = useState<number | null>(null);
+  /* Closing folds the rest away at once (`data-snap`), so the page can move
+     by what it lost in the same frame; opening glides. `pressed` is where
+     the button was when "Show less" was pressed. */
+  const [snap, setSnap] = useState(false);
+  const pressed = useRef<number | null>(null);
   const rest = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const closing = useRef(false);
   const id = useId();
 
   const folds = paras.length > KEEP + 1;
@@ -45,15 +51,18 @@ export function IntroMore({ paras }: { paras: string[] }) {
     return () => ro.disconnect();
   }, []);
 
-  /* Closed again from far down the introduction, the button would be left
-     above the screen: it is brought back into view, where the reader was. */
+  /* Closed again from far down the introduction, the button would rise by
+     everything folded away, often off the top of the screen: the page moves
+     by as much, so it stays where it was pressed, with the reader. */
   useLayoutEffect(() => {
-    if (open || !closing.current) return;
-    closing.current = false;
+    const at = pressed.current;
+    if (open || at === null) return;
+    pressed.current = null;
     const b = button.current;
-    if (!b) return;
-    const top = b.getBoundingClientRect().top;
-    if (top < 120) b.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (b) keepPlace(b.getBoundingClientRect().top - at);
+    // The next opening glides again.
+    const t = window.setTimeout(() => setSnap(false), 50);
+    return () => window.clearTimeout(t);
   }, [open]);
 
   return (
@@ -70,6 +79,8 @@ export function IntroMore({ paras }: { paras: string[] }) {
             id={id}
             className="ov-rest"
             data-open={open ? '' : undefined}
+            data-snap={snap ? '' : undefined}
+            inert={!open}
             style={full ? ({ '--full': `${full}px` } as CSSProperties) : undefined}
           >
             <div>
@@ -86,8 +97,11 @@ export function IntroMore({ paras }: { paras: string[] }) {
             className="ov-toggle"
             aria-expanded={open}
             aria-controls={id}
-            onClick={() => {
-              if (open) closing.current = true;
+            onClick={(e) => {
+              if (open) {
+                pressed.current = e.currentTarget.getBoundingClientRect().top;
+                setSnap(true);
+              }
               setOpen(!open);
             }}
           >

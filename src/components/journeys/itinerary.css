@@ -1052,6 +1052,11 @@
 .jr-dmore[data-open] {
   grid-template-rows: 1fr;
 }
+/* Closed with "Show less", it folds away at once, while the page moves by
+   what it lost (DayFold), so the button stays where it was pressed. */
+.jr-dmore[data-snap] {
+  transition: none;
+}
 .jr-dtog {
   display: inline-flex;
   align-items: center;
@@ -1127,6 +1132,16 @@
   .jr-hotel,
   .jr-hotel .ar {
     transition: none;
+  }
+}
+/* On paper an opened stay's days print whole, without their buttons (after
+   the fold's and the button's own rules, which it overrides). */
+@media print {
+  .jr-dmore {
+    grid-template-rows: 1fr;
+  }
+  .jr-dtog {
+    display: none;
   }
 }
 

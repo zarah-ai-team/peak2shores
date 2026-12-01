@@ -194,6 +194,12 @@
   filter: blur(28px) brightness(0.72) saturate(1.1);
   scale: 1.2;
 }
+/* The blur thins out towards its edge, so the navy goes on under it right to
+   the frame's edge here; else the frame's outer 2px (above) show paler. A
+   whole photograph does not zoom, so it never had the hairline. */
+.wy-whole {
+  background-clip: border-box;
+}
 @media (hover: hover) {
   .wy-whole:hover img {
     transform: none;

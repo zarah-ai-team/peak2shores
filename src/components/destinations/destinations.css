@@ -522,7 +522,10 @@ html[data-dz-open] {
     color: var(--sky);
   }
 }
+/* A white ring, as on the journey cards: the page's acqua ring is under 3:1
+   on the azure card. */
 .dz-card-a:focus-visible {
+  outline-color: #fff;
   outline-offset: -0.25rem;
   border-radius: 0.625rem;
 }

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { usePathname, useSelectedLayoutSegments } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SiteMenu as SiteMenuData } from '@/lib/content/types';
+import { keepingPlace } from '@/lib/keepPlace';
 import { site, isHeroRoute, type NavItem } from '@/lib/site';
 import { enterAt } from '@/lib/motion';
 import { MenuWarm } from './menu/MenuParts';
@@ -132,7 +133,12 @@ export function Header({
       const pinned = document.querySelector('[data-pin-header]') !== null;
 
       const delta = y - lastY;
-      if (delta) run = Math.sign(delta) === Math.sign(run) ? run + delta : delta;
+      // The page moved to keep the reader's place, as something above them
+      // folded away (keepPlace): not a scroll up or down, so the header keeps
+      // its state, and the next scroll is measured from here.
+      const kept = keepingPlace();
+      if (kept) run = 0;
+      else if (delta) run = Math.sign(delta) === Math.sign(run) ? run + delta : delta;
       // Elsewhere the speed of a frame's move decides. On a page with an
       // in-page menu (the Journeys page, a journey's page) the distance
       // does, so the header steps aside however slowly the page is scrolled
@@ -145,8 +151,8 @@ export function Header({
       // header keeps its state, so the landing, made with the scroll padding
       // of that state (globals.css), stays clear of it.
       const moved = window.location.pathname !== page;
-      if (pinned || y < HIDE_AFTER || (!moved && step < -4)) setHidden(false);
-      else if (!moved && step > 8) setHidden(true);
+      if (pinned || y < HIDE_AFTER || (!kept && !moved && step < -4)) setHidden(false);
+      else if (!kept && !moved && step > 8) setHidden(true);
       lastY = y;
     };
 

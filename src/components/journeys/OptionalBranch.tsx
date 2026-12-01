@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { stayPhotoSizes } from './stayPhoto';
 
 /**
  * An optional extension on the itinerary's timeline, after the journey's own
@@ -89,12 +90,7 @@ export function OptionalBranch({
           </a>
           {photo && (
             <span className="ph">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(min-width: 1280px) 13rem, (min-width: 600px) and (max-width: 767.98px) 36vw, 7rem"
-              />
+              <Image src={photo.src} alt={photo.alt} fill sizes={stayPhotoSizes(440)} />
             </span>
           )}
         </div>

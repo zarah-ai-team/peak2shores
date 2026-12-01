@@ -10,7 +10,9 @@ import {
   type ReactNode,
 } from 'react';
 import type { RouteMode } from '@/lib/journeys';
+import { keepPlace } from '@/lib/keepPlace';
 import { HotelName, JourneyDays, type DayView } from './JourneyDays';
+import { stayPhotoSizes } from './stayPhoto';
 import { TravelIcon } from './TravelIcons';
 
 export type RouteStep = {
@@ -295,10 +297,7 @@ export function RouteLive({
     if (!a) return;
     anchor.current = null;
     const button = list.current?.children[a.k]?.querySelector('.jr-acc');
-    if (button) {
-      const by = button.getBoundingClientRect().top - a.top;
-      if (Math.abs(by) > 1) window.scrollBy({ top: by, behavior: 'instant' });
-    }
+    if (button) keepPlace(button.getBoundingClientRect().top - a.top);
     // The next stay closed is closed slowly again.
     const t = window.setTimeout(() => setSnap(-1), 50);
     return () => window.clearTimeout(t);
@@ -674,12 +673,7 @@ export function RouteLive({
                     </div>
                     {x.img && (
                       <span className="ph">
-                        <Image
-                          src={x.img}
-                          alt={x.alt}
-                          fill
-                          sizes="(min-width: 1280px) 13rem, (min-width: 600px) and (max-width: 767.98px) 36vw, 7rem"
-                        />
+                        <Image src={x.img} alt={x.alt} fill sizes={stayPhotoSizes(260)} />
                       </span>
                     )}
                   </div>
