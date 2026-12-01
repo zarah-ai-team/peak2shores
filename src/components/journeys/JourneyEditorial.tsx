@@ -21,8 +21,10 @@ import { getMedia } from '@/lib/media';
 import { site } from '@/lib/site';
 import { OpenJourneyForm } from './forms/JourneyForms';
 import { HeroStage, type HeroPlace } from './HeroStage';
+import { IntroMore } from './IntroMore';
 import { JourneyDepartures, type DepartureFilter, type DepartureRow } from './JourneyDepartures';
 import { JourneyRatesTable, type RateRow } from './JourneyRatesTable';
+import { OptionalBranch } from './OptionalBranch';
 import { placePhotos } from './placePhotos';
 import { RateIcon, type RateIconName } from './RateIcon';
 import './card-tones.css';
@@ -92,6 +94,7 @@ function placesOf(j: Journey): HeroPlace[] {
           : dayTrip
             ? 'Day trip'
             : (end ?? 'Along the way'),
+        kind: n ? ('stay' as const) : ('pass' as const),
         img: photo?.src,
         alt: photo?.alt ?? stop.name,
         pos: photo?.pos,
@@ -275,18 +278,8 @@ export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFl
         {more.length > 0 ? (
           <div className="ov-intro">
             <p className="it">{lede}</p>
-            {more.map((p, k) => (
-              // Its last line, where short, is Marc's closing thought: set
-              // apart in the italic ("It is a place you feel.").
-              <p
-                key={p}
-                className={
-                  k === more.length - 1 && more.length > 1 && p.length <= 100 ? 'ip end' : 'ip'
-                }
-              >
-                {p}
-              </p>
-            ))}
+            {/* The rest under a "Read more" where it runs long (IntroMore). */}
+            <IntroMore paras={more} />
           </div>
         ) : (
           <p className="it">{lede}</p>
@@ -363,24 +356,25 @@ function Star() {
 
 /* -- 3. The extension: the slim last row of the itinerary, and its banner ----- */
 
+/**
+ * The journey this one pairs with, on the itinerary's timeline after the
+ * journey's last day: a dashed branch marked "Optional", with what it adds,
+ * its row ("Continue from Milan with Italy Uncovered") and its places,
+ * leading down to its banner (OptionalBranch).
+ */
 export function JyExtensionRow({ flyer }: { flyer: JourneyFlyer }) {
   const x = flyer.extension;
   if (!x) return null;
+  const photo = x.photos.map((p) => getMedia(p.media)).find((m) => m.src);
   return (
-    <a className="jy-xrow" href="#extension">
-      <svg viewBox="0 0 24 24" aria-hidden>
-        <rect x="3.5" y="5" width="17" height="15" rx="2" />
-        <path d="M3.5 10h17M8 3v4M16 3v4" />
-      </svg>
-      <span className="t">
-        <small>{x.kicker}</small>
-        {x.row}
-      </span>
-      <span className="tg">{x.tag}</span>
-      <span className="ar" aria-hidden>
-        →
-      </span>
-    </a>
+    <OptionalBranch
+      href="#extension"
+      pre={x.before}
+      when={x.before ? `Before Day 1 · ${x.adds}` : x.adds}
+      title={x.row}
+      places={x.route.map((r) => r.place)}
+      photo={photo?.src ? { src: photo.src, alt: photo.alt ?? x.title } : undefined}
+    />
   );
 }
 

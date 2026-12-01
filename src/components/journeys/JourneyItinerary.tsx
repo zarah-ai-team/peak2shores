@@ -1,10 +1,57 @@
 import type { ReactNode } from 'react';
 import type { Journey, JourneyFlyer } from '@/lib/content';
-import type { RouteMode } from '@/lib/journeys';
+import { hotelByName } from '@/lib/data/hotels';
+import type { FlyerStay, RouteMode } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
+import type { DayView } from './JourneyDays';
 import { frameRoute, legKey, legPath } from './JourneyMap';
 import { RouteLive, type RouteStep } from './RouteLive';
 import './itinerary.css';
+
+type FlyerHotel = JourneyFlyer['hotels'][number];
+
+/** A name for comparing: no accents, no case, one kind of apostrophe. */
+const plain = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘]/g, "'")
+    .toLowerCase()
+    .trim();
+
+/**
+ * Is a day's night ("Cape Grace, Cape Town", as Marc writes it) spent at this
+ * hotel ("Cape Grace, A Fairmont Managed Hotel", as the journey lists it)?
+ * His line names the hotel, then often its town.
+ */
+const sleepsAt = (overnight: string, hotel: string) => {
+  const o = plain(overnight);
+  const h = plain(hotel);
+  return o.startsWith(h) || h.startsWith(plain(overnight.split(',')[0]));
+};
+
+/**
+ * A stay's days as they are shown: each night's hotel opens its pop-up under
+ * "Where you'll stay" where the hotel has one. Where Marc names no night for
+ * any of the stay's days (The Soul of Sicily), the stay's own nights are its
+ * first days' nights, at its hotel; its last day, the departure, has none.
+ * Meals are never filled in: only Marc's are shown.
+ */
+function daysOf(stay: FlyerStay, hotel: FlyerHotel | undefined, hotels: FlyerHotel[]): DayView[] {
+  const days = stay.days ?? [];
+  const opens = (name: string) => (hotelByName(name) ? name : undefined);
+  if (!days.some((d) => d.overnight)) {
+    const nights = stay.nights ?? 0;
+    return days.map((d, i) =>
+      hotel && i < nights ? { ...d, overnight: hotel.name, opens: opens(hotel.name) } : d,
+    );
+  }
+  return days.map((d) => {
+    if (!d.overnight) return d;
+    const at = [hotel, ...hotels].find((h) => h && sleepsAt(d.overnight as string, h.name));
+    return at ? { ...d, opens: opens(at.name) } : d;
+  });
+}
 
 /**
  * The map itself is Esri's World Topographic basemap (relief, lakes, roads and
@@ -37,8 +84,8 @@ const names = (a: string, b: string) => {
 /**
  * The itinerary, stay by stay, after the design sample "Itinerary": a dark
  * map of the region held beside the stays while they scroll, and the stays
- * themselves, each opening to what you will do there and a photograph (the
- * hotels are named under "Where you'll stay", not here). The map follows the stays (RouteLive).
+ * themselves, each with its hotel and photograph, opening to its days (or
+ * what you will do there). The map follows the stays (RouteLive).
  *
  * Drawn here, on the server: the land, the route's legs and the places, in
  * the order the journey travels. Each stay is matched to its stop on the
@@ -49,11 +96,14 @@ const names = (a: string, b: string) => {
 export function JyItinerary({
   journey,
   flyer,
+  before,
   after,
 }: {
   journey: Journey;
   flyer: JourneyFlyer;
-  /** The last row under the stays: the optional extension. */
+  /** Above the stays: an optional journey travelled before this one. */
+  before?: ReactNode;
+  /** Under the stays, after the journey's end: an optional extension. */
   after?: ReactNode;
 }) {
   const route = journey.route ?? [];
@@ -127,16 +177,24 @@ export function JyItinerary({
     }
     const m = stay.media ? getMedia(stay.media) : undefined;
     const part = flyer.parts[p];
+    /* The stay's hotel, matched by its place as "Where you'll stay" matches
+       it (Stays): "Stresa" in "Stresa & Lake Maggiore". None for a stop
+       along the way. */
+    const hotel = n
+      ? flyer.hotels.find((h) => stay.place.toLowerCase().includes(h.place.toLowerCase()))
+      : undefined;
     return {
       at: i >= 0 ? markerOf[i] : -1,
       legs: i >= 0 ? drawnTo(k, i) : legs.length,
+      kind: n ? ('stay' as const) : ('pass' as const),
       name: stay.place,
       pin: i >= 0 ? route[i].name : stay.place,
       days,
       nights: n ? `${n} ${n === 1 ? 'night' : 'nights'}` : '',
       tagline: stay.tagline,
-      text: stay.doing.join(' '),
-      program: stay.days,
+      doing: stay.doing,
+      program: stay.days?.length ? daysOf(stay, hotel, flyer.hotels) : undefined,
+      hotel: hotel ? { name: hotel.name, opens: !!hotelByName(hotel.name) } : undefined,
       moment: stay.moment,
       img: m?.src ?? undefined,
       alt: m?.alt ?? stay.place,
@@ -182,6 +240,8 @@ export function JyItinerary({
       summary={`${slept} stays · ${nights} nights`}
       ends={`${route[0].name} → ${route[route.length - 1].name}`}
       legend={modes.map((mode) => ({ mode, label: modeLabel[mode], d: legKey(mode) }))}
+      end={`Day ${journey.days}`}
+      before={before}
       after={after}
       crowded={crowded}
     >

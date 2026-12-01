@@ -123,12 +123,9 @@
   border-radius: 1.25rem;
   background: #fff;
 }
-.jao-days .jr-days {
-  gap: 1.5rem;
-}
-.jao-days .jr-days > li + li {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+/* The days themselves, each on its hairline, are the itinerary's (.jr-days). */
+.jao-days .jr-days > li:first-child {
+  padding-top: 0;
 }
 .jao-aside {
   display: flex;

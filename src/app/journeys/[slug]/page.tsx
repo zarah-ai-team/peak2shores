@@ -290,9 +290,10 @@ export default async function JourneyPage({ params }: Params) {
           <JyItinerary
             journey={journey}
             flyer={flyer}
+            before={flyer.extension?.before && <JyExtensionRow flyer={flyer} />}
             after={
               <>
-                <JyExtensionRow flyer={flyer} />
+                {!flyer.extension?.before && <JyExtensionRow flyer={flyer} />}
                 {flyer.addOn && <JyAddOnRow addOn={flyer.addOn} />}
               </>
             }
@@ -303,7 +304,9 @@ export default async function JourneyPage({ params }: Params) {
           {/* The journey's own hotel note, where it has one, in place of the shared one. */}
           <HotelStays journey={journey} note={flyer.hotelsNote} />
           {flyer.difference && <JyDifference difference={flyer.difference} />}
-          {flyer.combinations && <JyCombinations combinations={flyer.combinations} />}
+          {flyer.combinations && (
+            <JyCombinations combinations={flyer.combinations} current={journey.title} />
+          )}
           {/* The paired journey, for one without an extension banner of its own. */}
           {flyer.link && !flyer.extension && <JyLink link={flyer.link} />}
         </>

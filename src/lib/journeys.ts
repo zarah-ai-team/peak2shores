@@ -266,7 +266,14 @@ export type JourneyFlyer = {
     tab?: string;
     intro?: string;
     options: { title: string; length: string; text: string; href?: string; cta?: string }[];
-    dates?: { season: string; rows: { dates: string; label: string }[] }[];
+    /**
+     * The combined departures, per season. A row's `kind` marks an optional
+     * stretch (the Rome extension) or the days between two journeys.
+     */
+    dates?: {
+      season: string;
+      rows: { dates: string; label: string; kind?: 'optional' | 'between' }[];
+    }[];
     closing?: string;
   };
   /**
@@ -292,6 +299,11 @@ export type JourneyFlyer = {
     slug: string;
     cta: string;
     photos: { media: MediaKey; label: string }[];
+    /**
+     * Travelled before this journey, not after it (Swiss Elegance, before
+     * Italy Uncovered): the itinerary shows it above the first stay.
+     */
+    before?: boolean;
   };
   /** A box pointing to the journey this one continues into, or follows. */
   link?: {
@@ -1173,6 +1185,7 @@ const allJourneys: Journey[] = [
         tab: 'Swiss Elegance',
         kicker: 'Travel it after Swiss Elegance',
         row: 'Begin in Lucerne with Swiss Elegance',
+        before: true,
         tag: '+12 nights',
         title: 'Swiss Elegance, Italian Lakes & Milanese Flair',
         sub: 'From Lucerne to Milan',
@@ -1779,10 +1792,11 @@ const allJourneys: Journey[] = [
             season: 'Spring 2027',
             rows: [
               { dates: 'May 8 – 17', label: 'Experience La Dolce Vita in Southern Italy' },
-              { dates: 'May 17 – 20', label: 'Optional Rome Extension' },
+              { dates: 'May 17 – 20', label: 'Optional Rome Extension', kind: 'optional' },
               {
                 dates: 'May 20 – 22',
                 label: 'Independent or personalized transition arrangements',
+                kind: 'between',
               },
               { dates: 'May 22 – 29', label: 'The Soul of Sicily' },
             ],
@@ -1791,7 +1805,7 @@ const allJourneys: Journey[] = [
             season: 'Autumn 2027',
             rows: [
               { dates: 'October 2 – 11', label: 'Experience La Dolce Vita in Southern Italy' },
-              { dates: 'October 11 – 14', label: 'Optional Rome Extension' },
+              { dates: 'October 11 – 14', label: 'Optional Rome Extension', kind: 'optional' },
               // Sicily's autumn departure waits for Marc's approval.
               { dates: 'To be announced', label: 'The Soul of Sicily' },
             ],

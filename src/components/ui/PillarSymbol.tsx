@@ -35,17 +35,18 @@ const DRAWINGS: Record<PillarId, string[]> = {
     'M12 11.4v8.85',
     'M8.5 20.25h7',
   ],
-  // Two hands joined: the wrists, one hand over the other, the fingers
-  // closing beneath.
+  // Two hands joined: the cuffs at either side, one hand closing over the
+  // other. The drawing is Lucide's "handshake" (lucide.dev, ISC License;
+  // Copyright (c) Lucide Contributors 2022, portions Copyright (c) Cole
+  // Bemis 2013-2022 as part of Feather, MIT). It replaced the site's own
+  // drawing on 30 Nov 2026 (the owner: "looks distorted"), whose eight short
+  // strokes ran together at the 22px it is shown at.
   connect: [
-    'M2.5 10.5 6 8.25',
-    'M21.5 10.5 18 8.25',
-    'M6 8.25c1.75-.75 3.5-.75 5.25.25',
-    'M18 8.25c-2.25-1-4.5-.8-6.6.65l-2.15 1.5a1.15 1.15 0 0 0 1.25 1.9l2.4-1.3 4.6 4',
-    'M6.25 9.5 4 13.25l5.4 4.35a1.05 1.05 0 0 0 1.4-1.55',
-    'M8.6 14.9l3.1 2.6a1.05 1.05 0 0 0 1.4-1.55l-.75-.65',
-    'M11.25 14.15l2.6 2.15a1.05 1.05 0 0 0 1.4-1.55l-1-.85',
-    'M17.75 9.5 20 13.25l-2.5 2',
+    'm11 17 2 2a1 1 0 1 0 3-3',
+    'm14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4',
+    'm21 3 1 11h-2',
+    'M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3',
+    'M3 4h8',
   ],
   // A classical arch: the attic, the cornice, the piers and the vault on
   // its ground line.

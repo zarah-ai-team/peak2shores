@@ -583,35 +583,49 @@
 .jy .hero-bg img.on {
   opacity: 1;
 }
-/* The route: each place on a fine line, its nights under its name. Pointing
-   at a place (or tabbing to it) shows its photograph. */
+/* The route (the owner's brief of 30 November 2026: "visually appealing,
+   clean and well-structured", the phone's "particularly clear"): the places
+   in the order the journey reaches them, evenly spaced on one fine line, each
+   name in the serif with its nights under it in small capitals. A place with
+   nights of its own is a filled dot; one passed through, or visited for the
+   day, an open one, so the stays stand out at a glance. Pointing at a place
+   (or tabbing to it) shows its photograph, its dot turning blue and its name
+   underlined. Where the row's columns would be too narrow for the names (a
+   phone; a tablet held upright) the route runs down the screen instead, one
+   place to a line with its nights at the line's end (below). */
+.jy .hfoot {
+  container: hroute / inline-size;
+}
 .jy .hroute {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  max-width: 48rem;
+  --dot: 0.625rem;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  max-width: min(100%, calc(var(--n, 6) * 9.5rem));
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.jy .hroute::before {
-  content: '';
-  position: absolute;
-  left: 0.3125rem;
-  right: 0.3125rem;
-  top: 0.3125rem;
-  border-top: 1px solid rgb(255 255 255 / 0.45);
-}
 .jy .hroute li {
   position: relative;
+  min-width: 0;
+}
+/* The leg to the next place: a fine line from dot to dot, clear of both. */
+.jy .hroute li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--dot) / 2 - 0.5px);
+  left: calc(var(--dot) + 0.5rem);
+  right: 0.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.5);
+  pointer-events: none;
 }
 .jy .hroute button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.3125rem;
-  padding: 1.375rem 0.25rem 0.25rem 0;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 0 0.75rem 0.25rem 0;
   border: 0;
   background: transparent;
   color: #fff;
@@ -619,66 +633,110 @@
   text-align: left;
   cursor: pointer;
 }
-.jy .hroute li:last-child button {
-  align-items: flex-end;
-  padding-right: 0;
-  text-align: right;
-}
-.jy .hroute button::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0.625rem;
-  height: 0.625rem;
+.jy .hroute .dot {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--dot);
+  height: var(--dot);
+  margin-bottom: 0.5rem;
   border: 1.5px solid #fff;
   border-radius: 50%;
-  background: var(--night);
+  background: #fff;
   transition:
     background-color 0.4s var(--ease),
-    border-color 0.4s var(--ease);
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    transform 0.4s var(--ease);
 }
-.jy .hroute li:last-child button::before {
-  left: auto;
-  right: 0;
+.jy .hroute .pass .dot {
+  background: transparent;
+  transform: scale(0.8);
 }
 .jy .hroute .nm {
-  font-family: var(--sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 8px rgb(8 20 28 / 0.6);
-  border-bottom: 1px solid transparent;
+  max-width: 100%;
   padding-bottom: 0.1875rem;
-  transition: border-color 0.4s var(--ease);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-shadow: 0 1px 10px rgb(8 20 28 / 0.6);
+  /* The underline, drawn in from the left as the place is shown. */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ease);
 }
 .jy .hroute .ns {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 0.875rem;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   /* "Day trip" under a short name (Chobe) stays on one line. */
   white-space: nowrap;
-  color: #dbe6ec;
+  color: #cfe3ee;
   text-shadow: 0 1px 8px rgb(8 20 28 / 0.6);
 }
-.jy .hroute li.on button::before {
+.jy .hroute li.on .dot {
   border-color: var(--brand);
   background: var(--brand);
-}
-@media (hover: hover) {
-  .jy .hroute button:hover::before {
-    border-color: var(--brand);
-    background: var(--brand);
-  }
+  box-shadow: 0 0 0 4px rgb(1 143 201 / 0.35);
+  transform: none;
 }
 .jy .hroute li.on .nm {
-  border-color: var(--brand);
+  background-size: 100% 1px;
+}
+@media (hover: hover) {
+  .jy .hroute button:hover .dot {
+    border-color: var(--brand);
+    background: var(--brand);
+    box-shadow: 0 0 0 4px rgb(1 143 201 / 0.35);
+    transform: none;
+  }
+  .jy .hroute button:hover .nm {
+    background-size: 100% 1px;
+  }
 }
 .jy .hroute button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 4px;
   border-radius: 2px;
+}
+/* Down the screen: each place a line of its own, the dots joined by a line
+   between them, the name beside its dot and its nights at the line's end.
+   From 52rem across, the width eight places need side by side. */
+@container hroute (max-width: 51.99rem) {
+  .jy .hroute {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 28rem;
+  }
+  .jy .hroute li:not(:last-child)::after {
+    top: calc(50% + var(--dot) / 2 + 0.3125rem);
+    bottom: calc(var(--dot) / 2 + 0.3125rem - 50%);
+    left: calc(var(--dot) / 2 - 0.5px);
+    right: auto;
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.45);
+  }
+  .jy .hroute button {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 2.375rem;
+    padding: 0.25rem 0;
+  }
+  .jy .hroute .dot {
+    margin: 0;
+  }
+  .jy .hroute .nm {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-bottom: 0.125rem;
+    font-size: 1.0625rem;
+  }
+  .jy .hroute .ns {
+    flex: none;
+    text-align: right;
+  }
 }
 .jy .facts {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -695,19 +753,8 @@
 /* -- 1c. The hero's foot -------------------------------------------------------
    The route, in a row that runs gutter to gutter under the title. */
 .jy .hero-c {
-  /* The row runs gutter to gutter; the title keeps its 16ch, the route 48rem. */
+  /* The row runs gutter to gutter; the title keeps its 11em, the route 9.5rem a place. */
   max-width: none;
-}
-.jy .hfoot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.25rem 2rem;
-}
-.jy .hfoot .hroute {
-  flex: 0 1 48rem;
-  min-width: 0;
 }
 /* On a laptop too the words stand in the flow above the facts, as on a
    tablet: a journey whose facts run to more lines (Southern Africa's four
@@ -774,45 +821,114 @@
   align-items: start;
   padding-top: clamp(2rem, 3.4vw, 3rem);
 }
+/* The journey's opening words (the owner's brief of 30 November 2026: the
+   overview's type "looks awkward"): set as a magazine's standfirst, in the
+   serif upright and a size up from the text, with no rule beside it; the
+   italic is kept for Marc's own closing thought. */
 .jy.intro .it {
   margin: 0;
-  max-width: 34ch;
-  padding-left: clamp(1.25rem, 2vw, 1.75rem);
-  border-left: 2px solid var(--brand);
+  max-width: 36rem;
   font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.3125rem, 1.8vw, 1.625rem);
-  line-height: 1.45;
-  color: #24313b;
+  font-size: clamp(1.4375rem, 1.95vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.006em;
+  color: var(--ink);
+  text-wrap: pretty;
 }
-/* Marc's introduction (`flyer.intro`): its first paragraph as the italic
-   above, the rest as body text in line with the italic's words. */
+/* Marc's introduction (`flyer.intro`): the standfirst above, then the rest as
+   body text at a comfortable measure (about 70 characters), in the text's
+   regular weight rather than its light one. A long one folds after its
+   second paragraph under "Read the full introduction" (IntroMore). */
 .jy.intro .ov-intro {
-  display: grid;
-  gap: 1.25rem;
-}
-.jy.intro .ov-intro .it {
-  max-width: 38ch;
-  margin-bottom: 0.25rem;
+  max-width: 36rem;
 }
 .jy.intro .ip {
-  max-width: 38rem;
-  margin: 0;
-  padding-left: calc(clamp(1.25rem, 2vw, 1.75rem) + 2px);
+  margin: 1.125rem 0 0;
   font-size: 1.0625rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
-  color: #3b464f;
+  color: #3a4650;
+  text-wrap: pretty;
+}
+.jy.intro .it + .ip {
+  margin-top: 1.625rem;
 }
 .jy.intro .ip.end {
-  margin-top: 0.5rem;
+  margin-top: 1.75rem;
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.25rem, 1.6vw, 1.4375rem);
   line-height: 1.45;
   color: var(--ink);
   text-wrap: balance;
+}
+/* The folded rest: its first lines show, fading out, until it is opened; it
+   then opens to its own height (measured, `--full`). */
+.jy.intro .ov-rest {
+  max-height: 5.75rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+  transition: max-height 0.7s var(--ease);
+}
+.jy.intro .ov-rest[data-open] {
+  max-height: var(--full, 400rem);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.jy.intro .ov-rest > div {
+  /* The fold keeps the first paragraph's margin inside it. */
+  padding-top: 0.0625rem;
+}
+/* "Read the full introduction": the page's text link, with a chevron that
+   turns as the rest opens. */
+.jy.intro .ov-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0 0.375rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.4s var(--ease);
+}
+.jy.intro .ov-toggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease);
+}
+.jy.intro .ov-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .jy.intro .ov-toggle:hover {
+    color: var(--color-brand-deep);
+  }
+}
+.jy.intro .ov-toggle:focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 4px;
+}
+/* A finger gets the full 44px, the words still on their rule. */
+@media (pointer: coarse) {
+  .jy.intro .ov-toggle {
+    min-height: 44px;
+    align-items: flex-end;
+  }
 }
 /* Beside a long introduction the figures and the private-journey line stay
    in view as it is read (laptop and tablet held sideways). */
@@ -1733,9 +1849,6 @@
   .jy .facts > div:nth-child(n + 4) {
     border-top: 1px solid var(--line);
   }
-  .jy .hfoot {
-    display: block;
-  }
 }
 /* Dates and rates and Essential information keep the laptop's two columns
    down to 900px (a tablet held sideways): the table beside the rates box, the
@@ -1756,33 +1869,6 @@
   .jy .facts > div {
     border-right: 0;
     border-top: 1px solid var(--line);
-  }
-  .jy .hroute {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem 0.75rem;
-  }
-  .jy .hroute::before {
-    display: none;
-  }
-  .jy .hroute li:last-child button {
-    align-items: flex-start;
-    text-align: left;
-  }
-  .jy .hroute li:last-child button::before {
-    left: 0;
-    right: auto;
-  }
-  .jy .hroute button::before {
-    top: 0.0625rem;
-  }
-  .jy .hroute li::after {
-    content: '';
-    position: absolute;
-    left: 0.875rem;
-    right: 0;
-    top: 0.375rem;
-    border-top: 1px solid rgb(255 255 255 / 0.35);
   }
   .jy .collage {
     height: 20rem;
@@ -1924,21 +2010,10 @@
   .jy.hero h1 {
     font-size: 2.125rem;
   }
-}
-/* The route's place names keep apart on the narrowest phones. */
-@media (max-width: 360px) {
-  .jy .hroute .nm {
-    letter-spacing: 0.1em;
-  }
-}
-/* At 320px a long name ("Grindelwald") would still run past its column into
-   the next: the columns close up a little and the caps a little more. */
-@media (max-width: 340px) {
-  .jy .hroute {
-    column-gap: 0.5rem;
-  }
-  .jy .hroute .nm {
-    letter-spacing: 0.04em;
+  /* The overview's opening line a step smaller on a phone, so it leads
+     the paragraphs without shouting over them. */
+  .jy.intro .it {
+    font-size: 1.3125rem;
   }
 }
 

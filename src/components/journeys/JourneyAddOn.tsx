@@ -5,6 +5,7 @@ import type { JourneyFlyer } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import { OpenJourneyForm } from './forms/JourneyForms';
 import { JourneyDays } from './JourneyDays';
+import { OptionalBranch } from './OptionalBranch';
 import './card-tones.css';
 import './itinerary.css';
 import './addon.css';
@@ -84,7 +85,7 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
       <div className="jao-body">
         {addOn.days.length > 0 && (
           <div className="jao-days">
-            <JourneyDays days={addOn.days} />
+            <JourneyDays days={addOn.days} level={3} />
           </div>
         )}
 
@@ -155,24 +156,26 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
 }
 
 /**
- * The extension's slim row, the last of the itinerary, leading down to its
- * section, as a journey that continues into another has one (JyExtensionRow).
+ * The extension on the itinerary's timeline, after the journey's last day: a
+ * dashed branch marked "Optional", with its days in brief ("Days 10–13 ·
+ * Rome · 3 nights"), leading down to its section (OptionalBranch), as a
+ * journey that continues into another has one (JyExtensionRow).
  */
 export function JyAddOnRow({ addOn }: { addOn: AddOn }) {
+  const first = addOn.days[0]?.n;
+  const last = addOn.days[addOn.days.length - 1]?.n;
+  const span =
+    first === undefined ? undefined : first === last ? `Day ${first}` : `Days ${first}–${last}`;
+  const where = addOn.hotel ? `${addOn.hotel.place} · ${nights(addOn.hotel.nights)}` : undefined;
+  const photo = addOn.photos.map((p) => getMedia(p.media)).find((m) => m.src);
   return (
-    <a className="jy-xrow" href={`#${addOn.id}`}>
-      <svg viewBox="0 0 24 24" aria-hidden>
-        <rect x="3.5" y="5" width="17" height="15" rx="2" />
-        <path d="M3.5 10h17M8 3v4M16 3v4" />
-      </svg>
-      <span className="t">
-        <small>{addOn.kicker}</small>
-        {addOn.title}
-      </span>
-      <span className="tg">{addsOf(addOn.adds)}</span>
-      <span className="ar" aria-hidden>
-        →
-      </span>
-    </a>
+    <OptionalBranch
+      href={`#${addOn.id}`}
+      when={[span, where].filter(Boolean).join(' · ') || addsOf(addOn.adds)}
+      title={addOn.title}
+      note={addOn.adds}
+      days={addOn.days.map((d) => ({ n: d.n, title: d.title }))}
+      photo={photo?.src ? { src: photo.src, alt: photo.alt ?? addOn.title } : undefined}
+    />
   );
 }

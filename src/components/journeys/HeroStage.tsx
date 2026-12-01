@@ -1,12 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 export type HeroPlace = {
   name: string;
   /** "3 nights", or "Along the way" for a stop with no night. */
   stay: string;
+  /** A place the journey spends nights in, or one it passes through or visits for the day. */
+  kind: 'stay' | 'pass';
   img?: string;
   alt: string;
   /** Where the photograph's crop centres (CSS object-position), when its subject is off the middle. */
@@ -116,15 +118,20 @@ export function HeroStage({
         {children}
         {places.length > 1 && (
           <div className="hfoot">
+            {/* `data-n`: how many places, so the row turns into a list down
+                the screen wherever its columns would be too narrow for the
+                names (journey-editorial.css). */}
             <ol
               className="hroute"
               aria-label="The route"
+              data-n={places.length}
+              style={{ '--n': places.length } as CSSProperties}
               onPointerLeave={(e) => {
                 if (e.pointerType === 'mouse') setOn(-1);
               }}
             >
               {places.map((p, k) => (
-                <li key={p.name} className={on === k ? 'on' : undefined}>
+                <li key={p.name} className={on === k ? `${p.kind} on` : p.kind}>
                   {/* A mouse shows the place it points at, the keyboard the
                       place it reaches; a tap's own mouse events and focus are
                       left out, or they would show the place just before the
@@ -149,6 +156,7 @@ export function HeroStage({
                       setOn((cur) => (cur === k && !mouse ? -1 : k));
                     }}
                   >
+                    <span className="dot" aria-hidden />
                     <span className="nm">{p.name}</span>
                     <span className="ns">{p.stay}</span>
                   </button>

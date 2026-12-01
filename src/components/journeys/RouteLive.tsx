@@ -9,14 +9,17 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
-import type { FlyerDay, RouteMode } from '@/lib/journeys';
-import { JourneyDays } from './JourneyDays';
+import type { RouteMode } from '@/lib/journeys';
+import { HotelName, JourneyDays, type DayView } from './JourneyDays';
+import { TravelIcon } from './TravelIcons';
 
 export type RouteStep = {
   /** The marker the stay is at; -1 when it is not on the route. */
   at: number;
   /** How many legs of the route lead there. */
   legs: number;
+  /** A stay of one night or more, or a stop along the way. */
+  kind: 'stay' | 'pass';
   name: string;
   /** The marker's name for it: "Stresa" for "Stresa & Lake Maggiore". */
   pin: string;
@@ -25,14 +28,29 @@ export type RouteStep = {
   /** "3 nights", or empty for a stop along the way. */
   nights: string;
   tagline: string;
-  text: string;
-  /** The stay's days in Marc's words, listed in place of `text` where he has written them. */
-  program?: FlyerDay[];
+  /** "What you'll do": the flyer's lines, listed where Marc has not written the days. */
+  doing: string[];
+  /** The stay's days in Marc's words, listed in place of `doing` where he has written them. */
+  program?: DayView[];
+  /** The stay's hotel, as the journey lists it; `opens`: it has a pop-up under "Where you'll stay". */
+  hotel?: { name: string; opens: boolean };
   moment?: string;
   img?: string;
   alt: string;
   /** The part of the journey this stay begins. */
   part?: { title: string; sub?: string };
+};
+
+/**
+ * A stay's button: what opening it shows, by what it holds. Short, so it sits
+ * on the hotel's line: the stay's days are already on its tab's line. On a
+ * phone only its chevron shows (itinerary.css); the words stay for screen
+ * readers.
+ */
+const showLabel = (x: RouteStep) => {
+  const n = x.program?.length ?? 0;
+  if (!n) return 'Highlights';
+  return n === 1 ? 'The day' : 'Day by day';
 };
 
 /** A leg of the route: its path, how it is traveled and the marker it reaches. */
@@ -78,6 +96,8 @@ export function RouteLive({
   summary,
   ends,
   legend,
+  end,
+  before,
   after,
   crowded = false,
   children,
@@ -92,7 +112,11 @@ export function RouteLive({
   ends: string;
   /** Each way of traveling the route takes, with its sample line (`d`, a short line by default). */
   legend: { mode: Leg['mode']; label: string; d?: string }[];
-  /** A row under the stays (the optional extension). */
+  /** The journey's last day ("Day 10"), marked at the foot of the stays as its end. */
+  end?: string;
+  /** What opens the timeline before the first stay: an optional journey travelled first, if any. */
+  before?: ReactNode;
+  /** What follows the journey's end on the timeline: the optional extension, if any. */
   after?: ReactNode;
   /**
    * Places close together on the map (days out from a stay at the scale of
@@ -572,9 +596,21 @@ export function RouteLive({
           Stay by stay
         </p>
         <h2 id="jr-h">Itinerary</h2>
+        {/* The stays on one timeline (itinerary.css): a node for each, filled
+            as far as the stay the map is on, which glows ("live"); the stays
+            read are filled navy, those to come are open rings, a stop along
+            the way a smaller ring. Each stay shows its place on a tab, its
+            days, its hotel and its photograph; its button (stretched over
+            all of it) opens its days, or what you will do there. An optional
+            journey travelled first (`before`) opens the timeline above them,
+            its dashed line running down into the first stay's node. */}
+        {before}
         <ol className="jr-stays" ref={list}>
           {steps.map((x, k) => (
-            <li key={x.name} className={k === active ? 'on' : undefined}>
+            <li
+              key={x.name}
+              className={`${x.kind}${k < active ? ' past' : ''}${k === active ? ' on' : ''}`}
+            >
               {x.part && (
                 <div className="jr-part">
                   <span>{x.part.title}</span>
@@ -583,32 +619,71 @@ export function RouteLive({
               )}
               <div className="jr-stay">
                 <span className="jr-node" aria-hidden />
-                <button
-                  type="button"
-                  className="jr-acc"
-                  aria-expanded={open === k}
-                  aria-controls={`jr-b-${k}`}
-                  onClick={() => choose(k)}
-                >
-                  <span className="hd">
-                    <span className="row">
-                      <span className="jr-tag">
-                        <svg viewBox="0 0 24 24" aria-hidden>
-                          <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
-                          <circle cx="12" cy="9.5" r="2.5" />
-                        </svg>
-                        {x.name}
+                <div className="jr-top">
+                  <div className="jr-grid">
+                    {/* The tab and its days on one line where they fit. */}
+                    <div className="jr-hd">
+                      <h3 className="jr-name">
+                        <span className="jr-tag">
+                          <TravelIcon name="pin" />
+                          {x.name}
+                        </span>
+                      </h3>
+                      <p className="when">{x.nights ? `${x.days} · ${x.nights}` : x.days}</p>
+                    </div>
+                    <p className="tl">{x.tagline}</p>
+                    {/* The hotel, and the stay's button (beside it on a laptop). */}
+                    <div className="jr-act">
+                      {x.hotel && (
+                        <p className="jr-ht">
+                          <TravelIcon name="bed" />
+                          <span className="sr-only">Hotel: </span>
+                          {x.hotel.opens ? (
+                            <button
+                              type="button"
+                              className="jr-hotel"
+                              data-hotel={x.hotel.name}
+                              aria-haspopup="dialog"
+                            >
+                              <HotelName name={x.hotel.name} />
+                            </button>
+                          ) : (
+                            <span>{x.hotel.name}</span>
+                          )}
+                        </p>
+                      )}
+                      <button
+                        type="button"
+                        className="jr-acc"
+                        aria-expanded={open === k}
+                        aria-controls={`jr-b-${k}`}
+                        onClick={() => choose(k)}
+                      >
+                        {/* The same words open or closed (the chevron turns),
+                            so nothing beside them moves as the stay opens. */}
+                        <span className="lb">
+                          {showLabel(x)}
+                          <span className="sr-only">, {x.name}</span>
+                        </span>
+                        <span className="chev" aria-hidden>
+                          <svg viewBox="0 0 24 24">
+                            <path d="M6 9l6 6 6-6" />
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+                    {x.img && (
+                      <span className="ph">
+                        <Image
+                          src={x.img}
+                          alt={x.alt}
+                          fill
+                          sizes="(min-width: 1280px) 13rem, (min-width: 600px) and (max-width: 767.98px) 36vw, 7rem"
+                        />
                       </span>
-                      <span className="when">{x.nights ? `${x.days} · ${x.nights}` : x.days}</span>
-                    </span>
-                    <span className="tl">{x.tagline}</span>
-                  </span>
-                  <span className="chev" aria-hidden>
-                    <svg viewBox="0 0 24 24">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </span>
-                </button>
+                    )}
+                  </div>
+                </div>
                 <div
                   id={`jr-b-${k}`}
                   className={`jr-body${open === k ? ' on' : ''}${snap === k ? ' snap' : ''}`}
@@ -616,24 +691,23 @@ export function RouteLive({
                 >
                   <div>
                     <div className="in">
-                      <div className="tx">
-                        {x.program?.length ? <JourneyDays days={x.program} /> : <p>{x.text}</p>}
-                        {x.moment && (
-                          <p className="mo">
-                            <b>A Peaks2Shores moment</b>
-                            {x.moment}
-                          </p>
-                        )}
-                      </div>
-                      {x.img && (
-                        <span className="ph">
-                          <Image
-                            src={x.img}
-                            alt={x.alt}
-                            fill
-                            sizes="(max-width: 599.98px) and (orientation: portrait) 110vw, (max-width: 1279.98px) 56vw, 21rem"
-                          />
-                        </span>
+                      {x.program?.length ? (
+                        <JourneyDays days={x.program} />
+                      ) : (
+                        <div className="jr-do">
+                          <p className="lb">What you’ll do</p>
+                          <ul>
+                            {x.doing.map((d) => (
+                              <li key={d}>{d}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {x.moment && (
+                        <p className="mo">
+                          <b>A Peaks2Shores moment</b>
+                          {x.moment}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -642,6 +716,18 @@ export function RouteLive({
             </li>
           ))}
         </ol>
+        {/* The journey's last day closes the timeline; anything after it
+            (`after`: the optional extension) branches off below on a dashed
+            line, so it never reads as more of the journey's own days. */}
+        {end && (
+          <div className={`jr-end${active === n - 1 ? ' on' : ''}`}>
+            <span className="jr-node" aria-hidden />
+            <p>
+              <span className="d">{end}</span>
+              <span className="t">End of the journey</span>
+            </p>
+          </div>
+        )}
         {after}
       </div>
     </section>

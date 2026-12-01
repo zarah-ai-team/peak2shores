@@ -1,7 +1,7 @@
 'use client';
 
 import Image, { getImageProps } from 'next/image';
-import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { preload } from 'react-dom';
 import { Dialog } from '@/components/ui/Dialog';
 import { useSwipe } from '@/components/ui/useDrag';
@@ -93,19 +93,39 @@ function creditLine(photos: HotelPhoto[]) {
  * it, the journey's `hotelsNote` (JourneyFlyer), else the shared note.
  */
 export function Stays({ journey, note }: { journey: Journey; note?: string }) {
-  const cards = cardsOf(journey);
+  const cards = useMemo(() => cardsOf(journey), [journey]);
   const ownNote = note ?? journey.flyer?.hotelsNote;
   const [active, setActive] = useState<StayCard | null>(null);
   const [open, setOpen] = useState(false);
   /** Counts the openings, so a hotel opened again starts on its first tab and photograph. */
   const [opened, setOpened] = useState(0);
-  /** The card's button that opened the pop-up; focus goes back to it on close. */
-  const opener = useRef<HTMLButtonElement | null>(null);
+  /** The button that opened the pop-up (a card's, or the itinerary's); focus goes back to it on close. */
+  const opener = useRef<HTMLElement | null>(null);
   const whereId = useId();
+
+  /* The itinerary names each stay's hotel, and each day's night, on a button
+     carrying the hotel's name (`data-hotel`: RouteLive, JourneyDays): a press
+     opens the same pop-up as the hotel's card here, and focus goes back to
+     that button when it closes (the owner's brief of 30 November 2026). */
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const button = target?.closest<HTMLElement>('button[data-hotel]');
+      if (!button) return;
+      const card = cards.find((c) => c.hotel && c.name === button.dataset.hotel);
+      if (!card) return;
+      opener.current = button;
+      setActive(card);
+      setOpened((n) => n + 1);
+      setOpen(true);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [cards]);
 
   if (cards.length === 0) return null;
 
-  const show = (card: StayCard, button: HTMLButtonElement) => {
+  const show = (card: StayCard, button: HTMLElement) => {
     opener.current = button;
     setActive(card);
     setOpened((n) => n + 1);
