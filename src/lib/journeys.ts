@@ -292,7 +292,11 @@ export type JourneyFlyer = {
     sub: string;
     text: string;
     route: { place: string; nights: number }[];
-    /** "Adds 9 days · 8 nights" */
+    /**
+     * "Adds 8 nights · 21 days in all": the nights it adds, and the two
+     * journeys' days together, the day one ends being the day the other
+     * begins (as La Dolce Vita's Rome extension counts them).
+     */
     adds: string;
     /** "Swiss Elegance + Italy Uncovered" */
     combo: string;
@@ -1051,7 +1055,7 @@ const allJourneys: Journey[] = [
           { place: 'Lake Garda', nights: 2 },
           { place: 'Venice', nights: 3 },
         ],
-        adds: 'Adds 9 days · 8 nights',
+        adds: 'Adds 8 nights · 21 days in all',
         combo: 'Swiss Elegance + Italy Uncovered',
         slug: 'italy-uncovered',
         cta: 'Explore Italy Uncovered',
@@ -1198,7 +1202,7 @@ const allJourneys: Journey[] = [
           { place: 'Stresa', nights: 2 },
           { place: 'Milan', nights: 2 },
         ],
-        adds: 'Adds 13 days · 12 nights',
+        adds: 'Adds 12 nights · 21 days in all',
         combo: 'Swiss Elegance + Italy Uncovered',
         slug: 'swiss-elegance',
         cta: 'Explore Swiss Elegance',

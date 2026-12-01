@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import { stayPhotoSizes } from './stayPhoto';
 
@@ -29,7 +30,10 @@ export function OptionalBranch({
   href: string;
   /** Travelled before the journey, so drawn above its first stay. */
   pre?: boolean;
-  /** "Days 10–13 · Rome · 3 nights", or what it adds. */
+  /**
+   * "Days 10–13 · Rome · 3 nights", or what it adds. It wraps only after a
+   * "·", so "Adds 8 nights ·" / "21 days in all", never "21 days" / "in all".
+   */
   when: string;
   title: string;
   /** A line under the title: "Adds 3 nights · 13 days in all". */
@@ -61,7 +65,14 @@ export function OptionalBranch({
                 Optional
               </span>
             </p>
-            <p className="when">{when}</p>
+            <p className="when">
+              {when.split(' · ').map((part, i) => (
+                <Fragment key={part}>
+                  {i > 0 && ' · '}
+                  <span>{part}</span>
+                </Fragment>
+              ))}
+            </p>
           </div>
           <h3 className="tl">{title}</h3>
           {note && <p className="jr-note">{note}</p>}
