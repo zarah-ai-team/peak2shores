@@ -175,9 +175,13 @@
 /* Four to the width of the page's column. */
 .hc-hw .card {
   --w: calc((100vw - 2 * var(--gut) - 3 * var(--gap)) / 4);
+  /* The card's width, and the height of its square photograph. */
+  --cw: clamp(16rem, var(--w), 25rem);
+  --ph-h: var(--cw);
   position: relative;
+  isolation: isolate;
   flex: 0 0 auto;
-  width: clamp(16rem, var(--w), 25rem);
+  width: var(--cw);
   /* Tall enough to hold its words and photograph, with no gap between. */
   min-height: clamp(24rem, 28vw, 27rem);
   scroll-snap-align: start;
@@ -187,14 +191,30 @@
   padding: 1.75rem 1.5rem 0;
   border-radius: 1.125rem;
   overflow: hidden;
-  /* The site's lake blue, deepening toward the photograph. */
-  background: linear-gradient(170deg, var(--lake) 0%, #084766 100%);
   color: #fff;
   text-align: center;
   box-shadow: 0 1.5rem 3.125rem rgb(11 92 133 / 0.22);
   transition:
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.6s var(--ease);
+}
+/* The site's lake blue, deepening toward the photograph: drawn the size of
+   the whole card, but only as far as a little under the photograph's top.
+   Where a card sits between two screen pixels (a laptop at 125% or 150%, or
+   mid-lift) the blue left under the photograph's foot and sides showed
+   through their edge, a dark line along every card. */
+.hc-hw .card:not(.cta)::before {
+  content: '';
+  position: absolute;
+  /* A pixel past the card's edge, so only the card's own rounded edge softens
+     the blue's sides, as when the blue was the card's ground: flush, it was
+     softened twice and its sides looked paler. */
+  inset: -1px;
+  z-index: -1;
+  background: linear-gradient(170deg, var(--lake) 0%, #084766 100%);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--ph-h) + 0.5rem) no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--ph-h) + 0.5rem) no-repeat;
+  pointer-events: none;
 }
 /* Under a mouse pointer or keyboard focus a card rises a little and its line
    opens; the photograph stays still. Not on a touch screen, where a tapped
@@ -264,7 +284,9 @@
   aspect-ratio: 1 / 1;
   margin: 0 -1.5rem;
   overflow: hidden;
-  background: #0a5277;
+  /* The ground a photograph still on its way shows, kept a hair inside the
+     card's foot and sides for the same reason as the blue above. */
+  background: linear-gradient(#0a5277 0 0) top / calc(100% - 4px) calc(100% - 2px) no-repeat;
 }
 
 /* The closing card: the brighter brand blue, its words and the way on
@@ -745,7 +767,7 @@
 /* -- Tablet and phone ---------------------------------------------------- */
 @media (max-width: 1100px) {
   .hc-hw .card {
-    width: clamp(16rem, calc((100vw - 2 * var(--gut) - 2 * var(--gap)) / 2.6), 22rem);
+    --cw: clamp(16rem, calc((100vw - 2 * var(--gut) - 2 * var(--gap)) / 2.6), 22rem);
   }
   .hc-xpi .xpi-body {
     grid-template-columns: minmax(0, 1fr);
@@ -797,7 +819,7 @@
     align-items: flex-start;
   }
   .hc-hw .card {
-    width: min(20rem, 80vw);
+    --cw: min(20rem, 80vw);
     min-height: 31rem;
   }
   .hc-xpi .xpi-grid {
@@ -831,6 +853,9 @@
    rather than square, so a card is that much shorter on a short screen. The
    square stays everywhere else. */
 @media (orientation: landscape) and (max-height: 500px) {
+  .hc-hw .card {
+    --ph-h: calc(var(--cw) * 0.75);
+  }
   .hc-hw .ph {
     aspect-ratio: 4 / 3;
   }

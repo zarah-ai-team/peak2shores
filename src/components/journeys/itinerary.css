@@ -974,7 +974,7 @@
 /* The optional extension: one slim row, the last item of the itinerary. On
    the azure of the journey cards (card-tones.css; the owner's note of 30
    November 2026: no box in the light blue), white words and ice-blue labels
-   (5.7:1), a shade deeper under the pointer. */
+   (4.5:1), a shade deeper under the pointer. */
 .jy-xrow {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;

@@ -659,7 +659,22 @@
   overflow: hidden;
   border: 0;
   border-radius: var(--corner);
-  background: var(--night);
+  /* Deep enough under the status and the name for 4.5:1 on any photograph:
+     they fill the lower half of the shorter card. The shade is the card's own
+     ground, and the photograph fades into it (below), rather than a layer
+     laid over the photograph: where a card sits between two screen pixels
+     (a laptop at 125% or 150%, or mid-lift), the edge of that layer let a
+     sliver of the bright photograph through, a light line along the foot and
+     sides of every card under the pointer. */
+  background:
+    linear-gradient(
+      to top,
+      rgb(8 20 28 / 0.94) 0%,
+      rgb(8 20 28 / 0.86) 46%,
+      rgb(8 20 28 / 0.38) 72%,
+      rgb(8 20 28 / 0) 96%
+    ),
+    var(--night);
   color: #fff;
   font: inherit;
   text-align: left;
@@ -667,8 +682,23 @@
   box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(8 20 28 / 0.6);
   transition: transform 0.6s var(--ease);
 }
-/* A card's photograph still on its way fades in once it is whole. */
+/* A card's photograph still on its way fades in once it is whole. Its fade
+   is the shade above turned round: as clear as the shade is deep. */
 .hc-jr .card img {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.06) 0%,
+    rgb(0 0 0 / 0.14) 46%,
+    rgb(0 0 0 / 0.62) 72%,
+    #000 96%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.06) 0%,
+    rgb(0 0 0 / 0.14) 46%,
+    rgb(0 0 0 / 0.62) 72%,
+    #000 96%
+  );
   transition:
     opacity 0.5s var(--ease),
     transform 1.2s var(--ease);
@@ -676,44 +706,62 @@
 .hc-jr .card img.wait {
   opacity: 0;
 }
-.hc-jr .card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  /* Deep enough under the status and the name for 4.5:1 on any photograph:
-     they fill the lower half of the shorter card. */
-  background: linear-gradient(
-    to top,
-    rgb(8 20 28 / 0.94) 0%,
-    rgb(8 20 28 / 0.86) 46%,
-    rgb(8 20 28 / 0.38) 72%,
-    rgb(8 20 28 / 0) 96%
-  );
-}
 @media (max-width: 1199px) {
-  .hc-jr .card {
-    aspect-ratio: 1 / 1;
-  }
   /* The square card's name can take three lines, which lifts the status
      over the photograph's middle: the shade runs higher. */
-  .hc-jr .card::after {
-    background: linear-gradient(
+  .hc-jr .card {
+    aspect-ratio: 1 / 1;
+    background:
+      linear-gradient(
+        to top,
+        rgb(8 20 28 / 0.94) 0%,
+        rgb(8 20 28 / 0.86) 66%,
+        rgb(8 20 28 / 0.38) 86%,
+        rgb(8 20 28 / 0) 100%
+      ),
+      var(--night);
+  }
+  .hc-jr .card img {
+    -webkit-mask-image: linear-gradient(
       to top,
-      rgb(8 20 28 / 0.94) 0%,
-      rgb(8 20 28 / 0.86) 66%,
-      rgb(8 20 28 / 0.38) 86%,
-      rgb(8 20 28 / 0) 100%
+      rgb(0 0 0 / 0.06) 0%,
+      rgb(0 0 0 / 0.14) 66%,
+      rgb(0 0 0 / 0.62) 86%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.06) 0%,
+      rgb(0 0 0 / 0.14) 66%,
+      rgb(0 0 0 / 0.62) 86%,
+      #000 100%
     );
   }
 }
 /* Below 960px the statuses wrap to two lines as well. */
 @media (max-width: 959px) {
-  .hc-jr .card::after {
-    background: linear-gradient(
+  .hc-jr .card {
+    background:
+      linear-gradient(
+        to top,
+        rgb(8 20 28 / 0.94) 0%,
+        rgb(8 20 28 / 0.86) 82%,
+        rgb(8 20 28 / 0.45) 100%
+      ),
+      var(--night);
+  }
+  .hc-jr .card img {
+    -webkit-mask-image: linear-gradient(
       to top,
-      rgb(8 20 28 / 0.94) 0%,
-      rgb(8 20 28 / 0.86) 82%,
-      rgb(8 20 28 / 0.45) 100%
+      rgb(0 0 0 / 0.06) 0%,
+      rgb(0 0 0 / 0.14) 82%,
+      rgb(0 0 0 / 0.55) 100%
+    );
+    mask-image: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.06) 0%,
+      rgb(0 0 0 / 0.14) 82%,
+      rgb(0 0 0 / 0.55) 100%
     );
   }
 }

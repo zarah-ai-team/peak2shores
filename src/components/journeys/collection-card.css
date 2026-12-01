@@ -33,11 +33,12 @@
   box-sizing: border-box;
 }
 /* The card's colour, by its place in the list on show (CollectionCard's
-   `tone`; Ishika's notes of 28 November 2026): navy, blue and azure in turn,
-   the shades in card-tones.css. The words are white on all three, with the
-   small adjustments for the two lighter ones below (search `data-tone`). */
-.pc[data-tone='navy'] {
-  --tint: var(--card-navy);
+   `tone`; Ishika's notes of 28 November 2026): cobalt, blue and azure in
+   turn, the shades in card-tones.css. The words are white on all three, with
+   small adjustments for each below (search `data-tone`). Without a tone the
+   card keeps the house navy of its journey (`tint`). */
+.pc[data-tone='cobalt'] {
+  --tint: var(--card-cobalt);
 }
 .pc[data-tone='blue'] {
   --tint: var(--card-blue);
@@ -359,7 +360,7 @@
   font-weight: 500;
 }
 /* The price, after A&K's cards: one line over a hairline, above the button
-   (white at 92%: 5.3:1 on the blue card, the lightest of the three). */
+   (white at 92%: 5.3:1 on the blue card; 95% on the azure card, below). */
 .pc .pprice {
   margin: 0 0 1.125rem;
   padding-top: 0.875rem;
@@ -405,10 +406,22 @@
     color: var(--pc-ink);
   }
 }
-/* The blue card (card-tones.css): its line a little whiter than on the navy
-   (90%: 5.2:1), its "Itinerary" label ice-blue (5.2:1; the water-blue of the
-   navy card would be 3.4:1 here) and its pills a shade darker, so their
-   words read at 7.6:1. */
+/* The cobalt card (card-tones.css): its line a little whiter than the
+   default (90%: 5.6:1), its "Itinerary" label ice-blue (5.7:1; water-blue
+   would be 3.7:1 here) and its pills a shade darker, so their words read at
+   9:1. */
+.pc[data-tone='cobalt'] .d {
+  color: rgb(255 255 255 / 0.9);
+}
+.pc[data-tone='cobalt'] .pit small {
+  color: var(--card-blue-label);
+}
+.pc[data-tone='cobalt'] .ptags span {
+  background: rgb(6 28 41 / 0.3);
+}
+/* The blue card (card-tones.css): its line a little whiter than the default
+   (90%: 5.2:1), its "Itinerary" label ice-blue (5.2:1; water-blue would be
+   3.4:1 here) and its pills a shade darker, so their words read at 7.6:1. */
 .pc[data-tone='blue'] .d {
   color: rgb(255 255 255 / 0.9);
 }
@@ -418,9 +431,10 @@
 .pc[data-tone='blue'] .ptags span {
   background: rgb(6 28 41 / 0.22);
 }
-/* The azure card (card-tones.css): its tagline and "Itinerary" label
-   ice-blue (5.7:1), its lines and price in white at 95% (6:1) and its pills
-   a shade darker than the blue card's, so their words read at 9:1. */
+/* The azure card (card-tones.css), the lightest of the three: its tagline
+   and "Itinerary" label ice-blue (4.5:1), its lines and price in white at
+   95% (4.9:1) and its pills a shade darker than the blue card's, so their
+   words read at 7.6:1. */
 .pc[data-tone='azure'] .d,
 .pc[data-tone='azure'] .pit,
 .pc[data-tone='azure'] .pprice {

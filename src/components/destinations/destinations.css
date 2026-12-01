@@ -451,9 +451,9 @@ html[data-dz-open] {
   width: var(--dz-cw);
   overflow: hidden;
   border-radius: 0.625rem;
-  /* Navy, blue and azure in turn, as the journey cards (card-tones.css,
+  /* Cobalt, blue and azure in turn, as the journey cards (card-tones.css,
      `data-tone` from PlaceStory); their words follow each one below. */
-  background: var(--card-navy);
+  background: var(--card-cobalt);
   /* Each card fades on its own as it leaves the row (PlaceStory); its own
      layer keeps that from repainting the row. */
   will-change: opacity;
@@ -526,15 +526,16 @@ html[data-dz-open] {
   outline-offset: -0.25rem;
   border-radius: 0.625rem;
 }
-/* The blue card: ice-blue labels (5.2:1) and its lines in white at 90%
-   (5.2:1). The azure card: ice-blue labels (5.7:1) and its lines in white at
-   95% (6:1). */
+/* All three cards: ice-blue labels (5.7:1 on the cobalt, 5.2:1 on the blue,
+   4.5:1 on the azure). The blue card's lines in white at 90% (5.2:1), the
+   azure card's at 95% (4.9:1). */
 .dz-card[data-tone='blue'] {
   background: var(--card-blue);
 }
 .dz-card[data-tone='azure'] {
   background: var(--card-azure);
 }
+.dz-card[data-tone='cobalt'] .dz-card-k,
 .dz-card[data-tone='blue'] .dz-card-k,
 .dz-card[data-tone='azure'] .dz-card-k {
   color: var(--card-blue-label);
@@ -546,6 +547,7 @@ html[data-dz-open] {
   color: rgb(255 255 255 / 0.95);
 }
 @media (hover: hover) {
+  .dz-card[data-tone='cobalt'] .dz-card-a:hover .dz-card-t,
   .dz-card[data-tone='blue'] .dz-card-a:hover .dz-card-t,
   .dz-card[data-tone='azure'] .dz-card-a:hover .dz-card-t {
     color: var(--card-blue-label);

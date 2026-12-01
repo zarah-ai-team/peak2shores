@@ -391,6 +391,12 @@
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 1rem;
+  /* The card's tone (set inline) stops a pixel short of the edge (the
+     owner's note of 30 November 2026): under the hover's zoom the
+     photograph's soft edge picked it up as a thin dark line where a card sat
+     between two screen pixels. The photograph still fills the frame. */
+  padding: 1px;
+  background-clip: content-box;
 }
 .jxh-card .ph img {
   object-fit: cover;

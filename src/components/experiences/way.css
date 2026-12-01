@@ -167,6 +167,14 @@
   overflow: hidden;
   border-radius: var(--round);
   background: var(--deep);
+  /* The navy stops 2px short of the frame's edge (the owner's note of 30
+     November 2026: a thin line along the photographs on hover). Where a frame
+     sits between two screen pixels (a laptop at 125% or 150%), its edge pixel
+     is shared by the photograph and the navy beneath it, and the navy showed
+     through as a dark hairline, most of all while the photograph zoomed. The
+     photograph still fills the whole frame. */
+  padding: 2px;
+  background-clip: content-box;
 }
 .wy-ph img {
   transition: transform 1.6s var(--ease);
@@ -324,6 +332,10 @@
   overflow: hidden;
   border-radius: var(--round);
   background: var(--deep);
+  /* As the parts' photographs: the navy clear of the edge, so no dark
+     hairline shows along a card's photograph on hover. */
+  padding: 2px;
+  background-clip: content-box;
   margin-bottom: 0.625rem;
 }
 .wy-jcard .pic {

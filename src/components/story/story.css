@@ -316,6 +316,19 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: var(--round);
+}
+/* The navy a photograph waits on, a pixel inside the frame's edge (the
+   owner's note of 30 November 2026: a thin line along the photographs on
+   hover). Where a frame sits between two screen pixels (a laptop at 125% or
+   150%), its edge pixel is shared by the photograph and the navy beneath it,
+   and the navy showed through as a dark hairline, most of all while the
+   photograph zoomed. Drawn as its own layer, so the photograph at rest looks
+   as it did. */
+.st-frame figure::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
   background: var(--deep);
 }
 .st-frame img {
