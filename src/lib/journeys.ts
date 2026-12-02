@@ -1060,7 +1060,7 @@ const allJourneys: Journey[] = [
         slug: 'italy-uncovered',
         cta: 'Explore Italy Uncovered',
         photos: [
-          { media: 'ie-bologna-flyer', label: 'Bologna' },
+          { media: 'ie-bologna', label: 'Bologna' },
           { media: 'ie-garda', label: 'Lake Garda' },
           { media: 'ac-venice-flyer', label: 'Venice' },
         ],
@@ -1207,7 +1207,7 @@ const allJourneys: Journey[] = [
         slug: 'swiss-elegance',
         cta: 'Explore Swiss Elegance',
         photos: [
-          { media: 'se-lucerne', label: 'Lucerne' },
+          { media: 'sl-hero', label: 'Lucerne' },
           { media: 'se-grindelwald', label: 'Grindelwald' },
           { media: 'se-zermatt', label: 'Zermatt' },
           { media: 'se-stresa', label: 'Lake Maggiore' },
