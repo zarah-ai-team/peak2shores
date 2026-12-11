@@ -62,15 +62,19 @@ export function FlyerNote({ flyer }: { flyer: JourneyFlyer }) {
     <section aria-labelledby="marc-title" className="bg-stone py-section-sm">
       <div data-tone="stone" className="container-site grid-site gap-y-block">
         <Reveal className="col-span-4 md:col-span-8 lg:col-span-8">
-          <SectionLabel
-            as="h2"
-            id="marc-title"
-            tone="stone"
-            className="mb-block flex items-center gap-3.5"
-          >
-            <Tick />A note from Marc
+          <SectionLabel as="h2" id="marc-title" tone="stone" className="mb-block">
+            A note from Marc
           </SectionLabel>
-          <blockquote className="quote m-0 max-w-[30ch]">“{flyer.marcNote.quote}”</blockquote>
+          {/* One paragraph, or one string per paragraph: the quotation marks open the first and close the last. */}
+          <blockquote className="quote m-0 max-w-[30ch]">
+            {[flyer.marcNote.quote].flat().map((p, i, all) => (
+              <p key={i} className={i > 0 ? 'mb-0 mt-4' : 'm-0'}>
+                {i === 0 && '“'}
+                {p}
+                {i === all.length - 1 && '”'}
+              </p>
+            ))}
+          </blockquote>
         </Reveal>
         <Reveal
           delay={0.12}

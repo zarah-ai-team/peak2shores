@@ -356,18 +356,23 @@ const Place = memo(function Place({
                             <span className="dz-j-full">{journey.title}</span>
                             <span className="dz-j-short">{journey.short}</span>
                           </span>
+                          {/* Its route, its days and, where Marc has set
+                              them, its dates and its rate: one still to come
+                              is left out with its bullet (destinations.css
+                              draws one after every fact but the last). */}
                           <span className="dz-j-facts">
-                            <span>{journey.region}</span>
-                            <span>{journey.days} days</span>
-                            <span>{journey.departureWindow}</span>
-                            <span>{journey.price}</span>
+                            {[
+                              journey.region,
+                              `${journey.days} days`,
+                              journey.departureWindow,
+                              journey.price,
+                            ]
+                              .filter(given)
+                              .map((fact) => (
+                                <span key={fact}>{fact}</span>
+                              ))}
                           </span>
-                          <StatusTag
-                            status={journey.tag.status}
-                            limited={journey.tag.limited}
-                            tone="dark"
-                            className="dz-j-tag"
-                          />
+                          <StatusTag status={journey.tag.status} tone="dark" className="dz-j-tag" />
                         </span>
                         <Arrow />
                       </Link>
@@ -380,8 +385,9 @@ const Place = memo(function Place({
             <div className="dz-cards">
               <div className="dz-scroll">
                 <ol className="dz-row" aria-label={`${place.country}: where the journeys stay`}>
-                  {/* The cards take cobalt, blue and azure in turn, as the
-                    journey cards do (cardTone), the stays then the journeys. */}
+                  {/* The stays take cobalt, blue and azure in turn (cardTone).
+                    The journeys that follow are on the one navy of every
+                    journey card (Marc's review of December 2026). */}
                   {place.stays.map((stay, i) => (
                     <li key={stay.name} className="dz-card" data-tone={cardTone(i)}>
                       <figure>
@@ -404,12 +410,8 @@ const Place = memo(function Place({
                       </figure>
                     </li>
                   ))}
-                  {place.journeys.map((journey, k) => (
-                    <li
-                      key={journey.slug}
-                      className="dz-card dz-card-j"
-                      data-tone={cardTone(place.stays.length + k)}
-                    >
+                  {place.journeys.map((journey) => (
+                    <li key={journey.slug} className="dz-card dz-card-j">
                       <Link href={`/journeys/${journey.slug}`} className="dz-card-a">
                         {journey.photo && (
                           <span className="dz-card-img">
@@ -423,19 +425,31 @@ const Place = memo(function Place({
                           </span>
                         )}
                         <span className="dz-card-cap">
-                          <span className="dz-card-k">Journey · {journey.days} days</span>
-                          <span className="dz-card-t">{journey.title}</span>
-                          <span className="dz-card-f">
-                            {journey.region} · {journey.departureWindow} · {journey.price}
+                          <span className="dz-card-k">
+                            Journey <Dot /> {journey.days} days
                           </span>
-                          <StatusTag
-                            status={journey.tag.status}
-                            limited={journey.tag.limited}
-                            tone="dark"
-                            className="dz-j-tag"
-                          />
+                          <span className="dz-card-t">{journey.title}</span>
+                          {/* Its route and, where Marc has set them, its dates
+                              and its rate: a date or a price still to come is
+                              left out, never stood in for. */}
+                          <span className="dz-card-f">
+                            {[journey.region, journey.departureWindow, journey.price]
+                              .filter(given)
+                              .map((fact, i) => (
+                                <Fragment key={fact}>
+                                  {i > 0 && (
+                                    <>
+                                      {' '}
+                                      <Dot />{' '}
+                                    </>
+                                  )}
+                                  {fact}
+                                </Fragment>
+                              ))}
+                          </span>
+                          <StatusTag status={journey.tag.status} tone="dark" className="dz-j-tag" />
                           <span className="dz-card-go">
-                            View journey <Arrow />
+                            Explore the Journey <Arrow />
                           </span>
                         </span>
                       </Link>
@@ -524,6 +538,28 @@ function Arrow() {
     </svg>
   );
 }
+
+/**
+ * The round bullet between the parts of a journey card's line, as on every
+ * journey card (Marc's review of December 2026): drawn at one size
+ * (destinations.css), a space on each side of it, and kept from a screen
+ * reader.
+ */
+function Dot() {
+  return (
+    <i className="dz-dot" aria-hidden>
+      ●
+    </i>
+  );
+}
+
+/**
+ * Whether a journey card's fact is one to show: a date or a rate Marc has
+ * set. One still to come ("Date on request", "On request", the older "… to
+ * be announced") is left out of the card, never stood in for.
+ */
+const given = (fact: string | undefined): fact is string =>
+  !!fact && !/\bon request\b|\bto be announced\b/i.test(fact);
 
 /* -------------------------------------------------------------------------- */
 

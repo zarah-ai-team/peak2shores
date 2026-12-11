@@ -42,21 +42,13 @@
   text-transform: uppercase;
   color: var(--lake);
 }
-.jxh-lab::before,
-.xpd-lab::before,
-.jxb-lab::before {
-  content: '';
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-}
 
 /* -- 0. The hero: half and half (notes of 9 November 2026, after A&K) -------
    The words on the house navy at the left, one photograph filling the right
    half; smaller than the homepage's hero, so the in-page menu and the top of
    The Collection are on the first screen of a laptop. The text column starts
    on the page's gutter, in line with every section below it. On the navy,
-   white 14:1, the water-blue label and line 7.9:1, the intro 9.2:1. */
+   white 14:1, the water-blue label 7.9:1, the intro 9.2:1. */
 .jxh {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -524,6 +516,136 @@
   }
 }
 
+/* A wide screen: the journeys as a list beside the globe, which stays in
+   view while the list is read (the user's note of 11 December 2026: with
+   the globe above the cards, what a card did to it was out of sight). The
+   list takes the page's own scroll, so nothing scrolls inside the page; the
+   globe is pinned under the menu bar, as tall as the screen leaves it (the
+   header's full height, so the globe keeps one size as the header comes
+   and goes). Each card is a row, its photograph beside its words, and the
+   chosen one sits on the light blue, as the globe shows its journey. The
+   arrows and dots of the carousel are not needed: a card chooses itself
+   under the pointer or as it is focused, and on a touch screen as it
+   passes the middle of the screen (HeroCarousel). */
+@media (min-width: 1100.02px) {
+  .jx .colmap:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: clamp(1.75rem, 3vw, 3.5rem);
+    align-items: start;
+    /* The list's room at its foot (below) laid over the section's own
+       padding, so the page below keeps its place. */
+    margin-bottom: -5rem;
+  }
+  .jx .colmap-hint {
+    grid-column: 1 / -1;
+  }
+  .jx .colmap .jxh-map {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    position: sticky;
+    top: calc(var(--nav-h-compact) + 3.5rem + 1px + 1.25rem);
+    aspect-ratio: auto;
+    /* As low as a short window needs (the short-screen rule's floor), so
+       the whole globe stays on screen while it is pinned. */
+    height: clamp(8rem, calc(100svh - var(--nav-h) - 3.5rem - 1px - 2.5rem), 52rem);
+  }
+  /* "Stay tuned" under the earth, as on a phone: in this near-square box the
+     earth fills the width, and the line beside it would lie over it. */
+  .jx .colmap .jxh-soon {
+    left: 1rem;
+    right: 1rem;
+    top: auto;
+    bottom: 1rem;
+    max-width: none;
+    font-size: 1.125rem;
+    text-align: center;
+    transform: translateY(0.5rem);
+  }
+  .jx .colmap .jxh-map.is-soon .jxh-soon {
+    transform: none;
+  }
+  .jx .colmap .jxh-soon em {
+    display: inline;
+  }
+  .jx .colmap .jxh-bar {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 0 0.75rem;
+  }
+  .jx .colmap .jxh-nav {
+    display: none;
+  }
+  .jx .colmap .jxh-cards {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    /* Room under the last card, so the globe stays whole under the bar while
+       the last journeys are read, rather than being carried up under it
+       with the end of the list. */
+    padding: 0 0 5rem;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .jx .colmap .jxh-cards > li {
+    display: block;
+    grid-row: auto;
+  }
+  .jx .colmap .jxh-card {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      'ph top'
+      'ph t'
+      'ph f'
+      'ph foot';
+    column-gap: 1.25rem;
+    grid-row: auto;
+    height: auto;
+    padding: 0.75rem;
+    border-radius: 1.375rem;
+    transition: background-color 0.5s var(--ease);
+  }
+  .jx .colmap .jxh-card.on {
+    background: var(--color-panel);
+  }
+  .jx .colmap .jxh-card .ph {
+    grid-area: ph;
+    align-self: start;
+    aspect-ratio: 4 / 3;
+  }
+  .jx .colmap .jxh-card > div {
+    grid-area: top;
+  }
+  .jx .colmap .jxh-card .top {
+    margin-top: 0.125rem;
+  }
+  .jx .colmap .jxh-card h3 {
+    grid-area: t;
+  }
+  .jx .colmap .jxh-card .facts {
+    grid-area: f;
+    margin-bottom: 0.75rem;
+  }
+  .jx .colmap .jxh-card .foot {
+    grid-area: foot;
+    align-self: end;
+  }
+}
+/* The pinned globe rides up and down with the menu bar as the header steps
+   aside (globals.css), gliding as the bar does rather than jumping, so the
+   bar never passes over its top. */
+@media (min-width: 1100.02px) and (prefers-reduced-motion: no-preference) {
+  .jx .colmap .jxh-map {
+    transition: top 0.45s var(--ease-editorial);
+  }
+}
+
 /* -- 3. The details that make the difference ----------------------------------
    After the notes of 5 November 2026: editorial, not boxed. White ground; the
    six touches as a ruled 3 × 2 table of fine hairlines, each with a large
@@ -570,14 +692,6 @@
   margin: 0;
   font-size: 0.9375rem;
   color: var(--muted);
-}
-.xpd-head p:not(.xpd-lab)::after {
-  content: '';
-  display: block;
-  width: 3rem;
-  height: 2px;
-  margin-top: 1.75rem;
-  background: var(--brand);
 }
 .xpd-grid {
   display: grid;

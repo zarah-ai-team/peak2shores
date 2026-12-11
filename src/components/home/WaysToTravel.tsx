@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
 import { ways } from '@/lib/data/home';
 import { Chevron, forScreen } from './HomeMedia';
 import { useDragScroll } from '@/components/ui/useDrag';
+import { useRailStep, useSidewaysTouch } from '@/components/ui/useRailStep';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -22,6 +23,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * While the section is on screen the rail moves on by itself, one tile every
  * few seconds, playing the film of the tile it lands on, and starts over at the
  * end. Pointing at the rail pauses it; using the arrows or swiping stops it.
+ *
+ * The arrows, and the rail moving by itself, step through all six tiles
+ * (ui/useRailStep): on a wide screen the last tiles are all on screen before
+ * the rail can scroll further, and there a step moves on to the next tile,
+ * which opens its line as one being pointed at does, and the count and the
+ * bar go with it to the sixth; the next step starts over at the first. On a
+ * touch screen every line is already open, so the tile the arrows come to is
+ * ringed instead (home.css), and the rail moving by itself starts over as
+ * soon as it reaches its end, as it did before: there it marks no tile. The
+ * count is read out after an arrow is pressed, not while the rail moves by
+ * itself.
  */
 const AUTO_MS = 5000;
 
@@ -35,8 +47,13 @@ export function WaysToTravel() {
   const rail = useRef<HTMLDivElement>(null);
   useDragScroll(rail);
   const films = useRef<(HTMLVideoElement | null)[]>([]);
-  const [index, setIndex] = useState(0);
+  const { current, go, next, prev } = useRailStep(rail);
   const [inView, setInView] = useState(-1);
+  // The arrows have been used: from then on the tile they stand at is open,
+  // on any screen, until a finger swipes the rail sideways again.
+  const [steered, setSteered] = useState(false);
+  const swipe = useSidewaysTouch(useCallback(() => setSteered(false), []));
+  const steering = useRef(false);
   const reduced = useReducedMotion();
   const section = useRef<HTMLElement>(null);
   const [auto, setAuto] = useState(true);
@@ -57,18 +74,26 @@ export function WaysToTravel() {
     if (!auto || paused || !onScreen || reduced) return;
     const id = window.setInterval(() => {
       const el = rail.current;
-      if (!el) return;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step(), behavior: 'smooth' });
+      const end = el && el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+      if (end && window.matchMedia('(hover: none)').matches) go(0);
+      else next();
     }, AUTO_MS);
     return () => window.clearInterval(id);
-  }, [auto, paused, onScreen, reduced]);
+  }, [auto, paused, onScreen, reduced, go, next]);
 
-  /* On a pointer device the moving rail plays the tile it lands on. */
+  /* The tile the rail stands at plays: once the arrows have been used, on
+     any screen; before that, on a pointer device while the rail moves by
+     itself. */
   useEffect(() => {
-    if (!auto || reduced || !onScreen || window.matchMedia('(hover: none)').matches) return;
-    setInView(index);
-  }, [auto, index, onScreen, reduced]);
+    steering.current = steered;
+    if (!onScreen) return;
+    if (steered) {
+      setInView(current);
+      return;
+    }
+    if (!auto || reduced || window.matchMedia('(hover: none)').matches) return;
+    setInView(current);
+  }, [auto, current, onScreen, reduced, steered]);
 
   useEffect(() => {
     const el = rail.current;
@@ -79,6 +104,8 @@ export function WaysToTravel() {
       (entries) => {
         for (const entry of entries)
           shown.set(tiles.indexOf(entry.target as HTMLElement), entry.intersectionRatio);
+        // While the arrows lead, the tile they stand at stays open.
+        if (steering.current) return;
         let best = -1;
         let ratio = 0.6;
         shown.forEach((r, i) => {
@@ -95,25 +122,23 @@ export function WaysToTravel() {
   useEffect(() => {
     films.current.forEach((film, i) => {
       if (!film) return;
-      if (i === inView) roll(film, ways[i].video);
+      if (i === inView && !reduced) roll(film, ways[i].video);
       else film.pause();
     });
-  }, [inView]);
+  }, [inView, reduced]);
 
-  /* One tile and the gap after it; both follow the viewport, so both are read. */
-  const step = () => {
-    const el = rail.current;
-    const card = el?.querySelector<HTMLElement>('.wt');
-    if (!el || !card) return 400;
-    return card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
-  };
   const play = (i: number) => {
     const el = films.current[i];
     if (el && !reduced) roll(el, ways[i].video);
   };
   const stop = (i: number) => films.current[i]?.pause();
 
-  const shown = Math.min(ways.length, index + 1);
+  const shown = current + 1;
+  const step = (move: () => void) => {
+    setAuto(false);
+    setSteered(true);
+    move();
+  };
 
   return (
     <section ref={section} className="hc-ways" id="ways" aria-labelledby="ways-title">
@@ -133,18 +158,20 @@ export function WaysToTravel() {
         className="rail"
         onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
         onPointerLeave={() => setPaused(false)}
-        onTouchStart={() => setAuto(false)}
-        onWheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && setAuto(false)}
-        onScroll={() => {
-          const el = rail.current;
-          if (el) setIndex(Math.round(el.scrollLeft / step()));
+        onTouchStart={(e) => {
+          setAuto(false);
+          swipe.onTouchStart(e);
         }}
+        onTouchMove={swipe.onTouchMove}
+        onWheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && setAuto(false)}
       >
         {ways.map((way, i) => (
           <Link
             key={way.title}
             href={way.href}
-            className={`wt ${way.lead ? 'lead' : ''} ${i === inView ? 'playing' : ''}`}
+            className={`wt ${way.lead ? 'lead' : ''} ${i === inView ? 'playing' : ''} ${
+              steered && i === current ? 'on' : ''
+            }`}
             onMouseEnter={() => play(i)}
             onMouseLeave={() => i !== inView && stop(i)}
             onFocus={() => play(i)}
@@ -203,29 +230,13 @@ export function WaysToTravel() {
 
       <div className="wfoot dk">
         <div className="wnav">
-          <button
-            type="button"
-            className="circ"
-            aria-label="Previous"
-            onClick={() => {
-              setAuto(false);
-              rail.current?.scrollBy({ left: -step(), behavior: 'smooth' });
-            }}
-          >
+          <button type="button" className="circ" aria-label="Previous" onClick={() => step(prev)}>
             <Chevron dir="left" />
           </button>
-          <button
-            type="button"
-            className="circ"
-            aria-label="Next"
-            onClick={() => {
-              setAuto(false);
-              rail.current?.scrollBy({ left: step(), behavior: 'smooth' });
-            }}
-          >
+          <button type="button" className="circ" aria-label="Next" onClick={() => step(next)}>
             <Chevron dir="right" />
           </button>
-          <span className="count">
+          <span className="count" aria-live={steered ? 'polite' : 'off'} aria-atomic="true">
             {pad(shown)} / {pad(ways.length)}
           </span>
         </div>

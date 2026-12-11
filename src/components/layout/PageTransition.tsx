@@ -29,7 +29,22 @@ import { duration, ease } from '@/lib/motion';
  * track of the hero it measures.
  *
  * Under reduced motion the transform is skipped and only the fade remains.
+ *
+ * The page is handed on through `Page` rather than set straight into the
+ * wrapper. Next passes the page in as a child that may still be waiting for a
+ * script (the route's error boundary, a file of its own). When that wait fell
+ * inside the wrapper itself, React, on carrying on, matched the wrapper to the
+ * server's HTML a second time, one element too deep; the page's own first
+ * element then found the hero where it expected itself, React reported a
+ * hydration error (#418) and drew the whole page again, header and footer
+ * included, a few seconds after it first showed. It happened on about one
+ * load in six on a busy machine, on every route. A component in between does
+ * the waiting instead, and has no HTML of its own to be matched twice.
  */
+function Page({ children }: { children: ReactNode }) {
+  return children;
+}
+
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
@@ -57,5 +72,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
     return () => animation.cancel();
   }, [pathname]);
 
-  return <div ref={ref}>{children}</div>;
+  return (
+    <div ref={ref}>
+      <Page>{children}</Page>
+    </div>
+  );
 }

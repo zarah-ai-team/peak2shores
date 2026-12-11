@@ -1,14 +1,19 @@
 /* ==========================================================================
    Our story, after the opening — an editorial in the homepage's language
    (home.css supplies the .hc tokens, labels and buttons). Each section its
-   own composition: the founder as layered prints, why it exists over a
+   own composition: the founder as a print, why it exists over a
    full-bleed lake, the name as one large line over staggered frames, the
    principles beside a photograph that turns with them, and the founder's
    line over a film strip of guests. Photographs at the homepage radius; one
    heading face throughout, Newsreader, never italic.
    ========================================================================== */
 
-.st {
+/* The page's own name, .st-page, not .st: a journey's status is .st on the
+   homepage slider and the journey cards, and this stylesheet stays loaded
+   once Our Story has been opened, so the page's paper ground showed as a
+   white bar behind every "Booking now" seen after it (the user's note of
+   11 December 2026). */
+.st-page {
   --wrap: 86rem;
   --round: 0.625rem;
   --open: cubic-bezier(0.65, 0, 0.2, 1);
@@ -17,24 +22,24 @@
   color: var(--ink);
   overflow-x: clip;
 }
-.st h2,
-.st h3 {
+.st-page h2,
+.st-page h3 {
   margin: 0;
   font-family: var(--serif);
   font-weight: var(--title-weight, 400);
   font-style: normal;
 }
-:where(.st) p {
+:where(.st-page) p {
   margin: 0;
 }
-.st .lab {
+.st-page .lab {
   color: var(--lake);
 }
-:where(.st) figure {
+:where(.st-page) figure {
   margin: 0;
 }
 
-/* -- 02 The founder: layered prints ------------------------------------- */
+/* -- 02 The founder: his portrait as a print ----------------------------- */
 .st-founder {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -48,7 +53,6 @@
 .st-founder-pics {
   position: relative;
   grid-column: 1 / 7;
-  padding-bottom: 14%;
 }
 .st-print {
   position: relative;
@@ -57,20 +61,7 @@
   background: var(--deep);
 }
 .st-print-a {
-  width: 84%;
   aspect-ratio: 1 / 1.04;
-}
-/* The second print laid over the first's corner, in a paper border, at a slight tilt. */
-.st-print-b {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 42%;
-  aspect-ratio: 3 / 4;
-  border: clamp(0.375rem, 0.6vw, 0.625rem) solid var(--paper);
-  border-radius: calc(var(--round) + 0.25rem);
-  box-shadow: 0 1.5rem 3rem -1.25rem rgb(11 26 36 / 0.35);
-  rotate: 2.5deg;
 }
 .st-print figcaption {
   position: absolute;
@@ -265,9 +256,11 @@
 }
 /* The photographs inside the letters: each word's own, drawn through its
    glyphs only, and drifting slowly within them as the page moves past
-   (--wy-drift, wide screens): the Eiger's north face above Grindelwald for the
-   peaks; Cape Point's sea and green clifftops for the
-   shores. A browser that cannot clip to text keeps the
+   (--wy-drift, wide screens): the Mönch above the Jungfraujoch, its snow and
+   dark rock, for the peaks (the user's note of 11 December 2026: a clearer
+   mountain than the Eiger over its meadows, which filled the letters with
+   grass), under a light veil of the navy so its snow still reads on the
+   white page; Cape Point's sea and green clifftops for the shores. A browser that cannot clip to text keeps the
    words in ink. The padding gives the descender-less capitals and the dot
    room inside the clip. */
 .st-mask {
@@ -285,8 +278,17 @@
   }
 }
 .st-peaks {
-  background-image: url('/images/story/name-peaks.webp');
-  background-position: 50% calc(50% + var(--wy-drift, 0) * 8%);
+  background-image:
+    linear-gradient(rgb(14 47 66 / 0.22), rgb(14 47 66 / 0.22)),
+    url('/images/story/name-peaks-monch.webp');
+  /* The photograph a quarter taller than the word, so the summit's rock and
+     snow fill the letters and the drift has room. */
+  background-size:
+    cover,
+    auto 125%;
+  background-position:
+    0 0,
+    22% calc(80% + var(--wy-drift, 0) * 8%);
 }
 .st-shores {
   background-image: url('/images/story/name-shores.webp');
@@ -347,13 +349,6 @@
   font-family: var(--serif);
   font-size: clamp(1.25rem, 1.6vw, 1.875rem);
   line-height: 1.15;
-}
-.st-frame-l::before {
-  content: '';
-  flex: none;
-  width: 1.5rem;
-  height: 1px;
-  background: var(--brand);
 }
 .st-name-body {
   display: grid;
@@ -546,8 +541,8 @@
 
 /* -- Motion (WayReveal: [data-anim='wait'] until in view, then 'in') ------ */
 /* Photographs open upwards and settle from a slight zoom; words rise one
-   after another; the founder's second print lands on the first; on a wide
-   screen the photographs drift against the page (--wy-drift). */
+   after another; on a wide screen the photographs drift against the page
+   (--wy-drift). */
 .st-print-a,
 .st-why-pic,
 .st-frame figure {
@@ -572,18 +567,6 @@
 [data-anim='wait'] .st-why-pic img,
 [data-anim='wait'] .st-frame figure img {
   scale: 1.16;
-}
-.st-print-b {
-  transition:
-    opacity 1s var(--ease),
-    transform 1.4s var(--settle),
-    rotate 1.6s var(--settle);
-  transition-delay: 0.45s;
-}
-[data-anim='wait'] .st-print-b {
-  opacity: 0;
-  transform: translateY(3rem);
-  rotate: 8deg;
 }
 /* The words. */
 .st-founder-copy > *,
@@ -673,9 +656,6 @@
   --d: 0.55s;
 }
 /* Scrolling past, wide screens only (the drift is unset elsewhere). */
-.st-print-b {
-  translate: 0 calc(var(--wy-drift, 0) * -2.5rem);
-}
 .st-why-pic {
   translate: 0 calc(var(--wy-drift, 0) * -2rem);
 }
@@ -770,7 +750,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .st-print-a,
-  .st-print-b,
   .st-why-pic,
   .st-frame figure,
   .st-print-a img,
@@ -790,7 +769,6 @@
     transition: none;
   }
   .st-why-bg,
-  .st-print-b,
   .st-why-pic,
   .st-frame figure {
     translate: none;

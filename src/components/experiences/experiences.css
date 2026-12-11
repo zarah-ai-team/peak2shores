@@ -3,7 +3,8 @@
    tokens, buttons and labels). A film opening on night, the ways to travel
    on paper as a row of tall photographs, the four experiences on night as a
    collage of prints, and a paper close. Photographs at the homepage radius; one
-   heading style throughout: Newsreader, regular, never italic.
+   heading style throughout: Newsreader, regular, never italic. The opening,
+   shared with the Experiences page since 11 Dec 2026, is in hero.css.
    ========================================================================== */
 
 .xp {
@@ -15,7 +16,7 @@
   color: var(--ink);
   overflow-x: clip;
 }
-.xp h1,
+/* The page's one h1 is the opening's, set whole by hero.css (see art.css). */
 .xp h2,
 .xp h3 {
   font-family: var(--serif);
@@ -89,90 +90,6 @@
   outline-offset: 0.25rem;
 }
 
-/* -- 01 Opening ---------------------------------------------------------- */
-.xp-hero {
-  position: relative;
-  height: 100svh;
-  min-height: 38.75rem;
-  max-height: 62.5rem;
-  overflow: hidden;
-  background: var(--night);
-  color: #fff;
-}
-.xp-hero .media {
-  position: absolute;
-  inset: 0;
-  animation: xp-settle 2.4s var(--ease) both;
-}
-@keyframes xp-settle {
-  from {
-    transform: none;
-  }
-  to {
-    transform: scale(1);
-  }
-}
-.xp-hero .shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(
-      180deg,
-      rgb(8 20 28 / 0.5) 0%,
-      rgb(8 20 28 / 0) 26%,
-      rgb(8 20 28 / 0) 40%,
-      rgb(8 20 28 / 0.78) 100%
-    ),
-    linear-gradient(90deg, rgb(8 20 28 / 0.5) 0%, rgb(8 20 28 / 0) 60%);
-}
-.xp-hero .copy {
-  position: absolute;
-  z-index: 2;
-  left: var(--gut);
-  right: var(--gut);
-  bottom: clamp(3rem, 9svh, 5.5rem);
-  max-width: 56.25rem;
-}
-.xp-hero .eb {
-  color: var(--ice);
-}
-.xp-hero h1 {
-  /* A step smaller (17 Nov): 59px on a laptop, 40px on a phone. */
-  font-size: clamp(2.5rem, 4.1vw, 4.1rem);
-  line-height: 1.02;
-  letter-spacing: -0.014em;
-  margin: clamp(0.875rem, 1.17vw, 1.375rem) 0 clamp(0.875rem, 1.06vw, 1.25rem);
-  max-width: 13ch;
-}
-.xp-hero .intro {
-  font-family: var(--sans);
-  font-weight: 300;
-  font-size: clamp(0.9375rem, 0.953vw, 1.125rem);
-  line-height: 1.6;
-  margin: 0;
-  max-width: 40ch;
-  color: #eef2f4;
-}
-.xp-hero .copy > * {
-  animation: xp-rise 1.2s var(--ease) both;
-}
-.xp-hero .copy > :nth-child(2) {
-  animation-delay: 0.12s;
-}
-.xp-hero .copy > :nth-child(3) {
-  animation-delay: 0.24s;
-}
-@keyframes xp-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.625rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 /* -- Section heads ------------------------------------------------------- */
 .xp-head {
   display: flex;
@@ -539,9 +456,6 @@
   }
 }
 @media (max-width: 640px) {
-  .xp-hero .copy {
-    bottom: 2.5rem;
-  }
   .xp-panels {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -560,10 +474,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .xp-hero .media,
-  .xp-hero .copy > * {
-    animation: none;
-  }
   .xp-panel,
   .xp-panel .pic img,
   .xp-print,
@@ -574,47 +484,5 @@
   .xp .on .txt .bar i {
     animation: none;
     width: 0;
-  }
-}
-
-/* -- Review fixes, 17 Nov --------------------------------------------------- */
-@media (max-width: 640px) {
-  /* Never larger than the home page's headline on a phone. */
-  .xp-hero h1 {
-    font-size: 2.125rem;
-  }
-}
-@media (max-width: 600px) {
-  /* On a phone the words sit low over the film: the lower half deepens
-     behind them so the eyebrow, the title and the line all read. */
-  .xp-hero .shade {
-    background:
-      linear-gradient(
-        180deg,
-        rgb(8 20 28 / 0.5) 0%,
-        rgb(8 20 28 / 0) 22%,
-        rgb(8 20 28 / 0) 34%,
-        rgb(8 20 28 / 0.62) 58%,
-        rgb(8 20 28 / 0.86) 100%
-      ),
-      linear-gradient(90deg, rgb(8 20 28 / 0.5) 0%, rgb(8 20 28 / 0) 60%);
-  }
-}
-
-/* -- A phone held sideways (19 Nov) ------------------------------------------
-      The opening is the screen's height, its 620px floor gone: the eyebrow,
-      the headline and its line all on the first
-      screen (the headline began below it). After the 17 Nov block, so the
-      headline's size here holds on a 568px-wide phone too. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .xp-hero {
-    min-height: 0;
-  }
-  .xp-hero h1 {
-    font-size: 2rem;
-    margin: 0.5rem 0;
-  }
-  .xp-hero .copy {
-    bottom: 1.5rem;
   }
 }

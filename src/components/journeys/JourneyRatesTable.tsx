@@ -3,12 +3,7 @@
 import Link from 'next/link';
 import { Fragment, useId, useState } from 'react';
 import { AvailabilityTag } from '@/components/ui/AvailabilityTag';
-import {
-  availability,
-  limitedAvailability,
-  OTHER_JOURNEYS_HREF,
-  type DepartureAvailability,
-} from '@/lib/availability';
+import { availability, OTHER_JOURNEYS_HREF, type DepartureStatus } from '@/lib/availability';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { OpenJourneyForm } from './forms/JourneyForms';
 
@@ -16,46 +11,58 @@ import { OpenJourneyForm } from './forms/JourneyForms';
 export type RateRow = {
   /** The departure's ISO interval, 'start/end': the booking form's value for it. */
   id: string;
-  /** 'May 16 – May 28, 2027', for the row's button label. */
+  /** 'October 16 – 23, 2027' or 'May 27 – June 7, 2027', for the row's button label. */
   dates: string;
-  /** 'May 16, 2027' and its weekday, 'Sunday'. */
-  starts: { date: string; day: string };
-  ends: { date: string; day: string };
+  /** 'May 16, 2027', its weekday, 'Sunday', and where the journey begins there, if given. */
+  starts: { date: string; day: string; place?: string };
+  /** The same for the day and the place the journey ends. */
+  ends: { date: string; day: string; place?: string };
   year: string;
+  /** 'USD 14,950', or 'On request' until the price is supplied. */
   price: string;
+  /** The single supplement, as `price`. */
   single: string;
+  /** With the journey's extension, where this departure has a price for both. */
   withExtension?: string;
-  /** Where it stands: its status, from its confirmed guests, and Limited Availability. */
-  availability: DepartureAvailability;
+  /** Where it stands: Booking Now, Guaranteed or Sold Out. */
+  status: DepartureStatus;
   notes: string[];
 };
+
+/** The columns, in Marc's words (his review of 9 December 2026), the same on every journey. */
+const COLUMNS = {
+  begins: 'Journey Begins',
+  ends: 'Journey Ends',
+  price: 'Price per Person',
+  single: 'Single Supplement',
+  availability: 'Availability',
+} as const;
 
 const ALL = 'all';
 const count = (n: number) => `${n} ${n === 1 ? 'departure' : 'departures'}`;
 
 /**
  * The Dates & Prices table, after A&K's: a ruled table with a row for each
- * departure (departs, returns, price per person sharing, single supplement,
- * availability) and a Details button that opens a line beneath it with the
- * price with the extension, the departure's notes, and its status in Marc's
- * words with the next step it offers (Marc's review of 23 November 2026):
- * "Request your place" while booking now and "Secure your place" once
- * guaranteed, each opening the booking form on that departure (with the
- * deposit terms beside the second); once sold out, "Explore other journeys"
- * and "Discover private travel". Above it, a filter by year when the
- * departures start in more than one. On a phone each row stacks, every value
- * under its column's name.
+ * departure (journey begins, journey ends, price per person, single
+ * supplement, availability) and a Details button that opens a line beneath
+ * it with the prices again, the price with the extension where there is one,
+ * the departure's notes, and its status in Marc's words with the next step it
+ * offers: "Request your place" while booking now and "Secure your place"
+ * once guaranteed, each opening the booking form on that departure; once
+ * sold out, "Explore other journeys" and "Discover private travel".
+ *
+ * One structure however many departures a journey has: a single departure is
+ * the same table with one row. Above it, a filter by year, which appears by
+ * itself only when the departures start in more than one year. On a tablet
+ * and a phone each row stacks, every value under its column's name.
  */
 export function JourneyRatesTable({
   rows,
   extensionLabel,
-  deposit,
 }: {
   rows: RateRow[];
-  /** "With Italy Uncovered", when the journey has an extension. */
+  /** "With Italy Uncovered", when a departure has a price with the extension. */
   extensionLabel?: string;
-  /** The deposit and balance terms, shown beside "Secure your place". */
-  deposit?: string[];
 }) {
   const id = useId();
   const years = [...new Set(rows.map((r) => r.year))];
@@ -92,18 +99,18 @@ export function JourneyRatesTable({
       )}
 
       <table className="rt">
-        <caption className="sr-only">Departures, prices per person and availability</caption>
+        <caption className="sr-only">Dates, prices per person and availability</caption>
         <thead>
           <tr>
-            <th scope="col">Departs</th>
-            <th scope="col">Returns</th>
+            <th scope="col">{COLUMNS.begins}</th>
+            <th scope="col">{COLUMNS.ends}</th>
             <th scope="col" className="num">
-              Price per person
+              {COLUMNS.price}
             </th>
             <th scope="col" className="num">
-              Single supplement
+              {COLUMNS.single}
             </th>
-            <th scope="col">Availability</th>
+            <th scope="col">{COLUMNS.availability}</th>
             <th scope="col">
               <span className="sr-only">Details</span>
             </th>
@@ -113,34 +120,34 @@ export function JourneyRatesTable({
           {shown.map((r) => {
             const isOpen = open === r.id;
             const panel = `${id}-${r.id.replace(/\W/g, '')}`;
-            const { status, limited } = r.availability;
-            const words = availability[status];
+            const words = availability[r.status];
             return (
               <Fragment key={r.id}>
                 <tr
-                  className={`rt-row${isOpen ? ' is-open' : ''}${status === 'sold-out' ? ' is-out' : ''}`}
+                  className={`rt-row${isOpen ? ' is-open' : ''}${r.status === 'sold-out' ? ' is-out' : ''}`}
                 >
-                  <th scope="row" className="rt-d" data-k="Departs">
+                  <th scope="row" className="rt-d" data-k={COLUMNS.begins}>
                     <b>{r.starts.date}</b>
                     <small>{r.starts.day}</small>
+                    {r.starts.place && <small className="rt-pl">{r.starts.place}</small>}
                   </th>
-                  <td className="rt-d" data-k="Returns">
+                  <td className="rt-d" data-k={COLUMNS.ends}>
                     <b>{r.ends.date}</b>
                     <small>{r.ends.day}</small>
+                    {r.ends.place && <small className="rt-pl">{r.ends.place}</small>}
                   </td>
-                  <td className="num rt-p" data-k="Price per person">
+                  <td className="num rt-p" data-k={COLUMNS.price}>
                     {r.price}
                   </td>
-                  <td className="num" data-k="Single supplement">
+                  <td className="num rt-s" data-k={COLUMNS.single}>
                     {r.single}
                   </td>
-                  <td className="rt-av" data-k="Availability">
-                    <AvailabilityTag status={status} limited={limited} />
-                    <small className="av-sub">
-                      {limited ? limitedAvailability.wording : words.secondary}
-                    </small>
+                  <td className="rt-av" data-k={COLUMNS.availability}>
+                    <AvailabilityTag status={r.status} />
                   </td>
-                  <td className="rt-t">
+                  {/* `data-fab-clear`: the floating "Connect with our team" steps
+                      aside rather than sit over a row's Details button. */}
+                  <td className="rt-t" data-fab-clear>
                     <button
                       type="button"
                       aria-expanded={isOpen}
@@ -160,17 +167,17 @@ export function JourneyRatesTable({
                     <div className="rt-xc">
                       <dl className="rt-facts">
                         <div>
-                          <dt>Sharing a double room</dt>
+                          <dt>Per person, double or twin occupancy</dt>
                           <dd>{r.price}</dd>
                         </div>
                         <div>
-                          <dt>Room of one’s own</dt>
-                          <dd>{r.single.startsWith('$') ? `+ ${r.single}` : r.single}</dd>
+                          <dt>Single supplement</dt>
+                          <dd>{r.single}</dd>
                         </div>
-                        {extensionLabel && (
+                        {extensionLabel && r.withExtension && (
                           <div>
                             <dt>{extensionLabel}</dt>
-                            <dd>{r.withExtension ?? 'Not on this departure'}</dd>
+                            <dd>{r.withExtension}</dd>
                           </div>
                         )}
                       </dl>
@@ -186,16 +193,11 @@ export function JourneyRatesTable({
                       )}
                       {/* The departure's status, what it means and the next step. */}
                       <div className="rt-st">
-                        <AvailabilityTag status={status} limited={limited} />
-                        <p className="rt-stw">
-                          {words.wording}
-                          {limited && ` ${limitedAvailability.wording}`}
-                        </p>
-                        {status === 'guaranteed' && deposit && deposit.length > 0 && (
-                          <p className="rt-dep">{deposit.join(' ')}</p>
-                        )}
+                        <AvailabilityTag status={r.status} />
+                        <p className="rt-stm">{words.meaning}</p>
+                        <p className="rt-stw">{words.detail}</p>
                         <div className="rt-cta">
-                          {status === 'sold-out' ? (
+                          {r.status === 'sold-out' ? (
                             <>
                               <Link className="btn btn-ink" href={OTHER_JOURNEYS_HREF}>
                                 {words.cta}
@@ -207,11 +209,13 @@ export function JourneyRatesTable({
                               )}
                             </>
                           ) : (
+                            /* The form opens with the status alone: its
+                               explanation has just been read, right above. */
                             <OpenJourneyForm
                               kind="group"
                               departure={r.id}
                               dialogTitle={words.cta}
-                              dialogNote={`${words.wording}${limited ? ` ${limitedAvailability.wording}` : ''}`}
+                              dialogNote={words.meaning}
                               className="btn btn-ink"
                             >
                               {words.cta}

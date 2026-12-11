@@ -1,0 +1,61 @@
+/*
+ * A journey's countries with a round bullet between each two (CountryLine):
+ * the label and the Countries fact of a journey's hero, and the lead journey
+ * on /links. The bullet is the journey cards' (collection-card.css: 6px on
+ * 13.5px type), so it is set in em and keeps the same size against any type.
+ */
+
+/* A country and the bullet after it are one piece: a line breaks only after
+   a bullet, never before one. */
+.ctys-c {
+  white-space: nowrap;
+}
+/* On a line with letter-spacing (a label in capitals) the last letter of a
+   country carries its spacing after it. The country gives that back, so the
+   space before the bullet is the same as the space after it: `--ctys-ls` is
+   the line's letter-spacing, set where the line is (below, jy-top.css). */
+.ctys-n {
+  margin-right: calc(-1 * var(--ctys-ls, 0em));
+}
+.kicker .ctys {
+  --ctys-ls: 0.18em;
+}
+.kicker-sm .ctys {
+  --ctys-ls: 0.16em;
+}
+/* The bullet: drawn, so it is round and the same size whatever face would
+   have carried the "●" (the character stays in the text for a copy of the
+   line, set past the dot's edge and clipped, so it is never seen). A space
+   stands on each side of it, and its margins add the same again on each
+   side. The colour of the words unless the place sets `--ctys-dot` (the
+   hero: the water-blue of its rule). */
+.ctys-sep {
+  display: inline-block;
+  width: 0.4444em;
+  height: 0.4444em;
+  margin: 0 0.2222em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ctys-dot, currentColor);
+  font-style: normal;
+  text-indent: 1em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* In capitals the bullet stands at the middle of the capitals' height
+   (0.72em in both house faces) rather than of the small letters'. */
+.ctys.caps .ctys-sep {
+  vertical-align: 0.1378em;
+}
+/* A screen reader does not hear the bullet; it hears a comma after each
+   country but the last, so "South Africa, Zimbabwe" are two countries to the
+   ear as well. Not seen, and not part of the line's own text. */
+.ctys .more::after {
+  content: ',';
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

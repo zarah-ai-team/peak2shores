@@ -22,8 +22,9 @@
   );
 }
 
-/* A menu of more than eight tabs (La Dolce Vita in Southern Italy) sits
-   closer, so all of them fit beside the booking block on a laptop. */
+/* A menu of eight tabs or more (a journey with a partner section and The
+   Difference; La Dolce Vita in Southern Italy has nine) sits closer, so all
+   of them fit beside the booking block on a laptop. */
 .jt-tabs[data-many] {
   gap: 0.125rem;
 }

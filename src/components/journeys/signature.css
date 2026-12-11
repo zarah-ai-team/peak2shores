@@ -1,8 +1,8 @@
 /*
  * A journey's signature experiences (JySignature), after its overview: a calm
  * blue-grey band between the ivory overview and the white itinerary, its
- * heading set like the overview's, and each experience a photograph with its
- * number, title and words. Scoped to `.jy.sig`.
+ * heading set like the overview's, and each experience a large photograph
+ * with its number, title and a short description. Scoped to `.jy.sig`.
  */
 
 .jy.sig {
@@ -16,13 +16,6 @@
   align-items: center;
   gap: 0.875rem;
   color: var(--lake);
-}
-.jy.sig .lab::before {
-  content: '';
-  flex: none;
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
 }
 .jy.sig .sig-head {
   display: grid;
@@ -51,7 +44,7 @@
   border-radius: 1rem;
 }
 
-/* Three across on a laptop. */
+/* Three across on a laptop (any number but two and four: below). */
 .sig-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -81,6 +74,8 @@
   display: flex;
   align-items: center;
   gap: 0.875rem;
+  /* As tall as a pillar's symbol, so every title starts on the same line. */
+  min-height: 1.375rem;
   margin-top: 1.375rem;
 }
 .sig-card .n {
@@ -123,18 +118,89 @@
   color: #3b464f;
 }
 
-/* Two across on a tablet. */
+/* -- How many stand in a row (the client's review of 9 December 2026) --------
+   Three or four experiences a journey, each with a large photograph. Three
+   stand three across, their photographs upright so each is larger. Four stand
+   two by two with wide photographs (four across, upright, on a very wide
+   screen): never three and one. Any other number keeps three across, two on
+   a tablet. `data-n` on the section is the number of experiences. */
+.jy.sig[data-n='3'] .sig-card .ph {
+  aspect-ratio: 4 / 5;
+}
+.jy.sig[data-n='4'] .sig-row,
+.jy.sig[data-n='2'] .sig-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.jy.sig[data-n='4'] .sig-card .ph,
+.jy.sig[data-n='2'] .sig-card .ph {
+  aspect-ratio: 3 / 2;
+}
+.jy.sig[data-n='1'] .sig-row {
+  grid-template-columns: minmax(0, 44rem);
+}
+.jy.sig[data-n='1'] .sig-card .ph {
+  aspect-ratio: 3 / 2;
+}
+@media (min-width: 1600px) {
+  .jy.sig[data-n='4'] .sig-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .jy.sig[data-n='4'] .sig-card .ph {
+    aspect-ratio: 4 / 5;
+  }
+}
+/* The words under a photograph keep a comfortable measure in a wide card. */
+.jy.sig[data-n='4'] .sig-card p,
+.jy.sig[data-n='2'] .sig-card p,
+.jy.sig[data-n='1'] .sig-card p {
+  max-width: 34rem;
+}
+/* In development only: an experience whose photograph is missing says so. */
+.sig-card .sig-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  background: var(--color-navy);
+}
+
+/* A tablet: five or more stand two across. Three keep their row of three. */
 @media (max-width: 1100px) {
-  .sig-row {
+  .jy.sig:not([data-n='1'], [data-n='2'], [data-n='3'], [data-n='4']) .sig-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* A phone: a row swiped sideways, one experience and the edge of the next.
-   It runs to the screen's edges; its first and last cards stop on the
-   page's gutter. */
-@media (max-width: 760px) {
-  .sig-rail {
+/* Four on a tablet and a phone: each photograph larger than the earlier
+   grid's 4:3 ones (346 x 259 at 768px, 287 x 215 on a phone; the client's
+   review of 9 December 2026, paragraph 794: "larger, more inspirational
+   imagery"). Upright where the screen is upright, as three stand: 346 x 432
+   at 768px, 287 x 359 on a phone. Square on a tablet held sideways, so a
+   photograph and its words fit the shorter screen (465 x 465 at 1024px). A
+   phone held sideways keeps wide ones (below). */
+@media (max-width: 1100px) {
+  .jy.sig[data-n='4'] .sig-card .ph {
+    aspect-ratio: 4 / 5;
+  }
+}
+@media (max-width: 1100px) and (orientation: landscape) {
+  .jy.sig[data-n='4'] .sig-card .ph {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* A row swiped sideways, one experience and the edge of the next. It runs to
+   the screen's edges; its first and last cards stop on the page's gutter.
+   Three take to it from 900px down (a tablet held upright: two and the edge
+   of the third), any other number from 760px, and four, which stand two by
+   two until then, from 600px. */
+@media (max-width: 900px) {
+  .jy.sig[data-n='3'] .sig-rail {
     margin-inline: calc(-1 * var(--gut));
     padding-inline: var(--gut);
     overflow-x: auto;
@@ -143,22 +209,74 @@
     scroll-padding-inline: var(--gut);
     scrollbar-width: none;
   }
-  .sig-rail::-webkit-scrollbar {
+  .jy.sig[data-n='3'] .sig-rail::-webkit-scrollbar {
     display: none;
   }
-  .sig-row {
+  .jy.sig[data-n='3'] .sig-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 44%;
+  }
+  .jy.sig[data-n='3'] .sig-card {
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 760px) {
+  .jy.sig:not([data-n='1'], [data-n='2'], [data-n='4']) .sig-rail {
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .jy.sig:not([data-n='1'], [data-n='2'], [data-n='4']) .sig-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .jy.sig:not([data-n='1'], [data-n='2'], [data-n='4']) .sig-row {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 82%;
   }
-  .sig-card {
+  .jy.sig:not([data-n='1'], [data-n='2'], [data-n='4']) .sig-card {
     scroll-snap-align: start;
+  }
+}
+@media (max-width: 600px) {
+  .jy.sig[data-n='4'] .sig-rail,
+  .jy.sig[data-n='2'] .sig-rail {
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .jy.sig[data-n='4'] .sig-rail::-webkit-scrollbar,
+  .jy.sig[data-n='2'] .sig-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .jy.sig[data-n='4'] .sig-row,
+  .jy.sig[data-n='2'] .sig-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+  }
+  .jy.sig[data-n='4'] .sig-card,
+  .jy.sig[data-n='2'] .sig-card {
+    scroll-snap-align: start;
+  }
+  /* One alone fills the screen's width. */
+  .jy.sig[data-n='1'] .sig-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* A phone held sideways: two cards across the short screen, so a whole card
    fits in it. */
 @media (max-width: 1100px) and (orientation: landscape) and (max-height: 500px) {
-  .sig-rail {
+  .jy.sig .sig-rail {
     margin-inline: calc(-1 * var(--gut));
     padding-inline: var(--gut);
     overflow-x: auto;
@@ -167,12 +285,15 @@
     scroll-padding-inline: var(--gut);
     scrollbar-width: none;
   }
-  .sig-row {
+  .jy.sig[data-n] .sig-row {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 44%;
   }
-  .sig-card {
+  .jy.sig .sig-card {
     scroll-snap-align: start;
+  }
+  .jy.sig[data-n='4'] .sig-card .ph {
+    aspect-ratio: 3 / 2;
   }
 }

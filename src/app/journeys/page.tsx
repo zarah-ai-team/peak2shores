@@ -10,7 +10,7 @@ import { getJourneys, pageMetadata } from '@/lib/content';
 import { journeysFaq } from '@/lib/data/faq';
 import { journeyRank } from '@/lib/data/flipbook';
 import { toCollectionCard } from '@/lib/journeyCards';
-import { DATES_TBA } from '@/lib/journeys';
+import { DATE_ON_REQUEST } from '@/lib/journeys';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 
 /* Rebuilt hourly, so a journey scheduled with `publishAt` appears on time. */
@@ -34,8 +34,9 @@ export const metadata = pageMetadata({
  * 3. The Collection: the journey cards with their dropdown filters, and a
  *    Cards / Map switch whose Map view is the globe with the journeys as a
  *    carousel. Each card shows its journey's booking status.
- *    Then, small, Understanding Journey Availability: the three statuses and
- *    Limited Availability in Marc's words (his review of 23 November 2026).
+ *    Then, small, Understanding Journey Availability: the three statuses,
+ *    Booking Now, Guaranteed and Sold Out, in Marc's words (his review of 9
+ *    December 2026).
  * 4. The details that make the difference.
  * 5. Bespoke Private Travel: one slim navy banner with one button.
  * 6. Good to know: the questions. No button of its own since the chat notes
@@ -44,8 +45,8 @@ export const metadata = pageMetadata({
  * Only the journeys with a page are shown, in Marc's order (`journeyOrder`
  * in data/flipbook.ts: The Rhythm of Southern Africa first since Ishika's
  * notes of 28 November 2026); the flipbook's coming journeys wait until he
- * confirms them. The cards take navy, blue and stone in turn by their place
- * on show (JourneyCollection).
+ * confirms them. Every card is on the one navy (Marc's review of December
+ * 2026; CollectionCard).
  */
 export default async function JourneysPage() {
   // The full journeys stay on the server: the cards and the map take only
@@ -68,7 +69,7 @@ export default async function JourneysPage() {
       />
       <JourneyCollection
         cards={journeys.map(toCollectionCard)}
-        tba={DATES_TBA}
+        tba={DATE_ON_REQUEST}
         map={<JourneysMap journeys={journeys} />}
       />
       <AvailabilityGuide />

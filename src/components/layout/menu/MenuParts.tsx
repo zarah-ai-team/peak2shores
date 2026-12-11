@@ -282,7 +282,7 @@ export function ChapterContent({
               kicker={journey.country}
               tag={journey.label}
               title={journey.name}
-              line={`${journey.days} days · ${journey.route}${shared ? '' : ` · ${journey.departure}`}`}
+              line={`${journey.days} days · ${journey.route}${shared || !journey.departure ? '' : ` · ${journey.departure}`}`}
               photo={journey.photo}
               i={i}
               {...common}

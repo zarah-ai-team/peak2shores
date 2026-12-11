@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
+import Link from 'next/link';
 import { Dialog } from '@/components/ui/Dialog';
 import { track } from '@/lib/analytics';
 import { readFirstTouch } from '@/lib/attribution';
@@ -261,6 +262,13 @@ export function JourneyFormDialog({
     (request.kind === kind && request.note) ||
     (kind === 'enquiry' && journey.cta ? journey.statusNote : undefined);
   const booking = kind !== 'enquiry';
+  // The booking terms, offered right after the words about the deposit (Marc's
+  // review of December 2026, paragraph 683: guests can read the full booking
+  // terms before making a deposit): the inquiry names the deposit in the
+  // journey's status note at its top, while the journey is open for booking;
+  // the booking request in its own words.
+  const termsAfterNote = kind === 'enquiry' && Boolean(note) && note === journey.statusNote;
+  const termsAfterIntro = kind === 'group';
   const departures = kind === 'group' ? (journey.departures ?? []) : [];
   const addOns = journey.addOns ?? [];
   const sending = status === 'sending';
@@ -501,8 +509,26 @@ export function JourneyFormDialog({
           </div>
         ) : (
           <>
-            {note && <p className="jf-intro">{note}</p>}
-            <p className="jf-intro">{copy.intro}</p>
+            {note && (
+              <p className="jf-intro">
+                {note}
+                {termsAfterNote && (
+                  <>
+                    {' '}
+                    <BookingTermsLink />
+                  </>
+                )}
+              </p>
+            )}
+            <p className="jf-intro">
+              {copy.intro}
+              {termsAfterIntro && (
+                <>
+                  {' '}
+                  <BookingTermsLink />
+                </>
+              )}
+            </p>
             <form className="jf-form" noValidate aria-busy={sending} onSubmit={onSubmit}>
               <div className="jf-grid">
                 <Field id={id('name')} label="Name" error={errors.name} className="jf-c3">
@@ -878,6 +904,21 @@ function Chevron({ className }: { className?: string }) {
     >
       <path d="M1 1.5l5 5 5-5" />
     </svg>
+  );
+}
+
+/**
+ * "Read the Booking Terms", as the Booking & Payment card words it. It opens
+ * in a new tab, as the Privacy Policy does, so the form and what was typed in
+ * it are still here; a screen reader is told so.
+ */
+function BookingTermsLink() {
+  return (
+    <Link href="/booking-terms" target="_blank" rel="noopener" className="jf-link">
+      Read the Booking Terms
+      <span className="sr-only"> (opens in a new tab)</span>
+      <NewTab />
+    </Link>
   );
 }
 

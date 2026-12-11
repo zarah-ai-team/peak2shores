@@ -3,7 +3,7 @@ import { Arrow } from '@/components/ui/Button';
 import { availabilityText } from '@/lib/availability';
 import type { JourneySummary } from '@/lib/content';
 import { fromPriceLabel } from '@/lib/journeyPrice';
-import { DATES_TBA } from '@/lib/journeys';
+import { DATE_ON_REQUEST } from '@/lib/journeys';
 import { comingSoon, flipbook, journeyRank } from '@/lib/data/flipbook';
 import { getMedia, type MediaKey } from '@/lib/media';
 import { JourneySlider, type JourneySlide } from './JourneySlider';
@@ -160,15 +160,13 @@ export function FeaturedJourneys({ journeys }: { journeys: JourneySummary[] }) {
       places: titlePlaces[j.slug] ?? j.country.split(/\s*(?:&|,|\band\b)\s*/).filter(Boolean),
       lead: book?.tagline ?? j.lead,
       facts: [
-        ...(j.departure && j.departure !== DATES_TBA ? [j.departure] : []),
+        ...(j.departure && j.departure !== DATE_ON_REQUEST ? [j.departure] : []),
         ...(j.priceFrom ? [fromPriceLabel(j)] : []),
       ],
-      // The slide's one status (the owner's request of 26 Nov): "Now booking"
-      // while its bookings are open, in the words of the switch above; Marc's
-      // status, the best of its departures, once one is guaranteed or every
-      // one is sold out.
-      status:
-        j.availability.status === 'booking-now' ? 'Now booking' : availabilityText(j.availability),
+      // The slide's one status (the owner's request of 26 Nov), the best of
+      // its departures, in exactly Marc's three words (his review of 9 Dec
+      // 2026): "Booking Now", "Guaranteed" or "Sold Out".
+      status: availabilityText(j.availability),
       photo: slidePhoto(j),
     };
   });
@@ -183,8 +181,9 @@ export function FeaturedJourneys({ journeys }: { journeys: JourneySummary[] }) {
               Extraordinary destinations. Intimate groups. Thoughtfully curated experiences.
             </p>
           </div>
-          {/* The ink button, like every other button on the page's paper. */}
-          <Link className="btn btn-ink" href="/journeys">
+          {/* The ink button, like every other button on the page's paper.
+              `data-fab-clear`: "Connect with our team" steps aside for it. */}
+          <Link className="btn btn-ink" href="/journeys" data-fab-clear>
             View all journeys <Arrow />
           </Link>
         </div>

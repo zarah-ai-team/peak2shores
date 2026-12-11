@@ -14,43 +14,69 @@
 .jy.jst .lab {
   color: var(--lake, var(--color-acqua-text));
 }
-/* The heading, then the section's line and Marc's note under it (the
-   owner's note of 30 November 2026: the size, the width and the spacing).
-   Both paragraphs keep to one reading width of about 70 characters, as the
-   Signature and Difference introductions do, rather than run the width of
-   the page; the line is the lead, in the darker grey of those introductions,
-   and the note a step smaller. One rhythm: the label, the heading a step
-   below it, the line further below, the note close under the line. */
+/* The heading, then the section's opening line under it (the owner's note
+   of 30 November 2026: the size and the spacing). The line is the lead, in
+   the darker grey of the Signature and Difference introductions; it runs a
+   little wider than they do, so the one sentence sits on a line or two
+   rather than leave the right of the page empty (the client's review of
+   December 2026). One rhythm: the label, the heading a step below it, the
+   line further below. */
 .jy.jst .head {
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
-  margin-bottom: clamp(2.5rem, 4.2vw, 3.75rem);
+  margin-bottom: clamp(2.25rem, 3.6vw, 3.25rem);
 }
 .jy.jst .say {
-  max-width: 40rem;
+  max-width: 54rem;
   margin: clamp(1.125rem, 1.6vw, 1.5rem) 0 0;
   font-size: 1.0625rem;
   line-height: 1.65;
   color: #3b464f;
   text-wrap: pretty;
 }
-/* Marc's note that the final hotels may vary by departure (23 Nov 2026). */
+/* The accommodation disclaimer, below the cards in small type (the client's
+   review of December 2026). */
 .jy.jst .jst-note {
-  max-width: 40rem;
-  margin: 0.75rem 0 0;
-  font-size: 0.875rem;
+  max-width: 54rem;
+  margin: clamp(1.5rem, 2.4vw, 2.25rem) 0 0;
+  font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--muted, #5a646d);
   text-wrap: pretty;
 }
+/* The cards never leave one alone on a row. Six tracks, a card across two:
+   three in a row, six as three by two; five as three and two, the two set
+   in the middle; four as two by two, and four across on a wide screen
+   (below). `data-n` is how many cards the journey has. */
 .jst-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(1rem, 1.7vw, 1.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.jst-card {
+  grid-column: span 2;
+}
+/* A last row of one or two cards sits in the middle of the row. */
+.jst-grid .jst-card:last-child:nth-child(3n + 1) {
+  grid-column: 3 / span 2;
+}
+.jst-grid .jst-card:nth-last-child(2):nth-child(3n + 1) {
+  grid-column: 2 / span 2;
+}
+.jst-grid[data-n='4'] .jst-card:nth-child(n) {
+  grid-column: span 3;
+}
+@media (min-width: 1280px) {
+  .jst-grid[data-n='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .jst-grid[data-n='4'] .jst-card:nth-child(n) {
+    grid-column: auto;
+  }
 }
 /* The card itself does not clip, so the focus ring drawn round it shows; its
    photograph is clipped to the card's top corners instead. */
@@ -74,10 +100,14 @@
   object-fit: cover;
   transition: transform 0.9s var(--ease-editorial);
 }
+/* The place and the nights ("Rovinj, Croatia · 2 nights"). A long one keeps
+   the same margin from the photograph's right edge as from its left; on the
+   narrowest phones it takes two lines, the nights on the second (Stays.tsx). */
 .jst-pill {
   position: absolute;
   left: 0.875rem;
   top: 0.875rem;
+  max-width: calc(100% - 1.75rem);
   padding: 0.375rem 0.75rem;
   border-radius: 999px;
   background: rgb(14 47 66 / 0.82);
@@ -177,15 +207,54 @@
     text-underline-offset: 0.3em;
   }
 }
-/* Two cards across on a tablet, one on a phone. */
-@media (max-width: 1100px) {
-  .jst-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* A tablet: three or six cards stay three across (from 880px, below); any
+   other number goes two across, an odd last card in the middle of its row. */
+@media (min-width: 600.02px) and (max-width: 1100px) {
+  .jst-grid:not([data-n='3'], [data-n='6']) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .jst-grid:not([data-n='3'], [data-n='6']) .jst-card:nth-child(n) {
+    grid-column: span 2;
+  }
+  .jst-grid:not([data-n='3'], [data-n='6']) .jst-card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+/* Three across leaves a card too narrow for its pill's place and nights on
+   one line below about 860px ("Greater Kruger · 2 nights" needs a 255px
+   card): there three or six cards go two across, as on the live site, the
+   third of three in the middle of its row. */
+@media (min-width: 700px) and (max-width: 879.98px) {
+  .jst-grid[data-n='3'],
+  .jst-grid[data-n='6'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .jst-grid[data-n='3'] .jst-card:nth-child(n),
+  .jst-grid[data-n='6'] .jst-card:nth-child(n) {
+    grid-column: span 2;
+  }
+  .jst-grid[data-n='3'] .jst-card:last-child {
+    grid-column: 2 / span 2;
+  }
+}
+/* A phone, and three across once its cards would be too narrow: one card
+   under another. */
+@media (max-width: 699.98px) {
+  .jst-grid[data-n='3'],
+  .jst-grid[data-n='6'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jst-grid[data-n='3'] .jst-card:nth-child(n),
+  .jst-grid[data-n='6'] .jst-card:nth-child(n) {
+    grid-column: auto;
   }
 }
 @media (max-width: 600px) {
-  .jst-grid {
+  .jst-grid:not([data-n='3'], [data-n='6']) {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .jst-grid:not([data-n='3'], [data-n='6']) .jst-card:nth-child(n) {
+    grid-column: auto;
   }
 }
 
@@ -397,6 +466,10 @@
   font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--color-body);
+}
+/* A hotel with one description: its words under the photograph, no tabs. */
+.hpop-only {
+  padding-top: 1.375rem;
 }
 
 /* The foot: the hotel's website as a pill, and the photographs' credits. */

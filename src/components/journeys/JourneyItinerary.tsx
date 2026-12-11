@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import type { Journey, JourneyFlyer } from '@/lib/content';
 import { hotelByName } from '@/lib/data/hotels';
-import type { FlyerStay, RouteMode } from '@/lib/journeys';
+import type { FlyerStay } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import type { DayView } from './JourneyDays';
-import { frameRoute, legKey, legPath } from './JourneyMap';
+import { frameRoute, legKey, modeLabel, routeLegs } from './JourneyMap';
 import { RouteLive, type RouteStep } from './RouteLive';
 import './itinerary.css';
 
@@ -68,18 +68,25 @@ const TILE_MAX = 230;
 const W = 600;
 const H = 640;
 
-const modeLabel: Record<RouteMode, string> = {
-  road: 'By road',
-  rail: 'By rail',
-  boat: 'By boat',
-  air: 'By air',
-};
-
 /** Does a stay ("Stresa & Lake Maggiore") name a stop on the route ("Stresa")? */
 const names = (a: string, b: string) => {
   const [x, y] = [a.toLowerCase(), b.toLowerCase()];
   return x.includes(y) || y.includes(x);
 };
+
+/**
+ * A chapter's heading as every journey words it, "Chapter One – Cape Town"
+ * (ruling R25): a no-break space before the dash, so the dash never starts a
+ * line of its own at any width.
+ */
+const chapterTitle = (title: string) => title.replace(/ ([–—]) /g, '\u00a0$1 ');
+
+/**
+ * A place's name on its tab, its hyphenated words kept whole on a narrow
+ * screen ("Emilia-Romagna", never "Emilia-" over "Romagna"): a word joiner,
+ * which has no width and is not read out, after each hyphen.
+ */
+const tabName = (place: string) => place.replace(/-/g, '-\u2060');
 
 /**
  * The itinerary, stay by stay, after the design sample "Itinerary": a dark
@@ -92,6 +99,18 @@ const names = (a: string, b: string) => {
  * route by name, and its days counted from the nights before it: a stay of
  * three nights from day 1 is "Days 1–3", and the last stay keeps its
  * departure day. A stay with no nights is a stop "Along the way".
+ *
+ * The route's shape points (`via`) bend its line along the real road, track
+ * or water and are nothing else: no marker, no name, no stay, no day.
+ *
+ * A place visited on the day the journey travels on to its next stay (a
+ * stop's `step: 'next'`: Bern, between Lucerne and Grindelwald) is drawn with
+ * that stay, not with the stay before. A stop's `mapLabel` is its name on its
+ * marker alone ("Lazise / Lake Garda"). An arrival only some guests travel
+ * (`arrival`: Milan, then Modena, into Bologna for guests continuing from
+ * Swiss Elegance) is drawn apart, dashed and quiet, with its own line in the
+ * key: none of the journey's stays, nights, places or steps, and the map is
+ * framed on the journey alone, so its line may come in from the map's edge.
  */
 export function JyItinerary({
   journey,
@@ -106,32 +125,73 @@ export function JyItinerary({
   /** Under the stays, after the journey's end: an optional extension. */
   after?: ReactNode;
 }) {
-  const route = journey.route ?? [];
+  /* The line runs through every point of the journey's route; the places are
+     its points that are not shape points. The points of an arrival only some
+     guests travel come before it (`arrival`), and lead into its first place. */
+  const all = journey.route ?? [];
+  const lead = Math.max(
+    0,
+    all.findIndex((s) => !s.arrival),
+  );
+  const line = all.slice(lead);
+  const route = line.filter((s) => !s.via);
   if (route.length < 2) return null;
 
-  const projection = frameRoute(route, W, H).clipExtent([
+  const projection = frameRoute(line, W, H).clipExtent([
     [-2, -2],
     [W + 2, H + 2],
   ]);
   const at = (c: [number, number]) => projection(c) ?? [W / 2, H / 2];
 
   /* One marker per place; a place visited twice (Split) keeps one. Its name
-     sits on the side with more room. */
-  const markers: { name: string; x: number; y: number; side: 'l' | 'r' }[] = [];
+     sits on the side with more room; its marker may word it otherwise
+     (`mapLabel`). */
+  const markers: {
+    name: string;
+    label?: string;
+    x: number;
+    y: number;
+    side: 'l' | 'r';
+    minor?: boolean;
+    arrival?: boolean;
+  }[] = [];
   const markerOf = route.map((stop) => {
     const k = markers.findIndex((m) => m.name === stop.name);
     if (k >= 0) return k;
     const [x, y] = at(stop.coords);
-    markers.push({ name: stop.name, x, y, side: 'r' });
+    markers.push({ name: stop.name, label: stop.mapLabel, x, y, side: 'r' });
     return markers.length - 1;
   });
 
-  // Each leg a gentle curve, a flight a higher arc (legPath), and the place it reaches.
-  const legs = route.slice(1).map((stop, i) => ({
-    d: legPath(at(route[i].coords), at(stop.coords), i, stop.by),
-    mode: stop.by ?? 'road',
-    to: markerOf[i + 1],
+  /* Each leg from one place to the next, on one smooth line through the
+     route's shape points (a flight as its own higher arc), drawn by how it
+     is traveled, and the places it leaves and reaches (routeLegs). */
+  const legs = routeLegs(line, at).map((l) => ({
+    d: l.d,
+    mode: l.mode,
+    parts: l.parts,
+    from: markerOf[l.from],
+    to: markerOf[l.to],
   }));
+
+  /* The arrival, if any: one dashed line through its points into the
+     journey's first place, and a marker for each of its places on the map
+     (Modena; Milan lies beyond the map's west edge). */
+  const arrivalLine = lead > 0 ? all.slice(0, lead + 1) : [];
+  const arrivalPlaces = arrivalLine.slice(0, -1).filter((s) => !s.via);
+  const arrival = arrivalLine.length
+    ? {
+        d: routeLegs(arrivalLine, at)
+          .map((l) => l.d)
+          .join(' '),
+        label: arrivalLine[0].arrival as string,
+      }
+    : undefined;
+  for (const stop of arrivalPlaces) {
+    const [x, y] = at(stop.coords);
+    if (x < 0 || x > W || y < 0 || y > H || markers.some((m) => m.name === stop.name)) continue;
+    markers.push({ name: stop.name, label: stop.mapLabel, x, y, side: 'r', arrival: true });
+  }
   /* Places within 40 canvas units of each other (about 40px on a laptop):
      their names are placed in the browser at every size (RouteLive). */
   const crowded = markers.some((m, k) =>
@@ -155,17 +215,61 @@ export function JyItinerary({
     })
     .sort((a, b) => (a.i < 0 ? 1 : b.i < 0 ? -1 : a.i - b.i));
 
-  // Parts are headings only while the route takes them in turn.
-  const inTurn = stays.every((s, k) => k === 0 || s.p >= stays[k - 1].p);
+  /* The places the journey sleeps in are the map's main points; every other
+     place (a visit along the way, a day out, where the journey ends) is
+     marked smaller and lighter. */
+  const sleptAt = new Set(stays.filter((s) => s.stay.nights && s.i >= 0).map((s) => markerOf[s.i]));
+  markers.forEach((m, k) => {
+    m.minor = !sleptAt.has(k);
+  });
+
+  /* A chapter's heading stands once, over its first stay in the order the
+     route takes them, whether or not its stays follow one another there. A
+     part that is only stops along the way, scattered between the stays,
+     has none: each of its stops says "Along the way" itself. */
+  const headed = flyer.parts.map((part, p) => {
+    if (!part.title) return false;
+    const ks = stays.flatMap((s, k) => (s.p === p ? [k] : []));
+    const together = ks.every((k, j) => j === 0 || k === ks[j - 1] + 1);
+    return together || part.stays.some((s) => s.nights);
+  });
+  const opened = new Set<number>();
   /* How much of the route a stay draws: the legs that lead to it, and the
      days out from it, to places with no stay of their own (the Cape
      Peninsula from Cape Town, Hvar from Split), up to the leg that leaves for
-     the next stay; the last stay on the route draws the rest of it. */
+     the next stay; the last stay on the route draws the rest of it. A place
+     visited on the way to the next stay (`step: 'next'`) is the next stay's:
+     this one stops short of the leg that leaves for it. */
   const drawnTo = (k: number, i: number) => {
     const next = stays.slice(k + 1).find((s) => s.i > i)?.i;
-    return next === undefined ? legs.length : Math.max(i, next - 1);
+    if (next === undefined) return legs.length;
+    const onward = route.findIndex((stop, j) => j > i && j < next && stop.step === 'next');
+    return Math.max(i, (onward < 0 ? next : onward) - 1);
   };
   const last = stays.findLastIndex((s) => s.stay.nights);
+  /* Each chapter's large photographs, as its heading shows them (a part
+     with no heading shows none). */
+  const partPhotos = flyer.parts.map((part, p) =>
+    headed[p]
+      ? (part.photos ?? [])
+          .map((key) => getMedia(key))
+          .flatMap((x) => (x.src ? [{ src: x.src, alt: x.alt ?? '', pos: x.pos }] : []))
+      : [],
+  );
+  /* Does a stay show its own small photograph beside its row? Not where it
+     is one of its chapter's large photographs, nor where its chapter has
+     large photographs and the stay is the chapter's one overnight stay, or
+     its one stay: the chapter's photograph is the stay's too (ruling R28;
+     the client's review of 9 December 2026, paragraph 600). The stay keeps
+     its photograph in the data, which /destinations shows. */
+  const ownPhoto = (stay: FlyerStay, p: number, src: string | undefined) => {
+    const big = partPhotos[p];
+    if (!src || big.some((x) => x.src === src)) return false;
+    if (!big.length) return true;
+    const all = flyer.parts[p].stays;
+    const overnight = all.filter((s) => s.nights).length;
+    return !(all.length === 1 || (stay.nights && overnight === 1));
+  };
   let day = 1;
   const steps: RouteStep[] = stays.map(({ stay, p, i }, k) => {
     const n = stay.nights ?? 0;
@@ -175,8 +279,11 @@ export function JyItinerary({
       days = end > day ? `Days ${day}–${end}` : `Day ${day}`;
       day += n;
     }
-    const m = stay.media ? getMedia(stay.media) : undefined;
+    const media = stay.media ? getMedia(stay.media) : undefined;
+    const m = ownPhoto(stay, p, media?.src) ? media : undefined;
     const part = flyer.parts[p];
+    const heads = headed[p] && !opened.has(p);
+    opened.add(p);
     /* The stay's hotel, matched by its place as "Where you'll stay" matches
        it (Stays): "Stresa" in "Stresa & Lake Maggiore". None for a stop
        along the way. */
@@ -187,21 +294,27 @@ export function JyItinerary({
       at: i >= 0 ? markerOf[i] : -1,
       legs: i >= 0 ? drawnTo(k, i) : legs.length,
       kind: n ? ('stay' as const) : ('pass' as const),
-      name: stay.place,
+      name: tabName(stay.place),
       pin: i >= 0 ? route[i].name : stay.place,
       days,
       nights: n ? `${n} ${n === 1 ? 'night' : 'nights'}` : '',
       tagline: stay.tagline,
+      intro: stay.intro,
       doing: stay.doing,
       program: stay.days?.length ? daysOf(stay, hotel, flyer.hotels) : undefined,
       hotel: hotel ? { name: hotel.name, opens: !!hotelByName(hotel.name) } : undefined,
       moment: stay.moment,
       img: m?.src ?? undefined,
       alt: m?.alt ?? stay.place,
-      part:
-        inTurn && part.title && (k === 0 || stays[k - 1].p !== p)
-          ? { title: part.title, sub: part.subtitle }
-          : undefined,
+      pos: m?.pos,
+      part: heads
+        ? {
+            title: chapterTitle(part.title as string),
+            sub: part.subtitle,
+            intro: part.intro,
+            photos: partPhotos[p],
+          }
+        : undefined,
     };
   });
 
@@ -227,7 +340,17 @@ export function JyItinerary({
   }
   const nights = flyer.parts.flatMap((p) => p.stays).reduce((t, s) => t + (s.nights ?? 0), 0);
   const slept = stays.filter((s) => s.stay.nights).length;
-  const modes = [...new Set(legs.map((l) => l.mode))];
+  /* The ways the route is traveled, in the key's order: road, rail, boat, air. */
+  const ways = new Set(legs.flatMap((l) => l.parts.map((x) => x.mode)));
+  const modes = (['road', 'rail', 'boat', 'air'] as const).filter((x) => ways.has(x));
+  /* The key's places, in words, "Palermo to Taormina" (the client's review
+     of 9 December 2026), and the arrival's way in, read out with the map. */
+  const ends = `${route[0].name} to ${route[route.length - 1].name}`;
+  const by = arrivalPlaces.slice(1).map((s) => s.name);
+  const arrivalWords =
+    arrival && arrivalPlaces.length
+      ? `. ${arrival.label}: from ${arrivalPlaces[0].name} to ${route[0].name}${by.length ? `, by ${by.join(' and ')}` : ''}`
+      : '';
 
   return (
     <RouteLive
@@ -236,10 +359,11 @@ export function JyItinerary({
       legs={legs}
       markers={markers}
       steps={steps}
-      label={`Map of ${journey.region}, ${journey.country}: the route from ${route[0].name} to ${route[route.length - 1].name}`}
+      label={`Map of ${journey.region}, ${journey.country}: the route from ${ends}${arrivalWords}`}
       summary={`${slept} stays · ${nights} nights`}
-      ends={`${route[0].name} → ${route[route.length - 1].name}`}
+      ends={ends}
       legend={modes.map((mode) => ({ mode, label: modeLabel[mode], d: legKey(mode) }))}
+      arrival={arrival}
       end={`Day ${journey.days}`}
       before={before}
       after={after}

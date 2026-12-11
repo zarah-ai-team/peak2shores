@@ -2,23 +2,27 @@
    Experiences — the art of experiencing the world (28 Nov 2026). Set in the
    homepage's language (home.css supplies the .hc tokens, labels and
    buttons): a film opening on night, Marc's introduction on paper, the four
-   pillars on the Peaks2Shores navy, the ways to travel on paper and a close
-   on the soft lake blue. Newsreader for display, Instrument Sans for the
-   interface; photographs at the homepage radius; no glass, no warm tones.
+   pillars as spreads of photographic prints on pale-blue tables (11 December
+   2026), the ways to travel as cards on the pale blue and a close on a card
+   of the soft lake blue (the cards from the user's note of 10 December
+   2026). Newsreader for display, Instrument Sans for the interface;
+   the ways' photographs at the homepage radius, the pillars' square-cut
+   prints; no glass, no warm tones.
    Scoped to `.xa`.
    ========================================================================== */
 
 .xa {
   --wrap: 82rem;
   --round: 0.625rem;
-  --on-navy: #dbe6ec;
-  --hair-dark: rgb(255 255 255 / 0.14);
   --hair: rgb(20 29 36 / 0.14);
   background: var(--paper);
   color: var(--ink);
   overflow-x: clip;
 }
-.xa h1,
+/* The page's one h1 is the opening's, set whole by hero.css: a rule here
+   that matched it at the same specificity would win or lose by the order
+   the two files load in, which changes with the page a visitor arrives
+   from (see hero.css). */
 .xa h2,
 .xa h3 {
   font-family: var(--serif);
@@ -38,170 +42,35 @@
   border-radius: var(--round);
 }
 
-/* -- 01 The opening ------------------------------------------------------ */
-.xa-hero {
-  position: relative;
-  height: 100svh;
-  min-height: 36rem;
-  max-height: 64rem;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--night);
-  color: #fff;
-}
-.xa-hero .media {
-  position: absolute;
-  inset: 0;
-  animation: xa-settle 3.2s var(--ease) both;
-}
-@keyframes xa-settle {
-  from {
-    transform: scale(1.06);
-  }
-  to {
-    transform: none;
-  }
-}
-.xa-hero .shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(
-      180deg,
-      rgb(8 20 28 / 0.5) 0%,
-      rgb(8 20 28 / 0.08) 28%,
-      rgb(8 20 28 / 0.18) 52%,
-      rgb(8 20 28 / 0.82) 100%
-    ),
-    radial-gradient(80% 60% at 50% 78%, rgb(8 20 28 / 0.35) 0%, rgb(8 20 28 / 0) 70%);
-}
-.xa-hero .copy {
-  position: absolute;
-  z-index: 2;
-  left: var(--gut);
-  right: var(--gut);
-  bottom: clamp(6rem, 15svh, 9.5rem);
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-.xa-hero .eb {
-  color: var(--ice);
-}
-.xa-hero .eb i {
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-}
-.xa-hero h1 {
-  max-width: 17ch;
-  margin: clamp(1.25rem, 1.6vw, 1.75rem) 0 clamp(1rem, 1.3vw, 1.5rem);
-  font-size: clamp(2.75rem, 4.3vw, 5.25rem);
+/* -- 01 The opening --------------------------------------------------------
+   Made like the ways' openings (hero.css, 11 December 2026): the label, the
+   name and its line in the middle of the film, at the ways' size. The name
+   is in capitals, as Marc wrote it, a little apart and with a touch more
+   leading, on three lines at every width (THE ART OF / EXPERIENCING / THE
+   WORLD), as before. It rises without fading in, as it did here before, so
+   the page's first large paint is not held back. */
+.xa .wy-hero h1 {
+  max-width: 22ch;
   line-height: 1.06;
   letter-spacing: 0.035em;
   text-transform: uppercase;
-  text-wrap: balance;
-  text-shadow: 0 2px 30px rgb(8 20 28 / 0.35);
 }
-.xa-hero .sub {
-  margin: 0;
-  max-width: 34ch;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.125rem, 1.55vw, 1.625rem);
-  line-height: 1.45;
-  color: #eef3f6;
-  text-wrap: balance;
-}
-.xa-hero .copy > * {
-  animation: xa-rise 1.4s var(--ease) both;
-}
-.xa-hero .copy > :nth-child(2) {
-  animation-delay: 0.15s;
-}
-/* The headline, the page's largest paint, rises without fading in, so it
-   is painted at once. */
-.xa-hero .copy > h1 {
+.xa .xp-hero .copy > h1 {
   animation-name: xa-lift;
 }
 @keyframes xa-lift {
   from {
-    transform: translateY(1.5rem);
+    transform: translateY(1.625rem);
   }
   to {
     transform: none;
   }
-}
-.xa-hero .copy > :nth-child(3) {
-  animation-delay: 0.35s;
-}
-@keyframes xa-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* A quiet line that draws downward: there is more below. */
-.xa-hero .down {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: clamp(1.75rem, 4svh, 2.75rem);
-  display: block;
-  width: 44px;
-  height: 3.5rem;
-  margin-left: -22px;
-}
-.xa-hero .down span {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgb(255 255 255 / 0.25);
-  overflow: hidden;
-}
-.xa-hero .down span::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  transform-origin: top;
-  animation: xa-draw 2.6s var(--ease) infinite;
-}
-@keyframes xa-draw {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  51% {
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-.xa-hero .down:focus-visible {
-  outline: 2px solid var(--sky);
-  outline-offset: 4px;
 }
 
 /* -- 02 The introduction ------------------------------------------------- */
 .xa-intro {
   padding: clamp(5rem, 9vw, 10rem) var(--gut) clamp(4.5rem, 8vw, 8.5rem);
   text-align: center;
-  scroll-margin-top: var(--nav-h);
 }
 .xa-intro .rule {
   display: block;
@@ -233,12 +102,14 @@
 .xa-index li + li {
   border-left: 1px solid var(--hair);
 }
+/* Its colour is the ink home.css's `.hc a { color: inherit }` gives it, as a
+   direct visit has always shown: a colour here tied with that rule, and
+   which held hung on the order the files load in (see hero.css). */
 .xa-index a {
   display: grid;
   justify-items: center;
   gap: 1.125rem;
   padding: clamp(1.75rem, 2.6vw, 2.5rem) 0.75rem;
-  color: var(--deep);
   text-decoration: none;
   transition: color 0.4s var(--ease);
 }
@@ -268,178 +139,386 @@
   outline-offset: -2px;
 }
 
-/* -- 03 The four pillars ------------------------------------------------- */
+/* -- 03 The four pillars: a spread each ---------------------------------- */
+/* Prints on the table (the user's choice of 11 December 2026, after the
+   Figma frame he gave, "more playful, joyful and more professional"). Each
+   pillar is a spread on a pale-blue table: its words in the middle under a
+   disc of the pillar's own blue, its three pictures around them as
+   photographic prints (a white border, a foot that carries the caption, a
+   soft shadow in the navy), each tilted a little. The prints never overlap
+   (the user's note of 10 December 2026): they lie in the table's three
+   columns and only ever move up and down. Which print lies where is the
+   page's (SPREADS): a slot carries a print's place and its drift as the
+   page scrolls, the print inside it its tilt, its entrance and its hover,
+   so that none of them overrides another. */
 .xa-pillars {
-  padding: clamp(1rem, 2vw, 2rem) var(--gut);
-  background: var(--deep);
-  color: #fff;
-}
-.xa-ch {
   display: grid;
-  grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr);
-  align-items: center;
-  gap: clamp(2.5rem, 5vw, 6rem);
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  padding: clamp(1rem, 2vw, 2rem) var(--gut) clamp(5rem, 8vw, 8rem);
+}
+/* The pillars' blues: the disc, its halo, a caption's dot and the film's
+   control. The symbol is navy on the water blue and white on the others
+   (7.9:1, 5.2:1, 6.5:1 and 8.1:1). */
+.xa-ch.p-taste {
+  --accent: var(--sky);
+  --glyph: var(--deep);
+  --halo: rgb(122 204 253 / 0.24);
+}
+.xa-ch.p-connect {
+  --accent: #0d72ac;
+  --glyph: #fff;
+  --halo: rgb(13 114 172 / 0.13);
+}
+.xa-ch.p-discover {
+  --accent: #1660a2;
+  --glyph: #fff;
+  --halo: rgb(22 96 162 / 0.13);
+}
+.xa-ch.p-adventure {
+  --accent: #0f5767;
+  --glyph: #fff;
+  --halo: rgb(15 87 103 / 0.13);
+}
+
+/* The table: three columns, a print's on either side of a wider middle
+   that holds the landscape print and the words; lit a little where the
+   words sit. `a` lays the print above the words (Taste, Discover) on the
+   panel blue, `b` the words above the print (Connect, Adventure) on the
+   stone blue. */
+.xa-ch {
+  --sh-rest:
+    0 1px 1px rgb(14 47 66 / 0.07), 0 3px 6px rgb(14 47 66 / 0.06),
+    0 14px 26px -10px rgb(14 47 66 / 0.18), 0 34px 54px -30px rgb(14 47 66 / 0.26);
+  --sh-lift:
+    0 2px 3px rgb(14 47 66 / 0.06), 0 10px 18px rgb(14 47 66 / 0.08),
+    0 28px 44px -14px rgb(14 47 66 / 0.24), 0 56px 80px -34px rgb(14 47 66 / 0.32);
+  --land: cubic-bezier(0.34, 1.28, 0.64, 1);
+  --lift: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  column-gap: clamp(1.75rem, 3.75vw, 3rem);
+  row-gap: clamp(2rem, 3.1vw, 2.5rem);
+  align-items: start;
+  width: 100%;
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: clamp(4.5rem, 8vw, 8.5rem) 0;
-  scroll-margin-top: var(--nav-h);
+  padding: clamp(3.5rem, 5.6vw, 4.5rem) clamp(2rem, 4.4vw, 3.5rem) clamp(4rem, 6.25vw, 5rem);
+  border-radius: 2rem;
 }
-.xa-ch + .xa-ch {
-  border-top: 1px solid var(--hair-dark);
+.xa-ch.is-a {
+  grid-template-areas:
+    's1 c s2'
+    's1 w s2';
+  background:
+    radial-gradient(58% 52% at 50% 70%, var(--paper), rgb(250 252 254 / 0)), var(--color-panel);
 }
-.xa-ch.flip {
-  grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr);
+.xa-ch.is-b {
+  grid-template-areas:
+    's1 w s2'
+    's1 c s2';
+  background:
+    radial-gradient(58% 48% at 50% 24%, rgb(250 252 254 / 0.9), rgb(250 252 254 / 0)),
+    var(--color-stone);
 }
-.xa-ch.flip .xa-txt {
-  order: 2;
-}
+
+/* The words, centred in the middle column. */
 .xa-txt {
-  min-width: 0;
-}
-.xa-n {
+  grid-area: w;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.625rem;
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  color: var(--sky);
-}
-.xa-n::before {
-  content: '';
-  width: 1.75rem;
-  height: 1px;
-  margin-right: 0.25rem;
-  background: currentColor;
-}
-.xa-n span {
-  color: rgb(255 255 255 / 0.45);
+  min-width: 0;
+  text-align: center;
 }
 .xa-sym {
-  display: block;
-  width: clamp(3.25rem, 4.4vw, 4.5rem);
-  height: auto;
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 4.7vw, 3.75rem);
   aspect-ratio: 1;
-  margin-top: clamp(2rem, 3.2vw, 3.25rem);
-  color: var(--sky);
+  /* Room for its halo, which a shadow takes none of. */
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--glyph);
+  box-shadow: 0 0 0 0.5rem var(--halo);
+}
+.xa-sym svg {
+  width: 48%;
+  height: 48%;
 }
 .xa-txt h2 {
-  margin-top: clamp(1.25rem, 1.6vw, 1.625rem);
-  /* "Adventure", the longest, fits its column at every width. */
-  font-size: clamp(2.5rem, 4.6vw, 4.375rem);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  margin-top: clamp(1.125rem, 1.7vw, 1.375rem);
+  font-size: clamp(2.5rem, 3.75vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  color: var(--deep);
 }
 .xa-line {
-  max-width: 27ch;
-  margin: clamp(1.25rem, 1.8vw, 1.75rem) 0 0;
+  max-width: 21.5rem;
+  margin: clamp(0.75rem, 1.1vw, 0.875rem) 0 0;
   font-family: var(--serif);
-  font-size: clamp(1.25rem, 1.7vw, 1.75rem);
-  line-height: 1.45;
-  color: var(--on-navy);
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--ink);
   text-wrap: pretty;
 }
 
-/* The imagery: the leading photograph, the film beside it a step down, and
-   one more photograph beneath the film. Mirrored when the words are on the
-   right. */
-.xa-media {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  gap: clamp(1rem, 1.6vw, 1.75rem);
-  align-items: start;
+/* A slot: a print's place in its column (`--w` of the column's width,
+   `--y` down it, both shares of the column's width) and its drift as the
+   page scrolls past (`--p`, wide screens: WayReveal's `--wy-drift`). The
+   side prints keep close to the middle. */
+.xa-slot {
   min-width: 0;
+  width: var(--w, 100%);
+  margin-top: var(--y, 0%);
+  translate: 0 calc(var(--wy-drift, 0) * var(--p, 1rem) * -1);
 }
-.xa-lead {
-  grid-column: 1;
-  grid-row: 1 / span 2;
+.xa-slot.is-s1 {
+  grid-area: s1;
+  justify-self: end;
 }
-.xa-film {
-  grid-column: 2;
-  grid-row: 1;
-  margin-top: clamp(2.5rem, 6vw, 6.5rem);
-  translate: 0 calc(var(--wy-drift, 0) * -1.5rem);
+.xa-slot.is-c {
+  grid-area: c;
+  justify-self: center;
 }
-.xa-photo {
-  grid-column: 2;
-  grid-row: 2;
+.xa-slot.is-s2 {
+  grid-area: s2;
+  justify-self: start;
 }
-.xa-ch.flip .xa-media {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+
+/* The print: a white border on three sides and a deeper foot, square-cut
+   with the slightest round, and tilted (`--r`). */
+.xa-print {
+  --bd: clamp(0.4375rem, 0.78vw, 0.625rem);
+  position: relative;
+  margin: 0;
+  padding: var(--bd) var(--bd) 0;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: var(--sh-rest);
+  rotate: var(--r, 0deg);
 }
-.xa-ch.flip .xa-lead {
-  grid-column: 2;
+.xa-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+  aspect-ratio: var(--ar, 3 / 4);
+  background: var(--color-stone);
+  /* The site's photographic grade, written out so that the print can
+     develop into it (below). */
+  filter: saturate(1.02) contrast(1.03) brightness(1);
 }
-.xa-ch.flip .xa-film,
-.xa-ch.flip .xa-photo {
-  grid-column: 1;
-}
-.xa-lead .pic,
-.xa-film .pic {
-  aspect-ratio: 4 / 5;
-  background: #16384c;
-}
-.xa-photo .pic {
-  aspect-ratio: 4 / 3;
-  background: #16384c;
-}
-.xa-media figcaption {
-  margin-top: 0.875rem;
+/* The foot: the place, after a dot of the pillar's blue, in the lake blue on
+   the white (7.3:1), so it reads whatever the photograph. A long place
+   turns onto a second line inside the foot, never over the picture. */
+.xa-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: clamp(2.125rem, 3.1vw, 2.5rem);
+  padding: 0.4375rem 0.125rem 0.375rem;
   font-family: var(--sans);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.62);
+  color: var(--lake);
+}
+.xa-foot .dot {
+  flex: none;
+  width: 0.375rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* The film's foot: its control, a small disc of the pillar's blue that
+   pauses and plays it (FilmPrint), and the word Film. */
+.xa-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -0.25rem 0 -0.25rem -0.125rem;
+  padding: 0.25rem 0.625rem 0.25rem 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease);
+}
+.xa-cue .knob {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--glyph);
+}
+.xa-cue svg {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.xa-cue:focus-visible {
+  outline: 2px solid #1660a2;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .xa-cue:hover {
+    background: var(--color-panel);
+  }
 }
 
-/* Arriving (WayReveal marks the chapter `wait`, then `in`): the words rise
-   one after another and the photographs open from a slight zoom. Nothing is
-   hidden without the script, under reduced motion or on a visit that lands
-   lower down. */
-.xa-ch[data-anim] .xa-txt > *,
-.xa-ch[data-anim] .xa-media figure {
+/* Hover: the print straightens and lifts off the table, its picture coming
+   a little closer; the others stay where they lie. The slot, which does not
+   move, takes the pointer, a little beyond the print all round, so that a
+   print turning square under the pointer never lets it go; and the slot
+   rises over its neighbours (it is a stacking context of its own). The
+   film's still and film zoom as one, in their frame (`.xa-reel`). */
+.xa-print {
   transition:
-    opacity 1.1s var(--ease),
-    transform 1.3s var(--ease);
+    rotate 0.7s var(--lift),
+    scale 0.7s var(--lift),
+    translate 0.7s var(--lift),
+    box-shadow 0.7s var(--lift);
 }
-.xa-ch[data-anim] .pic img {
-  transition: scale 2.4s var(--ease);
+.xa-reel {
+  position: absolute;
+  inset: 0;
+}
+.xa-shot > :is(img, .xa-reel) {
+  transition: scale 1.2s var(--ease);
+}
+@media (hover: hover) {
+  .xa-slot {
+    position: relative;
+  }
+  .xa-slot::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem;
+  }
+  .xa-slot:hover {
+    z-index: 3;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .xa-slot:hover > .xa-print {
+    rotate: 0deg;
+    scale: 1.035;
+    translate: 0 -0.5rem;
+    box-shadow: var(--sh-lift);
+  }
+  .xa-slot:hover > .xa-print .xa-shot > :is(img, .xa-reel) {
+    scale: 1.045;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .xa-slot:hover > .xa-print {
+    box-shadow: var(--sh-lift);
+  }
+}
+
+/* Arriving (WayReveal marks the table `wait`, then `in`): the table rises;
+   the prints are laid down one after another, left to right, each in its
+   own place and never across another (from a little above the table,
+   larger, nudged outwards and turned further, settling with a small
+   overshoot), and each picture develops; the disc, the name and the
+   line follow, and the symbol raises a small toast. The entrance
+   uses `transform`, opacity and the picture's filter, the hover the single
+   properties, so each keeps its own pace. Nothing is hidden without the
+   script, under reduced motion or on a visit that lands lower down. */
+.xa-ch[data-anim] {
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+.xa-ch[data-anim] .xa-print {
+  --d: calc(0.15s + var(--i, 0) * 0.12s);
+  transition:
+    rotate 0.7s var(--lift),
+    scale 0.7s var(--lift),
+    translate 0.7s var(--lift),
+    box-shadow 0.7s var(--lift),
+    transform 1.1s var(--land) var(--d),
+    opacity 0.45s var(--ease) var(--d);
+}
+.xa-ch[data-anim] .xa-shot {
+  transition: filter 1.6s var(--ease) calc(0.35s + var(--i, 0) * 0.12s);
+}
+.xa-ch[data-anim] .xa-txt > * {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+.xa-ch[data-anim] .xa-txt > .xa-sym {
+  transition:
+    opacity 0.5s var(--ease) 0.38s,
+    transform 0.75s var(--land) 0.38s;
+}
+.xa-ch[data-anim='wait'] {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+/* Each print arrives from away from its neighbours: a side print from
+   above and outwards, the middle one from above where it lies over the
+   words and from below where it lies under them. */
+.xa-ch[data-anim='wait'] .xa-print {
+  --fx: 0rem;
+  --fy: -1.75rem;
+  opacity: 0;
+  transform: translate(var(--fx), var(--fy)) rotate(calc(var(--r, 0deg) * 1.75)) scale(1.12);
+}
+.xa-ch[data-anim='wait'] .is-s1 .xa-print {
+  --fx: -1.25rem;
+}
+.xa-ch[data-anim='wait'] .is-s2 .xa-print {
+  --fx: 1.25rem;
+}
+.xa-ch.is-b[data-anim='wait'] .is-c .xa-print {
+  --fy: 1.75rem;
+}
+.xa-ch[data-anim='wait'] .xa-shot {
+  filter: saturate(0.35) contrast(0.88) brightness(1.14);
 }
 .xa-ch[data-anim='wait'] .xa-txt > * {
   opacity: 0;
-  transform: translateY(1.5rem);
+  transform: translateY(1rem);
 }
-.xa-ch[data-anim='wait'] .xa-media figure {
-  opacity: 0;
-  transform: translateY(2.5rem);
+.xa-ch[data-anim='wait'] .xa-txt > .xa-sym {
+  transform: scale(0.5) rotate(-25deg);
 }
-.xa-ch[data-anim='wait'] .pic img {
-  scale: 1.08;
+.xa-ch[data-anim='in'] .xa-txt > h2 {
+  transition-delay: 0.46s;
 }
-.xa-ch[data-anim='in'] .xa-txt > :nth-child(2) {
-  transition-delay: 0.08s;
+.xa-ch[data-anim='in'] .xa-txt > .xa-line {
+  transition-delay: 0.54s;
 }
-.xa-ch[data-anim='in'] .xa-txt > :nth-child(3) {
-  transition-delay: 0.16s;
+/* The toast: once, as the disc settles; not for a spread that was already
+   in view (WayReveal marks it `data-anim-now`), which has no entrance. */
+.xa-ch[data-anim='in']:not([data-anim-now]) .xa-sym svg {
+  animation: xa-toast 0.8s var(--ease) 1.05s;
 }
-.xa-ch[data-anim='in'] .xa-txt > :nth-child(4) {
-  transition-delay: 0.24s;
-}
-.xa-ch[data-anim='in'] .xa-film {
-  transition-delay: 0.15s;
-}
-.xa-ch[data-anim='in'] .xa-photo {
-  transition-delay: 0.3s;
+@keyframes xa-toast {
+  35% {
+    rotate: -14deg;
+  }
+  70% {
+    rotate: 6deg;
+  }
 }
 
-/* -- 04 The ways to travel ----------------------------------------------- */
+/* -- 04 The ways to travel: a card each, in one sliding row ------------- */
 .xa-ways {
   padding: clamp(5rem, 8vw, 9rem) var(--gut);
+  background: var(--color-panel);
+  /* The row below measures its edges by the section's width (cqw). */
+  container-type: inline-size;
 }
 .xa-head {
   display: flex;
@@ -447,10 +526,7 @@
   align-items: flex-end;
   gap: 1.5rem 3.75rem;
   max-width: var(--wrap);
-  margin: 0 auto clamp(2.5rem, 4vw, 4rem);
-  padding-bottom: 1.375rem;
-  border-bottom: 1px solid var(--hair);
-  scroll-margin-top: var(--nav-h);
+  margin: 0 auto clamp(2.5rem, 4vw, 3.5rem);
 }
 .xa-head .lab {
   color: var(--lake);
@@ -464,8 +540,10 @@
   font-weight: var(--title-weight);
   line-height: 1.08;
   letter-spacing: -0.008em;
-  /* A way's page links back to #ways-title: its label stays in view too. */
-  scroll-margin-top: calc(var(--nav-h) + 3.5rem);
+  /* A way's page links back to #ways-title: its label stays in view too
+     (room for the label only; the header's offset is the page's own
+     scroll-padding-top, globals.css). */
+  scroll-margin-top: 2.5rem;
 }
 .xa-head .sub {
   max-width: 40ch;
@@ -475,29 +553,63 @@
   font-size: var(--sub);
   line-height: 1.7;
 }
+/* One row that slides sideways (WaysRail), as the homepage's Art of Travel
+   does. It runs to the screen's edges, its first card in line with the
+   heading above and, at its end, its last with the heading's right edge;
+   with room above and below for a card that lifts, and for its shadow. The
+   edge is measured by the section's content (100cqw), not in percentages,
+   so that it is a length the scripts can read (the snap line, useDrag and
+   useRailStep). */
 .xa-wlist {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.25rem, 3.4vw, 3.5rem) clamp(1rem, 1.7vw, 2rem);
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 0;
+  --edge: max(var(--gut), calc((100cqw + 2 * var(--gut) - var(--wrap)) / 2));
+  display: flex;
+  gap: clamp(1rem, 1.6vw, 1.75rem);
+  margin: -0.75rem calc(-1 * var(--gut)) -2.25rem;
+  padding: 0.75rem var(--edge) 2.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
   list-style: none;
+}
+.xa-wlist::-webkit-scrollbar {
+  display: none;
+}
+/* 260px on a tablet, 28% of the screen from 929px, at most 25rem: three
+   and a part of the next on a laptop. */
+.xa-wlist > li {
+  flex: 0 0 clamp(16.25rem, 28vw, 25rem);
+  scroll-snap-align: start;
 }
 .xa-way {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   height: 100%;
+  overflow: hidden;
+  padding: 0.625rem 0.625rem 1.5rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(14 47 66 / 0.05);
   color: var(--ink);
   text-decoration: none;
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease);
 }
 .xa-way .pic {
   aspect-ratio: 3 / 2;
   margin-bottom: 1.25rem;
+  border-radius: 0.875rem;
   background: var(--color-stone);
 }
 .xa-way .pic img {
   transition: scale 1.2s var(--ease);
+}
+.xa-way .t,
+.xa-way .f,
+.xa-way .go {
+  margin-inline: clamp(0.875rem, 1.2vw, 1.125rem);
 }
 .xa-way .t {
   font-family: var(--serif);
@@ -514,7 +626,7 @@
 }
 .xa-way .go {
   justify-self: start;
-  margin-top: 1rem;
+  margin-top: 1.125rem;
   font-family: var(--sans);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -528,6 +640,10 @@
   transition: transform 0.5s var(--ease);
 }
 @media (hover: hover) {
+  .xa-way:hover {
+    transform: translateY(-0.375rem);
+    box-shadow: 0 1.5rem 2.5rem -1.5rem rgb(14 47 66 / 0.35);
+  }
   .xa-way:hover .pic img {
     scale: 1.04;
   }
@@ -540,13 +656,87 @@
 }
 .xa-way:focus-visible {
   outline: 2px solid var(--brand);
-  outline-offset: 0.375rem;
-  border-radius: var(--round);
+  outline-offset: 0.25rem;
+}
+/* The card the arrows have come to lifts, as one pointed at does: on a wide
+   screen the last cards are all in view and the row cannot move to them. */
+.xa-wlist > li.on .xa-way {
+  transform: translateY(-0.375rem);
+  box-shadow: 0 1.5rem 2.5rem -1.5rem rgb(14 47 66 / 0.35);
+}
+.xa-wlist > li.on .xa-way .t {
+  color: var(--lake);
+}
+.xa-wlist > li.on .xa-way .go span {
+  transform: translateX(0.3125rem);
+}
+/* Below the row, as on the homepage: the arrows and the count, then the bar
+   that fills as the row goes on. */
+.xa-wfoot {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: var(--wrap);
+  margin: clamp(1.25rem, 1.6vw, 1.875rem) auto 0;
+}
+.xa-wnav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.xa-wfoot .count {
+  margin-left: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+}
+.xa-wfoot .prog {
+  flex: 1;
+  position: relative;
+  height: 1px;
+  background: rgb(20 29 36 / 0.2);
+}
+.xa-wfoot .prog i {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 0.1875rem;
+  background: var(--ink);
+  transition: width 0.9s var(--ease);
+}
+/* Arriving: the cards rise one after another. */
+.xa-ways[data-anim] .xa-wlist > li {
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.1s var(--ease);
+}
+.xa-ways[data-anim='wait'] .xa-wlist > li {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+.xa-ways[data-anim='in'] .xa-wlist > li:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.xa-ways[data-anim='in'] .xa-wlist > li:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.xa-ways[data-anim='in'] .xa-wlist > li:nth-child(4) {
+  transition-delay: 0.24s;
+}
+.xa-ways[data-anim='in'] .xa-wlist > li:nth-child(5) {
+  transition-delay: 0.32s;
+}
+.xa-ways[data-anim='in'] .xa-wlist > li:nth-child(6) {
+  transition-delay: 0.4s;
 }
 
-/* -- 05 The way on ------------------------------------------------------- */
+/* -- 05 The way on: a card of its own ----------------------------------- */
 .xa-close {
-  padding: clamp(5rem, 8vw, 8.5rem) var(--gut);
+  width: calc(100% - 2 * var(--gut));
+  max-width: var(--wrap);
+  margin: clamp(4rem, 7vw, 6.5rem) auto;
+  padding: clamp(3.5rem, 6vw, 6rem) var(--gut);
+  border-radius: 1.5rem;
   background: var(--color-stone);
   color: var(--deep);
   text-align: center;
@@ -589,74 +779,92 @@
   gap: 1rem 2rem;
   margin-top: clamp(2rem, 3vw, 2.75rem);
 }
-.xa-close .tlink {
-  color: var(--deep);
-}
+/* Its link keeps home.css's ink (`.hc .tlink`), as a direct visit has
+   always shown: a colour here tied with it (see hero.css). */
 
 /* -- A tablet ------------------------------------------------------------ */
+/* From 900px to 1099px the spread is the laptop's, a little tighter and
+   tilted a step less. */
 @media (max-width: 1099px) {
-  .xa-ch,
-  .xa-ch.flip {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 3.5rem);
+  .xa-print {
+    rotate: calc(var(--r, 0deg) * 0.85);
   }
-  .xa-ch.flip .xa-txt {
-    order: 0;
-  }
-  /* The words across the top in two columns: the name, then the line. */
-  .xa-txt {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: end;
-  }
-  .xa-n {
-    grid-column: 1 / -1;
-  }
-  .xa-sym {
-    grid-column: 1 / -1;
-  }
-  .xa-txt h2 {
-    grid-column: 1;
-    font-size: clamp(2.5rem, 5.6vw, 3.75rem);
-  }
-  .xa-line {
-    grid-column: 2;
-    margin: 0;
-    max-width: 32ch;
-    justify-self: end;
-  }
-  .xa-wlist {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .xa-foot {
+    letter-spacing: 0.1em;
   }
 }
-/* The ways' heading over its line once the two would crowd each other. */
+/* Below 900px the words go across the top of the table and the three prints
+   lie in a row beneath them, the landscape in the middle, a little apart in
+   height; each tilted by its place, the two outer ones fanning out. */
+@media (max-width: 899px) {
+  .xa-ch.is-a,
+  .xa-ch.is-b {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas:
+      'w w w'
+      's1 c s2';
+    column-gap: 1.5rem;
+    row-gap: 2.75rem;
+    padding: 3.25rem 2rem 3.75rem;
+    border-radius: 1.75rem;
+  }
+  .xa-slot.is-s1,
+  .xa-slot.is-c,
+  .xa-slot.is-s2 {
+    width: 94%;
+    justify-self: center;
+  }
+  .xa-ch.is-a .is-s1,
+  .xa-ch.is-b .is-s2 {
+    margin-top: 2.75rem;
+  }
+  .xa-ch.is-a .is-c {
+    margin-top: 0.75rem;
+  }
+  .xa-ch.is-b .is-c {
+    margin-top: 1.5rem;
+  }
+  .xa-ch.is-a .is-s2,
+  .xa-ch.is-b .is-s1 {
+    margin-top: 0;
+  }
+  .xa-print {
+    rotate: var(--r);
+  }
+  .xa-print,
+  .is-s1 .xa-print {
+    --r: -3.25deg;
+  }
+  .is-s2 .xa-print {
+    --r: 3.25deg;
+  }
+  .is-a .is-c .xa-print {
+    --r: -1.5deg;
+  }
+  .is-b .is-c .xa-print {
+    --r: 1.5deg;
+  }
+  /* Here the words are close above or below every print: the prints
+     arrive in place, turned further and a little larger. */
+  .xa-ch[data-anim='wait'] .xa-print {
+    transform: translate(calc(var(--fx) / 2), 0) rotate(calc(var(--r) * 1.75)) scale(1.06);
+  }
+}
+/* The ways' heading over its line once the two would crowd each other; and,
+   as on the homepage, a finger is the way along the row: the arrows and the
+   count give way to the bar alone. */
 @media (max-width: 900px) {
   .xa-head {
     flex-direction: column;
     align-items: flex-start;
   }
+  .xa-wnav {
+    display: none;
+  }
 }
 
 /* -- A phone ------------------------------------------------------------- */
-@media (max-width: 760px) {
-  .xa-txt {
-    display: block;
-  }
-  .xa-line {
-    justify-self: start;
-    margin-top: 1.25rem;
-    max-width: 30ch;
-  }
-}
 @media (max-width: 640px) {
-  .xa-hero h1 {
-    font-size: clamp(1.75rem, 8.4vw, 2.5rem);
-    letter-spacing: 0.03em;
-  }
-  .xa-hero .copy {
-    bottom: clamp(5.5rem, 14svh, 7rem);
-  }
   /* The four symbols two by two. */
   .xa-index ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -667,66 +875,89 @@
   .xa-index li:nth-child(n + 3) {
     border-top: 1px solid var(--hair);
   }
-  /* The lead across the width, the film and the photograph side by side
-     beneath it, both upright. */
-  .xa-media,
-  .xa-ch.flip .xa-media {
+  /* The landscape print across the table, the other two as a pair below,
+     the pair fanning out and a little apart in height; the words above or
+     below the landscape as on a laptop, so that Taste opens on a print and
+     Connect on its name. */
+  .xa-pillars {
+    --gut: 0.75rem;
+    gap: 1rem;
+  }
+  .xa-ch.is-a,
+  .xa-ch.is-b {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.875rem;
+    column-gap: 1rem;
+    row-gap: 2rem;
+    padding: 2.5rem 1.25rem 3rem;
+    border-radius: 1.5rem;
   }
-  .xa-lead,
-  .xa-ch.flip .xa-lead {
-    grid-column: 1 / -1;
-    grid-row: 1;
+  .xa-ch.is-a {
+    grid-template-areas:
+      'c c'
+      'w w'
+      's1 s2';
   }
-  .xa-film,
-  .xa-ch.flip .xa-film {
-    grid-column: 1;
-    grid-row: 2;
-    margin-top: 0.5rem;
-    translate: none;
+  .xa-ch.is-b {
+    grid-template-areas:
+      'w w'
+      'c c'
+      's1 s2';
   }
-  .xa-photo,
-  .xa-ch.flip .xa-photo {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 0.5rem;
+  .xa-ch.is-a .xa-slot,
+  .xa-ch.is-b .xa-slot {
+    margin-top: 0;
   }
-  .xa-photo .pic {
-    aspect-ratio: 4 / 5;
+  .xa-slot.is-c {
+    width: 88%;
   }
-  .xa-lead .pic {
-    aspect-ratio: 5 / 6;
+  .xa-ch.is-a .is-s2,
+  .xa-ch.is-b .is-s2 {
+    margin-top: 1.75rem;
   }
-  /* The ways as a list: a small photograph beside each name. */
+  .xa-print,
+  .is-s1 .xa-print {
+    --bd: 0.4375rem;
+    --r: -3deg;
+  }
+  .is-s2 .xa-print {
+    --r: 3deg;
+  }
+  .is-a .is-c .xa-print {
+    --r: -2deg;
+  }
+  .xa-foot {
+    min-height: 2rem;
+    gap: 0.375rem;
+    padding: 0.375rem 0.0625rem 0.3125rem;
+    font-size: 0.625rem;
+  }
+  .xa-cue .knob {
+    width: 1.25rem;
+  }
+  .xa-sym {
+    width: 3.25rem;
+    margin-top: 0.4375rem;
+    box-shadow: 0 0 0 0.4375rem var(--halo);
+  }
+  .xa-txt h2 {
+    margin-top: 1rem;
+    font-size: 2.25rem;
+  }
+  .xa-line {
+    max-width: 30ch;
+    margin-top: 0.625rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  /* The ways' row: a card at 80% of the screen, so the next one shows. */
   .xa-wlist {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 0.75rem;
   }
-  .xa-wlist li + li {
-    border-top: 1px solid var(--hair);
+  .xa-wlist > li {
+    flex-basis: 80vw;
   }
-  .xa-way {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    column-gap: 1.125rem;
-    align-items: start;
-    padding: 1.25rem 0;
-  }
-  .xa-way .pic {
-    grid-row: 1 / span 3;
-    aspect-ratio: 1;
-    margin: 0;
-  }
-  .xa-way .t {
-    font-size: 1.375rem;
-  }
-  .xa-way .f {
-    margin-top: 0.25rem;
-    font-size: 0.875rem;
-  }
-  .xa-way .go {
-    margin-top: 0.5rem;
+  .xa-close {
+    border-radius: 1.25rem;
   }
 }
 @media (max-width: 360px) {
@@ -734,18 +965,51 @@
     letter-spacing: 0.18em;
   }
 }
+/* On paper every card is there, whether or not it was scrolled to. */
+@media print {
+  .xa-ch[data-anim],
+  .xa-ch[data-anim] .xa-txt > *,
+  .xa-ch[data-anim] .xa-print,
+  .xa-ways[data-anim] .xa-wlist > li {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .xa-ch[data-anim] .xa-shot {
+    filter: none !important;
+  }
+  .xa-slot {
+    translate: none !important;
+  }
+  /* The ways' row is laid out on paper as the grid it was, three across,
+     every card on it; the arrows, the count and the bar stay on screen. */
+  .xa-wlist {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .xa-wlist > li {
+    break-inside: avoid;
+  }
+  .xa-wfoot {
+    display: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .xa-hero .media,
-  .xa-hero .copy > * {
+  .xa .xp-hero .copy > h1 {
     animation: none;
-  }
-  .xa-hero .down span::after {
-    animation: none;
-    transform: none;
   }
   .xa *,
   .xa *::after {
     transition: none !important;
+  }
+  .xa-slot {
+    translate: none;
+  }
+  .xa-sym svg {
+    animation: none !important;
   }
 }

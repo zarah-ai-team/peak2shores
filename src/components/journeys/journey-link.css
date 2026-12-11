@@ -1,7 +1,7 @@
 /*
  * "Continue your discovery" (JyLink): the paired journey's photograph beside
- * Marc's words and a button, on the page's paper. The kicker in lake blue on
- * a short rule, as the page's other labels on paper; the photograph keeps a
+ * Marc's words and a button, on the page's paper. The kicker in lake blue,
+ * as the page's other labels on paper; the photograph keeps a
  * 4:3 frame. Stacks, photograph first, on a tablet held upright and smaller.
  * Scoped to `.jy.jln`.
  */
@@ -30,13 +30,6 @@
   align-items: center;
   gap: 0.875rem;
   color: var(--lake);
-}
-.jy.jln .lab::before {
-  content: '';
-  flex: none;
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
 }
 .jy.jln h2 {
   max-width: 18ch;

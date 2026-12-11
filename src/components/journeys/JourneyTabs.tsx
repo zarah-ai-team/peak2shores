@@ -5,10 +5,20 @@ import { useEffect, useRef, useState } from 'react';
 import { HIDE_AFTER } from '@/components/layout/Header';
 import { ButtonLink } from '@/components/ui/Button';
 import { availability, type DepartureStatus } from '@/lib/availability';
+import { PRICE_ON_REQUEST } from '@/lib/journeyTypes';
 import { OpenJourneyForm } from './forms/JourneyForms';
 import './journey-tabs.css';
 
 export type JourneyTab = { id: string; label: string };
+
+/**
+ * The bar's price while a journey has none. A price slot elsewhere reads "On
+ * request" beside its label ("Price"); the bar has no label, so it says what
+ * is on request. A journey with a price reads "From USD 12,400 per person",
+ * as it is given.
+ */
+const BAR_PRICE_ON_REQUEST = 'Price on request';
+const barPrice = (price: string) => (price === PRICE_ON_REQUEST ? BAR_PRICE_ON_REQUEST : price);
 
 /**
  * A journey at a glance, in words: "13 days", "10–18 guests" and its
@@ -477,7 +487,7 @@ export function JourneyTabs({
           <ul
             ref={listRef}
             data-edge={edge ?? undefined}
-            data-many={tabs.length > 8 ? '' : undefined}
+            data-many={tabs.length > 7 ? '' : undefined}
             className={`jt-tabs relative -mx-1 m-0 flex min-w-0 list-none scroll-px-10 gap-1 overflow-x-auto p-0 [scrollbar-width:none] ${
               // On a journey's page the tabs sit closer below 1280px: there
               // they share the bar with the booking block, or (on a tablet)
@@ -490,11 +500,14 @@ export function JourneyTabs({
               return (
                 <li key={tab.id} className="shrink-0">
                   {/* The focus ring is drawn inside the tab: the strip scrolls
-                      sideways, so it clips anything drawn outside its edges. */}
+                      sideways, so it clips anything drawn outside its edges.
+                      Below md the 11px label has a 12px line: an 11px line
+                      centred in the 56px tab lands on a half pixel, and the
+                      labels after the active one were drawn 1px higher. */}
                   <a
                     href={`#${tab.id}`}
                     aria-current={on ? 'location' : undefined}
-                    className={`nav-label relative flex min-h-14 items-center px-1.5 transition-colors focus-visible:-outline-offset-2 duration-300 max-md:!text-[0.6875rem] max-md:!tracking-[0.1em] after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-transform after:duration-300 ${
+                    className={`nav-label relative flex min-h-14 items-center px-1.5 transition-colors focus-visible:-outline-offset-2 duration-300 max-md:!text-[0.6875rem] max-md:!leading-[0.75rem] max-md:!tracking-[0.1em] after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-transform after:duration-300 ${
                       glance ? 'md:px-2.5 xl:px-3' : 'md:px-3'
                     } ${
                       on
@@ -513,7 +526,7 @@ export function JourneyTabs({
               <ul className="jt-glance" aria-label="This journey at a glance">
                 <li>{glance.days}</li>
                 <li>{glance.group}</li>
-                <li className="v">{glance.price}</li>
+                <li className="v">{barPrice(glance.price)}</li>
               </ul>
               {pill}
             </div>
@@ -533,7 +546,7 @@ export function JourneyTabs({
           <ul className="jt-glance" aria-label="This journey at a glance">
             <li>{glance.days}</li>
             <li>{glance.group}</li>
-            <li className="v">{glance.price}</li>
+            <li className="v">{barPrice(glance.price)}</li>
           </ul>
           {pill}
         </div>

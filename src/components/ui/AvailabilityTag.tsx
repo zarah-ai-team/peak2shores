@@ -1,24 +1,19 @@
-import { availability, limitedAvailability, type DepartureStatus } from '@/lib/availability';
+import { availability, type DepartureStatus } from '@/lib/availability';
 
 /**
- * A departure's or a journey's booking status, after Marc's review of 23
- * November 2026, drawn the same wherever it is shown: a small mark and the
- * label in the house's caps, "BOOKING NOW", "GUARANTEED", "SOLD OUT", and
- * beside Guaranteed, where it applies, "| LIMITED AVAILABILITY" (Marc's own
- * example). Quiet by design (no pill, no bright colour): the mark is a dot in
- * the brand blue, ringed once the departure is guaranteed; Sold Out is muted.
- * The two parts wrap as wholes, and where the second goes to a line of its
- * own its bar is left behind (clipped at the tag's edge), so a line never
- * starts with "|". `tone`: the ground it sits on.
+ * A departure's or a journey's booking status, drawn the same wherever it is
+ * shown: a small mark and the label in the house's caps, one of exactly
+ * three (Marc's review of 9 December 2026): "BOOKING NOW", "GUARANTEED",
+ * "SOLD OUT". Quiet by design (no pill, no bright colour): the mark is a dot
+ * in the brand blue, ringed once the departure is guaranteed; Sold Out is
+ * muted. `tone`: the ground it sits on.
  */
 export function AvailabilityTag({
   status,
-  limited = false,
   tone = 'light',
   className = '',
 }: {
   status: DepartureStatus;
-  limited?: boolean;
   tone?: 'light' | 'dark';
   className?: string;
 }) {
@@ -41,22 +36,10 @@ export function AvailabilityTag({
         : 'text-acqua-deep';
   return (
     <span
-      className={`kicker-sm inline-flex overflow-hidden align-middle font-semibold ${text} ${className}`}
+      className={`kicker-sm inline-flex items-center gap-2 whitespace-nowrap align-middle font-semibold ${text} ${className}`}
     >
-      {/* Every part starts 1.25rem early: the first with blank room there, the
-          second with its bar, which the tag's edge clips once it wraps. */}
-      <span className="-ml-5 flex flex-wrap items-center gap-y-1">
-        <span className="inline-flex items-center gap-2 whitespace-nowrap pl-5">
-          <StatusMark status={status} className={mark} />
-          {availability[status].label}
-        </span>
-        {limited && status === 'guaranteed' && (
-          <span className="inline-flex items-center whitespace-nowrap">
-            <span aria-hidden className="mx-2.5 h-[1.1em] w-px bg-current opacity-35" />
-            {limitedAvailability.label}
-          </span>
-        )}
-      </span>
+      <StatusMark status={status} className={mark} />
+      {availability[status].label}
     </span>
   );
 }

@@ -30,7 +30,7 @@ const cardPhoto = (key: MediaKey, pos?: string) => {
 
 /**
  * The Journeys map: the earth as a globe with the journeys as a carousel under
- * it. Choosing a journey turns the globe to its region and draws its route,
+ * it (a list beside it on a wide screen). Choosing a journey turns the globe to its region and draws its route,
  * with its stops and nights; "Stay tuned" draws back to the whole earth.
  *
  * It is the Map view of The Collection (JourneyCollection), which follows the
@@ -42,7 +42,16 @@ export function JourneysMap({ journeys }: { journeys: Journey[] }) {
     const route = j.route ?? [];
     const stays = j.flyer?.parts.flatMap((p) => p.stays) ?? [];
     const seen = new Set<string>();
-    const stops = route.flatMap((stop) => {
+    /* The route's shape points (`via`) bend the line of the journey's own map
+       and are no places: no stop, no name, and not on the globe's line either,
+       which runs from place to place as it always has (at the globe's scale a
+       road's shape does not show, and its curve between two points would make
+       small waves of them). A place kept off the hero's timeline (`timeline:
+       false`) is still a place here: stop, name and line. An arrival only
+       some guests travel (`arrival`: from Milan by Modena, into Italy
+       Uncovered) is not: the globe shows the journey alone. */
+    const places = route.filter((s) => !s.via && !s.arrival);
+    const stops = places.flatMap((stop) => {
       if (seen.has(stop.name)) return [];
       seen.add(stop.name);
       const nights = stays
@@ -60,7 +69,7 @@ export function JourneysMap({ journeys }: { journeys: Journey[] }) {
       // The journey's own card photograph, as the menu shows it.
       photo: cardPhoto(j.cardMedia, cardPos[j.slug]),
       label: `${flipbook[j.slug]?.title.split(',')[0] ?? j.title} · ${j.region}`,
-      route: route.map((s) => s.coords),
+      route: places.map((s) => s.coords),
       stops,
     };
   });

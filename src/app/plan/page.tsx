@@ -4,7 +4,7 @@ import { andList, site } from '@/lib/site';
 import { planFaq } from '@/lib/data/faq';
 import { Frame } from '@/components/ui/Frame';
 import { Reveal } from '@/components/motion/Reveal';
-import { FactList, SectionLabel, Tick } from '@/components/ui/Editorial';
+import { FactList, SectionLabel } from '@/components/ui/Editorial';
 import { Section } from '@/components/ui/Section';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { EnquiryForm, type EnquiryJourney } from '@/components/journeys/EnquiryForm';
@@ -97,8 +97,7 @@ export default async function PlanPage({
             className="col-span-4 md:col-span-3 lg:col-span-5 max-md:landscape:col-span-2 max-md:landscape:self-start max-lg:landscape:max-h-[calc(100svh-var(--nav-h)-2rem)]"
           />
           <Reveal className="col-span-4 md:col-span-5 lg:col-span-6 lg:col-start-7 max-md:landscape:col-span-2">
-            <SectionLabel tone="stone" className="mb-stack flex items-center gap-3.5">
-              <Tick />
+            <SectionLabel tone="stone" className="mb-stack">
               Bespoke Private Travel
             </SectionLabel>
             <h2 id="private-title" className="h2 mb-stack max-w-[18ch]">
@@ -138,14 +137,13 @@ const TITLE_TARGET =
  * The departures as a ledger: a real table from 768px (Journey · Window ·
  * Days · Group · Price · Status), stacked rows on a phone. Each title links to
  * its journey. The group is its size, "10–18 guests"; the price is the
- * journey's from-price line, "From $X per person" or "Rates to be announced"
- * (fromPriceLabel); the status is Marc's (his review of 23 November 2026),
- * the best of its departures, drawn as on its page: "Booking Now".
+ * journey's from-price line, "From USD 12,400 per person", or "On request"
+ * until Marc supplies it (fromPriceLabel); the status is one of Marc's three
+ * (his review of 9 December 2026), the best of its departures, drawn as on
+ * its page: "Booking Now".
  */
 function Ledger({ journeys }: { journeys: JourneySummary[] }) {
-  const status = (journey: JourneySummary) => (
-    <StatusTag status={journey.availability.status} limited={journey.availability.limited} />
-  );
+  const status = (journey: JourneySummary) => <StatusTag status={journey.availability.status} />;
 
   return (
     <>

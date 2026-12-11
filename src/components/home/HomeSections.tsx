@@ -87,7 +87,8 @@ export function FounderStory() {
             {p}
           </p>
         ))}
-        <Link className="btn btn-ink" href="/our-story">
+        {/* `data-fab-clear`: "Connect with our team" steps aside for it. */}
+        <Link className="btn btn-ink" href="/our-story" data-fab-clear>
           Read Our Story <span aria-hidden>→</span>
         </Link>
       </div>

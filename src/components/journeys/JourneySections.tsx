@@ -5,7 +5,7 @@ import { Ground } from '@/components/motion/Ground';
 import { Reveal, RevealGroup, RevealItem } from '@/components/motion/Reveal';
 import { TextReveal } from '@/components/motion/TextReveal';
 import { Arrow, ButtonLink } from '@/components/ui/Button';
-import { FactList, MetaItem, SectionLabel, Tick } from '@/components/ui/Editorial';
+import { FactList, MetaItem, SectionLabel } from '@/components/ui/Editorial';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { journeyTagStatus } from '@/components/pages/journeyStatus';
 import { isNew, type Journey, type JourneyDetail, type JourneySummary } from '@/lib/content';
@@ -472,13 +472,7 @@ export function FromMarc({ detail }: { detail: JourneyDetail }) {
     <section aria-labelledby="marc-title" className="bg-stone py-section-sm">
       <div data-tone="stone" className="container-site grid-site gap-y-block">
         <Reveal className="col-span-4 md:col-span-8 lg:col-span-8">
-          <SectionLabel
-            as="h2"
-            id="marc-title"
-            tone="stone"
-            className="mb-block flex items-center gap-3.5"
-          >
-            <Tick />
+          <SectionLabel as="h2" id="marc-title" tone="stone" className="mb-block">
             From Marc
           </SectionLabel>
           <blockquote className="quote m-0 max-w-[30ch]">“{detail.marc.quote}”</blockquote>
@@ -583,10 +577,7 @@ export function InPreparation({ journey }: { journey: Journey }) {
       <div className="container-site grid-site gap-y-block">
         <div className="col-span-4 md:col-span-8 lg:col-span-7">
           <Reveal>
-            <SectionLabel className="mb-stack flex items-center gap-3.5 !text-acqua-text">
-              <Tick />
-              In preparation
-            </SectionLabel>
+            <SectionLabel className="mb-stack !text-acqua-text">In preparation</SectionLabel>
           </Reveal>
           <Reveal variant="mask">
             <h2 id="prep-title" className="h2 mb-stack max-w-[20ch]">

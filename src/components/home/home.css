@@ -1292,8 +1292,12 @@
     flex-basis: 80vw;
     height: 28.75rem;
   }
-  /* The whole line, never cut: nothing animates it here. */
-  .hc-ways .wl {
+  /* The whole line, never cut: nothing animates it here; the open one's
+     (playing, pointed at or focused) at the same height as the rest. */
+  .hc-ways .wl,
+  .hc-ways .wt.playing .wl,
+  .hc-ways .wt:hover .wl,
+  .hc-ways .wt:focus-visible .wl {
     max-height: none;
     opacity: 1;
     margin-top: 0.625rem;
@@ -1320,12 +1324,28 @@
     height: 30rem;
   }
 }
-/* A touch screen has no hover: every tile's line shows. */
+/* A touch screen has no hover: every tile's line shows, the open one's at
+   the same height. The tile the arrows have come to is ringed, and its
+   number set, in the signature badge's deep blue: a step past the rail's
+   end does not move it, and its line is already open. */
 @media (hover: none) {
-  .hc-ways .wl {
+  .hc-ways .wl,
+  .hc-ways .wt.playing .wl,
+  .hc-ways .wt:focus-visible .wl {
     max-height: none;
     opacity: 1;
     margin-top: 0.625rem;
+  }
+  .hc-ways .wt.on::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 3px var(--color-brand-deep);
+    pointer-events: none;
+  }
+  .hc-ways .wt.on .wn {
+    background: var(--color-brand-deep);
   }
 }
 @media (max-width: 600px) {

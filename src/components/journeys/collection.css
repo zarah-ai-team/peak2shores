@@ -322,6 +322,40 @@
   border-radius: 50%;
   background: var(--brand);
 }
+/* The mark the floating "Connect with our team" steps aside for
+   (`data-fab-clear`, JourneyCollection): the foot of the Map view, where
+   every journey's card ends on its link, "Explore the Journey" (below
+   1100px; on a wide screen, the foot of the list). While that
+   row is in the strip of the screen where the button sits, the button is
+   away, so it never covers a card's link. */
+.jx .colmap {
+  position: relative;
+}
+.jx .colmap-clear {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5rem;
+  pointer-events: none;
+}
+/* The point between a Map view card's days and its region: the round bullet
+   of the journey cards (Marc's review of December 2026), drawn at one size,
+   with the same space before and after it (a space on each side, and its
+   own margins). */
+.jx .jxh-card .facts .dot {
+  margin: 0;
+}
+.jx .jxh-card .facts .dot i {
+  display: inline-block;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  margin: 0 0.1875rem;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 0;
+  vertical-align: middle;
+}
 .jx .colh .lab {
   color: var(--lake);
 }

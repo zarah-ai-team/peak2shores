@@ -1,76 +1,20 @@
 /* ==========================================================================
    A way to travel (/experiences/<slug>) — the Experiences page's language
-   (experiences.css supplies the hero, the section heads and the close): the
+   (hero.css supplies the opening, experiences.css the section heads and the
+   close): the
    opening photograph, a large paragraph, three parts each beside a small
    arrangement of photographs, the journeys or the other ways, the close.
    ========================================================================== */
 
-.wy-hero .eb a {
-  color: inherit;
-  text-decoration: none;
-}
-.hc .wy-hero .eb a {
-  color: inherit;
-}
-@media (hover: hover) {
-  .wy-hero .eb a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-}
-/* The opening's words in the middle of the photograph, centred: the
-   eyebrow between two short lines, as on the homepage's opening, then the
-   name and its line. Clear of the header above, on every screen. */
-.wy-hero .copy {
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  max-width: none;
-  padding: var(--nav-h-compact, 4.25rem) var(--gut) 0;
-  text-align: center;
-}
-.wy-hero .eb {
-  justify-content: center;
-}
-.wy-hero .eb::after {
-  content: '';
-  width: 2.125rem;
-  height: 1.5px;
-  background: var(--brand);
-}
-.wy-hero h1 {
-  max-width: 16ch;
-  margin-inline: auto;
-  text-wrap: balance;
-}
-.wy-hero .intro {
-  /* A step larger than the Experiences page's line (15–18px): 17–21px. */
-  font-size: clamp(1.0625rem, 1.15vw, 1.3125rem);
-  max-width: 52ch;
-  margin-inline: auto;
-  text-wrap: balance;
-}
-/* The shade evened out towards the middle, where the words now are, and a
-   breath at the top for the header. */
-.wy-hero .shade {
-  background:
-    radial-gradient(
-      ellipse 70% 60% at 50% 52%,
-      rgb(8 20 28 / 0.55) 0%,
-      rgb(8 20 28 / 0.32) 55%,
-      rgb(8 20 28 / 0.18) 100%
-    ),
-    linear-gradient(180deg, rgb(8 20 28 / 0.45) 0%, rgb(8 20 28 / 0) 24%);
-}
-
 /* -- The paragraph that opens it: centred, under its label ------------- */
+/* Its box, like the parts' below, is the border-box `.hc *` gives every
+   element, as a direct visit has always shown: a content-box here tied
+   with that rule, and which held hung on the order the files load in
+   (see hero.css). */
 .wy-lead {
   max-width: var(--wrap);
   margin: 0 auto;
   padding: clamp(4.5rem, 7vw, 8rem) var(--gut) clamp(2.5rem, 4vw, 4.5rem);
-  box-sizing: content-box;
   text-align: center;
 }
 .wy-lead .lab {
@@ -98,7 +42,6 @@
   max-width: 92rem;
   margin: 0 auto;
   padding: clamp(3rem, 5vw, 5.5rem) var(--gut);
-  box-sizing: content-box;
 }
 /* Mirrored: the photographs take the wider first column, the words the second. */
 .wy-flip {
@@ -292,6 +235,13 @@
 }
 .hc .wy-journeys .tlink {
   color: #fff;
+}
+/* Its hover, the brand blue of home.css's links, stated here: that rule ties
+   with the white above (see hero.css). */
+@media (hover: hover) {
+  .hc .wy-journeys .tlink:hover {
+    color: var(--brand);
+  }
 }
 .wy-more {
   padding-bottom: clamp(2.5rem, 4vw, 4rem);

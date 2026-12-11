@@ -66,13 +66,17 @@ export function DayFold({ paras, day }: { paras: string[]; day: number }) {
           setOpen(!open);
         }}
       >
-        <span>
-          {open ? 'Show less' : 'Read more'}
-          <span className="sr-only"> of day {day}</span>
+        {/* What shows: the words and the chevron on their underline (`.u`),
+            inside a button a fingertip's 44px tall (itinerary.css). */}
+        <span className="u">
+          <span>
+            {open ? 'Show less' : 'Read more'}
+            <span className="sr-only"> of day {day}</span>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden focusable="false">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
         </span>
-        <svg viewBox="0 0 24 24" aria-hidden focusable="false">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
       </button>
     </>
   );

@@ -1,5 +1,6 @@
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import Link from 'next/link';
+import { CountryLine } from '@/components/journeys/CountryLine';
 import { Frame } from '@/components/ui/Frame';
 import { Arrow } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/Editorial';
@@ -11,6 +12,7 @@ import {
   getSiteSettings,
   pageMetadata,
 } from '@/lib/content';
+import { flipbook } from '@/lib/data/flipbook';
 import { placesLabel } from '@/lib/destinationGroups';
 
 export const revalidate = 3600;
@@ -87,18 +89,32 @@ export default async function LinksPage() {
               sizes="(orientation: landscape) and (max-height: 500px) 520px, (min-width: 560px) 975px, 170vw"
               className="mb-5 [@media(orientation:landscape)_and_(max-height:500px)]:!aspect-[2/1]"
             />
+            {/* The journey's countries as its page's hero sets them out, a
+                round bullet between them ("South Africa ● Zimbabwe ●
+                Botswana ● Zambia"), then its days and its departure. */}
             <span className="kicker-sm mb-2 block">
-              <Facts facts={[lead.country, `${lead.days} days`, lead.departure]} />
+              <Facts
+                facts={[
+                  <CountryLine key="c" country={lead.country} caps />,
+                  `${lead.days} days`,
+                  lead.departure,
+                ]}
+              />
             </span>
             <span className="h4 block transition-colors duration-300 group-hover:text-brand">
               {lead.title}
             </span>
-            <span className="lead mt-1 block">{lead.lead}</span>
+            {/* The journey's tagline, the line its card, the homepage slider
+                and the other journeys' partner sections show under its name
+                (one title and one tagline everywhere, Marc's review of Dec
+                2026); its route line ("From Cape Town to Victoria Falls") is
+                not a tagline. */}
+            <span className="lead mt-1 block">{flipbook[lead.slug]?.tagline ?? lead.lead}</span>
             {(() => {
               const tag = journeyBookingTag(lead.status, lead.availability);
               return (
                 <span className="mt-3 flex">
-                  <StatusTag status={tag.status} limited={tag.limited} />
+                  <StatusTag status={tag.status} />
                 </span>
               );
             })()}
@@ -124,7 +140,7 @@ export default async function LinksPage() {
                       stands in the same place on every row. */}
                   {'tag' in link && (
                     <span className="mt-2 flex">
-                      <StatusTag status={link.tag.status} limited={link.tag.limited} />
+                      <StatusTag status={link.tag.status} />
                     </span>
                   )}
                 </span>
@@ -139,13 +155,14 @@ export default async function LinksPage() {
 }
 
 /**
- * A caps line of facts, "Switzerland & Italy · 13 days · Dates to be
- * announced". A line breaks between facts, not inside one, and a fact that
- * begins a line drops its dot: the dot sits in the fact's own left padding,
- * and the facts start that much to the left inside a clipping box. A single
- * fact is plain words, balanced when they wrap so no word is left alone.
+ * A caps line of facts, "Switzerland & Italy · 13 days · 2027". A line breaks
+ * between facts, not inside one (but a fact too long for a line of its own,
+ * where it wraps between its countries), and a fact that begins a line drops
+ * its dot: the dot sits in the fact's own left padding, and the facts start
+ * that much to the left inside a clipping box. A single fact is plain words,
+ * balanced when they wrap so no word is left alone.
  */
-function Facts({ facts }: { facts: string[] }) {
+function Facts({ facts }: { facts: ReactNode[] }) {
   if (facts.length < 2) return <span className="text-balance">{facts[0]}</span>;
   return (
     <span className="block min-w-0 overflow-hidden">
@@ -155,7 +172,7 @@ function Facts({ facts }: { facts: string[] }) {
         {facts.map((fact, i) => (
           <Fragment key={i}>
             {i > 0 && ' '}
-            <span className="relative pl-[1em]">
+            <span className="relative pl-[1em] text-balance">
               <span aria-hidden className="absolute left-0 top-0 w-[1em] text-center">
                 ·
               </span>

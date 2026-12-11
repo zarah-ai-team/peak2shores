@@ -30,8 +30,8 @@ export type StoryJourney = {
   region: string;
   days: number;
   departureWindow: string;
-  /** 'From $12,400', or 'Rates to be announced'. */
-  price: string;
+  /** 'From USD 12,400 per person', once Marc has set a rate; absent until then. */
+  price?: string;
   /** Its booking status, as the Journeys page's cards show it (journeyBookingTag). */
   tag: JourneyBookingTag;
   photo: StoryPhoto | null;
@@ -202,17 +202,24 @@ export const SOON_SCENES: Record<string, StoryScene> = {
     sink: 0,
     shade: 0.14,
   },
+  // The photograph this journey's coming-soon card has everywhere else (the
+  // `horizon` entry in src/lib/data/copy.ts): one picture for one journey, as
+  // the client's review of 9 December 2026 asks (para 366). Its horizon is
+  // high (0.39), and the name's two lines stand on it: on a laptop the
+  // picture is shown from nearer its top (`y`), so the horizon lies lower on
+  // the screen and "Coming soon" has room above the name, with the herd still
+  // whole at the foot. (On a phone the picture fills the height: no change.)
   'kenya-tanzania': {
-    src: '/journey-book/img/kenya_villa.jpg',
+    src: '/images/drive/kenya-tsavo-lodge-deck-elephants.jpg',
     cutout: null,
-    width: 2079,
-    height: 1800,
+    width: 2560,
+    height: 1920,
     x: 0.5,
-    xNarrow: 0.5,
-    y: 0.5,
-    skyline: 0.6,
+    xNarrow: 0.62,
+    y: 0.2,
+    skyline: 0.39,
     sink: 0,
-    shade: 0.38,
+    shade: 0.3,
   },
   china: {
     src: '/journey-book/img/china.jpg',

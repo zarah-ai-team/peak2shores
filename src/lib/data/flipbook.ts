@@ -4,6 +4,9 @@
  * homepage slider and the Journeys page, so the two always agree.
  */
 
+import { journeyModules } from '@/lib/journeyData';
+import type { JourneyBook } from '@/lib/journeyTypes';
+
 /**
  * The Rhythm of Southern Africa first (Marc's email of 28 November 2026: "a
  * particularly prominent position"), then Switzerland, Italy, the Adriatic,
@@ -24,37 +27,13 @@ export const journeyRank = (slug: string) => {
   return i < 0 ? journeyOrder.length : i;
 };
 
-/** Each journey's headline and tagline as in the flipbook. */
-export const flipbook: Record<string, { title: string; short?: string; tagline: string }> = {
-  // Marc's email of 28 November 2026: his homepage and collection line.
-  'rhythm-of-southern-africa': {
-    title: 'The Rhythm of Southern Africa',
-    tagline: 'Four Countries. Three Extraordinary Retreats. Twelve Unforgettable Days.',
-  },
-  'swiss-elegance': {
-    title: 'Swiss Elegance, Italian Lakes & Milanese Flair',
-    tagline: 'Where Storybook Villages Meet Italy’s Stunning Contrasts',
-  },
-  'adriatic-collection': {
-    title: 'The Adriatic Collection',
-    tagline: 'From Venice to Dubrovnik',
-  },
-  'italy-uncovered': {
-    title: 'Italy Uncovered',
-    tagline: 'Emilia-Romagna · Lake Garda & Venice',
-  },
-  // Marc's email of 27 November 2026.
-  'dolce-vita-southern-italy': {
-    title: 'Experience La Dolce Vita in Southern Italy',
-    short: 'La Dolce Vita in Southern Italy',
-    tagline: 'From Puglia to the Amalfi Coast and the Allure of Capri',
-  },
-  // Marc's brief of 27 November 2026.
-  'soul-of-sicily': {
-    title: 'The Soul of Sicily',
-    tagline: 'Ancient Wonders, Timeless Traditions & Mediterranean Beauty',
-  },
-};
+/**
+ * Each journey’s headline and tagline as in the flipbook, by its slug. Each
+ * journey’s own is `book` in src/lib/journeyData/<slug>/card.ts.
+ */
+export const flipbook: Record<string, JourneyBook> = Object.fromEntries(
+  journeyModules.map((m) => [m.journey.slug, m.book]),
+);
 
 /**
  * The deep colour a journey's card settles into below its photograph: alpine

@@ -30,11 +30,12 @@ const LEG_S: [number, number] = [0.7, 1.5];
  */
 const PX = 560 / W;
 
-const modeLabel: Record<RouteMode, string> = {
-  road: 'By road',
-  rail: 'By rail',
-  boat: 'By boat',
-  air: 'By air',
+/** The map key's name for each way of traveling (the client's review of 9 December 2026). */
+export const modeLabel: Record<RouteMode, string> = {
+  road: 'By Road',
+  rail: 'By Rail',
+  boat: 'By Boat',
+  air: 'By Air',
 };
 
 /**
@@ -53,6 +54,135 @@ export function legPath(
   const cx = (x0 + x1) / 2 - (y1 - y0) * bend;
   const cy = (y0 + y1) / 2 + (x1 - x0) * bend;
   return `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
+
+type XY = [number, number];
+
+/**
+ * The curve from p1 to p2 on a smooth line through p0, p1, p2, p3 (a
+ * centripetal Catmull-Rom spline, as a cubic Bézier): it passes through every
+ * point and never loops or overshoots between points set unevenly apart.
+ * Where p0 is p1 (or p3 is p2) the line starts (or ends) there.
+ */
+function curveTo(p0: XY, p1: XY, p2: XY, p3: XY) {
+  const d1 = Math.sqrt(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]));
+  const d2 = Math.sqrt(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]));
+  const d3 = Math.sqrt(Math.hypot(p3[0] - p2[0], p3[1] - p2[1]));
+  const b1 = [0, 1].map((k) =>
+    d1 < 1e-6 || d2 < 1e-6
+      ? p1[k]
+      : (d1 * d1 * p2[k] - d2 * d2 * p0[k] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * p1[k]) /
+        (3 * d1 * (d1 + d2)),
+  );
+  const b2 = [0, 1].map((k) =>
+    d3 < 1e-6 || d2 < 1e-6
+      ? p2[k]
+      : (d3 * d3 * p1[k] - d2 * d2 * p3[k] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * p2[k]) /
+        (3 * d3 * (d3 + d2)),
+  );
+  return `C${b1[0].toFixed(1)} ${b1[1].toFixed(1)} ${b2[0].toFixed(1)} ${b2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+}
+
+/**
+ * A piece of a leg, traveled one way. `lead`: a day out from the journey's
+ * first place before it moves on (the Lake Lucerne cruise and Mount Pilatus
+ * from Lucerne), drawn lit from the start, as no leg leads there. `marks`:
+ * where a boat's way too short to see at the map's scale is marked with a
+ * small boat (the water taxi in Venice), a point of the canvas for each.
+ */
+export type RoutePart = { d: string; mode: RouteMode; lead?: boolean; marks?: XY[] };
+
+/** A leg of the route as it is drawn: its whole path, and that path piece by piece, each traveled one way. */
+export type RouteLeg = {
+  /** The whole leg, from one place to the next. */
+  d: string;
+  /** How the leg arrives at its place. */
+  mode: RouteMode;
+  /** The leg in pieces, each traveled one way (a drive, then a boat). */
+  parts: RoutePart[];
+  /** The places it joins, counted among the route's places (its shape points left out). */
+  from: number;
+  to: number;
+};
+
+/**
+ * The route as the journey travels it, leg by leg, from each place to the
+ * next: one smooth line through every place and through the route's shape
+ * points (`via`), which bend it along the real road, track or water and are
+ * never shown. A leg is traveled as its place's `by` says; a shape point may
+ * carry a `by` of its own (a drive that ends on a boat), else it takes its
+ * leg's. A flight is no part of the smooth line: it is drawn as its own high
+ * arc (legPath), and the line starts afresh where it lands. A shape point
+ * that would be flown through (one inside a flight's leg) is left out, so the
+ * arc stays whole; one with a way of its own before a flight (a drive to the
+ * airfield) is kept.
+ *
+ * Shape points before the first place are its days out before the journey
+ * moves on (Lucerne's lake and mountain), a line of their own that ends
+ * there, added to the first leg as `lead` pieces. Shape points after the
+ * last place are the way out of it (the water taxi from Venice to its
+ * airport), a line of its own added to the last leg. A point with `mark`
+ * marks its piece with a small boat there.
+ */
+export function routeLegs(stops: RouteStop[], at: (c: [number, number]) => XY): RouteLeg[] {
+  /* How the way into point k of a list is traveled. */
+  const wayIn = (list: RouteStop[], k: number): RouteMode =>
+    list[k].by ?? (list[k].via ? (list.slice(k + 1).find((x) => !x.via)?.by ?? 'road') : 'road');
+  const route = stops.filter((s, k) => !s.via || wayIn(stops, k) !== 'air');
+  const pts = route.map((s) => at(s.coords));
+  const mode = route.map((_, k) => wayIn(route, k));
+  const first = route.findIndex((s) => !s.via);
+  const last = route.findLastIndex((s) => !s.via);
+  const end = route.length - 1;
+  /* The way from point k to the next, after the pen is already at k, on the
+     smooth line through the points from lo to hi (the days out before the
+     first place, the journey from the first place to the last, the way out
+     after it: each a line of its own). */
+  const piece = (k: number, lo: number, hi: number) => {
+    if (mode[k + 1] === 'air') return legPath(pts[k], pts[k + 1], k, 'air').replace(/^M[^Q]*/, '');
+    const before = k > lo && mode[k] !== 'air' ? pts[k - 1] : pts[k];
+    const after = k + 2 <= hi && mode[k + 2] !== 'air' ? pts[k + 2] : pts[k + 1];
+    return curveTo(before, pts[k], pts[k + 1], after);
+  };
+  const start = (k: number) => `M${pts[k][0].toFixed(1)} ${pts[k][1].toFixed(1)}`;
+  /* The pieces from point a to point b, each run of one way as one part. */
+  const partsOf = (a: number, b: number, lo: number, hi: number, lead?: true) => {
+    const parts: RoutePart[] = [];
+    for (let j = a; j < b; j++) {
+      const prev = parts[parts.length - 1];
+      if (prev && prev.mode === mode[j + 1]) prev.d += piece(j, lo, hi);
+      else parts.push({ d: start(j) + piece(j, lo, hi), mode: mode[j + 1], ...(lead && { lead }) });
+      const part = parts[parts.length - 1];
+      if (route[j + 1].mark) part.marks = [...(part.marks ?? []), pts[j + 1]];
+    }
+    return parts;
+  };
+
+  const legs: RouteLeg[] = [];
+  let from = first;
+  let place = 0;
+  for (let k = first + 1; first >= 0 && k <= last; k++) {
+    if (route[k].via) continue;
+    let d = start(from);
+    for (let j = from; j < k; j++) d += piece(j, first, last);
+    legs.push({
+      d,
+      mode: mode[k],
+      parts: partsOf(from, k, first, last),
+      from: place,
+      to: place + 1,
+    });
+    from = k;
+    place++;
+  }
+  if (!legs.length) return legs;
+  if (first > 0) legs[0].parts.unshift(...partsOf(0, first, 0, first, true));
+  if (last < end) {
+    const leg = legs[legs.length - 1];
+    for (let j = last; j < end; j++) leg.d += piece(j, last, end);
+    leg.parts.push(...partsOf(last, end, last, end));
+  }
+  return legs;
 }
 
 /** The key's sample of a leg: a short line, or a small arc for a flight. */
@@ -165,8 +295,10 @@ function placeLabels(points: { x: number; y: number; name: string }[]): Side[] {
  * at the journey's coordinates.
  */
 export function JourneyMap({ journey }: { journey: Journey }) {
-  const route: RouteStop[] = journey.route?.length
-    ? journey.route
+  /* The places alone: the route's shape points (`via`) are no places. */
+  const stops = (journey.route ?? []).filter((s) => !s.via);
+  const route: RouteStop[] = stops.length
+    ? stops
     : [{ name: journey.region, coords: journey.coords }];
   const names = new Set(journey.country.split(' & '));
   const projection =

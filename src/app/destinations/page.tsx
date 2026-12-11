@@ -4,9 +4,10 @@ import '@/components/home/home.css';
 import '@/components/journeys/card-tones.css';
 import '@/components/destinations/destinations.css';
 import { PlaceStory } from '@/components/destinations/PlaceStory';
+import { SoonCards, type SoonCard } from '@/components/destinations/SoonCards';
+import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import {
   SCENES,
-  SOON_SCENES,
   type StoryPhoto,
   type StoryPlace,
   type StoryScene,
@@ -25,7 +26,8 @@ import { journeyRank } from '@/lib/data/flipbook';
 import { destinationGroupOf, destinationRank } from '@/lib/destinationGroups';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { getMedia, type MediaKey } from '@/lib/media';
-import { journeyAvailabilityOf, RATES_TBA } from '@/lib/journeys';
+import { fromPriceLine } from '@/lib/journeyPrice';
+import { journeyAvailabilityOf } from '@/lib/journeys';
 
 export const metadata = pageMetadata({
   title: 'Destinations',
@@ -47,9 +49,11 @@ export const revalidate = 3600;
  *    the first country on the first screen (the owner's note of 18 Nov 2026).
  *    "See details" opens each one's journeys and the places they stay.
  * 2. More to come: a short heading with one line under it, then the
- *    destinations of the journeys in the making, the same way, each with
- *    "Coming soon" above its name and "Hear first", to The Circle's sign-up,
- *    in place of "See details".
+ *    destinations of the journeys in the making as a row of cards (the
+ *    user's note of 10 December 2026: the story for the destinations open
+ *    now, cards with movement for those to come), each with "Coming soon"
+ *    on its photograph and "Hear first", to The Circle's sign-up
+ *    (SoonCards).
  *
  * Then a closing invitation over a photograph. Every fact is derived from the
  * catalog or the Journey Book: a destination opens for booking as soon as a
@@ -63,7 +67,7 @@ export default async function DestinationsPage() {
   const opened = new Set(open.map((place) => place.slug));
   const coming = horizon
     .filter((place) => !(place.journey && live.has(place.journey)) && !opened.has(place.slug))
-    .map(soonPlace);
+    .map(soonCard);
   const closing = getMedia('dest-private');
 
   return (
@@ -81,15 +85,15 @@ export default async function DestinationsPage() {
 
       {coming.length > 0 && (
         <>
-          {/* More to come: the heading the second group opens with, a pause
-              on paper between the two stories. */}
+          {/* More to come: the heading, then the places still to come as
+              cards, on paper after the story of those open now. */}
           <section className="dz-next" aria-labelledby="dz-next-title">
             <div className="dz-next-in">
               <h2 id="dz-next-title">More to come</h2>
               <p>The places our next journeys will take you. Each one is coming soon.</p>
             </div>
+            <SoonCards places={coming} />
           </section>
-          <PlaceStory places={coming} soon />
         </>
       )}
 
@@ -183,8 +187,11 @@ const TAGLINE: Record<string, string> = {
   switzerland: 'Marc’s home country, shown to a friend.',
   spain: 'The island after the season leaves.',
   croatia: 'The Adriatic, from Venice down to Dubrovnik.',
-  // Marc's main message for the journey (his email of 28 November 2026).
-  'southern-africa': 'Four countries, just three hotels.',
+  // Marc's main message for the journey (his email of 28 November 2026), in
+  // the words of his review of 9 December 2026, shortened ("Experience four
+  // remarkable countries while enjoying the comfort and elegance of three
+  // exceptional retreats").
+  'southern-africa': 'Four countries, three exceptional retreats.',
 };
 
 /**
@@ -207,6 +214,29 @@ const STOP_COUNTRY: Record<string, string> = {
   Hvar: 'Croatia',
   Dubrovnik: 'Croatia',
 };
+
+/**
+ * A place whose photograph Marc has named for everything to do with it, shown
+ * ahead of its stay's own: Lake Garda takes his panorama of Sirmione (his
+ * review of December 2026, paragraph 1121: "the hero picture for all Lake
+ * Garda related campaigns"). Keyed by the route's name for the place.
+ * Lecce keeps its own Piazza del Duomo: its stay's photograph is Polignano a
+ * Mare, a town on the way there, which would mislabel the card.
+ */
+const LEAD_PHOTO: Record<string, MediaKey> = {
+  'Lake Garda': 'dr-italy-sirmione-lake-garda-aerial',
+  Lecce: 'dv-lecce',
+};
+
+/**
+ * Journeys whose place cards carry Marc's line for the chapter (the part's
+ * `subtitle`) rather than the stay's own line. The Adriatic Collection's stay
+ * lines became "3 nights at <hotel>" when its chapter heads were set as the
+ * other journeys' are, which only repeats the nights printed above the place's
+ * name; its four places each have a chapter to themselves, so the chapter's
+ * line is the place's, as the cards read before.
+ */
+const CHAPTER_LINE = new Set(['adriatic-collection']);
 
 /** A journey's short name, as in the site menu: its title up to the first comma or colon. */
 const shortName = (title: string) => title.split(/[,:]/)[0].trim();
@@ -267,14 +297,22 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
       const country = within ? place.country : stop ? STOP_COUNTRY[stop] : undefined;
       const key = stop ?? stay.place;
       if (!country || !place.countries.includes(country) || seen.has(key)) continue;
-      const photo = fresh(photoOf(stay.media), stop ? placePhotos[stop] : undefined);
+      const photo = fresh(
+        photoOf(LEAD_PHOTO[key]),
+        photoOf(stay.media),
+        stop ? placePhotos[stop] : undefined,
+      );
       if (!photo) continue;
       seen.add(key);
+      // The chapter's line, where the stay is the whole of its chapter.
+      const chapter = CHAPTER_LINE.has(journey.slug)
+        ? journey.flyer?.parts.find((part) => part.stays.length === 1 && part.stays[0] === stay)
+        : undefined;
       stays.push({
         name: stay.place,
         nights: `${stay.nights} ${stay.nights === 1 ? 'night' : 'nights'}`,
         journey: shortName(journey.title),
-        tagline: stay.tagline,
+        tagline: chapter?.subtitle ?? stay.tagline,
         photo,
       });
     }
@@ -287,7 +325,8 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
     region: journey.region,
     days: journey.days,
     departureWindow: journey.departureWindow,
-    price: journey.priceFrom ? `From ${journey.priceFrom}` : RATES_TBA,
+    // Only a rate Marc has set: a journey without one has no price here.
+    price: fromPriceLine(journey),
     tag: journeyBookingTag(journey.status, journeyAvailabilityOf(journey)),
     photo: fresh(
       photoOf(journey.cardMedia),
@@ -308,28 +347,27 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
 }
 
 /**
- * A destination still to come, from the Journey Book: its name, its
- * journey's name and line, and its photograph (SOON_SCENES, or the Journey
- * Book's photograph as it is).
+ * A card's frame at each screen width (destinations.css, `.dz-sc`): a
+ * quarter of the row on a laptop (380px once the row reaches its 100rem
+ * measure), half a tablet's, about three-quarters of a phone's, where the
+ * row is swiped sideways. Upright: 3:4 on a laptop, 4:5 below; on a phone a
+ * card can grow taller for its words, so it counts as 3:4 there too.
  */
-function soonPlace(place: HorizonJourney): StoryPlace {
+const SOON_FRAME: FrameStep[] = [
+  ['(min-width: 1700px)', '380px', 3 / 4],
+  ['(min-width: 1100px)', '22.4vw', 3 / 4],
+  ['(min-width: 641px)', '46vw', 4 / 5],
+  [null, '73vw', 3 / 4],
+];
+
+/** A destination still to come, from the Journey Book: its name, its journey's name and line, and its photograph. */
+function soonCard(place: HorizonJourney): SoonCard {
   return {
     slug: place.slug,
-    country: place.place,
-    scene: SOON_SCENES[place.slug] ?? {
-      src: place.photo.src,
-      cutout: null,
-      width: 3,
-      height: 2,
-      x: 0.5,
-      xNarrow: 0.5,
-      y: 0.5,
-      skyline: 0.6,
-      sink: 0,
-      shade: 0.3,
-    },
-    stays: [],
-    journeys: [],
-    soon: { journey: place.title, line: place.line },
+    place: place.place,
+    title: place.title,
+    line: place.line,
+    photo: { src: place.photo.src, alt: place.photo.alt, pos: place.photo.pos },
+    sizes: coverSizes(place.photo.src, SOON_FRAME),
   };
 }

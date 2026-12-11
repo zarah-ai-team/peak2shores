@@ -1,0 +1,217 @@
+/* ==========================================================================
+   The opening of the Experiences pages, /experiences and each way to travel
+   (/experiences/<slug>): the photograph or the film across the screen, dark
+   enough for the header to stand over it (`data-hero`), and in the middle
+   the small label, the name and its line. One stylesheet for both (the
+   user's note of 11 December 2026: the Experiences page's opening made like
+   the ways'), gathered from experiences.css (`.xp-hero`) and way.css
+   (`.wy-hero`) in their own order, the second over the first.
+
+   Nothing here may hang on the order the stylesheets load in. Next sets
+   that order itself (not by the order of the imports), and in a production
+   build it changes with the page a visitor arrives from: a stylesheet
+   already in the page stays where it is, and the next page's are added
+   after it. So no rule elsewhere (home.css, art.css, experiences.css,
+   way.css, kit.css) may match these elements at the same specificity as a
+   rule here; theirs that change the opening are more specific on purpose.
+   ========================================================================== */
+
+/* -- 01 Opening ---------------------------------------------------------- */
+.xp-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 38.75rem;
+  max-height: 62.5rem;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+}
+.xp-hero .media {
+  position: absolute;
+  inset: 0;
+  animation: xp-settle 2.4s var(--ease) both;
+}
+@keyframes xp-settle {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.xp-hero .shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 20 28 / 0.5) 0%,
+      rgb(8 20 28 / 0) 26%,
+      rgb(8 20 28 / 0) 40%,
+      rgb(8 20 28 / 0.78) 100%
+    ),
+    linear-gradient(90deg, rgb(8 20 28 / 0.5) 0%, rgb(8 20 28 / 0) 60%);
+}
+.xp-hero .copy {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: clamp(3rem, 9svh, 5.5rem);
+  max-width: 56.25rem;
+}
+.xp-hero .eb {
+  color: var(--ice);
+}
+.xp-hero h1 {
+  /* The name is set here whole: the pages' own stylesheets reset no h1
+     (see the note above), and only their few more specific rules (art.css,
+     kit.css) change it. */
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: normal;
+  /* A step smaller (17 Nov): 59px on a laptop, 40px on a phone. */
+  font-size: clamp(2.5rem, 4.1vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.014em;
+  margin: clamp(0.875rem, 1.17vw, 1.375rem) 0 clamp(0.875rem, 1.06vw, 1.25rem);
+  max-width: 13ch;
+}
+.xp-hero .intro {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(0.9375rem, 0.953vw, 1.125rem);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 40ch;
+  color: #eef2f4;
+}
+.xp-hero .copy > * {
+  animation: xp-rise 1.2s var(--ease) both;
+}
+.xp-hero .copy > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+.xp-hero .copy > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+@keyframes xp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.625rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 640px) {
+  .xp-hero .copy {
+    bottom: 2.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-hero .media,
+  .xp-hero .copy > * {
+    animation: none;
+  }
+}
+
+/* -- Review fixes, 17 Nov --------------------------------------------------- */
+@media (max-width: 640px) {
+  /* Never larger than the home page's headline on a phone. */
+  .xp-hero h1 {
+    font-size: 2.125rem;
+  }
+}
+@media (max-width: 600px) {
+  /* On a phone the words sit low over the film: the lower half deepens
+     behind them so the eyebrow, the title and the line all read. */
+  .xp-hero .shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgb(8 20 28 / 0.5) 0%,
+        rgb(8 20 28 / 0) 22%,
+        rgb(8 20 28 / 0) 34%,
+        rgb(8 20 28 / 0.62) 58%,
+        rgb(8 20 28 / 0.86) 100%
+      ),
+      linear-gradient(90deg, rgb(8 20 28 / 0.5) 0%, rgb(8 20 28 / 0) 60%);
+  }
+}
+
+/* -- A phone held sideways (19 Nov) ------------------------------------------
+      The opening is the screen's height, its 620px floor gone: the eyebrow,
+      the headline and its line all on the first
+      screen (the headline began below it). After the 17 Nov block, so the
+      headline's size here holds on a 568px-wide phone too. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .xp-hero {
+    min-height: 0;
+  }
+  .xp-hero h1 {
+    font-size: 2rem;
+    margin: 0.5rem 0;
+  }
+  .xp-hero .copy {
+    bottom: 1.5rem;
+  }
+}
+
+/* -- The words in the middle (way.css until 11 Dec) ---------------------- */
+.wy-hero .eb a {
+  color: inherit;
+  text-decoration: none;
+}
+.hc .wy-hero .eb a {
+  color: inherit;
+}
+@media (hover: hover) {
+  .wy-hero .eb a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+/* The opening's words in the middle of the photograph, centred: the
+   eyebrow, then the name and its line. Clear of the header above, on every
+   screen. */
+.wy-hero .copy {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+  padding: var(--nav-h-compact, 4.25rem) var(--gut) 0;
+  text-align: center;
+}
+.wy-hero .eb {
+  justify-content: center;
+}
+.wy-hero h1 {
+  max-width: 16ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.wy-hero .intro {
+  /* The line under the name, the Experiences page's and every way's:
+     17–21px, a step larger than `.xp-hero .intro` above (15–18px). */
+  font-size: clamp(1.0625rem, 1.15vw, 1.3125rem);
+  max-width: 52ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+/* The shade evened out towards the middle, where the words now are, and a
+   breath at the top for the header. */
+.wy-hero .shade {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 52%,
+      rgb(8 20 28 / 0.55) 0%,
+      rgb(8 20 28 / 0.32) 55%,
+      rgb(8 20 28 / 0.18) 100%
+    ),
+    linear-gradient(180deg, rgb(8 20 28 / 0.45) 0%, rgb(8 20 28 / 0) 24%);
+}

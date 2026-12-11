@@ -1,6 +1,18 @@
+import { availability, BOOKING_DEPOSIT, STATUSES } from '@/lib/availability';
 import { site } from '@/lib/site';
 
 export type FaqItem = { question: string; answer: string };
+
+/**
+ * The three statuses with the meanings Marc gives them in the legend (his
+ * review of 9 December 2026), read from availability.ts so that the answer
+ * never differs from a journey's page: "Booking Now: reservations open;
+ * departure not yet guaranteed. Guaranteed: …"
+ */
+const STATUS_MEANINGS = STATUSES.map((status) => {
+  const { label, meaning } = availability[status];
+  return `${label}: ${meaning.charAt(0).toLowerCase()}${meaning.slice(1)}`;
+}).join(' ');
 
 /** Marc's answer on group size (his review of 23 November 2026), word for word. */
 const GROUPS =
@@ -80,8 +92,7 @@ export const journeysFaq: FaqItem[] = [
   },
   {
     question: 'What do the different journey availability statuses mean?',
-    answer:
-      'Booking Now means reservations are open: places can be requested while the group comes together, and the departure is confirmed once 10 guests are reached. Guaranteed means it is confirmed to go ahead, and a deposit secures your place; Limited Availability beside it means only a few places remain. Sold Out means it has reached its maximum of 18 guests. Each journey’s page shows the status of every departure beside its dates.',
+    answer: `Each departure shows one of three statuses. ${STATUS_MEANINGS} A booking deposit of ${BOOKING_DEPOSIT} per person secures your place. Each journey’s page shows the status of every departure beside its dates.`,
   },
   {
     question: 'What is the pace like?',

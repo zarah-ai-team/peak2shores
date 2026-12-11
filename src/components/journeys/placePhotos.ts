@@ -14,7 +14,7 @@ export const placePhotos: Record<string, { src: string; alt: string; pos?: strin
   // The Rhythm of Southern Africa: Marc's Drive (his journey with Liberty
   // Southern Africa), the Palm River Hotel's aerial of Victoria Falls (supplied
   // by Marc), and Wikimedia Commons where the Drive has no photograph of the
-  // place (the Winelands, Kapama, Johannesburg).
+  // place (the Winelands, Greater Kruger, Johannesburg).
   'Cape Town': {
     src: '/images/drive/south-africa-lions-head-table-mountain.jpg',
     alt: 'Lion’s Head and the Atlantic seaboard seen from the top of Table Mountain',
@@ -27,7 +27,7 @@ export const placePhotos: Record<string, { src: string; alt: string; pos?: strin
     src: '/images/journeys/jy-africa-franschhoek-vineyard.jpg',
     alt: 'Rows of vines in a Franschhoek vineyard below the mountains of the Cape Winelands',
   },
-  Kapama: {
+  'Greater Kruger': {
     src: '/images/journeys/jy-africa-kapama-lion.jpg',
     alt: 'A male lion resting in the long grass below acacia trees on Kapama Private Game Reserve',
   },
@@ -39,7 +39,7 @@ export const placePhotos: Record<string, { src: string; alt: string; pos?: strin
     src: '/images/drive/zambia-livingstone-elephants.jpg',
     alt: 'Elephants in the shade of tall trees near Livingstone, Zambia',
   },
-  Chobe: {
+  'Chobe National Park': {
     src: '/images/drive/botswana-chobe-wild-dogs.jpg',
     alt: 'A pack of wild dogs on a sandy track in Chobe National Park, Botswana',
   },
@@ -124,18 +124,28 @@ export const placePhotos: Record<string, { src: string; alt: string; pos?: strin
     src: '/images/se-milan.jpg',
     alt: 'The marble facade of Milan’s Duomo on the cathedral square',
   },
-  // The flyer's Bologna & Emilia-Romagna photograph (Marc's review, para 206).
+  // Italy Uncovered (Marc's review of 9 December 2026): Bologna is his Chapter
+  // One photograph (paragraph 1225), Motor Valley the Ferrari he asks for
+  // everywhere (paragraph 1080), Food Valley his Parmigiano Reggiano
+  // (paragraph 1192), and Lake Garda his panorama of Sirmione, the picture
+  // for everything to do with the lake (paragraph 1121).
   Bologna: {
-    src: '/images/home/italian-experience.jpg',
-    alt: 'A smiling traveler holding a board of prosciutto and an aperitivo in an Italian salumeria',
+    src: '/images/drive/italy-bologna-rooftops-aerial.jpg',
+    alt: 'Rooftops and Piazza Maggiore in Bologna seen from above in warm light',
   },
   'Motor Valley': {
-    src: '/images/journeys/jy-motor-valley-ferrari.jpg',
-    alt: 'A Ferrari race car on display at the Ferrari Museum in Maranello',
+    src: '/images/drive/italy-motor-valley-ferrari-drive.jpg',
+    alt: 'A red Ferrari parked on a square in front of pastel Italian houses with green shutters',
+    pos: '55% 62%',
+  },
+  'Food Valley': {
+    src: '/images/drive/italy-parma-parmigiano-cheesemaker.jpg',
+    alt: 'A cheesemaker lifting a wheel of Parmigiano Reggiano in an ageing warehouse in Parma',
   },
   'Lake Garda': {
-    src: '/images/ie-garda.jpg',
-    alt: 'The Sirmione peninsula reaching into turquoise water on Lake Garda, seen from above',
+    src: '/images/drive/italy-sirmione-lake-garda-aerial.jpg',
+    alt: 'Aerial view of Sirmione and the Scaliger Castle on its peninsula in Lake Garda',
+    pos: '60% 48%',
   },
   // The flyer's Valpolicella & Verona photograph (Marc's Drive, 25 Oct).
   Verona: {

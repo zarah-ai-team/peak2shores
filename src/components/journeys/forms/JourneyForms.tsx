@@ -116,6 +116,8 @@ export function useJourneyForms(): FormsApi | null {
  * "Request your place" opens "Request your place"; `dialogNote` (what the
  * departure's status means) stands at the top of the pop-up; `addOn` (one of
  * the journey's `addOns`, by id) opens it with that choice already ticked.
+ * `fabClear` marks it `data-fab-clear`, so "Connect with our team" steps
+ * aside while it passes the foot of the screen.
  */
 export function OpenJourneyForm({
   kind,
@@ -124,6 +126,7 @@ export function OpenJourneyForm({
   dialogNote,
   addOn,
   className,
+  fabClear,
   children,
 }: {
   kind: JourneyFormKind;
@@ -132,6 +135,7 @@ export function OpenJourneyForm({
   dialogNote?: string;
   addOn?: string;
   className?: string;
+  fabClear?: boolean;
   children: ReactNode;
 }) {
   const forms = useJourneyForms();
@@ -139,6 +143,7 @@ export function OpenJourneyForm({
     <button
       type="button"
       className={className}
+      data-fab-clear={fabClear || undefined}
       aria-haspopup="dialog"
       onClick={(event) => {
         if (!forms) {

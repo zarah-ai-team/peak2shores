@@ -5,7 +5,6 @@ import '@/components/story/story.css';
 import { WayReveal as Reveal } from '@/components/experiences/WayReveal';
 import { PhotoHero } from '@/components/ui/PhotoHero';
 import { DarkCta } from '@/components/ui/DarkCta';
-import { Tick } from '@/components/ui/Editorial';
 import { StoryPrinciples } from '@/components/story/StoryPrinciples';
 import { getPageContent, getSiteSettings, jsonLd, pageMetadata } from '@/lib/content';
 
@@ -19,7 +18,7 @@ export const metadata = pageMetadata({
 
 /**
  * Our story, told as an editorial (the redesign of 23 Nov 2026; the opening
- * is kept as it was): the founder in a collage of his own portraits; why it
+ * is kept as it was): the founder's portrait as a print, his story beside it; why it
  * exists over a full-bleed photograph of Lake Lucerne; the name as one large
  * line over four staggered frames; the four principles beside a photograph
  * that turns with them; the founder's line over a film strip of guests on
@@ -53,12 +52,7 @@ export default async function OurStoryPage() {
         height="compact"
         media="story-hero"
         titleSize="page-title"
-        kicker={
-          <span className="flex items-center gap-3.5">
-            <Tick />
-            The story behind Peaks2Shores
-          </span>
-        }
+        kicker={<span>The story behind Peaks2Shores</span>}
         title={[
           { text: 'From the peaks' },
           { text: 'of Switzerland to' },
@@ -66,8 +60,8 @@ export default async function OurStoryPage() {
         ]}
       />
 
-      <div className="hc st">
-        {/* 02 — The founder: his portraits layered like prints, his story beside them. */}
+      <div className="hc st-page">
+        {/* 02 — The founder: his portrait as a print, his story beside it. */}
         <Reveal className="st-founder" labelledBy="founder-title">
           <div className="st-founder-pics" data-no-settle>
             <figure className="st-print st-print-a">
@@ -75,20 +69,10 @@ export default async function OurStoryPage() {
                 src={MARC.eiger.src}
                 alt={MARC.eiger.alt}
                 fill
-                sizes="(min-width: 1100px) 34vw, 80vw"
+                sizes="(min-width: 1100px) 44vw, (min-width: 700px) 640px, 92vw"
                 className="fill photo-grade"
               />
               <figcaption>Grindelwald</figcaption>
-            </figure>
-            <figure className="st-print st-print-b">
-              <Image
-                src={MARC.solothurn.src}
-                alt={MARC.solothurn.alt}
-                fill
-                sizes="(min-width: 1100px) 18vw, 45vw"
-                className="fill photo-grade"
-              />
-              <figcaption>Solothurn</figcaption>
             </figure>
           </div>
           <div className="st-founder-copy" data-no-settle>
@@ -159,9 +143,9 @@ export default async function OurStoryPage() {
             staggered frames, then what it means. */}
         <Reveal className="st-name" labelledBy="route-title">
           <h2 id="route-title" className="st-name-t" data-no-settle>
-            {/* Each word filled with its own photograph: the Eiger's
-                north face for the peaks, Cape Point's sea and cliffs for the
-                shores (story.css). */}
+            {/* Each word filled with its own photograph: the Mönch's
+                snow and rock above the Jungfraujoch for the peaks, Cape
+                Point's sea and cliffs for the shores (story.css). */}
             <span className="st-mask st-peaks">Peaks.</span> <span className="st-two">2.</span>{' '}
             <span className="st-mask st-shores">Shores.</span>
           </h2>
@@ -252,15 +236,12 @@ export default async function OurStoryPage() {
   );
 }
 
-/** Marc's own portraits, for the founder. */
+/** Marc's own portrait, for the founder (the second, in Solothurn, left out
+ * at the user's note of 11 December 2026). */
 const MARC = {
   eiger: {
     src: '/images/marc-eiger.jpg',
     alt: 'Marc Haeni, founder of Peaks2Shores, in the VIP lounge of the Eiger Express in Grindelwald, a gondola passing the window behind him',
-  },
-  solothurn: {
-    src: '/images/home/story-marc-solothurn.jpg',
-    alt: 'Marc Haeni smiling in the old town of Solothurn, Switzerland',
   },
 };
 

@@ -24,11 +24,12 @@ import {
   JyHero,
   JyIntro,
 } from '@/components/journeys/JourneyEditorial';
+import { departureRuns } from '@/components/journeys/JyDates';
 import { JySignature } from '@/components/journeys/JourneySignature';
 import { JyAddOn, JyAddOnRow } from '@/components/journeys/JourneyAddOn';
 import { COMBINATIONS_TAB, JyCombinations } from '@/components/journeys/JourneyCombinations';
 import { JyDifference } from '@/components/journeys/JourneyDifference';
-import { JyLink } from '@/components/journeys/JourneyLink';
+import { JyLink, PAIRED_ID } from '@/components/journeys/JourneyLink';
 import { JyInvite } from '@/components/journeys/JourneyInvite';
 import { preloadJourneyFonts } from './fontPreloads';
 import { JyEssentials } from '@/components/journeys/JourneyEssentials';
@@ -43,8 +44,9 @@ import {
   pageMetadata,
   type Journey,
 } from '@/lib/content';
-import { availability, limitedAvailability } from '@/lib/availability';
+import { availability, groupSizeLabel } from '@/lib/availability';
 import { ratesOf } from '@/lib/data/journeyRates';
+import { DIFFERENCE_TAB, differencePoints } from '@/lib/journeyDifference';
 import { fromPriceLabel } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 
@@ -70,7 +72,7 @@ export async function generateStaticParams() {
 function describe(journey: Journey) {
   return (
     journey.seo?.description ??
-    `${journey.lead} ${journey.days} days, ${journey.region}, ${journey.departureWindow}, for no more than 18 guests.`
+    `${journey.lead} ${journey.days} days, ${journey.region}, ${journey.departureWindow}, for ${groupSizeLabel}.`
   );
 }
 
@@ -119,7 +121,69 @@ export default async function JourneyPage({ params }: Params) {
   const status = journeyAvailabilityOf(journey);
   const days = journey.detail?.days ?? journey.itinerary ?? [];
   const heroMedia = getMedia(journey.detail?.heroMedia ?? journey.heroMedia ?? journey.listMedia);
-  const price = journey.priceFrom?.replace(/[$,]/g, '');
+  /** A price as a figure, "14950", from '$14,950', '14,950' or 'USD 14,950'; none if it is no figure. */
+  const figureOf = (written?: string) => {
+    const figure = written
+      ?.trim()
+      .replace(/^(?:USD|US\$|\$)\s*/i, '')
+      .replace(/,/g, '');
+    return figure && Number.isFinite(Number(figure)) ? figure : undefined;
+  };
+  const price = figureOf(journey.priceFrom);
+  /** A price per person, as an Offer states it: "14950", in US dollars. */
+  const perPerson = (amount: string) => ({
+    priceCurrency: 'USD',
+    price: amount,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: Number(amount),
+      priceCurrency: 'USD',
+      unitText: 'per person',
+    },
+  });
+  /* Every departure still to come, as the Dates & Prices table lists it
+     (none once the journey has run), each an Offer of the trip on its own
+     dates: the trip offered (`itemOffered`) leaves and returns on them
+     (`departureTime`, `arrivalTime`, the properties schema.org gives a Trip
+     for its dates), with the departure's status and, once Marc sets it, its
+     price. An Offer needs no price in schema.org; the search engines' product
+     results, which ask for one, do not read a TouristTrip. A journey without
+     a published date has an Offer only once it has a from-price, as before. */
+  const runs = journey.status === 'past' ? [] : departureRuns(journey);
+  const offers = runs.length
+    ? runs.map((d) => {
+        const amount = figureOf(d.price);
+        return {
+          '@type': 'Offer',
+          url: `${url}#dates`,
+          availability:
+            d.status === 'sold-out' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+          ...(amount ? perPerson(amount) : {}),
+          offeredBy: { '@id': `${site.url}/#organization` },
+          itemOffered: {
+            '@type': 'TouristTrip',
+            name: `${journey.title}, ${d.dates}`,
+            departureTime: d.start,
+            arrivalTime: d.end,
+          },
+        };
+      })
+    : price
+      ? [
+          {
+            '@type': 'Offer',
+            url,
+            ...perPerson(price),
+            availability:
+              journey.status === 'past'
+                ? 'https://schema.org/Discontinued'
+                : status.status === 'sold-out'
+                  ? 'https://schema.org/SoldOut'
+                  : 'https://schema.org/InStock',
+            ...(journey.departureISO ? { validThrough: journey.departureISO } : {}),
+          },
+        ]
+      : [];
   /* Itinerary steps for structured data: the day by day, or the flyer's stays. */
   const steps = days.length
     ? days.map((day) => ({ position: day.n, name: day.title, description: day.body }))
@@ -138,7 +202,6 @@ export default async function JourneyPage({ params }: Params) {
     description: journey.blurb,
     ...(heroMedia.src ? { image: `${site.url}${heroMedia.src}` } : {}),
     ...(journey.who.length ? { touristType: journey.who } : {}),
-    ...(journey.departureISO ? { temporalCoverage: journey.departureISO } : {}),
     provider: { '@id': `${site.url}/#organization` },
     ...(steps.length
       ? {
@@ -157,30 +220,7 @@ export default async function JourneyPage({ params }: Params) {
           },
         }
       : {}),
-    // No offer until Marc sets a rate: a priceless Offer is invalid markup.
-    ...(price
-      ? {
-          offers: {
-            '@type': 'Offer',
-            url,
-            priceCurrency: 'USD',
-            price,
-            priceSpecification: {
-              '@type': 'UnitPriceSpecification',
-              price: Number(price),
-              priceCurrency: 'USD',
-              unitText: 'per person',
-            },
-            availability:
-              journey.status === 'past'
-                ? 'https://schema.org/Discontinued'
-                : status.status === 'sold-out'
-                  ? 'https://schema.org/SoldOut'
-                  : 'https://schema.org/LimitedAvailability',
-            ...(journey.departureISO ? { validThrough: journey.departureISO } : {}),
-          },
-        }
-      : {}),
+    ...(offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
   };
 
   const breadcrumbs = {
@@ -197,8 +237,10 @@ export default async function JourneyPage({ params }: Params) {
   const flyer = journey.flyer;
 
   /* The A&K menu: Overview │ Itinerary │ (extension) │ (the journey's own
-     extension) │ Stays │ (The Difference) │ (Combinations) │ Dates & Rates │
-     Essential information. A tab whose section has nothing to show yet is
+     extension) │ (the paired journey, where its box is given a name) │ Stays │
+     (The Difference) │ (Combinations) │ Dates & Prices │ (Additional
+     information) │ Essential information: a tab for each section the page
+     has, in the page's order. A tab whose section has nothing to show yet is
      left out rather than linking nowhere. The bar's booking block carries the
      journey's days, group size and from-price, and the button its status
      names, "Request your place" while booking now (Ishika's notes of 9
@@ -206,25 +248,43 @@ export default async function JourneyPage({ params }: Params) {
   const hasStays = flyer
     ? flyer.hotels.length > 0
     : !!detail || !!journey.itinerary?.some((d) => d.stay && d.stay !== '—');
+  /* The paired journey's box shows only while that journey is published. It
+     stands where its journey places it (`link.after`): after the itinerary
+     with the other partner sections unless it says otherwise, after the
+     stays on The Soul of Sicily (his review, 2.7 and 2.8, and the live
+     site), after the ways to combine the journeys on La Dolce Vita in
+     Southern Italy (the live site's place); its menu entry goes with it. */
+  const paired = flyer?.link && !flyer.extension ? await getJourneyBySlug(flyer.link.slug) : null;
+  const linkAfter = flyer?.link?.after ?? 'itinerary';
+  const pairedTab = (after: typeof linkAfter): JourneyTab[] =>
+    paired && flyer?.link?.tab && linkAfter === after
+      ? [{ id: PAIRED_ID, label: flyer.link.tab }]
+      : [];
   const allTabs: JourneyTab[] = [
     { id: 'overview', label: 'Overview' },
     ...(days.length || flyer ? [{ id: 'itinerary', label: 'Itinerary' }] : []),
     ...(flyer?.extension ? [{ id: 'extension', label: flyer.extension.tab }] : []),
     ...(flyer?.addOn ? [{ id: flyer.addOn.id, label: flyer.addOn.tab }] : []),
+    ...pairedTab('itinerary'),
     ...(hasStays ? [{ id: 'stays', label: 'Stays' }] : []),
-    ...(flyer?.difference?.items.length
-      ? [{ id: 'difference', label: flyer.difference.tab ?? 'The Difference' }]
+    ...pairedTab('stays'),
+    ...(flyer?.difference && differencePoints(flyer.difference).length
+      ? [{ id: 'difference', label: flyer.difference.tab ?? DIFFERENCE_TAB }]
       : []),
     ...(flyer?.combinations
       ? [{ id: 'combinations', label: flyer.combinations.tab ?? COMBINATIONS_TAB }]
       : []),
+    ...pairedTab('combinations'),
     { id: 'dates', label: 'Dates & Prices' },
     ...(ratesOf(journey.slug) ? [{ id: 'information', label: 'Additional information' }] : []),
     { id: 'essentials', label: 'Essential information' },
   ];
-  /* A menu of more than eight (La Dolce Vita in Southern Italy has nine)
-     takes the short names, so every tab fits beside the booking block on a
-     laptop. */
+  /* A menu of seven or more takes the short names, so every tab fits beside
+     the booking block on a laptop (1280px): with The Difference on every
+     journey that is each of them, seven at the least, eight with a partner
+     section and nine on La Dolce Vita in Southern Italy, so the menu reads
+     the same from journey to journey. From eight the tabs also sit closer
+     (JourneyTabs, `data-many`). */
   const SHORT: Record<string, string> = {
     'Additional information': 'Information',
     'Essential information': 'Essentials',
@@ -232,7 +292,7 @@ export default async function JourneyPage({ params }: Params) {
     'Rome extension': 'Rome',
   };
   const tabs =
-    allTabs.length > 8 ? allTabs.map((t) => ({ ...t, label: SHORT[t.label] ?? t.label })) : allTabs;
+    allTabs.length > 6 ? allTabs.map((t) => ({ ...t, label: SHORT[t.label] ?? t.label })) : allTabs;
   // A journey that has run offers no booking: its button leads to the others.
   const past = journey.status === 'past';
   const bookable = !past && status.status !== 'sold-out';
@@ -243,14 +303,16 @@ export default async function JourneyPage({ params }: Params) {
     status: past ? ('sold-out' as const) : status.status,
   };
   const departures = departureOptions(journey);
+  const pairedBox = flyer?.link && !flyer.extension ? <JyLink link={flyer.link} /> : null;
 
-  /* The page in the order of Ishika's notes of 9 November 2026: hero, menu,
-     overview, itinerary, extension (if any), stays, dates and rates,
-     essential information, more to discover, footer. A journey written from
-     Marc's PDFs of 28 November 2026 may add its signature experiences after
-     the overview, its own extension after the itinerary (`addOn`), and "The
-     Peaks2Shores Difference" and the ways to combine it after its stays,
-     before the dates. The provider holds the
+  /* The page in the order of the client's review of December 2026: hero,
+     menu, overview, signature experiences, itinerary, the sections that
+     present a partner journey or an extension (the extension banner, the
+     journey's own extension `addOn`, the paired journey's box `link` unless
+     its journey places it later, the invitation), stays, The Peaks2Shores
+     Difference, the ways to combine it, dates and prices, additional
+     information, essential information, more journeys to discover, footer.
+     The provider holds the
      page's pop-up forms: the inquiry (titled with the status's call to
      action, as the menu bar's button that opens it), and the group and
      private booking requests, each already knowing the journey. A journey written before the
@@ -267,9 +329,7 @@ export default async function JourneyPage({ params }: Params) {
         // What the status means (Booking Now: confirmed once 10 guests have
         // booked; Marc's review of 23 November 2026, para 73), at the top of
         // the pop-up the bar's button opens.
-        statusNote: bookable
-          ? `${availability[status.status].wording}${status.limited ? ` ${limitedAvailability.wording}` : ''}`
-          : undefined,
+        statusNote: bookable ? availability[status.status].wording : undefined,
         // Its add-ons, ticked in any of its forms and sent with it.
         addOns: flyer?.addOns?.length ? flyer.addOns : undefined,
       }}
@@ -298,17 +358,22 @@ export default async function JourneyPage({ params }: Params) {
               </>
             }
           />
-          <JyExtension flyer={flyer} slug={journey.slug} />
+          <JyExtension journey={journey} />
           {flyer.addOn && <JyAddOn addOn={flyer.addOn} />}
+          {/* The paired journey, for one without an extension banner of its own,
+              where its journey places it (`link.after`, above). */}
+          {linkAfter === 'itinerary' && pairedBox}
           {flyer.invite && <JyInvite invite={flyer.invite} />}
-          {/* The journey's own hotel note, where it has one, in place of the shared one. */}
+          {/* The journey's own accommodation disclaimer, where it has one, in place of the shared one. */}
           <HotelStays journey={journey} note={flyer.hotelsNote} />
-          {flyer.difference && <JyDifference difference={flyer.difference} />}
+          {linkAfter === 'stays' && pairedBox}
+          {flyer.difference && (
+            <JyDifference difference={flyer.difference} media={journey.cardMedia} />
+          )}
           {flyer.combinations && (
             <JyCombinations combinations={flyer.combinations} current={journey.title} />
           )}
-          {/* The paired journey, for one without an extension banner of its own. */}
-          {flyer.link && !flyer.extension && <JyLink link={flyer.link} />}
+          {linkAfter === 'combinations' && pairedBox}
         </>
       ) : (
         <div id="overview">

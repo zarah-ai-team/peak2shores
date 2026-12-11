@@ -1,0 +1,576 @@
+/*
+ * The top of a journey's page after the client's review of 9 December 2026:
+ * the hero's timeline, and the overview's headline, pictures, private-travel
+ * line, Journey Highlights and founder's note. Scoped to `.jy.hero` and
+ * `.jy.intro` and written one step more specific than journey-editorial.css,
+ * so the order the two stylesheets load in never matters.
+ */
+
+/* -- 1. Hero: the shade behind the words -------------------------------------
+   The photograph keeps its own colours (the client's review of 9 December
+   2026: the overlay "as light as readability allows"). The shade is tied to
+   the words, not laid over the whole picture: behind the label, title and
+   tagline on the left, fading out toward the right, and a band behind the
+   timeline at the foot; it fades in above the label. Measured on all six
+   heroes, at laptop and phone widths, every line of white text holds 4.5:1
+   or better against the photograph behind it; so the label, the tagline and
+   the visits' lines are plain white (the water-blue tagline fell to 2.9:1).
+   Where the timeline runs down the screen (a phone, a tablet held upright)
+   the words fill the picture's width (the countries and the tagline of the
+   Southern Africa journey run from edge to edge at 768px; a shade on the
+   left only left them at 3.9:1), so the shade is even across it. There it
+   starts just above the label rather than well above it, easing in over
+   the 4.75rem above the label (an S-curve, so no edge shows on an even
+   sky): on a phone, where the words begin close under the header, the sky
+   and the header's band keep the photograph's colours as they do on a
+   laptop and a tablet (the client's review of 9 December 2026, paragraphs
+   1946 and 2371: lighter "particularly across the upper portion"). Measured
+   on all six heroes at 390, 360 and 320px and at 768px, every line still
+   holds 4.8:1 or better; the header's band keeps the laptop's top shade. */
+.jy.hero .hero-c::before {
+  content: '';
+  position: absolute;
+  /* It starts well above the label and comes in slowly, so no edge shows on
+     an even sky. */
+  inset: -6rem 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(8 20 28 / 0.56) 0%, rgb(8 20 28 / 0.44) 36%, rgb(8 20 28 / 0) 68%),
+    linear-gradient(
+      0deg,
+      rgb(8 20 28 / 0.62) 0,
+      rgb(8 20 28 / 0.56) 6.5rem,
+      rgb(8 20 28 / 0) 12.5rem
+    );
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 13.5rem);
+  mask-image: linear-gradient(180deg, transparent 0, #000 13.5rem);
+}
+@media (max-width: 900px) {
+  .jy.hero .hero-c::before {
+    /* The label stands 8rem down the block (its padding): the shade is
+       whole from 7.75rem. */
+    inset: 3rem 0 0;
+    background: linear-gradient(180deg, rgb(8 20 28 / 0.58), rgb(8 20 28 / 0.66));
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0,
+      rgb(0 0 0 / 0.12) 1.25rem,
+      rgb(0 0 0 / 0.4) 2.5rem,
+      rgb(0 0 0 / 0.75) 3.75rem,
+      #000 4.75rem
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0,
+      rgb(0 0 0 / 0.12) 1.25rem,
+      rgb(0 0 0 / 0.4) 2.5rem,
+      rgb(0 0 0 / 0.75) 3.75rem,
+      #000 4.75rem
+    );
+  }
+}
+/* On a tablet held upright the words stand well down the photograph, with
+   bright sky between the header and the label: there the 4.75rem ease showed
+   as a level band across the clouds. So from 601px the same curve is drawn
+   out upward, by as much room as there is above the block, up to 5rem more
+   (9.75rem in all); the shade behind the words is the same. `--lead` is that
+   room: the screen's height less the block and the facts under it (never
+   more than 13rem, and 1rem to spare). Inside the mask 100% is the shade's
+   own height, the block's less 3rem plus the 5rem it now starts higher, hence
+   the 12rem. Where the label stands close under the header (a phone held
+   sideways, a short window) `--lead` is 0 and every stop is where the rule
+   above puts it, so the header's band keeps its colours. The shade's own
+   ramp (58 to 66%) starts 5rem down its box, where its box began before, so
+   it is as strong behind every line as it was. */
+@media (min-width: 600.02px) and (max-width: 900px) {
+  .jy.hero .hero-c::before {
+    --lead: clamp(0px, 100svh - 100% - 12rem, 5rem);
+    inset: -2rem 0 0;
+    background: linear-gradient(180deg, rgb(8 20 28 / 0.58) 5rem, rgb(8 20 28 / 0.66));
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent calc(5rem - var(--lead)),
+      rgb(0 0 0 / 0.12) calc(6.25rem - var(--lead) * 0.7368),
+      rgb(0 0 0 / 0.4) calc(7.5rem - var(--lead) * 0.4737),
+      rgb(0 0 0 / 0.75) calc(8.75rem - var(--lead) * 0.2105),
+      #000 9.75rem
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent calc(5rem - var(--lead)),
+      rgb(0 0 0 / 0.12) calc(6.25rem - var(--lead) * 0.7368),
+      rgb(0 0 0 / 0.4) calc(7.5rem - var(--lead) * 0.4737),
+      rgb(0 0 0 / 0.75) calc(8.75rem - var(--lead) * 0.2105),
+      #000 9.75rem
+    );
+  }
+}
+/* The photograph's crop (HeroStage's `--pos`, from `pos` in lib/media.ts).
+   On a phone held upright (a screen at least half as tall again as it is
+   wide) the hero shows only about a quarter of a wide photograph's width:
+   there a photograph with a crop of its own for it (`posNarrow`, `--pos-n`)
+   takes it, as the home page's hero does (The Soul of Sicily: Etna and its
+   plume beside the title and the coast below them, rather than the volcano
+   cut at the screen's edge and the theatre under the facts). */
+.jy.hero .hero-bg img {
+  object-position: var(--pos, 50% 50%);
+}
+@media (max-aspect-ratio: 2/3) {
+  .jy.hero .hero-bg img {
+    object-position: var(--pos-n, var(--pos, 50% 50%));
+  }
+}
+.jy.hero .crumb,
+.jy.hero .tag {
+  color: #fff;
+}
+/* The countries after "Journeys" and in the Countries fact, a round bullet
+   between them in the water-blue of the label's slash, as the cards set their
+   itinerary (CountryLine, country-line.css). The label's letter-spacing is
+   given back after each country, so the bullet has even space; where the
+   label wraps its lines are balanced. */
+.jy.hero .ctys {
+  --ctys-dot: var(--sky);
+}
+.jy.hero .crumb .ctys {
+  --ctys-ls: 0.26em;
+  min-width: 0;
+  text-wrap: balance;
+}
+/* On a phone the label runs as one line of text, so a label too long for
+   the screen wraps like a sentence under "Journeys" rather than into a
+   narrow column beside it (Southern Africa: "Journeys / South Africa ●" over
+   "Zimbabwe ● Botswana ● Zambia" at 390px, in place of three lines of one
+   or two countries; at 320px "Journeys /" over the countries in two lines).
+   "Journeys" and its slash stay together; a line breaks after the slash (a
+   zero-width space opens the countries, unheard) or after a bullet, never
+   inside a country, and the lines are balanced. A label that fits is the
+   same as before, and the desktop label does not change. */
+@media (max-width: 640px) {
+  .jy.hero .crumb {
+    display: block;
+    white-space: nowrap;
+    text-wrap-style: balance;
+  }
+  .jy.hero .crumb > a,
+  .jy.hero .crumb > i {
+    display: inline-block;
+  }
+  .jy.hero .crumb > i {
+    margin: 0 0.75rem;
+  }
+  .jy.hero .crumb .ctys {
+    white-space: normal;
+  }
+  /* The plain form first, for a browser that does not know the second's
+     empty alternative text. */
+  .jy.hero .crumb .ctys::before {
+    content: '\200b';
+    content: '\200b' / '';
+  }
+}
+
+/* -- 1a. Hero: the facts --------------------------------------------------------
+   A fact that runs to two lines has even lines. Two departures break at "or",
+   each date range whole ("May 22 – 29 or" over "October 16 – 23, 2027"), a
+   range wrapping inside itself only where its column is too narrow for it
+   (JyHero's DepartureWindow). */
+.jy.hero .facts dd {
+  text-wrap: balance;
+}
+.jy.hero .facts .dw {
+  display: inline-block;
+  text-wrap: balance;
+}
+/* On a laptop the six facts share one row, each column as wide as its fact
+   and the room left over shared out evenly, so a long fact (four countries,
+   two departures, a price once there is one) stands on one line beside the
+   short ones instead of running to three or four lines in a sixth of the
+   row. Where the row is too narrow for every fact on one line, the longest
+   wrap (between countries, at "or"), and nothing is cut off. */
+@media (min-width: 1100.02px) {
+  .jy.hero .facts {
+    grid-template-columns: repeat(6, auto);
+  }
+}
+
+/* -- 1b. Hero: the timeline ----------------------------------------------------
+   More room between the stops, and two clearly different kinds of stop: a
+   place the journey sleeps in carries the weight (a full dot, its name in the
+   serif's medium, its nights in white), a place visited along the way is
+   plainly secondary (a small open dot, its name smaller and in italic). The
+   overnight stops also take more of the row than the visits. */
+.jy.hero .hroute {
+  --dot: 0.75rem;
+  display: flex;
+  max-width: min(100%, calc(var(--n, 6) * 12rem));
+}
+.jy.hero .hroute li {
+  flex: 1 1 0;
+}
+.jy.hero .hroute li.stay {
+  flex-grow: 1.3;
+}
+.jy.hero .hroute button {
+  padding-right: 1.25rem;
+}
+.jy.hero .hroute .stay .nm {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+}
+.jy.hero .hroute .stay .ns {
+  font-weight: 600;
+  color: #fff;
+}
+.jy.hero .hroute .pass .dot {
+  border-color: rgb(255 255 255 / 0.92);
+  transform: scale(0.58);
+}
+.jy.hero .hroute .pass .nm {
+  font-size: clamp(0.875rem, 1.05vw, 0.9375rem);
+  font-weight: 400;
+  font-style: italic;
+  color: #fff;
+}
+.jy.hero .hroute .pass .ns {
+  font-weight: 400;
+  color: #fff;
+}
+/* Long names and lines (the client's own timeline for Italy Uncovered:
+   "Motor Valley & Food Valley", "Along the way to Venice"). A place is
+   never narrower than its line, which stays whole, so it never runs into
+   the next place: its column takes the room from the others. A timeline
+   with a line longer than any the route works out (JyHero's `data-long`)
+   also takes more room a place, so on a laptop each name stands on one
+   line, and a name that must wrap breaks into even lines ("Bologna /" over
+   "Emilia-Romagna", not at its hyphen). */
+.jy.hero .hroute li {
+  min-width: auto;
+}
+.jy.hero[data-long] .hroute .nm {
+  text-wrap: balance;
+}
+@container hroute (min-width: 52rem) {
+  .jy.hero[data-long] .hroute {
+    max-width: min(100%, calc(var(--n, 6) * 15rem));
+  }
+}
+/* Down the screen (a phone, a tablet held upright): one place to a line. */
+@container hroute (max-width: 51.99rem) {
+  .jy.hero .hroute {
+    flex-direction: column;
+    max-width: 28rem;
+  }
+  .jy.hero .hroute li,
+  .jy.hero .hroute li.stay {
+    flex: none;
+  }
+  .jy.hero .hroute button {
+    padding-right: 0;
+  }
+  .jy.hero .hroute .stay .nm {
+    font-size: 1.125rem;
+  }
+  .jy.hero .hroute .pass .nm {
+    font-size: 0.9375rem;
+  }
+}
+/* On a phone a long line wraps onto a second line at the line's end, so
+   its name keeps the room it needs ("Regional" over "experiences", "Along
+   the way" over "to Venice"). Every line the route works out ("Journey
+   begins" the longest) stays whole. */
+@container hroute (max-width: 23.99rem) {
+  .jy.hero[data-long] .hroute .ns {
+    max-width: 8.5rem;
+    white-space: normal;
+  }
+}
+/* A finger gets the full 44px on each place. */
+@media (pointer: coarse) {
+  @container hroute (max-width: 51.99rem) {
+    .jy.hero .hroute button {
+      min-height: 2.75rem;
+    }
+  }
+}
+
+/* -- 2. Overview ---------------------------------------------------------------
+   One spread: the label and headline over a rule; the introduction in a wide
+   column beside the figures, the journey's pictures and the private-travel
+   line; then Journey Highlights beside Marc's note. Each piece is optional
+   and the rest closes up around it. */
+
+/* A long headline (a journey's own, `introTitle`) a size smaller and on a
+   wider measure, so it keeps to two or three even lines. */
+.jy.intro h2.long {
+  max-width: 28ch;
+  font-size: clamp(2rem, 3.3vw, 3.25rem);
+  line-height: 1.08;
+}
+@media (max-width: 400px) {
+  .jy.intro h2.long {
+    font-size: 1.875rem;
+  }
+}
+
+/* Marc's line under the introduction (`flyer.introNote`): an aside to the
+   overview rather than the introduction's last paragraph. Set apart by a
+   short rule above it, a step smaller than the
+   text and in its muted ink; the words that lead to another section (the
+   Swiss journey's banner) in the ink, underlined in the lake blue. */
+.jy.intro .ov-note {
+  max-width: 40rem;
+  margin: 2.25rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.jy.intro .ov-note::before {
+  content: '';
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  margin-bottom: 1rem;
+  background: var(--lake);
+}
+.jy.intro .ov-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--lake);
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.4s var(--ease),
+    text-decoration-color 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .jy.intro .ov-note a:hover {
+    color: var(--color-brand-deep);
+    text-decoration-color: currentColor;
+  }
+}
+.jy.intro .ov-note a:focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jy.intro .ov-note a {
+    transition: none;
+  }
+}
+
+/* With pictures the column no longer follows a long introduction down the
+   page: it is as tall as the screen by itself. */
+.jy.intro .ov-body.long .side.has-pics {
+  position: static;
+}
+
+/* The journey's places in a few photographs: equal frames on one grid with
+   even gaps, none over another. Four make two by two (four across where the
+   column is wide: a tablet, a phone held sideways); three or six stand three
+   across; two side by side; one alone is 3:2, and 2:1 where the column is
+   wide (where four stand in one row), so there it stands exactly as tall
+   as a group of six rather than a third taller.
+
+   "Wide" is the overview in one column (800px and below), where the
+   pictures run the page's width. Beside the introduction (801px and up) the
+   column only grows with the window, and so do the pictures: they keep one
+   arrangement there, so a wider screen never shows them smaller (at about
+   1435px four used to drop from 225px frames into a row of 123px ones). */
+.jy.intro .side .ov-pics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+.jy.intro .side .ov-pics li {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--color-stone);
+}
+.jy.intro .side .ov-pics img {
+  object-fit: cover;
+}
+.jy.intro .side .ov-pics[data-n='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jy.intro .side .ov-pics[data-n='1'] li {
+  aspect-ratio: 3 / 2;
+}
+.jy.intro .side .ov-pics[data-n='3'],
+.jy.intro .side .ov-pics[data-n='6'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jy.intro .side .ov-pics[data-n='3'] li {
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 800px) {
+  @container (min-width: 36rem) {
+    .jy.intro .side .ov-pics[data-n='4'] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .jy.intro .side .ov-pics[data-n='3'] li {
+      aspect-ratio: 4 / 3;
+    }
+    .jy.intro .side .ov-pics[data-n='1'] li {
+      aspect-ratio: 2 / 1;
+    }
+  }
+}
+
+/* "Want to take this journey privately?" with its "Learn More": the question
+   in the serif, the link a pill in the house navy that fills under the
+   pointer, so it is seen at a glance without competing with "Request your
+   place". It leads to Bespoke Private Travel's own page. */
+.jy.intro .side .priv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+.jy.intro .side .priv p {
+  flex: 1 1 13rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.1875rem, 1.5vw, 1.4375rem);
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.jy.intro .side .priv-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--pill-h);
+  padding: 0 var(--pill-px);
+  border: 1px solid var(--deep);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--deep);
+  font-family: var(--sans);
+  font-size: var(--pill-fs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.jy.intro .side .priv-go .ar {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .jy.intro .side .priv-go:hover {
+    background: var(--deep);
+    color: #fff;
+  }
+  .jy.intro .side .priv-go:hover .ar {
+    transform: translateX(0.1875rem);
+  }
+}
+.jy.intro .side .priv-go:focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 3px;
+}
+/* 44px to a finger, and at a phone's or a tablet's width whatever the
+   pointer (the house pill is 42px there). */
+@media (pointer: coarse), (max-width: 1023.98px) {
+  .jy.intro .side .priv-go {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jy.intro .side .priv-go,
+  .jy.intro .side .priv-go .ar {
+    transition: none;
+  }
+}
+
+/* Journey Highlights: a section of its own with its heading, six reasons in
+   two clean columns (one where its column is narrow: a phone, or beside
+   Marc's note on a tablet). */
+.jy.intro .ov-more .hl {
+  container-type: inline-size;
+}
+.jy.intro .ov-more .hl h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: var(--title-weight);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.jy.intro .ov-more .hl ul {
+  gap: 0 clamp(1.75rem, 3vw, 3rem);
+  margin-top: clamp(1.25rem, 2vw, 1.75rem);
+}
+.jy.intro .ov-more .hl li {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.jy.intro .ov-more .hl li svg {
+  margin-top: 0.25rem;
+}
+@container (max-width: 31.99rem) {
+  .jy.intro .ov-more .hl ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A note from Marc: his words in one or two paragraphs, then his portrait,
+   slightly bigger than before (4.5rem, was 3.5rem: 72px on tablets and
+   phones, 65px on laptops, where the site sets its type at 90%; the client's
+   review of 9 December 2026), with his name and title as the sign-off. The
+   same on every journey and every screen. */
+.jy.intro .ov-more .note blockquote p {
+  margin: 0;
+}
+.jy.intro .ov-more .note blockquote p + p {
+  margin-top: 1em;
+}
+.jy.intro .ov-more .note.long blockquote {
+  font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
+  line-height: 1.55;
+}
+.jy.intro .ov-more .note figcaption {
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+.jy.intro .ov-more .note figcaption b {
+  margin-bottom: 0.25rem;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.jy.intro .ov-more .note .pic {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.jy.intro .ov-more .note .pic img {
+  width: 3.875rem;
+  margin-bottom: -0.5rem;
+}

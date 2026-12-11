@@ -28,8 +28,8 @@ import type { HomeVisual } from './home';
 
 /**
  * Marc's note on the hotels (his review of 23 Nov 2026): under the Hotels &
- * Lodges subheading on the homepage, at the top of "Where you'll stay" on each
- * journey page, and under the title of /where-we-stay.
+ * Lodges subheading on the homepage and under the title of /where-we-stay.
+ * The journey pages carry `staysDisclaimer` below their cards instead.
  */
 /*
  * Marc's notes and Ishika's change list of 28 Nov 2026: the homepage keeps
@@ -45,12 +45,28 @@ export const staysNote =
   'A curated selection of hotels and lodges that capture the spirit and standard of our stays. Final properties are thoughtfully chosen for each journey and may vary by departure.';
 
 /**
- * Marc's wording for every journey's hotels (his brief of 27 Nov 2026, for The
- * Soul of Sicily, "the same wording ... across all our journeys"): after the
- * note above, at the top of "Where you'll stay" on each journey page.
+ * The opening line of "Where you'll stay" on every journey page (the client's
+ * review of December 2026), unless a journey sets its own (`staysIntro`).
  */
-export const staysIntended =
-  'These are our intended hotels, subject to availability at the time of final journey confirmation; should one be unavailable, a similar alternative of the same standard is chosen.';
+export const staysOpening =
+  'Handpicked luxury properties, selected for their character, exceptional hospitality and authentic sense of place.';
+
+/**
+ * The accommodation disclaimer, in small type below the hotel cards on every
+ * journey page (the client's review of December 2026: one standard wording,
+ * in place of the note above and of the "intended hotels" line of 27 Nov
+ * 2026), unless a journey sets its own (`hotelsNote`: The Rhythm of Southern
+ * Africa's names its lodges).
+ */
+export const staysDisclaimer =
+  'Our featured hotels are subject to availability at the time of confirmation. Should an alternative be required, we will carefully select a property of comparable quality and character.';
+
+/**
+ * The words on every hotel's button on a journey page, which opens its
+ * pop-up: the hotel cards, the journey's own extension and, read out, the
+ * hotel names in the itinerary.
+ */
+export const STAY_CTA = 'Discover Your Stay';
 
 export type StayHotel = HomeVisual & {
   place: string;

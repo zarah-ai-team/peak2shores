@@ -16,8 +16,10 @@ export type NewsletterVariant = 'compact' | 'large' | 'dark' | 'invite';
  * - `compact`: the small inline form (sans field).
  * - `large`: the homepage / journal form — the field is set in the serif at
  *   `.h5` size, with an ink submit.
- * - `dark`: for navy / navy-deep grounds (the footer) — on-dark rule,
- *   text and placeholder.
+ * - `dark`: for navy / navy-deep grounds (the footer's Circle on every page
+ *   but the homepage and the journal) — the invitation's white-edged pill of
+ *   a field and blue pill of a button, set flush left on the ground, stacking
+ *   on a phone, with the small print in the on-dark grey.
  * - `invite`: the homepage Circle over its photograph — a white pill of a
  *   field with a blue pill of a button beside it, the pair centred, stacking
  *   on a phone.
@@ -56,6 +58,9 @@ export function NewsletterForm({
   const invite = variant === 'invite';
   const large = variant === 'large';
   const dark = variant === 'dark' || invite;
+  /** A pill of a field with a pill of a button beside it (Marc, 29 Oct: "a
+      clearly identifiable email input and an elegant, contrasting button"). */
+  const pill = invite || variant === 'dark';
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   const [consented, setConsented] = useState(false);
@@ -157,28 +162,29 @@ export function NewsletterForm({
   // The band's field is a pill of dark glass the height of its button (no blur:
   // a translucent night ground with a white edge, so it sits in the photograph;
   // 37.8px with a mouse on a laptop, 44px
-  // under a finger), its text 16px on every screen; the others are a
-  // transparent line of text over the form's rule, which is their focus
+  // under a finger), its text 16px on every screen. The footer's is the same
+  // white-edged pill on the navy, a shade lighter than the ground so it reads
+  // as a field, and keeps the navy when a browser fills it in. The others are
+  // a transparent line of text over the form's rule, which is their focus
   // indicator (`.field-rule`), so they drop the outline and it keeps one.
   const fieldText = invite
     ? 'prose-body min-h-(--pill-h) rounded-full border border-white/60 bg-[rgb(8_20_28/0.42)] px-5 text-[16px] leading-[1.25] text-white caret-white outline-2 outline-offset-2 outline-transparent placeholder:text-white/80 focus:bg-[rgb(8_20_28/0.55)] focus:outline-white'
     : large
       ? 'font-display text-[clamp(1.375rem,1.48vw,1.75rem)] font-normal leading-[1.2] py-3 placeholder:text-muted'
       : variant === 'dark'
-        ? 'prose-body text-[1rem] py-3 text-on-dark placeholder:text-on-dark-muted'
+        ? 'prose-body min-h-(--pill-h) rounded-full border border-white/60 bg-white/[0.06] px-5 text-[16px] leading-[1.25] text-white caret-white outline-2 outline-offset-2 outline-transparent placeholder:text-white/75 focus:bg-white/10 focus:outline-white autofill:shadow-[inset_0_0_0_100rem_var(--color-navy-deep)] autofill:[-webkit-text-fill-color:var(--color-on-dark)]'
         : 'prose-body-sm py-3 text-ink placeholder:text-muted';
 
   // The band's button is a blue pill beside the white field, the brand blue a
   // step deeper so its white label reads (4.9:1); white under the pointer.
-  // While it sends it keeps its width and stays solid: faded over a
-  // photograph, as the other forms fade on paper, "Sending" could not be read.
-  const submit = invite
+  // The footer's is the same pill. While it sends it keeps its width and
+  // stays solid: faded over a photograph, as the other forms fade on paper,
+  // "Sending" could not be read.
+  const submit = pill
     ? 'min-h-(--pill-h) shrink-0 rounded-full bg-brand-deep px-(--pill-px) text-(length:--pill-fs) font-medium tracking-[0.16em] text-white transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-white aria-disabled:cursor-progress aria-disabled:bg-brand-deep aria-disabled:text-white sm:min-w-[160px]'
     : large
       ? 'btn ml-5 shrink-0 bg-ink px-[calc(var(--btn-px)-0.25rem)] py-[calc(var(--btn-py)-2px)] text-ivory hover:bg-brand-deep @max-[26rem]:ml-0 @max-[26rem]:mt-4'
-      : `shrink-0 py-3 pl-5 transition-colors duration-300 ${
-          dark ? 'text-on-dark hover:text-acqua' : 'hover:text-brand'
-        }`;
+      : 'shrink-0 py-3 pl-5 transition-colors duration-300 hover:text-brand';
 
   // The tick box's line on each ground, a quiet line in the small print's
   // place. Over the photograph: white words, centred, and a white-edged box of
@@ -223,7 +229,7 @@ export function NewsletterForm({
       aria-describedby={failed ? `${id}-error` : undefined}
       aria-invalid={failed ? true : undefined}
       className={`min-w-0 ${
-        invite ? 'sm:flex-1' : `${large ? 'w-full' : 'flex-1'} border-0 bg-transparent outline-none`
+        pill ? 'sm:flex-1' : `${large ? 'w-full' : 'flex-1'} border-0 bg-transparent outline-none`
       } ${fieldText}`}
     />
   );
@@ -235,7 +241,8 @@ export function NewsletterForm({
       } ${className}`}
     >
       {/* `.field-rule` re-rules the line in water-blue while the field has
-          focus; the invitation's field takes a white outline instead.
+          focus; the pill fields (the invitation's, the footer's) take a white
+          outline instead.
           The large form keeps its 22px field beside the button while it is
           26rem wide or more. Narrower, on a phone held upright or beside the
           Circle's words on a touch tablet, the field takes the whole width
@@ -245,7 +252,7 @@ export function NewsletterForm({
       <form
         onSubmit={onSubmit}
         className={
-          invite
+          pill
             ? 'relative flex flex-col gap-2 sm:flex-row'
             : `field-rule relative flex items-center border-b ${
                 dark ? 'border-on-dark/40' : 'border-ink'
@@ -284,7 +291,7 @@ export function NewsletterForm({
           type="submit"
           aria-disabled={status === 'sending'}
           className={`font-ui uppercase leading-none ${
-            invite
+            pill
               ? ''
               : 'min-h-(--btn-h) text-(length:--type-button) font-medium tracking-[0.16em] aria-disabled:opacity-40'
           } ${submit}`}

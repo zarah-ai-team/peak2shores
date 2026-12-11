@@ -1,0 +1,184 @@
+/*
+ * Dates & Prices and Additional information: the rules added with Marc's
+ * review of 9 December 2026, beside journey-rates.css (the table, the legend
+ * and the four cards). Scoped to `.jy.dp` and `.jy.dpi`; the tokens are
+ * journey-editorial.css's.
+ */
+
+/* -- Where the journey begins and ends ------------------------------------------
+   Under a departure's date and its weekday, where the journey gives it: the
+   place it begins, or ends, there ("Venice, Italy"). */
+.jy .rt-d .rt-pl {
+  margin-top: 0.125rem;
+  color: var(--ink);
+}
+
+/* -- A date with its month in full ----------------------------------------------
+   "September 22, 2027" is wider than its cell on a 320px phone, beside a
+   tablet's three other facts just above 700px, and in the six columns of a
+   1000px screen or a tablet held sideways. Rather than run into the next
+   column or past the screen, it then takes a second line for its year: the
+   month and day are held together (JyDates.tsx), so that is its only break.
+   Where it fits, it keeps to one line, as before. */
+.jy .rt-d b {
+  white-space: normal;
+}
+/* So that most dates do fit: on the narrowest phones the date is a size
+   smaller ("October 16, 2027" keeps to its half of the row), and in the six
+   columns from 1000px to 1100px each fact has a little less space beside it. */
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .jy .rt thead th,
+  .jy .rt-row > * {
+    padding-inline: 0.75rem;
+  }
+}
+@media (max-width: 359.98px) {
+  .jy .rt-d b {
+    font-size: 1.0625rem;
+  }
+}
+
+/* -- Without a published date -------------------------------------------------
+   In place of the table, in the table's own lines (an ink rule above and
+   below): the year in the serif, one line that the date is shared on
+   inquiry, and the page's inquiry button. */
+.jy .dp-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.jy .dp-ask-y {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-right: clamp(1.75rem, 4vw, 3.5rem);
+  border-right: 1px solid var(--rule);
+}
+.jy.dp .dp-ask-y .lab {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+}
+.jy .dp-ask-y b {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.jy .dp-ask-t {
+  flex: 1 1 18rem;
+  max-width: 36rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+  line-height: 1.4;
+}
+.jy .dp-ask .btn {
+  flex: none;
+  margin-left: auto;
+}
+@media (max-width: 700px) {
+  .jy .dp-ask {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .jy .dp-ask-y {
+    padding: 0 0 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .jy .dp-ask-t {
+    flex: none;
+  }
+  .jy .dp-ask .btn {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+/* Under it, as under a table, the way on to what the statuses mean
+   (StatusKey without its legend): 44px tall, its underline at the foot, to a
+   finger and at a phone's or a tablet's width. */
+@media (pointer: coarse), (max-width: 1023.98px) {
+  .jy .dp-ask + .dp-key .tlink {
+    display: inline-flex;
+    align-items: flex-end;
+    min-height: 2.75rem;
+    padding-top: 0;
+  }
+}
+
+/* -- What's Included, in groups -------------------------------------------------
+   Where a journey gives its inclusions in groups (accommodation, meals,
+   transportation, experiences, personal support), each group is a short caps
+   sub-heading over its lines. The groups run down three columns in their
+   order; two columns from 900 to 1100px, one below. A short group is never
+   split between two columns. A long one (more than six lines: JyDates marks
+   it `dpi-long`) runs on into the next column, between two lines and never
+   through one, so that one long list (eighteen experiences, say) does not
+   stand beside two nearly empty columns; its sub-heading stays with its
+   first line. A plain list keeps journey-rates.css's three columns. */
+.jy .dpi-gr {
+  columns: 3;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.jy .dpi-gr > section {
+  break-inside: avoid;
+  padding-bottom: 1.75rem;
+}
+.jy .dpi-gr > section.dpi-long {
+  break-inside: auto;
+}
+.jy .dpi-gr li {
+  break-inside: avoid;
+}
+.jy .dpi-gr h4 {
+  break-after: avoid;
+  margin: 0;
+  padding-bottom: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-stone-text);
+}
+/* One line under another, as blocks rather than a one-column grid, so that
+   every browser can break a long group between two of its lines. */
+.jy .dpi-in .dpi-gr ul {
+  display: block;
+}
+/* The card's own padding closes it: the last line of groups adds none. */
+.jy .dpi-in .dpi-gr {
+  margin-bottom: -1.75rem;
+}
+@media (max-width: 1100px) {
+  .jy .dpi-gr {
+    columns: 2;
+  }
+}
+/* A sub-heading inside a card, over lines that are a topic of their own
+   (Italy Uncovered's Ferrari eligibility): set as the groups' sub-headings
+   above, with the card's rule beneath it as the first line's border. */
+.jy .dpi-c .dpi-sub {
+  margin: 0;
+  padding: 1.75rem 0 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-stone-text);
+}
+@media (max-width: 899.98px) {
+  .jy .dpi-gr {
+    columns: 1;
+  }
+}

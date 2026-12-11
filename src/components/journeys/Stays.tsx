@@ -8,6 +8,7 @@ import { useSwipe } from '@/components/ui/useDrag';
 import {
   hotelByName,
   hotelCardPhoto,
+  hotels,
   hotelShownTabs,
   hotelTabLabels,
   hotelTabPhotos,
@@ -15,7 +16,7 @@ import {
   type HotelRecord,
   type HotelTabId,
 } from '@/lib/data/hotels';
-import { staysIntended, staysNote } from '@/lib/data/homeHotels';
+import { STAY_CTA, staysDisclaimer, staysOpening } from '@/lib/data/homeHotels';
 import type { Journey } from '@/lib/journeys';
 import { placePhotos } from './placePhotos';
 import './stays.css';
@@ -25,26 +26,36 @@ import './stays.css';
  * for each (Ishika's notes of 9 Nov 2026, item 23, after A&K's): the hotel's
  * name as the title, its photographs with arrows, tabs for what the hotel
  * offers, its website and the photographs' credits at the foot. The cards and
- * the write-ups come from src/lib/data/hotels.ts. Marc's note that the final
- * hotels may vary by departure opens the section (his review of 23 Nov 2026),
- * and a hotel still to be confirmed is no longer marked on the page.
+ * the write-ups come from src/lib/data/hotels.ts. A hotel still to be
+ * confirmed is no longer marked on the page.
+ *
+ * The client's review of December 2026: one opening sentence on every journey
+ * (`staysOpening`, or the journey's `staysIntro`); the accommodation
+ * disclaimer below the cards, in small type (`staysDisclaimer`, or the
+ * journey's `hotelsNote`); each card's button reads "Discover Your Stay";
+ * and the cards never leave one alone on a row: three across, six as three
+ * by two, four as two by two (four across on a wide screen), five as three
+ * and two (stays.css, by `data-n`).
  *
  * Ishika's change list of 28 Nov 2026, item 8, and Marc's voice note: each
  * tab has its own photographs, so The Rooms shows rooms, Dining the
  * restaurants and bars and Spa & Wellness the spa, and choosing a tab turns
  * the gallery to that tab's photographs, from its first. A tab with no
  * photographs, or a facility the hotel does not have, is not listed at all.
- * A journey may carry its own hotel note (`hotelsNote`), shown in place of
- * the shared one.
+ * A hotel with one description shows it without a row of tabs, and one with
+ * no website shows no link to it.
  */
 
 type StayCard = {
   key: string;
   name: string;
-  /** "Lucerne · 3 nights" */
+  /** "Lucerne · 3 nights": the place as the journey labels the hotel (`label`, else `place`). */
   where: string;
-  /** The hotel's card photograph (`hotelCardPhoto`), else the photograph of its town. */
-  photo?: { src: string; alt: string };
+  /**
+   * The hotel's card photograph (`hotelCardPhoto`), else the photograph of
+   * its town; `pos` keeps its subject in the card's frame.
+   */
+  photo?: { src: string; alt: string; pos?: string };
   url?: string;
   /** The hotel's record; without one the card does not open a pop-up. */
   hotel?: HotelRecord;
@@ -53,13 +64,55 @@ type StayCard = {
 const nights = (n?: number) => (n ? `${n} ${n === 1 ? 'night' : 'nights'}` : '');
 
 /**
+ * A card's place and nights, "Rovinj, Croatia · 2 nights". Where a narrow card
+ * needs two lines for them, the nights go down whole: the dot stays with the
+ * place, and "2 nights" is never split.
+ */
+const whereLine = (place: string, length: string) =>
+  length ? `${place}\u00a0· ${length.replace(' ', '\u00a0')}` : place;
+
+/**
  * The gallery's photographs' sizes. The frame is 3:2, so a wider photograph
  * is drawn wider than the frame to cover it: 44rem leaves room for one up to
  * 16:9.
  */
 const GALLERY_SIZES = '(min-width: 640px) 44rem, 100vw';
 
-/** Each hotel of the journey, with its stay's nights and its photograph. */
+/** How wide a card's photograph is drawn, by how many cards the grid holds (stays.css). */
+const cardSizes = (count: number) =>
+  count === 4
+    ? '(min-width: 1280px) 25vw, (min-width: 601px) 50vw, 100vw'
+    : count % 3 === 0
+      ? '(min-width: 880px) 33vw, (min-width: 700px) 50vw, 100vw'
+      : '(min-width: 1101px) 33vw, (min-width: 601px) 50vw, 100vw';
+
+/**
+ * The hotel of the journey's own extension (`addOn.hotel`: Rome, on La Dolce
+ * Vita in Southern Italy). It has no card here, since it is not one of the
+ * journey's stays, but its button in the extension opens the same pop-up.
+ */
+function addOnCard(journey: Journey): StayCard | undefined {
+  const stay = journey.flyer?.addOn?.hotel;
+  if (!stay) return undefined;
+  const hotel =
+    (stay.hotelId ? hotels.find((h) => h.id === stay.hotelId) : undefined) ??
+    hotelByName(stay.name);
+  if (!hotel) return undefined;
+  return {
+    key: `add-on-${stay.name}`,
+    name: stay.name,
+    where: whereLine(stay.place, nights(stay.nights)),
+    hotel,
+  };
+}
+
+/**
+ * Each hotel of the journey, with its stay's nights and its photograph. The
+ * stay is found by the hotel's `place`; the card and the pop-up print the
+ * place as the client labels the hotel where he writes it otherwise (`label`:
+ * "Rovinj, Croatia · 2 nights" on The Adriatic Collection, "Fasano & Valle
+ * d’Itria · 3 nights" on La Dolce Vita in Southern Italy).
+ */
 function cardsOf(journey: Journey): StayCard[] {
   const flyer = journey.flyer;
   if (!flyer) return [];
@@ -69,11 +122,12 @@ function cardsOf(journey: Journey): StayCard[] {
     const hotel = hotelByName(h.name);
     const lead = hotel && hotelCardPhoto(hotel);
     const length = nights(stay?.nights);
+    const place = h.label ?? h.place;
     return {
       key: `${h.place}-${h.name}`,
       name: h.name,
-      where: length ? `${h.place} · ${length}` : h.place,
-      photo: lead ? { src: lead.src, alt: lead.alt } : placePhotos[h.place],
+      where: whereLine(place, length),
+      photo: lead ? { src: lead.src, alt: lead.alt, pos: lead.pos } : placePhotos[h.place],
       url: hotel?.url ?? h.url,
       hotel,
     };
@@ -89,12 +143,18 @@ function creditLine(photos: HotelPhoto[]) {
 }
 
 /**
- * `note`: the journey's own hotel note, in place of the shared one; without
- * it, the journey's `hotelsNote` (JourneyFlyer), else the shared note.
+ * `note`: the journey's own accommodation disclaimer, in place of the shared
+ * one; without it, the journey's `hotelsNote` (JourneyFlyer), else the
+ * shared disclaimer.
  */
 export function Stays({ journey, note }: { journey: Journey; note?: string }) {
   const cards = useMemo(() => cardsOf(journey), [journey]);
-  const ownNote = note ?? journey.flyer?.hotelsNote;
+  /** Every hotel a button on the page may open: the cards', and the extension's. */
+  const openable = useMemo(() => {
+    const extra = addOnCard(journey);
+    return extra ? [...cards, extra] : cards;
+  }, [cards, journey]);
+  const disclaimer = note ?? journey.flyer?.hotelsNote ?? staysDisclaimer;
   const [active, setActive] = useState<StayCard | null>(null);
   const [open, setOpen] = useState(false);
   /** Counts the openings, so a hotel opened again starts on its first tab and photograph. */
@@ -104,7 +164,8 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
   const whereId = useId();
 
   /* The itinerary names each stay's hotel, and each day's night, on a button
-     carrying the hotel's name (`data-hotel`: RouteLive, JourneyDays): a press
+     carrying the hotel's name (`data-hotel`: RouteLive, JourneyDays), and the
+     journey's own extension has one for its hotel (JourneyAddOn): a press
      opens the same pop-up as the hotel's card here, and focus goes back to
      that button when it closes (the owner's brief of 30 November 2026). */
   useEffect(() => {
@@ -112,7 +173,7 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
       const target = event.target instanceof Element ? event.target : null;
       const button = target?.closest<HTMLElement>('button[data-hotel]');
       if (!button) return;
-      const card = cards.find((c) => c.hotel && c.name === button.dataset.hotel);
+      const card = openable.find((c) => c.hotel && c.name === button.dataset.hotel);
       if (!card) return;
       opener.current = button;
       setActive(card);
@@ -121,7 +182,7 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
-  }, [cards]);
+  }, [openable]);
 
   if (cards.length === 0) return null;
 
@@ -139,13 +200,9 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
           <p className="lab">Stays</p>
           <h2 id="jy-stay-h">Where you’ll stay</h2>
         </div>
-        <p className="say">
-          {journey.flyer?.staysIntro ??
-            'Handpicked luxury properties, selected for their character, outstanding hospitality, and sense of place.'}
-        </p>
-        <p className="jst-note">{ownNote ? ownNote : `${staysNote} ${staysIntended}`}</p>
+        <p className="say">{journey.flyer?.staysIntro ?? staysOpening}</p>
       </div>
-      <ul className="jst-grid">
+      <ul className="jst-grid" data-n={cards.length}>
         {cards.map((card) => (
           <li key={card.key} className="jst-card" data-opens={card.hotel ? '' : undefined}>
             <div className="jst-ph">
@@ -155,7 +212,8 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
                   src={card.photo.src}
                   alt={card.photo.alt}
                   fill
-                  sizes="(min-width: 1100px) 33vw, (min-width: 601px) 50vw, 100vw"
+                  sizes={cardSizes(cards.length)}
+                  style={card.photo.pos ? { objectPosition: card.photo.pos } : undefined}
                 />
               )}
               <span className="jst-pill">{card.where}</span>
@@ -165,13 +223,13 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
                 {card.hotel ? (
                   // The button covers the whole card (stays.css), so a press
                   // anywhere on it opens the pop-up. Its name ends with the
-                  // card's visible "More about the hotel", so a voice command
+                  // card's visible "Discover Your Stay", so a voice command
                   // that says those words finds it; it is given whole, since
                   // a hidden span would be read with a space before its comma.
                   <button
                     type="button"
                     aria-haspopup="dialog"
-                    aria-label={`${card.name}, more about the hotel`}
+                    aria-label={`${card.name}, ${STAY_CTA}`}
                     onClick={(event) => show(card, event.currentTarget)}
                   >
                     {card.name}
@@ -182,7 +240,7 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
               </h3>
               {card.hotel ? (
                 <p className="jst-more" aria-hidden>
-                  More about the hotel
+                  {STAY_CTA}
                   <svg viewBox="0 0 12 12" focusable="false">
                     <path d="M6 1.5v9M1.5 6h9" />
                   </svg>
@@ -199,6 +257,8 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
           </li>
         ))}
       </ul>
+      {/* The accommodation disclaimer, below the cards in small type. */}
+      <p className="jst-note">{disclaimer}</p>
 
       {/* The pop-up is placed only once a hotel is opened, already open (as
           the journey forms' is), so the page never carries its title empty
@@ -228,7 +288,10 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
 /**
  * A hotel's pop-up: where it is, the chosen tab's photographs, the tabs and
  * the foot. Only the tabs with photographs are listed (`hotelShownTabs`), and
- * each tab's gallery holds its own photographs only, from its first.
+ * each tab's gallery holds its own photographs only, from its first. A hotel
+ * with a single description (one tab, or none with a photograph) shows it as
+ * plain text under its photograph, with no row of tabs; its website is
+ * linked only where the record has one.
  */
 function HotelPopup({
   card,
@@ -239,7 +302,10 @@ function HotelPopup({
   hotel: HotelRecord;
   whereId: string;
 }) {
-  const tabs = hotelShownTabs(hotel);
+  const shown = hotelShownTabs(hotel);
+  /* A hotel whose record has words but no photograph yet still says them. */
+  const tabs = shown.length > 0 ? shown : hotel.tabs.slice(0, 1);
+  const tabbed = tabs.length > 1;
   const [tab, setTab] = useState<HotelTabId | undefined>(tabs[0]?.id);
   const [index, setIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -306,7 +372,13 @@ function HotelPopup({
         />
       )}
 
-      {tabs.length > 0 && (
+      {!tabbed && current && (
+        <div className="hpop-panel hpop-only">
+          <p>{current.text}</p>
+        </div>
+      )}
+
+      {tabbed && (
         <>
           <div
             role="tablist"
@@ -346,15 +418,19 @@ function HotelPopup({
         </>
       )}
 
-      <div className="hpop-foot">
-        <a className="hpop-site" href={hotel.url} target="_blank" rel="noopener noreferrer">
-          Visit hotel website <span aria-hidden>↗</span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        {/* The credits of the chosen tab's photographs: a town's photographer
-            under Nearby only, not under the rooms. */}
-        {photos.length > 0 && <p className="hpop-credit">{creditLine(photos)}</p>}
-      </div>
+      {(hotel.url || photos.length > 0) && (
+        <div className="hpop-foot">
+          {hotel.url && (
+            <a className="hpop-site" href={hotel.url} target="_blank" rel="noopener noreferrer">
+              Visit hotel website <span aria-hidden>↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+          {/* The credits of the chosen tab's photographs: a town's photographer
+              under Nearby only, not under the rooms. */}
+          {photos.length > 0 && <p className="hpop-credit">{creditLine(photos)}</p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -426,6 +502,7 @@ function Gallery({
               fill
               sizes={GALLERY_SIZES}
               draggable={false}
+              style={photo.pos ? { objectPosition: photo.pos } : undefined}
             />
           </div>
         ))}

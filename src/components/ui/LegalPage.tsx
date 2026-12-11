@@ -1,4 +1,4 @@
-import { SectionLabel, Tick } from '@/components/ui/Editorial';
+import { SectionLabel } from '@/components/ui/Editorial';
 import { enterAt } from '@/lib/motion';
 import { site } from '@/lib/site';
 
@@ -76,8 +76,7 @@ export function LegalPage({
 
       {draft && (
         <div className="bg-panel">
-          <p className="container-site kicker m-0 flex items-center gap-4 py-5 text-ink">
-            <Tick className="shrink-0" />
+          <p className="container-site kicker m-0 py-5 text-ink">
             Draft structure — final wording to be supplied by {site.founder.name}.
           </p>
         </div>

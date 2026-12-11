@@ -126,7 +126,7 @@ export type MenuJourney = {
   route: string;
   days: number;
   country: string;
-  /** 'Dates to be announced', until Marc sets the dates. */
+  /** 'May 2027', or the year alone ('2027') until Marc sets the dates. */
   departure: string;
   /** 'New', 'Waitlist' or 'Sold out'; null for an open journey. */
   label: string | null;
@@ -161,9 +161,9 @@ export type MenuWay = {
 export type SiteMenu = {
   journeys: MenuJourney[];
   /**
-   * The departure text when every listed journey shares one ('Dates to be
-   * announced' today), shown once under the list; null once they differ, and
-   * each journey then carries its own.
+   * The departure text when every listed journey shares one, shown once
+   * under the list; null when they differ, and each journey then carries its
+   * own.
    */
   datesNote: string | null;
   destinations: MenuDestination[];

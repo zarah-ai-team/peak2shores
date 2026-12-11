@@ -162,15 +162,11 @@
 .jy .hero-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgb(8 20 28 / 0.68) 0%, rgb(8 20 28 / 0.54) 50%, rgb(8 20 28 / 0) 78%),
-    linear-gradient(
-      180deg,
-      rgb(8 20 28 / 0.5) 0%,
-      rgb(8 20 28 / 0) 24%,
-      rgb(8 20 28 / 0) 44%,
-      rgb(8 20 28 / 0.88) 100%
-    );
+  /* As light as the white words allow (the client's review of 9 December
+     2026: "the natural colours come through"). Over the whole photograph
+     only a little at the top, for the header; the shade the words need lies
+     behind the words alone (`.hero-c::before`, jy-top.css). */
+  background: linear-gradient(180deg, rgb(8 20 28 / 0.42) 0%, rgb(8 20 28 / 0) 22%);
 }
 .jy .hero-c {
   position: absolute;
@@ -214,10 +210,9 @@
     color: var(--sky);
   }
 }
-.jy .crumb i {
-  width: 1.75rem;
-  height: 1px;
-  background: var(--sky);
+.jy .crumb > i {
+  font-style: normal;
+  color: var(--sky);
 }
 .jy.hero h1 {
   margin: 1.375rem 0 1.5rem;
@@ -264,7 +259,9 @@
   font-size: 0.6875rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #c9d6de;
+  /* Lighter than the other small labels: the bar lets the photograph through,
+     and over bright rock or sky #c9d6de fell to 3.9:1. This holds 4.5:1. */
+  color: #e6edf1;
 }
 .jy .facts dd {
   margin: 0.5rem 0 0;
@@ -741,9 +738,6 @@
 .jy .facts {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
-.jy .facts dd.tba {
-  color: var(--sky);
-}
 .jy .facts dd.live i {
   background: var(--sky);
   box-shadow: none;
@@ -796,13 +790,6 @@
   gap: 0.875rem;
   color: var(--lake);
 }
-.jy.intro .lab::before {
-  content: '';
-  flex: none;
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-}
 .jy.intro .ov-head {
   padding-bottom: clamp(2rem, 3.4vw, 3rem);
   border-bottom: 1px solid var(--rule);
@@ -827,7 +814,8 @@
    italic is kept for Marc's own closing thought. */
 .jy.intro .it {
   margin: 0;
-  max-width: 36rem;
+  /* Wider than before (36rem): the client's review of 9 December 2026. */
+  max-width: 44rem;
   font-family: var(--serif);
   font-size: clamp(1.4375rem, 1.95vw, 1.75rem);
   font-weight: 400;
@@ -841,7 +829,7 @@
    regular weight rather than its light one. A long one folds after its
    second paragraph under "Read the full introduction" (IntroMore). */
 .jy.intro .ov-intro {
-  max-width: 36rem;
+  max-width: 44rem;
 }
 .jy.intro .ip {
   margin: 1.125rem 0 0;
@@ -960,9 +948,11 @@
     transition: top 0.45s var(--ease-editorial);
   }
 }
+/* Three figures, evenly set: days, stays, countries (the client's review of
+   9 December 2026: no nights). They keep one row at every width. */
 .jy.intro .nums {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0 0 2rem;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
@@ -996,43 +986,15 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-/* "Want to take this journey privately? Learn more" (Ishika's notes of
-   9 November 2026, item 18), directly under the figures: the question in the
-   page's italic, its link to Bespoke Private Travel beside it, or under it
-   where the column is too narrow for both. */
-.jy.intro .priv {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 1rem;
-  margin: 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
-  line-height: 1.45;
-  color: #24313b;
-}
-.jy.intro .priv .tlink {
-  padding-top: 0.5rem;
-  font-style: normal;
-  color: var(--ink);
-}
-@media (hover: hover) {
-  .jy.intro .priv .tlink:hover {
-    color: var(--color-brand-deep);
-  }
-}
-/* A finger gets the full 44px, the words still sitting on their rule. */
-@media (pointer: coarse) {
-  .jy.intro .priv .tlink {
-    display: inline-flex;
-    align-items: flex-end;
-    min-height: 44px;
-  }
-}
+/* "Want to take this journey privately?" and its "Learn More", under the
+   figures and the pictures: jy-top.css. */
+/* Marc's note, then the Journey Highlights (JyIntro): side by side, the note
+   in the narrower column on the left and the highlights in two columns of
+   their own on the right, so the two stand about as tall as each other; one
+   above the other from 800px down. */
 .jy.intro .ov-more {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 3rem clamp(2.5rem, 6.7vw, 6rem);
   align-items: start;
   margin-top: clamp(3.5rem, 6vw, 5.5rem);
@@ -1135,16 +1097,6 @@
   .jy.intro .hl ul {
     grid-template-columns: minmax(0, 1fr);
   }
-  .jy.intro .nums {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .jy.intro .nums > div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .jy.intro .nums > div:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
 }
 /* On a phone the Overview's title takes the size of the page's other section
    titles, a step smaller again at 320px, so it breaks into even lines rather
@@ -1159,23 +1111,10 @@
     font-size: 1.875rem;
   }
 }
-/* The figures take two rows wherever their column is too narrow for four
-   side by side: beside the journey's line on a tablet, or with the reader's
-   text set larger. In rem, so it follows the text size. */
+/* The figures' column measures itself, so the figures and the pictures under
+   them can follow its width (jy-top.css). */
 .jy.intro .side {
   container-type: inline-size;
-}
-@container (width < 25.5rem) {
-  .jy.intro .nums {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .jy.intro .nums > div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .jy.intro .nums > div:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
 }
 
 /* -- 3. The extension banner --------------------------------------------------- */
@@ -1193,12 +1132,6 @@
   align-items: center;
   gap: 0.75rem;
   color: var(--sky);
-}
-.jy.ext .lab::before {
-  content: '';
-  width: 1.75rem;
-  height: 1px;
-  background: var(--sky);
 }
 .jy.ext h2 {
   margin-top: 1rem;
@@ -1285,44 +1218,9 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.jy .collage {
-  display: grid;
-  gap: 0.75rem;
-  height: clamp(22rem, 36vw, 32rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.jy .collage.n4 {
-  grid-template-columns: 1.25fr 1fr;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-}
-.jy .collage.n4 li:first-child {
-  grid-row: 1 / -1;
-}
-.jy .collage.n3 {
-  grid-template-columns: 1.25fr 1fr;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-}
-.jy .collage.n3 li:first-child {
-  grid-row: 1 / -1;
-}
-.jy .collage li {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.875rem;
-  background: #0b2534;
-}
-.jy .collage li span {
-  position: absolute;
-  left: 0.875rem;
-  bottom: 0.75rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
-}
+/* The banner's pictures are in jy-mid.css: the composition the client asked
+   to keep (`.xcomp`, once `.collage` here), the equal tiles (`.xpics`) and
+   the small carousel (`.xcar`); the client's review of December 2026. */
 
 /* -- 4. Dates & rates ----------------------------------------------------------- */
 .jy.dep {
@@ -1887,9 +1785,6 @@
     border-right: 0;
     border-top: 1px solid var(--line);
   }
-  .jy .collage {
-    height: 20rem;
-  }
   .jy .pcard {
     transform: translateX(calc(-50% + var(--off) * 100%));
   }
@@ -1967,11 +1862,13 @@
 }
 
 /* Phone: the extension's route as a grid of stops, like the hero's, so its
-   six places never run off the screen. */
+   six places never run off the screen. A column is never narrower than its
+   longest word ("Emilia-Romagna", which is kept whole, ran into the next
+   stop's nights at 390px and under); the others share what is left. */
 @media (max-width: 800px) {
   .jy .xroute {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
     gap: 2rem 0.75rem;
   }
   .jy .xroute::before {
@@ -1986,35 +1883,11 @@
   }
 }
 
-/* Phone: the hero's words sit over the middle of the photograph, so the shade
-   covers it evenly and deepens toward the facts. */
-@media (max-width: 800px) {
-  .jy .hero-shade {
-    background: linear-gradient(
-      180deg,
-      rgb(8 20 28 / 0.6) 0%,
-      rgb(8 20 28 / 0.64) 12%,
-      rgb(8 20 28 / 0.68) 60%,
-      rgb(8 20 28 / 0.88) 100%
-    );
-  }
-}
-
 /* -- Review fixes, 17 Nov --------------------------------------------------- */
 /* Keyboard focus on the navy bands: the water-blue ring (7.9:1), not ink. */
 .jy.ext :focus-visible,
 .jy .rate :focus-visible {
   outline-color: var(--sky);
-}
-/* The place names in the extension's collage, on small dark pills: a soft
-   shadow alone fell to 1.6:1 over a bright photograph. */
-.jy .collage li span {
-  left: 0.625rem;
-  bottom: 0.625rem;
-  padding: 0.3125rem 0.625rem;
-  border-radius: 999px;
-  background: rgb(8 20 28 / 0.6);
-  text-shadow: none;
 }
 @media (max-width: 800px) {
   /* On a phone the line under the title is white: over the journeys' own

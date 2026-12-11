@@ -1,58 +1,124 @@
 import Image from 'next/image';
+import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { PillarSymbol, pillarName } from '@/components/ui/PillarSymbol';
 import type { JourneyFlyer } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import './signature.css';
 
+/** A phone held sideways (signature.css): two cards across the short screen. */
+const SIDEWAYS = '(orientation: landscape) and (max-height: 500px) and (max-width: 1100px)';
+
 /**
- * A journey's signature experiences, each with its photograph: what sets it
- * apart from a conventional tour (Marc's brief for The Soul of Sicily, 27
- * November 2026, chosen by the owner the same day). After the overview, three
- * across on a laptop, two on a tablet, and on a phone a row swiped sideways.
- * An experience tagged with one of the four pillars (Taste, Connect,
- * Discover, Adventure: Marc's point 45, 28 Nov 2026) carries its symbol and
- * name beside its number, as on the Experiences page.
+ * Each photograph's frame, by how many experiences share the section, at
+ * each screen width (signature.css): its width and its shape. Three stand
+ * three across, upright 4:5. Four stand two by two, 3:2 (four across, 4:5,
+ * on a very wide screen), and are 4:5 below 1100px (1:1 on a tablet held
+ * sideways, 3:2 on a phone held sideways). On a phone each takes most of the
+ * screen in a row swiped sideways. A photograph wider in shape than its frame
+ * is drawn wider than the frame, and `coverSizes` asks for that width, so a
+ * wide photograph in an upright frame stays sharp and an upright one is not
+ * sent a file twice as wide as it is drawn.
+ */
+const framesFor = (n: number): FrameStep[] =>
+  n === 3
+    ? [
+        [SIDEWAYS, '44vw', 4 / 5],
+        ['(max-width: 760px)', '82vw', 4 / 5],
+        ['(max-width: 900px)', '44vw', 4 / 5],
+        [null, '30vw', 4 / 5],
+      ]
+    : n === 4
+      ? [
+          [SIDEWAYS, '44vw', 3 / 2],
+          ['(max-width: 600px)', '82vw', 4 / 5],
+          ['(max-width: 1100px) and (orientation: portrait)', '45vw', 4 / 5],
+          ['(max-width: 1100px)', '45vw', 1],
+          ['(max-width: 1599px)', '46vw', 3 / 2],
+          [null, '23vw', 4 / 5],
+        ]
+      : n === 2
+        ? [
+            [SIDEWAYS, '44vw', 3 / 2],
+            ['(max-width: 600px)', '82vw', 3 / 2],
+            ['(max-width: 1599px)', '46vw', 3 / 2],
+            [null, '23vw', 3 / 2],
+          ]
+        : n === 1
+          ? [
+              ['(max-width: 600px)', '100vw', 3 / 2],
+              [null, '704px', 3 / 2],
+            ]
+          : [
+              [SIDEWAYS, '44vw', 4 / 3],
+              ['(max-width: 760px)', '82vw', 4 / 3],
+              ['(max-width: 1100px)', '46vw', 4 / 3],
+              [null, '30vw', 4 / 3],
+            ];
+
+/**
+ * A journey's Signature Experiences: three or four chosen experiences that
+ * define it, each a large photograph with its number, title and a short
+ * description (the client's review of 9 December 2026: one design on every
+ * journey, fewer experiences, larger pictures). After the overview. Three
+ * stand three across; four stand two by two, never three and one; on a phone
+ * a row swiped sideways. An experience tagged with one of the four pillars
+ * (Taste, Connect, Discover, Adventure) carries its symbol and name beside
+ * its number. An experience whose photograph is missing keeps its place, on
+ * the slot's own colour, and says so in development.
  */
 export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer['signature']> }) {
-  const items = signature.items.map((x) => ({ ...x, m: getMedia(x.media) })).filter((x) => x.m.src);
+  const items = signature.items.map((x) => ({ ...x, m: getMedia(x.media) }));
   if (items.length === 0) return null;
+  const dev = process.env.NODE_ENV !== 'production';
+  const frames = framesFor(items.length);
 
   return (
-    <section className="jy sig" id="signature" aria-labelledby="sig-h">
+    <section className="jy sig" id="signature" aria-labelledby="sig-h" data-n={items.length}>
       <div className="sig-head">
         <p className="lab">Peaks2Shores signature</p>
-        <h2 id="sig-h">Signature experiences</h2>
+        <h2 id="sig-h">Signature Experiences</h2>
         {signature.intro && <p className="sig-intro">{signature.intro}</p>}
       </div>
       {/* On a phone the row scrolls sideways: a named region that takes focus,
           so the keyboard can move it in every browser (as ui/Rail). */}
-      <div className="sig-rail" role="region" aria-label="Signature experiences" tabIndex={0}>
+      <div className="sig-rail" role="region" aria-label="Signature Experiences" tabIndex={0}>
         <ol className="sig-row">
-          {items.map((x, i) => (
-            <li key={x.title} className="sig-card">
-              <span className="ph" style={{ background: x.m.tone }}>
-                <Image
-                  src={x.m.src!}
-                  alt={x.m.alt ?? ''}
-                  fill
-                  sizes="(max-width: 760px) 82vw, (max-width: 1100px) 46vw, 30vw"
-                />
-              </span>
-              <span className="sig-meta">
-                <span className="n" aria-hidden>
-                  {String(i + 1).padStart(2, '0')}
+          {items.map((x, i) => {
+            if (!x.m.src && dev)
+              console.error(
+                `[peaks2shores] Signature Experiences: no photograph for "${x.title}" (media key "${x.media}").`,
+              );
+            return (
+              <li key={x.title} className="sig-card">
+                <span className="ph" style={{ background: x.m.tone }}>
+                  {x.m.src ? (
+                    <Image
+                      src={x.m.src}
+                      alt={x.m.alt ?? ''}
+                      fill
+                      sizes={coverSizes(x.m.src, frames)}
+                      style={x.m.pos ? { objectPosition: x.m.pos } : undefined}
+                    />
+                  ) : (
+                    dev && <span className="sig-missing">Missing photograph: {x.media}</span>
+                  )}
                 </span>
-                {x.pillar && (
-                  <span className="sig-pillar">
-                    <PillarSymbol pillar={x.pillar} size="100%" />
-                    {pillarName(x.pillar)}
+                <span className="sig-meta">
+                  <span className="n" aria-hidden>
+                    {String(i + 1).padStart(2, '0')}
                   </span>
-                )}
-              </span>
-              <h3>{x.title}</h3>
-              <p>{x.text}</p>
-            </li>
-          ))}
+                  {x.pillar && (
+                    <span className="sig-pillar">
+                      <PillarSymbol pillar={x.pillar} size="100%" />
+                      {pillarName(x.pillar)}
+                    </span>
+                  )}
+                </span>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

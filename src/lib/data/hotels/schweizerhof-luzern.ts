@@ -1,0 +1,120 @@
+import { shots, type HotelRecord } from '../hotelTypes';
+
+export const hotel: HotelRecord = {
+  id: 'schweizerhof-luzern',
+  name: 'Hotel Schweizerhof Luzern',
+  place: 'Lucerne',
+  country: 'Switzerland',
+  url: 'https://www.schweizerhof-luzern.ch/en',
+  tabs: [
+    {
+      id: 'hotel',
+      // Marc's description (Ishika's change list of 28 Nov 2026, point 14).
+      text: 'Gracing the shores of Lake Lucerne since 1845, this legendary five-star hotel embodies timeless Swiss elegance and generations of family hospitality. Once a retreat for Mark Twain, Leo Tolstoy and Richard Wagner, it remains an enchanting landmark at the heart of Lucerne’s vibrant cultural scene.',
+    },
+    {
+      id: 'rooms',
+      text: '101 rooms and suites of 25 to 65 m², each telling the story of someone who stayed here. The Lucerne Luxury Suites look straight out over the lake to the mountains, some from a balcony.',
+    },
+    {
+      id: 'dining',
+      text: 'Brasserie VICO brings French brasserie classics and Swiss and international dishes to the hotel’s historic rooms, and the Schweizerhof Bar has piano music every day and a sun terrace in summer. VILLA Schweizerhof, the hotel’s restaurant in a lakeside park, holds 13 Gault&Millau points.',
+    },
+    {
+      id: 'spa',
+      text: 'A wellness area on the fifth floor with a Finnish sauna, a bio sauna and experience showers looking out over Lake Lucerne, massages by appointment and a Technogym fitness room.',
+    },
+    {
+      id: 'nearby',
+      text: 'The hotel stands on the Schweizerhofquai: the car-free Old Town, the Chapel Bridge, the KKL and the lake steamers toward Mount Rigi and Mount Pilatus are all a walk away.',
+    },
+  ],
+  photos: shots('© Hotel Schweizerhof Luzern', 'https://www.schweizerhof-luzern.ch/en', [
+    {
+      src: '/images/hotels/schweizerhof-luzern/01-hotel-at-blue-hour.jpg',
+      alt: 'Hotel Schweizerhof Luzern lit up at dusk on the Schweizerhofquai, its facade and the Swiss flag reflected in Lake Lucerne',
+      width: 2560,
+      height: 1702,
+      tab: 'hotel',
+      card: true,
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/07-hotel-from-the-air.jpg',
+      alt: 'The hotel from the air at dusk, its lit facade above the tree-lined promenade and a jetty on Lake Lucerne',
+      width: 2560,
+      height: 1501,
+      tab: 'hotel',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/05-staircase.jpg',
+      alt: 'The hotel’s historic staircase from above, a red runner winding down beside a wrought-iron balustrade',
+      width: 2560,
+      height: 1612,
+      tab: 'hotel',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/02-lucerne-luxury-suite.jpg',
+      alt: 'A Lucerne Luxury Suite: a chandelier, a chaise longue and balcony doors open to the lake',
+      width: 2560,
+      height: 1706,
+      tab: 'rooms',
+      source: 'https://www.schweizerhof-luzern.ch/en/rooms/lucerne-luxury-suite',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/03-lifestyle-junior-suite.jpg',
+      alt: 'A Lifestyle Junior Suite, a line about music written on the wall above the bed, an arched window onto the lake',
+      width: 2560,
+      height: 1706,
+      tab: 'rooms',
+      source: 'https://www.schweizerhof-luzern.ch/en/rooms/lifestyle-junior-suite',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/04-brasserie-vico.jpg',
+      alt: 'Brasserie VICO beneath stucco ceilings and chandeliers, velvet banquettes along the laid tables',
+      width: 2560,
+      height: 1707,
+      tab: 'dining',
+      source: 'https://www.schweizerhof-luzern.ch/en/restaurants-bar',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/08-schweizerhof-bar.jpg',
+      alt: 'The Schweizerhof Bar beneath chandeliers and a gilded ceiling, bar stools along the counter',
+      width: 2560,
+      height: 1707,
+      tab: 'dining',
+      source: 'https://www.schweizerhof-luzern.ch/en/restaurants-bar/schweizerhof-bar',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/09-sauna.jpg',
+      alt: 'The sauna lined in pale wood, warm lights either side of a window strip',
+      width: 2560,
+      height: 1612,
+      tab: 'spa',
+      source: 'https://www.schweizerhof-luzern.ch/en/wellness/fitness-sauna',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/10-fitness-room.jpg',
+      alt: 'The fitness room: exercise bikes and cross trainers in a bright white room',
+      width: 2560,
+      height: 1612,
+      tab: 'spa',
+      source: 'https://www.schweizerhof-luzern.ch/en/wellness/fitness-sauna',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/06-chapel-bridge.jpg',
+      alt: 'Lucerne’s Chapel Bridge and Water Tower on the Reuss at dusk, the old town behind',
+      width: 2560,
+      height: 1612,
+      tab: 'nearby',
+      source: 'https://www.schweizerhof-luzern.ch/en/luzern',
+    },
+    {
+      src: '/images/hotels/schweizerhof-luzern/11-lucerne-from-above.jpg',
+      alt: 'Lucerne from above, a covered wooden bridge across the Reuss in the old town, the mountains beyond',
+      width: 2560,
+      height: 1612,
+      tab: 'nearby',
+      source: 'https://www.schweizerhof-luzern.ch/en/luzern',
+    },
+  ]),
+};

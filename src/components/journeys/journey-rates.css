@@ -2,10 +2,12 @@
  * Dates & Prices and Additional information on a journey's page, after
  * A&K's: two sections. The first, on paper, holds the departures as a ruled
  * table (an ink rule above it, hairlines between rows and columns, figures
- * in the serif). The second, on stone, sets
- * out what the journey includes and leaves out, the price notes and the
- * deposit and payment terms, every line with its icon. Scoped to `.jy.dp`
- * and `.jy.dpi`; the tokens are journey-editorial.css's.
+ * in the serif). The second, on the light blue, sets out in four white
+ * cards what the journey includes and does not, the pricing and journey
+ * details, and booking and payment, every line with its icon. Scoped to
+ * `.jy.dp` and `.jy.dpi`; the tokens are journey-editorial.css's. The rules
+ * added with Marc's review of 9 December 2026 (the state without a date,
+ * the grouped inclusions) are in jy-rates.css.
  */
 
 /* -- Shared: the two sections' heads ------------------------------------------ */
@@ -36,27 +38,6 @@
   font-size: 1rem;
   line-height: 1.65;
   color: var(--muted);
-}
-
-/* -- The sample notice -------------------------------------------------------- */
-.jy .dp-sample {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  margin: 0 0 2rem;
-  padding: 0.875rem 1.125rem;
-  border: 1px solid rgb(1 143 201 / 0.35);
-  border-radius: 0.5rem;
-  background: var(--color-panel);
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--color-stone-text);
-}
-.jy .dp-sample svg {
-  flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin-top: 0.1rem;
 }
 
 /* -- The filter --------------------------------------------------------------- */
@@ -140,8 +121,7 @@
   line-height: 1.25;
   white-space: nowrap;
 }
-.jy .rt-d small,
-.jy .av-sub {
+.jy .rt-d small {
   display: block;
   margin-top: 0.25rem;
   font-size: 0.75rem;
@@ -161,14 +141,10 @@
   color: var(--muted);
 }
 
-/* Availability: each departure's status from its confirmed guests, as the
-   site draws it everywhere (AvailabilityTag: a dot in the brand blue, ringed
-   once guaranteed, muted once sold out; no pill, nothing bright), and under
-   it the status's secondary words, or Limited Availability's. */
-.jy .rt-av .av-sub {
-  margin-top: 0.375rem;
-  letter-spacing: 0.02em;
-}
+/* Availability: each departure's status, as the site draws it everywhere
+   (AvailabilityTag: a dot in the brand blue, ringed once guaranteed, muted
+   once sold out; no pill, nothing bright). What each status means is in the
+   legend under the table. */
 
 /* The Details button. */
 .jy .rt-t {
@@ -255,15 +231,13 @@
 .jy .rt-facts dt {
   color: var(--muted);
 }
+/* A figure, or "On request", stays on one line; its name wraps beside it. */
 .jy .rt-facts dd {
+  flex: none;
   margin: 0;
   font-weight: 600;
   text-align: right;
-}
-@media (max-width: 360px) {
-  .jy .rt-facts dd {
-    white-space: nowrap;
-  }
+  white-space: nowrap;
 }
 .jy .rt-notes ul {
   display: grid;
@@ -294,17 +268,17 @@
   justify-items: start;
   gap: 0.625rem;
 }
-.jy .rt-stw,
-.jy .rt-dep {
+.jy .rt-stm,
+.jy .rt-stw {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--muted);
 }
-.jy .rt-dep {
-  padding-top: 0.625rem;
-  border-top: 1px solid var(--rule);
-  color: var(--ink);
+.jy .rt-stm {
+  font-weight: 500;
+}
+.jy .rt-stw {
+  color: var(--muted);
 }
 .jy .rt-cta {
   display: flex;
@@ -317,31 +291,32 @@
   padding-top: 0.25rem;
 }
 
-/* What the statuses mean, in brief, under the table. */
+/* What the three statuses mean, under the table: each status over its
+   meaning, three across, and the way on to the full explanation beneath. */
 .jy .dp-key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
   margin-top: 1.75rem;
 }
 .jy .dp-key ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.875rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .jy .dp-key li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.375rem;
 }
 .jy .dp-key li > span:last-child {
   font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 .jy .dp-key .tlink {
@@ -504,10 +479,11 @@
   .jy .rt tbody th {
     display: block;
   }
+  /* The facts start level, so their names stand on one line. */
   .jy .rt-row {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: center;
+    align-items: start;
     gap: 1rem 1.25rem;
     padding: 1.25rem 0;
     border-bottom: 1px solid var(--rule);
@@ -534,6 +510,7 @@
   }
   .jy .rt-t {
     width: auto;
+    align-self: center;
     text-align: right !important;
   }
   .jy .rt-row.is-open {
@@ -578,8 +555,15 @@
     align-self: center;
   }
   .jy .dp-key ul {
-    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
+  }
+}
+/* The narrowest phones: the column names close up a little, so that "Single
+   Supplement" keeps to one line and the two prices stand level. */
+@media (max-width: 359.98px) {
+  .jy .rt-row > [data-k]::before {
+    letter-spacing: 0.12em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -795,17 +779,4 @@
     font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
-}
-.jy .rate .rate-st {
-  display: grid;
-  gap: 0.5rem;
-  margin: 1rem 0 0.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-.jy .rate .rate-st p {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: #c9d6de;
 }

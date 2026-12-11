@@ -1,6 +1,6 @@
-import { availabilityText } from '@/lib/availability';
+import { availability, availabilityText, BOOKING_DEPOSIT, STATUSES } from '@/lib/availability';
 import { getJourneys, getSiteSettings } from '@/lib/content';
-import { fromPriceLabel } from '@/lib/journeyPrice';
+import { fromPriceLine } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 
 /* Rebuilt hourly, with the journeys, so a released journey is listed on time. */
@@ -14,10 +14,28 @@ export const revalidate = 3600;
 export async function GET() {
   const [site, journeys] = await Promise.all([getSiteSettings(), getJourneys()]);
   const url = (path: string) => `${site.url}${path}`;
-  /** The journey's price line as the site shows it, in the middle of a sentence. */
-  const price = (j: (typeof journeys)[number]) => {
-    const label = fromPriceLabel(j);
-    return label.charAt(0).toLowerCase() + label.slice(1);
+  /** Words in the middle of a sentence: no capital, no closing full stop. */
+  const inline = (text: string) => text.charAt(0).toLowerCase() + text.slice(1).replace(/\.$/, '');
+  /* A journey's facts in a line. Its departure as its page gives it: the
+     dates, or the year alone while the date is not published, and nothing
+     where there is neither. Its price once it has one; until then none is
+     named. */
+  const facts = (j: (typeof journeys)[number]) => {
+    const price = fromPriceLine(j);
+    return [
+      `${j.days} days`,
+      j.departureISO
+        ? `departs ${j.departureWindow}`
+        : /^\d{4}$/.test(j.departure)
+          ? `departs in ${j.departure}`
+          : undefined,
+      price ? inline(price) : undefined,
+      site.groupSize,
+      j.hostedByMarc ? 'hosted by Marc' : undefined,
+      j.status === 'past' ? 'departed' : availabilityText(journeyAvailabilityOf(j)),
+    ]
+      .filter(Boolean)
+      .join(', ');
   };
 
   const lines = [
@@ -29,16 +47,15 @@ export async function GET() {
       `each personally curated by founder ${site.founder.name}, plus private journeys on the traveler's own dates. ` +
       `Based in Miami, with Swiss roots. Founded ${site.founded}. ` +
       `Group journeys are designed for ${site.groupSize}. ` +
-      'Each departure shows its status: Booking Now while its group comes together, Guaranteed once 10 guests have confirmed, Sold Out at 18. ' +
-      'Prices are per person in US dollars. Inquiring commits the traveler to nothing.',
+      `Each departure shows one of three statuses: ${STATUSES.map((s) => `${availability[s].label} (${inline(availability[s].meaning)})`).join(', ')}. ` +
+      `Prices are per person in US dollars. A place is secured with a booking deposit of ${BOOKING_DEPOSIT} per person. ` +
+      'Inquiring commits the traveler to nothing.',
     '',
     '## Journeys',
     '',
     ...journeys.map(
       (j) =>
-        `- [${j.title}](${url(`/journeys/${j.slug}`)}): ${j.country}, ${j.region}. ${j.days} days, ` +
-        `${j.departureISO ? `departs ${j.departureWindow}` : 'dates to be announced'}, ${price(j)}, ${site.groupSize}` +
-        `${j.hostedByMarc ? ', hosted by Marc' : ''}, ${j.status === 'past' ? 'departed' : availabilityText(journeyAvailabilityOf(j))}. ${j.lead}`,
+        `- [${j.title}](${url(`/journeys/${j.slug}`)}): ${j.country}, ${j.region}. ${facts(j)}. ${j.lead}`,
     ),
     '',
     '## Key pages',

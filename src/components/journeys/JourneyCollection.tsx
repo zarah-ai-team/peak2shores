@@ -10,7 +10,6 @@ import {
   type ReactNode,
 } from 'react';
 import type { CollectionCardData } from '@/lib/journeyCards';
-import { cardTone } from './cardTones';
 import { CollectionCard } from './CollectionCard';
 import { preloadHeroCarousel, useIdleHeroCarousel } from './HeroCarouselLazy';
 import { ShownSlugs } from './shownSlugs';
@@ -70,18 +69,18 @@ const toggle = (v: string[], x: string) => (v.includes(x) ? v.filter((y) => y !=
  * none, a Clear link while any filter is on, and the count at the row's end.
  * Every option is read from the journeys themselves, and a filter with
  * nothing to choose is left out. Then the journeys as tall product cards
- * (CollectionCard), in the order they arrive (Marc's own), taking cobalt, blue
- * and azure in turn by their place among the cards on show (cardTone;
- * Ishika's notes of 28 November 2026). The filters stand
- * above both views and hold in both: the Map view shows only the journeys
- * they let through (ShownSlugs).
+ * (CollectionCard), in the order they arrive (Marc's own), every one on the
+ * same navy (Marc's review of December 2026, in place of the cobalt, blue and
+ * azure the cards took in turn). The filters stand above both views and hold
+ * in both: the Map view shows only the journeys they let through
+ * (ShownSlugs).
  *
  * After Ishika's notes of 9 November 2026: no Sort switch (Shortest and
  * Longest only repeated the Length filter) and no Travel style filter, and
  * Month is the filter by departure month. It lists the months the journeys
- * really leave in, earliest first, then `tba` ("Dates to be announced") for
- * the journeys without dates, and it is not shown at all until some journey
- * has a month.
+ * really leave in, earliest first, then `tba` (the page's own words for the
+ * journeys without a published month), and it is not shown at all until some
+ * journey has a month.
  *
  * The panel of filters stays out until there are six journeys (FILTER_FROM;
  * Ishika's notes of 24 November 2026): until then every journey is shown, in
@@ -313,9 +312,15 @@ export function JourneyCollection({
           >
             <p className="colmap-hint">
               <i aria-hidden />
-              Choose a journey below and the globe will take you there.
+              Choose a journey and the globe will take you there.
             </p>
             {mapOpened && <ShownSlugs.Provider value={shownSlugs}>{map}</ShownSlugs.Provider>}
+            {/* `data-fab-clear`: the floating "Connect with our team" steps
+                aside while the foot of the Map view, where each journey's
+                card ends on "Explore the Journey" (below 1100px; on a wide
+                screen, the foot of the list), is where the button sits, so
+                it never covers one (collection.css). */}
+            <span className="colmap-clear" data-fab-clear aria-hidden />
           </div>
         )}
 
@@ -328,12 +333,9 @@ export function JourneyCollection({
           {/* The cards start below the page's hero, so none of their
               photographs is loaded ahead of the hero's. */}
           <ul className="grid">
-            {/* Each card's colour by its place among the cards on show, so
-                none matches the one beside it, however the list is
-                filtered (cardTone). */}
-            {shown.map((c, i) => (
+            {shown.map((c) => (
               <li key={c.slug}>
-                <CollectionCard card={c} tone={cardTone(i)} />
+                <CollectionCard card={c} />
               </li>
             ))}
             {shown.length === 0 && (

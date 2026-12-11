@@ -1,0 +1,580 @@
+/*
+ * The middle of a journey's page, after the client's review of December
+ * 2026: the new rules of the sections that present a partner journey
+ * (PartnerBanner: the extension banner and the paired-journey box) and of the
+ * optional row on the itinerary's timeline (OptionalBranch). The banner's
+ * base (its navy ground, label, title, text, route, facts and button) stays
+ * in journey-editorial.css under `.jy.ext`; this file adds its pictures (the
+ * composition, the equal tiles and the small carousel), the several
+ * paragraphs, the tables and the notes. Scoped to `.jy`.
+ */
+
+/* -- The partner banner ------------------------------------------------------ */
+
+/* The text over the pictures' middle on a laptop; a long text keeps to the
+   top, so the two columns start on one line. */
+section.jy.ext {
+  row-gap: clamp(2.25rem, 4vw, 3.5rem);
+}
+/* Straight after the navy Combinations (Dolce Vita), a hairline marks where
+   the one section ends and the other begins. */
+.jy.jco + .jy.ext {
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+.jy.ext h2 {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+/* The connecting copy, paragraph by paragraph. */
+.jy.ext .xtx {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 34rem;
+}
+.jy.ext .xtx .tx {
+  max-width: none;
+}
+/* A route of many stops (Swiss Elegance has six) shares the width evenly,
+   each name free to wrap under its dot. */
+.jy .xroute[data-n] li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.jy .xroute[data-n] li:last-child {
+  flex: 0 1 auto;
+}
+.jy .xroute[data-n] b {
+  text-wrap: balance;
+}
+/* Five or six stops beside the pictures: the names a size smaller, and on a
+   small laptop (1101-1279px), where the column is too narrow for six names
+   in one row ("Grindelwald" ran into "Montreux"), three across in two rows,
+   as on a phone. */
+@media (min-width: 800.02px) {
+  .jy .xroute[data-n='5'] b,
+  .jy .xroute[data-n='6'] b {
+    font-size: 0.9375rem;
+  }
+}
+@media (min-width: 1100.02px) and (max-width: 1279.98px) {
+  .jy .xroute[data-n='5'],
+  .jy .xroute[data-n='6'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 0.75rem;
+  }
+  .jy .xroute[data-n='5']::before,
+  .jy .xroute[data-n='6']::before {
+    display: none;
+  }
+  .jy .xroute[data-n='5'] li:last-child,
+  .jy .xroute[data-n='6'] li:last-child {
+    text-align: left;
+  }
+  .jy .xroute[data-n='5'] li:last-child::before,
+  .jy .xroute[data-n='6'] li:last-child::before {
+    left: 0;
+    right: auto;
+  }
+}
+/* A banner with a route and no facts keeps the same room above its button. */
+.jy.ext .xroute + .xctas {
+  margin-top: 2rem;
+}
+.jy.ext .xtx + .xctas {
+  margin-top: 2rem;
+}
+
+/* The pictures, set one of three ways by the journey's data (`photosLayout`):
+   the composition (`.xcomp`, the default), equal tiles (`.xpics`) or a small
+   carousel (`.xcar`). `data-n` is how many pictures a group holds. */
+
+/* The place's name on a small dark pill, the same in all three: a soft
+   shadow alone fell to 1.6:1 over a bright photograph. */
+.jy .xpill {
+  position: absolute;
+  left: 0.625rem;
+  bottom: 0.625rem;
+  max-width: calc(100% - 1.25rem);
+  padding: 0.3125rem 0.625rem;
+  border-radius: 999px;
+  background: rgb(8 20 28 / 0.6);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  /* A name wider than its picture wraps, even inside a word, rather than be
+     cut off at the picture's edge. */
+  overflow-wrap: anywhere;
+}
+
+/* The composition, as the client asked to keep it ("Retain the existing
+   three destination images", "Retain the existing four-image composition"):
+   one frame of a set height holding one tall picture and, beside it, the
+   others stacked, two or three of them. Two pictures stand side by side; one
+   fills the frame. The proportions, the space between the pictures and the
+   corners are the ones the banner had before December 2026. */
+.jy .xcomp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-self: center;
+  height: clamp(22rem, 36vw, 32rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jy .xcomp li {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: #0b2534;
+}
+.jy .xcomp[data-n='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jy .xcomp[data-n='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.jy .xcomp[data-n='3'] {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.jy .xcomp[data-n='4'] {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.jy .xcomp[data-n='3'] li:first-child,
+.jy .xcomp[data-n='4'] li:first-child {
+  grid-row: 1 / -1;
+}
+
+/* The small carousel (PartnerCarousel): one frame the size of the
+   composition, one picture at a time, round Previous and Next buttons over
+   its sides and a dot for each picture under it. A sideways swipe on the
+   frame turns the picture (useSwipe marks it); scrolling up and down, and
+   zooming, stay the page's. */
+.jy .xcar {
+  align-self: center;
+  min-width: 0;
+}
+.jy .xcar-frame {
+  position: relative;
+  height: clamp(22rem, 36vw, 32rem);
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: #0b2534;
+}
+.jy .xcar-frame[data-drag] {
+  touch-action: pan-y pinch-zoom;
+}
+/* The next picture fades in over the last, which holds until it is covered,
+   so the frame never dims between two pictures. */
+.jy .xcar-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0s linear 0.45s,
+    visibility 0s linear 0.45s;
+}
+.jy .xcar-slide[data-on] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s var(--ease-editorial);
+}
+.jy .xcar-slide img {
+  user-select: none;
+}
+/* The arrows: white discs, as the hotel pop-up's, the button blue under the
+   pointer; 44px across. Their focus ring is the water-blue of the navy
+   bands, on a dark rim so it reads over any photograph. */
+.jy .xcar-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--deep);
+  box-shadow: 0 0.25rem 1rem rgb(10 34 50 / 0.25);
+  translate: 0 -50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.3s var(--ease-editorial),
+    color 0.3s var(--ease-editorial);
+}
+.jy .xcar-arrow[data-dir='prev'] {
+  left: 0.75rem;
+}
+.jy .xcar-arrow[data-dir='next'] {
+  right: 0.75rem;
+}
+.jy .xcar-arrow svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jy .xcar-arrow:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px rgb(8 20 28 / 0.85);
+}
+@media (hover: hover) {
+  .jy .xcar-arrow:hover {
+    background: var(--color-brand-deep);
+    color: #fff;
+  }
+}
+/* The dots, as a journey card's: small and white on the navy, the current
+   one drawn out into a short bar. A finger gets the full 44px. */
+.jy .xcar-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.jy .xcar-dots button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* The keyboard's ring keeps to the dot's own round, clear of the next dot. */
+.jy .xcar-dots button:focus-visible {
+  outline-offset: -1px;
+}
+.jy .xcar-dots i {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  transition:
+    width 0.4s var(--ease),
+    background-color 0.4s var(--ease);
+}
+.jy .xcar-dots [aria-pressed='true'] i {
+  width: 1rem;
+  border-radius: 4px;
+  background: #fff;
+}
+@media (pointer: coarse) {
+  .jy .xcar-dots button {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jy .xcar-slide,
+  .jy .xcar-slide[data-on],
+  .jy .xcar-arrow,
+  .jy .xcar-dots i {
+    transition: none;
+  }
+}
+
+/* The equal tiles: clearly separate pictures with one space between them,
+   none larger than the rest. Four make two by two; three or two stand side
+   by side; one is a single picture. */
+.jy .xpics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jy .xpics li {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.875rem;
+  background: #0b2534;
+}
+.jy .xpics[data-n='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jy .xpics[data-n='2'] li {
+  aspect-ratio: 3 / 4;
+}
+.jy .xpics[data-n='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jy .xpics[data-n='3'] li {
+  aspect-ratio: 3 / 5;
+}
+
+/* Under the two columns, the width of the banner: the tables side by side,
+   the notes, then the button. */
+.jy.ext .xmore {
+  grid-column: 1 / -1;
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+.jy .xtables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.jy .xtables[data-n='1'] {
+  grid-template-columns: minmax(0, 44rem);
+}
+.jy .xtable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.jy .xtable caption {
+  padding-bottom: 0.875rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.jy .xtable th,
+.jy .xtable td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.jy .xtable tr > :last-child {
+  padding-right: 0;
+}
+.jy .xtable thead th {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a9bcc8;
+}
+/* A season keeps its year beside it ("Spring 2027"), so the two seasons'
+   headings match at every width. On the narrowest phones (under 360px) the
+   headings are set a little closer, so the table still fits: left to wrap
+   there, "Spring" broke from its year while "Autumn 2027" kept one line. */
+.jy .xtable thead th {
+  white-space: nowrap;
+}
+@media (max-width: 22.49rem) {
+  .jy .xtable thead th {
+    letter-spacing: 0.12em;
+  }
+}
+.jy .xtable tbody th,
+.jy .xtable tbody td {
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.jy .xtable tbody td {
+  color: #d5e0e7;
+  white-space: nowrap;
+}
+.jy .xtable tbody tr:last-child > * {
+  border-bottom: 1px solid var(--line);
+}
+.jy.ext .xnote {
+  max-width: 52rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #d5e0e7;
+}
+.jy.ext .xtables + .xnote {
+  margin-top: 1.75rem;
+}
+.jy.ext .xmore .xctas {
+  margin-top: 2rem;
+}
+/* A label too long for a phone's width breaks into even lines ("Explore La
+   Dolce Vita" over "in Southern Italy"), never leaving one word alone. A
+   journey's name keeps together through no-break spaces in the label. */
+.jy.ext .xctas .btn {
+  text-wrap: balance;
+}
+/* The narrowest phones (under 360px): the words a little closer set, so the
+   longest label ("Explore Swiss Elegance, Italian Lakes & Milanese Flair")
+   takes two lines rather than three, with room above and below them. */
+@media (max-width: 22.49rem) {
+  .jy.ext .xctas .btn {
+    padding: 0.625rem 1.125rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* A tablet: the text, then the pictures the width of the page. One picture
+   alone in the frame (a single picture, or the carousel's) would be cut to
+   a strip at the composition's height there, losing its sky and its
+   foreground, so that frame is taller: half the screen's width, 20rem at
+   the least. The tiles stand all in one row so the banner stays compact. */
+@media (max-width: 1100px) {
+  .jy .xcomp[data-n='1'],
+  .jy .xcar-frame {
+    height: clamp(20rem, 50vw, 32rem);
+  }
+  .jy .xpics[data-n='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .jy .xpics[data-n='4'] li,
+  .jy .xpics[data-n='3'] li {
+    aspect-ratio: 3 / 4;
+  }
+  .jy .xpics[data-n='2'] li {
+    aspect-ratio: 4 / 3;
+  }
+  .jy .xpics[data-n='1'] li {
+    aspect-ratio: 16 / 9;
+  }
+}
+/* Below 801px the route is a grid of stops, three across
+   (journey-editorial.css). Four stops make one row on a tablet and two by
+   two on a phone, never three and one; two stand side by side. Four keep
+   2rem between them, so a long name wraps under its dot instead of running
+   up to the next ("Fasano & the Valle d’Itria" came within 12px of
+   "Lecce"). The composition's frame is 20rem tall from here down, as it was
+   (the single picture and the carousel keep the tablet's rule above, which
+   comes to 20rem on a phone). */
+@media (max-width: 800px) {
+  .jy .xroute[data-n='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  .jy .xroute[data-n='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jy .xcomp:not([data-n='1']) {
+    height: 20rem;
+  }
+}
+/* A phone: four as two by two, three still side by side; the tables one
+   under another, a long cell free to wrap. */
+@media (max-width: 600px) {
+  .jy .xroute[data-n='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jy .xpics {
+    gap: 0.5rem;
+  }
+  .jy .xpics[data-n='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jy .xpics[data-n='4'] li {
+    aspect-ratio: 4 / 3;
+  }
+  .jy .xpics[data-n='1'] li {
+    aspect-ratio: 4 / 3;
+  }
+  .jy .xpill {
+    left: 0.375rem;
+    bottom: 0.375rem;
+    max-width: calc(100% - 0.75rem);
+    padding: 0.25rem 0.5rem;
+    letter-spacing: 0.12em;
+  }
+  /* Three side by side are narrow: the name a size smaller so "Lake Garda"
+     stays on one line, and a softer corner for the name that still wraps on
+     the narrowest phone. */
+  .jy .xpics[data-n='3'] .xpill {
+    padding: 0.25rem 0.4375rem;
+    border-radius: 0.625rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
+  /* The composition's stacked pictures are about 150px wide on a phone and
+     under 140px on the narrowest: there the name is a size smaller, so
+     "Lake Maggiore" keeps one line, with a softer corner should a longer
+     name still wrap. */
+  .jy .xcomp[data-n='3'] li + li .xpill,
+  .jy .xcomp[data-n='4'] li + li .xpill {
+    border-radius: 0.75rem;
+  }
+  .jy .xtables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jy .xtable tbody th,
+  .jy .xtable tbody td {
+    font-size: 1rem;
+  }
+  .jy .xtable tbody td {
+    white-space: normal;
+  }
+  .jy .xtable th,
+  .jy .xtable td {
+    padding-right: 0.75rem;
+  }
+}
+
+/* The narrowest phones (320 to 374px): every name sits a little closer, so
+   "Lake Maggiore" keeps one line on a picture half the screen wide; on the
+   composition's stacked pictures and on three tiles side by side, under
+   140px and 100px wide, it is a size smaller as well. */
+@media (max-width: 374.98px) {
+  .jy .xpill {
+    letter-spacing: 0.08em;
+  }
+  .jy .xcomp[data-n='3'] li + li .xpill,
+  .jy .xcomp[data-n='4'] li + li .xpill {
+    padding: 0.25rem 0.4375rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+  .jy .xpics[data-n='3'] .xpill {
+    left: 0.1875rem;
+    bottom: 0.1875rem;
+    max-width: calc(100% - 0.375rem);
+    padding: 0.1875rem 0.3125rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* -- The optional row on the itinerary's timeline ----------------------------- */
+
+/* Its places in order, a round bullet between them with the same space on
+   both sides (the client's review: properly spaced bullet separators, never
+   the small dot). The bullet is drawn in the markup and hidden from screen
+   readers; it stays on the line of the place before it. */
+.jr-opt .jr-places {
+  gap: 0;
+}
+.jr-opt .jr-places li:not(:last-child)::after {
+  content: none;
+}
+.jr-opt .jr-places .sep {
+  display: inline-block;
+  margin: 0 0.5rem;
+  font-size: 0.5625em;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: 0.3em;
+  color: var(--lake);
+}

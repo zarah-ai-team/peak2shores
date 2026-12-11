@@ -38,6 +38,9 @@ export function WayReveal({
 
     // Already in view (a reload further down, a link to the section): no entrance.
     el.dataset.anim = el.getBoundingClientRect().top < window.innerHeight * 0.85 ? 'in' : 'wait';
+    // Marked as such, for any flourish that should come only with an
+    // entrance (the Experiences page's toast, art.css).
+    if (el.dataset.anim === 'in') el.dataset.animNow = '';
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;

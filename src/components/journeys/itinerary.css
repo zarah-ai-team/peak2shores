@@ -38,12 +38,16 @@
   /* What sits on the map (the pill) fits itself to the map's width. */
   container-type: inline-size;
 }
+/* No `will-change: transform` here: with it a browser keeps the picture of
+   the map it drew first (the whole route, at 1x) and stretches it 1.75x at
+   every stay, so the map, its names and its route turn soft. Without it the
+   camera's move is still its own layer while it lasts, and the map is drawn
+   afresh, sharp, where it comes to rest. */
 .jr-cam {
   position: absolute;
   inset: 0;
   transform-origin: 0 0;
   transition: transform var(--cam) var(--ease);
-  will-change: transform;
 }
 .jr-cam svg {
   position: absolute;
@@ -104,16 +108,16 @@
 .jr-leg.is-air .on {
   stroke-dasharray: 7 6;
 }
+/* Each leg's mask: one dash as long as the leg, set by RouteLive (`reach`),
+   its ends and turns round, so a leg that doubles back (Rovinj to Motovun
+   and back) shows no gap where it starts or turns. */
 .jr-reveal {
   fill: none;
   stroke: #fff;
   stroke-width: 40;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: stroke-dashoffset 1.3s var(--ease) 0.25s;
-}
-.jr-reveal.on {
-  stroke-dashoffset: 0;
 }
 
 /* The places: sized in screen terms, so they hold their size as the camera closes in. */
@@ -122,7 +126,8 @@
   inset: 0;
 }
 .jr-pin,
-.jr-traveller {
+.jr-traveller,
+.jr-boat {
   position: absolute;
   width: 0;
   height: 0;
@@ -249,20 +254,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  height: 2.25rem;
-  padding: 0 1rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 1rem;
   border-radius: 999px;
   background: rgb(11 26 36 / 0.66);
   border: 1px solid rgb(255 255 255 / 0.16);
   color: #fff;
   font-size: 0.6875rem;
   font-weight: 500;
+  line-height: 1.3;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   max-width: calc(100% - 6rem);
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .jr-pill i {
   flex: none;
@@ -271,17 +275,26 @@
   border-radius: 50%;
   background: var(--sky);
 }
-/* On a narrow map (a phone's, or one beside the stays on a tablet) a long name
-   ("Motor Valley · Along the way") takes a second line rather than losing its
-   end. The frame is the query container (set on .jr-frame). */
+.jr-pt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The pill's words fit on one line where they can. Where they cannot (a long
+   place, a narrow map), they take a second line rather than lose their end,
+   on a map of any width ("Agrigento / Valley of the Temples ·" over "2
+   nights"). The nights (or "Along the way") never break, and the dot before
+   them is tied to the place (RouteLive), so no line starts with it: the
+   last line is "2 nights", or the place's last word, the dot and the nights. */
+.jr-pn {
+  white-space: nowrap;
+}
+/* On a narrow map (a phone's, or one beside the stays on a tablet) the pill's
+   words stand a little closer. The frame is the query container (set on
+   .jr-frame). */
 @container (max-width: 24rem) {
   .jr-pill {
-    height: auto;
-    min-height: 2.25rem;
     padding: 0.375rem 0.875rem;
-    white-space: normal;
-    text-overflow: clip;
-    line-height: 1.3;
     letter-spacing: 0.1em;
   }
 }
@@ -350,10 +363,37 @@
   display: inline-flex;
   gap: 1rem;
 }
+/* On the narrowest laptop (and a tablet held sideways) the map's column is
+   only just as wide as the three parts once the key carries the boat badge:
+   there the parts may come closer and the key's ways stand a little closer,
+   so "Venice to Dubrovnik" stays on the line. The range allows for a
+   scrollbar, which the screen's width counts and the column's does not. */
+@media (min-width: 1024px) and (max-width: 1079.98px) {
+  .jr-foot:has(.jr-keyboat) {
+    column-gap: 0.375rem;
+  }
+  .jr-key:has(.jr-keyboat) {
+    gap: 0.625rem;
+  }
+}
 .jr-key > span {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+  white-space: nowrap;
+}
+/* A way of the key is never parted from its label ("By" over "Road"): where
+   the ways do not fit one line, a whole way goes to the next. On the
+   narrowest phones the ways stand a little closer, so Swiss Elegance's three
+   (road, rail and boat with its badge) still share one line at 320px. */
+.jr-key {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+@media (max-width: 22.49rem) {
+  .jr-key {
+    column-gap: 0.75rem;
+  }
 }
 .jr-key path {
   fill: none;
@@ -370,6 +410,41 @@
 .jr-key .is-air {
   stroke-dasharray: 3.5 3;
   stroke-linecap: butt;
+}
+/* The small boat of the map (.jr-boat, lit), beside the boat's line in the
+   key on a journey whose map marks a boat's way with it. */
+.jr-key .jr-keyboat {
+  box-sizing: border-box;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0.125rem;
+  border: 1.5px solid var(--brand);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.94);
+}
+.jr-key .jr-keyboat path {
+  stroke: var(--brand);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+/* The arrival's line in the key, on its own line under the rest, in the
+   arrival's quiet dashes ("For guests continuing from Swiss Elegance"). */
+.jr-arrkey {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.jr-arrkey svg {
+  flex: none;
+}
+.jr-arrkey path {
+  fill: none;
+  stroke: rgb(14 47 66 / 0.6);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
 }
 
 /* -- Stay by stay -------------------------------------------------------------- */
@@ -402,12 +477,6 @@
   gap: 0.875rem;
   color: var(--lake);
 }
-.jr-main > .lab span {
-  display: block;
-  width: 2.5rem;
-  height: 1px;
-  background: var(--brand);
-}
 .jr .jr-main > h2 {
   margin-bottom: 2.5rem;
 }
@@ -417,28 +486,77 @@
   padding: 0;
 }
 
-/* The part of the journey a stay begins ("Chapter Two"), in the stays' column. */
+/* The chapter of the journey a stay begins ("Chapter Two"), in the stays'
+   column: its heading, a step larger and heavier than before (the client's
+   review of 9 December 2026), its line in small capitals, then its own
+   introduction and photographs where it has them, the photographs larger
+   than a stay's own: one across the column, two side by side, three as one
+   across and two under it, four two by two. */
 .jr-part {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  padding: 2.75rem 0 0.25rem var(--rin);
+  gap: 0.5rem;
+  padding: 3.25rem 0 0.5rem var(--rin);
 }
 .jr-stays > li:first-child .jr-part {
   padding-top: 0;
 }
-.jr-part span {
+.jr-part h3 {
+  margin: 0;
   font-family: var(--serif);
-  font-size: 1.5rem;
-  line-height: 1.2;
-}
-.jr-part small {
-  font-size: 0.75rem;
   font-weight: 500;
+  font-size: clamp(1.75rem, 2.35vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.jr-part .sub {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--lake);
+}
+.jr-part .pi {
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #3a4650;
+  text-wrap: pretty;
+}
+.jr-pph {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jr-pph li {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--color-panel);
+}
+.jr-pph img {
+  object-fit: cover;
+}
+.jr-pph[data-n='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.jr-pph[data-n='1'] li,
+.jr-pph[data-n='3'] li:first-child {
+  aspect-ratio: 16 / 9;
+}
+.jr-pph[data-n='3'] li:first-child {
+  grid-column: 1 / -1;
 }
 
 /* A stay: its node sits level with its tab (`--pt`, the room above it). */
@@ -670,6 +788,51 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+/* The days are as important as the place (the user's note of 11 December
+   2026): beside the stay's tab, the same height and corner, on a quiet light
+   blue with the words in the lake blue (6:1). Not a flex box, so the spaces
+   round its " · " stay. */
+.jr-hd .when {
+  display: inline-block;
+  padding: 0.40625rem 0.6875rem;
+  border-radius: 0.25rem;
+  background: var(--color-stone);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--lake);
+}
+/* In a narrow column (a phone, or beside the map on a tablet) the days
+   always go under the tab, so the stays of one journey all read the same
+   way. Left to wrap on their own, a short name keeps its days beside it
+   ("Cape Town") while a longer one drops them underneath ("Greater
+   Kruger"). The tab's heading takes the whole line, so the days start the
+   next one at their own width. */
+@container jrt (max-width: 26.99rem) {
+  .jr-hd .jr-name {
+    flex-basis: 100%;
+  }
+}
+/* And on any screen under 600px: from about 538px the single column is wide
+   enough for the photograph beside the line, which leaves the line itself as
+   narrow as on a phone. */
+@media (max-width: 37.49rem) {
+  .jr-hd .jr-name {
+    flex-basis: 100%;
+  }
+}
+/* A stay's line and, under it, its own introduction where it has one. */
+.jr-grid .jr-tx {
+  grid-area: tl;
+  min-width: 0;
+}
+.jr-grid .si {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #3a4650;
+  text-wrap: pretty;
+}
 .jr-grid .tl {
   grid-area: tl;
   margin: 0.625rem 0 0;
@@ -680,33 +843,46 @@
   color: var(--ink);
   text-wrap: pretty;
 }
-/* The hotel and the stay's button on one line, the hotel at its start (a long
-   name wrapping there) and the button at its end. On a phone, a tablet or a
-   small laptop the button is its chevron alone, as on the earlier design, so
-   the two always share the line (its words stay for screen readers); where
-   the stay is wider (a laptop of 1280px and up) it has its words too, and
-   drops under the hotel only where a long name leaves them no room. */
+/* A stay's line that is a whole sentence rather than a few words (over 100
+   characters: Swiss Elegance, Italy Uncovered, Southern Africa; RouteLive's
+   `is-long`), in a narrow column (a phone, or beside the map on a tablet): a
+   step smaller, and across the column under the photograph rather than
+   squeezed beside it, so it reads in five or six lines rather than eight or
+   nine. A short line keeps its size and its place beside the photograph. */
+@container jrt (max-width: 26.99rem) {
+  .jr-grid.is-long .tl {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+}
+@container jrt (min-width: 16rem) and (max-width: 26.99rem) {
+  .jr-grid.is-long {
+    grid-template-areas:
+      'hd ph'
+      'tl tl'
+      'act act';
+    grid-template-rows: auto auto auto;
+  }
+}
+/* The featured hotel, then the stay's button under it: "Explore the
+   Itinerary" in words on every stay and at every width (the client's review
+   of 9 December 2026), its chevron after them. The same two lines whether
+   the hotel's name is short or long, so every stay reads alike. */
 .jr-act {
   grid-area: act;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.75rem;
   margin-top: 1rem;
 }
 .jr-act .jr-ht {
-  flex: 0 1 auto;
   min-width: 0;
 }
 .jr-act .jr-acc {
   flex: none;
-  margin-left: auto;
 }
 .jr-acc .lb {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
   white-space: nowrap;
 }
 @container jrt (min-width: 27rem) {
@@ -714,20 +890,11 @@
     align-self: end;
   }
 }
-@container jrt (min-width: 31rem) {
-  .jr-act {
-    flex-wrap: wrap;
-    column-gap: 1.25rem;
-  }
-  .jr-act .jr-ht {
-    flex: 1 1 11rem;
-  }
-  .jr-acc .lb {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
+/* The narrowest columns (a 320px phone; beside a small map): the words a
+   little closer set, so they and the chevron keep one line. */
+@container jrt (max-width: 17rem) {
+  .jr-acc {
+    letter-spacing: 0.1em;
   }
 }
 .jr-ht {
@@ -749,8 +916,7 @@
 /* A hotel's name, opening its pop-up under "Where you'll stay" (Stays). Above
    the stay's own button, which is stretched over the whole of the head. */
 .jr-hotel,
-.jr-ht > span:last-child,
-.jr-inc li > span:last-child {
+.jr-ht > span:last-child {
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.45;
@@ -879,6 +1045,14 @@
   object-fit: cover;
   transition: transform 1.2s var(--ease);
 }
+/* A stay without a photograph of its own (the one stay of a chapter whose
+   large photograph is its own: JyItinerary, ruling R28): its tab, line,
+   hotel and button across the column, at every width. */
+.jr-top .jr-grid:not(:has(> .ph)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'hd' 'tl' 'act';
+  grid-template-rows: auto;
+}
 
 /* -- An opened stay ------------------------------------------------------------ */
 /* Closed, a stay is its head over a hairline; opened, its days fade in
@@ -1004,15 +1178,23 @@
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.1875rem, 1.45vw, 1.375rem);
-  line-height: 1.3;
+  /* A step larger than before (22px on a laptop): the client's review of
+     9 December 2026 asks for more prominent day numbers and titles. */
+  font-size: clamp(1.3125rem, 1.75vw, 1.5625rem);
+  line-height: 1.25;
   letter-spacing: normal;
   color: var(--ink);
 }
 .jr-days .dn {
   white-space: nowrap;
+  font-weight: 500;
   color: var(--lake);
   font-variant-numeric: lining-nums;
+  /* Each day on the stay's light blue too (the user's note of 11 December
+     2026), so the days are found at a glance down the itinerary. */
+  padding: 0 0.3em;
+  border-radius: 0.25rem;
+  background: var(--color-stone);
 }
 .jr-days .bar {
   width: 1px;
@@ -1039,6 +1221,46 @@
   line-height: 1.75;
   color: #3a4650;
 }
+/* A day's highlight, where Marc names one (JourneyDays' `highlight`; his
+   review of 9 December 2026, paragraph 1201): before the day's text, so
+   "Read more" never hides it. A quiet panel on the light blue, the fine star
+   of the overview's Journey Highlights, the label in the lake blue's small
+   capitals and his words in the serif. */
+.jr-days p.jr-hi {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: start;
+  align-self: stretch;
+  margin: 1rem 0 0.125rem;
+  padding: 0.875rem 1.125rem 0.9375rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-panel);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.jr-hi svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.jr-hi .k {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lake);
+}
 /* The rest of a day, under "Read more" (DayFold). */
 .jr-dmore {
   display: grid;
@@ -1057,23 +1279,34 @@
 .jr-dmore[data-snap] {
   transition: none;
 }
+/* The button is a fingertip's 44px tall (2.75rem; on a laptop's 90% root, a
+   step less, for the mouse): `--reach` above and below what shows, the
+   words and chevron on their underline (`.u`, 1.71875rem and its 1px rule),
+   and its margins give the reach back, so the line sits as it always has. */
 .jr-dtog {
+  --reach: calc(0.515625rem - 0.5px);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.875rem;
-  padding: 0.375rem 0 0.3125rem;
+  margin: calc(0.875rem - var(--reach)) 0 calc(-1 * var(--reach));
+  padding: var(--reach) 0;
   border: 0;
-  border-bottom: 1px solid currentColor;
   background: none;
   cursor: pointer;
   color: var(--lake);
   font: inherit;
   font-size: 0.6875rem;
   font-weight: 600;
+  line-height: 1.5;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   transition: color 0.3s;
+}
+.jr-dtog .u {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0 0.3125rem;
+  border-bottom: 1px solid currentColor;
 }
 .jr-dtog svg {
   width: 0.75rem;
@@ -1093,11 +1326,17 @@
     color: var(--color-brand-deep);
   }
 }
+/* Its focus ring round what shows, as before, not round the reach. */
 .jr-dtog:focus-visible {
+  outline: none;
+}
+.jr-dtog:focus-visible .u {
   outline: 2px solid var(--lake);
   outline-offset: 3px;
 }
-/* What the day includes: the night and the meals, each on its symbol. */
+/* What the day includes, in one format on every journey: "Overnight" on its
+   symbol with where the night is spent, "Meals" on its symbol with the
+   meals, the two labels in one column so what follows them lines up. */
 .jr-inc {
   display: flex;
   flex-direction: column;
@@ -1111,16 +1350,60 @@
   align-items: flex-start;
   gap: 0.5625rem;
 }
-/* A fingertip's target: the hotel's name and the fold's button reach a
-   little round themselves (44px tall), with no change to how they sit. */
-.jr-hotel::before,
-.jr-dtog::before {
+.jr-inc .k,
+.jr-optl .k {
+  flex: none;
+  width: 5.25rem;
+  padding-top: 0.1875rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.jr-inc li > :last-child,
+.jr-inc .jr-hotel {
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+/* What is optional that day: apart from what the day includes, on a dashed
+   hairline of its own, marked "Optional" in the lake blue. */
+.jr-days p.jr-optl {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5625rem;
+  margin: 1rem 0 0;
+  padding: 0.875rem 0 0 1.625rem;
+  border-top: 1px dashed rgb(11 92 133 / 0.35);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.55;
+  color: #3a4650;
+}
+.jr-days p.jr-optl .k {
+  font-style: normal;
+  color: var(--lake);
+}
+/* A fingertip's target: the hotel's name reaches a little round itself
+   (44px tall), with no change to how it sits; the fold's button is 44px
+   tall itself (`.jr-dtog`). */
+.jr-hotel::before {
   content: '';
   position: absolute;
   inset: -0.625rem -0.375rem;
 }
-.jr-dtog {
-  position: relative;
+/* On a touch screen the full 44px: the name is about 17px tall. */
+@media (pointer: coarse) {
+  .jr-hotel::before {
+    inset: -0.875rem -0.375rem;
+  }
 }
 /* The days are used outside the itinerary too (the Rome extension's,
    addon.css), where the itinerary's own reduced-motion rule (`.jr *`) does
@@ -1192,14 +1475,19 @@
     display: none;
   }
   /* Except the key, where it explains something (by road and by boat on the
-     Adriatic): one slim line under the map. */
-  .jr-foot:has(.jr-key > span + span) {
+     Adriatic): one slim line under the map, and the arrival's line under it
+     where there is one. */
+  .jr-foot:has(.jr-key > span + span),
+  .jr-foot:has(.jr-arrkey) {
     display: flex;
     margin: 0.5rem 0 0;
     font-size: 0.75rem;
   }
-  .jr-foot > span:not(.jr-key) {
+  .jr-foot > span:not(.jr-key, .jr-arrkey) {
     display: none;
+  }
+  .jr-foot:has(.jr-arrkey) {
+    row-gap: 0.25rem;
   }
 }
 /* From 600px wide, and on any screen held sideways, the map stands beside the
@@ -1224,9 +1512,13 @@
     position: sticky;
     top: calc(var(--nav-h-compact) + 3.5rem);
   }
-  /* Room for the key's line under the map, where there is one. */
+  /* Room for the key's line under the map, where there is one, and for the
+     arrival's line under it. */
   .jr-stick:has(.jr-key > span + span) {
     --jr-w: min(100%, calc((100svh - var(--nav-h) - 7.25rem) * 15 / 16));
+  }
+  .jr-stick:has(.jr-arrkey) {
+    --jr-w: min(100%, calc((100svh - var(--nav-h) - 8.5rem) * 15 / 16));
   }
   .jr-frame {
     width: var(--jr-w);
@@ -1240,9 +1532,13 @@
     width: 100%;
     translate: none;
   }
-  .jr-foot:has(.jr-key > span + span) {
+  .jr-foot:has(.jr-key > span + span),
+  .jr-foot:has(.jr-arrkey) {
     justify-content: center;
     margin: 0.5rem 0 0;
+  }
+  .jr-arrkey {
+    justify-content: center;
   }
 }
 /* On a short phone held upright (320x568) a pinned map would leave a slot to
@@ -1321,13 +1617,20 @@
 .jr-pin[data-side='l'] .nm {
   right: 1rem;
 }
+/* Where a dot takes a name's place, the name is nudged off it (--ny):
+   beside its dot, half a line up or down; above or below it, a step or two
+   further out (RouteLive measures it). */
+.jr-pin[data-side='r'] .nm,
+.jr-pin[data-side='l'] .nm {
+  translate: 0 var(--ny, 0px);
+}
 /* A name that would run out of a narrow map sits above or below its dot
    instead, slid along (--nx) to stay on the map (RouteLive measures it; the
    offsets are mirrored there). */
 .jr-pin[data-side='t'] .nm,
 .jr-pin[data-side='b'] .nm {
   left: 0;
-  translate: calc(-50% + var(--nx, 0px)) 0;
+  translate: calc(-50% + var(--nx, 0px)) var(--ny, 0px);
 }
 .jr-pin[data-side='t'] .nm {
   top: -2.25rem;
@@ -1356,6 +1659,108 @@
   background: var(--deep);
   color: #fff;
   transform: scale(1.15);
+}
+/* A place the journey does not sleep in (a visit along the way, a day out,
+   where the journey ends): a smaller, lighter dot and a smaller, plainer
+   name, so the overnight places stay the map's main points (the client's
+   review of 9 December 2026). On the map's turn at it, it lights like any
+   other place. */
+.jr-pin.minor:not(.here) .dot {
+  left: -0.25rem;
+  top: -0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-width: 1.5px;
+  border-color: rgb(14 47 66 / 0.7);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7);
+}
+.jr-pin.minor.seen:not(.here) .dot {
+  background: rgb(14 47 66 / 0.62);
+  border-color: #fff;
+}
+.jr-pin.minor:not(.here) .nm {
+  top: -0.5625rem;
+  padding: 0.1875rem 0.4375rem;
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: none;
+  color: #33505f;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.jr-pin.minor[data-side='r']:not(.here) .nm {
+  left: 0.75rem;
+}
+.jr-pin.minor[data-side='l']:not(.here) .nm {
+  right: 0.75rem;
+}
+/* Above or below its smaller dot, as close to it as beside it (RouteLive
+   mirrors these offsets), never across it. */
+.jr-pin.minor[data-side='t']:not(.here) .nm {
+  top: -1.75rem;
+}
+.jr-pin.minor[data-side='b']:not(.here) .nm {
+  top: 0.6875rem;
+}
+/* The arrival only some guests travel (from Milan by Modena into Bologna,
+   for guests continuing from Swiss Elegance): a quiet navy dashed line on a
+   faint white casing, drawn whole from the start and never lit as the route
+   is, under the journey's own line. Its places are places along the way
+   whose dots stay open (RouteLive never marks them reached). */
+.jr-arr path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jr-arr .case {
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: 4.5;
+}
+.jr-arr .ln {
+  stroke: rgb(14 47 66 / 0.6);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+/* A boat's way too short to see at the map's scale (the water taxi in
+   Venice, the boat between the Borromean Islands): a small boat on a white
+   disc beside it, set clear of the places and their names (RouteLive moves
+   it by --bx and --by), quiet until its leg is drawn, then in the route's
+   blue. */
+.jr-boat {
+  z-index: 1;
+  pointer-events: none;
+}
+.jr-boat svg {
+  position: absolute;
+  left: -0.6875rem;
+  top: -0.6875rem;
+  box-sizing: border-box;
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0.1875rem;
+  border: 1.5px solid rgb(14 47 66 / 0.35);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 1px 4px rgb(14 47 66 / 0.18);
+  color: rgb(14 47 66 / 0.55);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  translate: var(--bx, 0px) var(--by, 0px);
+  transition:
+    translate 0.5s var(--ease),
+    color 0.5s,
+    border-color 0.5s;
+}
+.jr-boat.on svg {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+/* Not shown until it is placed, nor where its place is off the map, nor
+   where its point lies on another boat's at this size (RouteLive). */
+.jr-boat[data-hide] {
+  visibility: hidden;
 }
 .jr-traveller::before {
   background: radial-gradient(circle, rgb(17 144 203 / 0.45), rgb(17 144 203 / 0) 70%);
@@ -1530,6 +1935,17 @@
   --pt: 1.75rem;
 }
 .jr-opt.pre + .jr-stays > li:first-child .jr-stay::before {
+  display: block;
+  width: 0;
+  background: none;
+  border-left: 2px dashed rgb(1 121 171 / 0.6);
+}
+/* Where the first stay opens a chapter, the chapter's heading gains that
+   room instead and the dashed line runs down beside it. */
+.jr-opt.pre + .jr-stays > li:first-child .jr-part {
+  padding-top: 2rem;
+}
+.jr-opt.pre + .jr-stays > li:first-child .jr-part::before {
   display: block;
   width: 0;
   background: none;

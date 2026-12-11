@@ -1,10 +1,12 @@
 import Image from 'next/image';
+import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { Arrow } from '@/components/ui/Button';
-import { hotelCardPhoto, hotels } from '@/lib/data/hotels';
+import { STAY_CTA } from '@/lib/data/homeHotels';
+import { hotelByName, hotelCardPhoto, hotels } from '@/lib/data/hotels';
 import type { JourneyFlyer } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import { OpenJourneyForm } from './forms/JourneyForms';
-import { JourneyDays } from './JourneyDays';
+import { JourneyDays, type DayView } from './JourneyDays';
 import { OptionalBranch } from './OptionalBranch';
 import './card-tones.css';
 import './itinerary.css';
@@ -17,26 +19,85 @@ const nights = (n: number) => `${n} ${n === 1 ? 'night' : 'nights'}`;
 /** "Adds 3 days · 2 nights" → "3 days · 2 nights": it sits under its own label. */
 const addsOf = (adds: string) => adds.replace(/^Adds\s*/i, '');
 
+/** A name compared without accents, curly quotes or capitals. */
+const plain = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘]/g, "'")
+    .toLowerCase()
+    .trim();
+
+/**
+ * Is a day's night ("Anantara Palazzo Naiadi Rome") spent at the hotel? His
+ * line names the hotel, then often its town (as JourneyItinerary matches a
+ * stay's nights).
+ */
+const sameHotel = (overnight: string, hotel: string) => {
+  const o = plain(overnight);
+  const h = plain(hotel);
+  return o.startsWith(h) || h.startsWith(plain(overnight.split(',')[0]));
+};
+
+/**
+ * The frame of each of `n` photographs in the row (addon.css), for
+ * `coverSizes`: on a phone a rail of 4:3 frames, 82% of the width (all of
+ * it for one); wider, `n` columns of the width less the margins, as tall as
+ * clamp(15rem, 24vw, 22rem). The frames are taller than a landscape
+ * photograph there, so it is drawn by their height: 240px tall up to 1000px
+ * wide, 24vw at most beyond. Four to a row are each narrower than they are
+ * tall, so a frame of their height in width and as wide as tall describes
+ * them; fewer and wider, each is given by its column's width and its shape
+ * at 761px wide (240px tall) and beyond 1000px (24vw tall).
+ */
+function rowFrame(n: number): FrameStep[] {
+  const phone: FrameStep = ['(max-width: 760px)', n === 1 ? '100vw' : '82vw', 4 / 3];
+  if (n >= 4) {
+    return [phone, ['(max-width: 1000px)', '240px', 1], [null, '24vw', 1]];
+  }
+  const column = Math.ceil(94 / n);
+  return [
+    phone,
+    ['(max-width: 1000px)', `${column}vw`, (column * 7.61) / 240],
+    [null, `${column}vw`, column / 24],
+  ];
+}
+
 /**
  * The optional extension that belongs to a journey's own page
  * (`flyer.addOn`: the Rome extension of La Dolce Vita in Southern Italy),
  * after the itinerary on a lighter blue band, so it reads as a choice apart
  * from the journey itself. Its kicker, title and subtitle, Marc's
- * introduction, its photographs in a row (swiped sideways on a phone), then
- * its days in the itinerary's own style on a white sheet beside its hotel,
- * what it adds, its dates and, where given, a button that opens the inquiry
- * with the extension already ticked. Its in-page menu entry is `tab`, its
- * address `#<id>`. Drawn on the server; its photographs load as they near
- * the screen.
+ * introduction, its photographs in a row of equal pictures (swiped sideways
+ * on a phone), then its days in the itinerary's own style on a white sheet
+ * beside its hotel, its facts (what it adds and its dates, or the short
+ * table the journey types as `facts`) and, where given, a button that opens
+ * the inquiry with the extension already ticked. Its in-page menu entry is
+ * `tab`, its address `#<id>`. Drawn on the server; its photographs load as
+ * they near the screen.
+ *
+ * Its hotel follows the stays' rules (the client's review of December 2026):
+ * the button under it reads "Discover Your Stay" and opens the hotel's
+ * pop-up, the same one as the cards of "Where you'll stay" (Stays.tsx finds
+ * the button by its `data-hotel`), where its website is linked.
  */
 export function JyAddOn({ addOn }: { addOn: AddOn }) {
   const photos = addOn.photos.map((p) => ({ ...p, m: getMedia(p.media) })).filter((p) => p.m.src);
-  const record = addOn.hotel?.hotelId
-    ? hotels.find((h) => h.id === addOn.hotel?.hotelId)
+  const frame = rowFrame(Math.min(photos.length, 4));
+  const record = addOn.hotel
+    ? ((addOn.hotel.hotelId ? hotels.find((h) => h.id === addOn.hotel?.hotelId) : undefined) ??
+      hotelByName(addOn.hotel.name))
     : undefined;
   const hotelPhoto = record ? hotelCardPhoto(record) : undefined;
   /* The hotel in Marc's words: its record's first tab, as its pop-up opens. */
   const hotelText = record?.tabs.find((t) => t.id === 'hotel')?.text;
+  /* Each night at its hotel opens the same pop-up as the button beside the
+     days, as the itinerary's nights do (JourneyDays; the client's review of
+     9 December 2026: every day names its hotel with the link). */
+  const stayName = record && addOn.hotel ? addOn.hotel.name : undefined;
+  const days: DayView[] = addOn.days.map((d) =>
+    stayName && d.overnight && sameHotel(d.overnight, stayName) ? { ...d, opens: stayName } : d,
+  );
 
   return (
     <section className="jy jao" id={addOn.id} aria-labelledby="jao-h">
@@ -63,17 +124,14 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
           tabIndex={0}
         >
           <ul className="jao-ph" data-n={Math.min(photos.length, 4)}>
-            {photos.slice(0, 4).map((p, i) => (
+            {photos.slice(0, 4).map((p) => (
               <li key={p.label} style={{ background: p.m.tone }}>
                 <Image
                   src={p.m.src as string}
                   alt={p.m.alt ?? p.label}
                   fill
-                  sizes={
-                    i === 0
-                      ? '(max-width: 760px) 82vw, (max-width: 1100px) 50vw, 40vw'
-                      : '(max-width: 760px) 82vw, (max-width: 1100px) 50vw, 26vw'
-                  }
+                  sizes={coverSizes(p.m.src as string, frame)}
+                  style={p.m.pos ? { objectPosition: p.m.pos } : undefined}
                 />
                 <span>{p.label}</span>
               </li>
@@ -83,9 +141,9 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
       )}
 
       <div className="jao-body">
-        {addOn.days.length > 0 && (
+        {days.length > 0 && (
           <div className="jao-days">
-            <JourneyDays days={addOn.days} level={3} />
+            <JourneyDays days={days} level={3} />
           </div>
         )}
 
@@ -98,7 +156,9 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
                     src={hotelPhoto.src}
                     alt={hotelPhoto.alt}
                     fill
-                    sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 30vw"
+                    // Beside the days the aside is 4/11 of the page less the
+                    // margins (addon.css): 34vw, where 30vw fell short.
+                    sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 34vw"
                   />
                 </span>
               )}
@@ -108,33 +168,52 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
                 </p>
                 <p className="nm">{addOn.hotel.name}</p>
                 {hotelText && <p className="ds">{hotelText}</p>}
-                {record?.url && (
-                  <a className="tlink" href={record.url} target="_blank" rel="noopener noreferrer">
-                    Visit hotel website <span aria-hidden>↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
+                {record && (
+                  <button
+                    type="button"
+                    className="jao-stay"
+                    data-hotel={addOn.hotel.name}
+                    aria-haspopup="dialog"
+                  >
+                    {STAY_CTA}
+                    <span className="sr-only">: {addOn.hotel.name}</span>
+                    <svg viewBox="0 0 12 12" aria-hidden focusable="false">
+                      <path d="M6 1.5v9M1.5 6h9" />
+                    </svg>
+                  </button>
                 )}
               </div>
             </div>
           )}
-          <dl className="jao-facts">
-            <div>
-              <dt>Adds</dt>
-              <dd>{addsOf(addOn.adds)}</dd>
-            </div>
-            {addOn.dates && addOn.dates.length > 0 && (
+          {addOn.facts && addOn.facts.length > 0 ? (
+            <dl className="jao-facts own">
+              {addOn.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <dl className="jao-facts">
               <div>
-                <dt>{addOn.dates.length === 1 ? 'Date' : 'Dates'}</dt>
-                <dd>
-                  <ul>
-                    {addOn.dates.map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
-                </dd>
+                <dt>Adds</dt>
+                <dd>{addsOf(addOn.adds)}</dd>
               </div>
-            )}
-          </dl>
+              {addOn.dates && addOn.dates.length > 0 && (
+                <div>
+                  <dt>{addOn.dates.length === 1 ? 'Date' : 'Dates'}</dt>
+                  <dd>
+                    <ul>
+                      {addOn.dates.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
           {/* `data-fab-clear`: the floating "Connect with our team" steps
               aside while the button passes through the foot of the screen. */}
           {addOn.cta && (
@@ -175,6 +254,7 @@ export function JyAddOnRow({ addOn }: { addOn: AddOn }) {
       title={addOn.title}
       note={addOn.adds}
       days={addOn.days.map((d) => ({ n: d.n, title: d.title }))}
+      cta={addOn.rowCta}
       photo={photo?.src ? { src: photo.src, alt: photo.alt ?? addOn.title } : undefined}
     />
   );

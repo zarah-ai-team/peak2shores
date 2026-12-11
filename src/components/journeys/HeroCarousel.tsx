@@ -55,7 +55,8 @@ export type HeroJourney = {
   stops: { name: string; at: LonLat; nights: number }[];
 };
 
-/** The card's photograph, 3:2 on every card, in the frame that holds its tone. */
+/** The card's photograph, 3:2 on every card (4:3 in the wide screen's list
+ * beside the globe), in the frame that holds its tone. */
 function Photo({ photo }: { photo: CardPhoto }) {
   return (
     <div className="ph" style={{ backgroundColor: photo.tone }}>
@@ -64,7 +65,7 @@ function Photo({ photo }: { photo: CardPhoto }) {
           src={photo.src}
           alt={photo.alt}
           fill
-          sizes="(min-width: 1101px) 31vw, (min-width: 761px) 42vw, 82vw"
+          sizes="(min-width: 1101px) 15vw, (min-width: 761px) 42vw, 82vw"
           style={photo.pos ? { objectPosition: photo.pos } : undefined}
         />
       )}
@@ -142,8 +143,11 @@ function frame(route: LonLat[], w: number, h: number): View {
   // of the stops at either end still fit inside the frame.
   const across = w < 500 ? 0.22 : 0.3;
   const fit = Math.min((w * across) / (mx * r0), (h * 0.27) / (my * r0));
-  // Never closer than about seven degrees across, so the region stays legible.
-  const near = w / 7 / ((r0 * Math.PI) / 180);
+  // Never closer than about seven degrees across, so the region stays legible;
+  // on a phone's narrow globe about four, so a tight route still has room for
+  // the name of every place the group sleeps (Swiss Elegance's six stays lie
+  // within three degrees).
+  const near = w / (w < 500 ? 4 : 7) / ((r0 * Math.PI) / 180);
   return { lon, lat, k: Math.max(1, Math.min(fit, near)) };
 }
 
@@ -164,7 +168,8 @@ const NAME = (alpha: number) => `rgb(61 90 108 / ${alpha})`;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /**
- * The globe and the journeys under it. Choosing a journey turns the earth to
+ * The globe and the journeys under it (beside it on a wide screen,
+ * journeys-index.css). Choosing a journey turns the earth to
  * its region and closes in, then draws the route bright with its stops and
  * nights. The last card, "Stay tuned", draws back to the whole earth, turning
  * slowly. With reduced motion every change is immediate.
@@ -172,7 +177,9 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
  * Each card is its photograph, its name and one link that covers the whole of
  * it, so a click opens the journey. The globe is chosen by the dots and the
  * arrows, by resting the pointer on a card or reaching it with the keyboard,
- * and on a touch screen by the card the rail is swiped to.
+ * and on a touch screen by the card the rail is swiped to (on a wide screen,
+ * where the list sits beside the globe without dots or arrows, by the card
+ * passing the middle of the screen).
  *
  * In The Collection only the journeys its filters let through are shown
  * (ShownSlugs), in their own order, with "Stay tuned" still last; when the
@@ -221,6 +228,9 @@ export function HeroCarousel({
     const base = document.createElement('canvas');
     const bctx = base.getContext('2d')!;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Beside the list (journeys-index.css) the globe is under 700px wide on
+    // a desktop: its names keep a desktop size there.
+    const beside = window.matchMedia('(min-width: 1100.02px)');
     const css = getComputedStyle(el);
     const serif = css.getPropertyValue('--font-display').trim() || 'Newsreader, Georgia, serif';
     const sans = css.getPropertyValue('--font-ui').trim() || 'system-ui, sans-serif';
@@ -423,92 +433,257 @@ export function HeroCarousel({
       // close over or under another stop's dot, where a name would read as
       // that stop's: each dot is kept clear 9px to either side and 13px above
       // and below.
-      const labels: Box[] = [];
       const caption = keepOut();
-      if (caption) labels.push(caption);
       const dots = spots.map(({ xy }): Box => [xy[0] - 9, xy[1] - 13, xy[0] + 9, xy[1] + 13]);
-      labels.push(...dots);
-      const fs = w < 700 ? 15 : 19;
-      const nfs = w < 700 ? 9.5 : 11;
+      const fs = w < 700 ? (beside.matches ? 17 : 15) : 19;
+      const nfs = w < 700 ? (beside.matches ? 10.5 : 9.5) : 11;
       const nameFont = `400 ${fs}px ${serif}`;
       const nightsFont = `600 ${nfs}px ${sans}`;
       const nightsOf = (s: (typeof spots)[number]['s']) =>
         `${s.nights} ${s.nights === 1 ? 'NIGHT' : 'NIGHTS'}`;
-      // A label tries its side, then the other, then drops its nights, and on
-      // a crowded small map is left off (the dot stays; the card below names
-      // every stop). The first and last stops are placed first, so the ends
-      // of the route keep their names, and where neither side has room an
-      // end's name goes under its dot, or over it. The places are set for the
-      // whole route at once, so no name moves as the line arrives.
-      type Side = 'left' | 'right' | 'below' | 'above';
-      const placed = new Map<number, { side: Side; withNights: boolean }>();
-      // Then the places the group sleeps, before the day visits near them
-      // (Victoria Falls before Livingstone, ten kilometres away).
-      const order = spots.length > 1 ? [0, spots.length - 1] : [0];
-      const middle = spots.map((_, i) => i).slice(1, -1);
-      order.push(
-        ...middle.filter((i) => spots[i].s.nights > 0),
-        ...middle.filter((i) => !(spots[i].s.nights > 0)),
-      );
-      for (const i of order) {
-        const { s, xy } = spots[i];
-        const [x, y] = xy;
-        const left =
-          spots.some(
-            (o) => o.s !== s && o.xy[0] > x && o.xy[0] - x < 170 && Math.abs(o.xy[1] - y) < 34,
-          ) || x > w * 0.86;
-        const nt = nightsOf(s);
+      // A label tries its side, then the other, then under its dot, over it,
+      // and from each corner of it (under or over, to either side); then it
+      // drops its nights; and on a crowded small map a visit's is left off
+      // (the dot stays; the card below names every stop). The places the
+      // group sleeps are placed first, so their names and nights hold before
+      // any visit's (Victoria Falls before Livingstone, ten kilometres away;
+      // Montreux between Lavaux and Gstaad; Cape Town's five nights beside
+      // the Cape Peninsula), as the client asks: the places along the way
+      // must not cost "the clarity of the six main overnight destinations"
+      // (his review of 9 December 2026, para 939). Then the ends of the route
+      // (Johannesburg, Bari), then the visits, beside their dots only. Where
+      // a stay's name and nights find no room clear of every dot, they may
+      // lie by a visit's dot, which gives way (never over its middle, and
+      // never by another stay's); only then does it drop its nights, and only
+      // then may its name lie over a visit's dot. A stay still left without
+      // its name or its nights, or by a visit's dot (Swiss Elegance on a
+      // phone; Dolce Vita's Sorrento beside Capri), takes the first pick and
+      // the rest are set again around it; the setting that names the stays
+      // best is kept. The places are set for the whole route at once, so no
+      // name moves as the line arrives.
+      type Side =
+        | 'left'
+        | 'right'
+        | 'below'
+        | 'above'
+        | 'below-left'
+        | 'below-right'
+        | 'above-left'
+        | 'above-right';
+      type Mode = 'clear' | 'edge' | 'over';
+      type Placed = {
+        box: Box;
+        tx: number;
+        ty: number;
+        align: CanvasTextAlign;
+        withNights: boolean;
+        mode: Mode;
+      };
+      const sleeps = (i: number) => spots[i].s.nights > 0;
+      const last = spots.length - 1;
+      const ends = last > 0 ? [0, last] : [0];
+      const all = spots.map((_, i) => i);
+      const stays = all.filter(sleeps);
+      // A visit's dot, which a stay's name may cover as a last resort.
+      const visitDots = new Set(dots.filter((_, j) => !sleeps(j)));
+      const widths = spots.map(({ s }) => {
         ctx.font = nameFont;
-        const nameW = ctx.measureText(s.name).width;
+        const name = ctx.measureText(s.name).width;
         ctx.font = nightsFont;
-        const nightsW = s.nights > 0 ? ctx.measureText(nt).width + nt.length * 2 : 0;
-        const boxFor = (side: Side, nights: boolean): Box => {
-          if (side === 'below') return [x - nameW / 2, y + 10, x + nameW / 2, y + 10 + fs * 1.1];
-          if (side === 'above') return [x - nameW / 2, y - 10 - fs * 1.1, x + nameW / 2, y - 10];
-          const bw = nights ? Math.max(nameW, nightsW) : nameW;
+        const nt = nightsOf(s);
+        return { name, nights: s.nights > 0 ? ctx.measureText(nt).width + nt.length * 2 : 0 };
+      });
+      // Where a label goes on each side of its dot: the box it takes, and
+      // where its name is written (the nights 17px under it). Beside the dot,
+      // the name level with it; under or over it, centred on it; from a
+      // corner, starting or ending by it.
+      const spotFor = (i: number, side: Side, nights: boolean) => {
+        const [x, y] = spots[i].xy;
+        const bw = nights ? Math.max(widths[i].name, widths[i].nights) : widths[i].name;
+        if (side === 'left' || side === 'right') {
           const x0 = side === 'left' ? x - 17 - bw : x + 17;
-          return [x0, y - 18, x0 + bw, y + (nights ? 20 : 4)];
-        };
-        // Beside its dot, each line of a label (the name, the nights) starts
-        // nearer its own dot than any other stop's, or it would read as that
-        // stop's: a dot stacked just over or under this one, say.
-        const nearest = (ax: number, ay: number) =>
-          spots.every(
-            (o, j) =>
-              j === i || Math.hypot(o.xy[0] - ax, o.xy[1] - ay) > Math.hypot(x - ax, y - ay),
-          );
-        const ownLines = (side: Side, nights: boolean) => {
-          const ax = side === 'left' ? x - 17 : x + 17;
-          return nearest(ax, y - 2 - fs / 4) && (!nights || nearest(ax, y + 15 - nfs * 0.36));
-        };
-        const clashes = (side: Side, nights: boolean) => {
-          const b = boxFor(side, nights);
-          return (
-            b[0] < 4 ||
-            b[2] > w - 4 ||
-            (side === 'left' || side === 'right'
-              ? !ownLines(side, nights)
-              : b[1] < 4 || b[3] > h - 4) ||
-            labels.some((q) => q !== dots[i] && meets(b, q))
-          );
-        };
-        const one: Side = left ? 'left' : 'right';
-        const other: Side = left ? 'right' : 'left';
-        const tries: [Side, boolean][] = [
-          [one, s.nights > 0],
-          [other, s.nights > 0],
-          [one, false],
-          [other, false],
-        ];
-        if (i === 0 || i === spots.length - 1) tries.push(['below', false], ['above', false]);
-        const fit = tries.find(([side, n]) => !clashes(side, n));
-        if (!fit) continue;
-        const [side, withNights] = fit;
-        labels.push(boxFor(side, withNights));
-        placed.set(i, { side, withNights });
+          const box: Box = [x0, y - 18, x0 + bw, y + (nights ? 20 : 4)];
+          const align: CanvasTextAlign = side === 'left' ? 'right' : 'left';
+          return { box, tx: side === 'left' ? x - 17 : x + 17, ty: y - 2, align };
+        }
+        const onAxis = side === 'below' || side === 'above';
+        const gap = onAxis ? 10 : 8;
+        const foot = nights ? 18 : fs * 0.3;
+        const ty = side.startsWith('below') ? y + gap + fs * 0.8 : y - gap - foot;
+        const toLeft = side.endsWith('left');
+        // Under or over its dot by the edge of the frame, a long name slides
+        // in from the edge, still across its dot (Agrigento / Valley of the
+        // Temples on a small phone).
+        const x0 = onAxis
+          ? Math.max(4, Math.min(x - bw / 2, w - 4 - bw))
+          : toLeft
+            ? x - 6 - bw
+            : x + 6;
+        const box: Box = [x0, ty - fs * 0.8, x0 + bw, ty + foot];
+        const align: CanvasTextAlign = onAxis ? 'center' : toLeft ? 'right' : 'left';
+        return { box, tx: onAxis ? x0 + bw / 2 : toLeft ? x - 6 : x + 6, ty, align };
+      };
+      const place = (order: number[]) => {
+        const labels: Box[] = caption ? [caption, ...dots] : [...dots];
+        const placed = new Map<number, Placed>();
+        for (const i of order) {
+          const [x, y] = spots[i].xy;
+          // A label starts nearer its own dot than any other stop's, or it
+          // would read as that stop's: a dot stacked just over or under this
+          // one, say. `strict` off, a visit's dot does not count (for a stay,
+          // where nothing clear of every dot is left).
+          const nearest = (ax: number, ay: number, strict: boolean) =>
+            spots.every(
+              (o, j) =>
+                j === i ||
+                (!strict && !sleeps(j)) ||
+                Math.hypot(o.xy[0] - ax, o.xy[1] - ay) > Math.hypot(x - ax, y - ay),
+            );
+          // Beside its dot, each line of the label (the name, the nights)
+          // starts so; from a corner, the corner by the dot; under or over
+          // it, the label runs across it.
+          const reads = (side: Side, nights: boolean, strict: boolean) => {
+            if (side === 'below' || side === 'above') {
+              const b = spotFor(i, side, nights).box;
+              return b[0] <= x - 6 && b[2] >= x + 6;
+            }
+            if (side === 'left' || side === 'right') {
+              const ax = side === 'left' ? x - 17 : x + 17;
+              return (
+                nearest(ax, y - 2 - fs / 4, strict) &&
+                (!nights || nearest(ax, y + 15 - nfs * 0.36, strict))
+              );
+            }
+            const ax = side.endsWith('left') ? x - 6 : x + 6;
+            return nearest(ax, side.startsWith('below') ? y + 8 : y - 8, strict);
+          };
+          // `clear`: clear of every dot. `edge`: clear of every stay's dot and
+          // of the middle of every visit's, so each visit's dot still shows.
+          // `over`: clear of every stay's dot.
+          const fits = (side: Side, nights: boolean, mode: Mode) => {
+            const b = spotFor(i, side, nights).box;
+            return (
+              b[0] >= 4 &&
+              b[2] <= w - 4 &&
+              b[1] >= 4 &&
+              b[3] <= h - 4 &&
+              reads(side, nights, mode === 'clear') &&
+              !labels.some(
+                (q) => q !== dots[i] && (mode === 'clear' || !visitDots.has(q)) && meets(b, q),
+              ) &&
+              (mode !== 'edge' ||
+                spots.every(
+                  ({ xy: [ox, oy] }, j) =>
+                    j === i || sleeps(j) || !meets(b, [ox - 1, oy - 1, ox + 1, oy + 1]),
+                ))
+            );
+          };
+          const left =
+            spots.some(
+              (o, j) => j !== i && o.xy[0] > x && o.xy[0] - x < 170 && Math.abs(o.xy[1] - y) < 34,
+            ) || x > w * 0.86;
+          const one = left ? 'left' : 'right';
+          const other = left ? 'right' : 'left';
+          // A stay or an end: beside its dot, under or over it, or from a
+          // corner. A visit: beside its dot, or nowhere.
+          const sides: Side[] =
+            sleeps(i) || ends.includes(i)
+              ? [
+                  one,
+                  other,
+                  'below',
+                  'above',
+                  `below-${one}`,
+                  `below-${other}`,
+                  `above-${one}`,
+                  `above-${other}`,
+                ]
+              : [one, other];
+          // A stay: its name with its nights, clear of every dot or else only
+          // by a visit's, on the side that covers the least of the visits'
+          // dots; failing that, its name alone, likewise; and failing that,
+          // its name over a visit's dot. Any other stop: its name, clear of
+          // every dot.
+          const tries: [boolean, Mode][] = sleeps(i)
+            ? [
+                [true, 'clear'],
+                [true, 'edge'],
+                [false, 'clear'],
+                [false, 'edge'],
+                [false, 'over'],
+              ]
+            : [[false, 'clear']];
+          const covers = (side: Side, nights: boolean) => {
+            const b = spotFor(i, side, nights).box;
+            return spots.reduce((sum, o, j) => {
+              if (j === i || sleeps(j)) return sum;
+              const [ox, oy] = o.xy;
+              const across = Math.min(b[2], ox + 8) - Math.max(b[0], ox - 8);
+              const down = Math.min(b[3], oy + 8) - Math.max(b[1], oy - 8);
+              return sum + Math.max(0, across) * Math.max(0, down);
+            }, 0);
+          };
+          let fit: { side: Side; nights: boolean; mode: Mode } | undefined;
+          for (const [nights, mode] of tries) {
+            const open = sides.filter((d) => fits(d, nights, mode));
+            const side =
+              mode === 'clear'
+                ? open[0]
+                : open.reduce<Side | undefined>(
+                    (best, d) => (!best || covers(d, nights) < covers(best, nights) ? d : best),
+                    undefined,
+                  );
+            if (side) {
+              fit = { side, nights, mode };
+              break;
+            }
+          }
+          if (!fit) continue;
+          const spot = spotFor(i, fit.side, fit.nights);
+          labels.push(spot.box);
+          placed.set(i, { ...spot, withNights: fit.nights, mode: fit.mode });
+        }
+        return placed;
+      };
+      // How well a setting names the stays: each one named first, then with
+      // its nights, then clear of the visits' dots; then every other name.
+      const score = (m: Map<number, Placed>) =>
+        stays.reduce((v, i) => {
+          const q = m.get(i);
+          if (!q) return v;
+          return v + 1e6 + (q.withNights ? 1e4 : 0) - { clear: 0, edge: 100, over: 1000 }[q.mode];
+        }, m.size);
+      const first = [
+        ...stays,
+        ...ends.filter((i) => !sleeps(i)),
+        ...all.filter((i) => !sleeps(i) && !ends.includes(i)),
+      ];
+      let placed = place(first);
+      let latest = placed;
+      let front: number[] = [];
+      const orders = new Set([first.join()]);
+      // How far a stay falls short: no name; over a visit's dot; no nights;
+      // by a visit's dot.
+      const lack = (m: Map<number, Placed>, i: number) => {
+        const q = m.get(i);
+        return !q ? 4 : q.mode === 'over' ? 3 : !q.withNights ? 2 : q.mode === 'edge' ? 1 : 0;
+      };
+      for (let n = 0; n < stays.length; n++) {
+        const short = stays
+          .filter((i) => lack(latest, i) > 0)
+          .sort((a, b) => lack(latest, b) - lack(latest, a));
+        if (!short.length) break;
+        front = [...short, ...front.filter((i) => !short.includes(i))];
+        const order = [...front, ...first.filter((i) => !front.includes(i))];
+        if (orders.has(order.join())) break;
+        orders.add(order.join());
+        latest = place(order);
+        if (score(latest) > score(placed)) placed = latest;
       }
 
-      spots.forEach(({ s, xy }, i) => {
+      // Every dot first, then the names over them, so no dot is drawn across
+      // a name.
+      spots.forEach(({ s, xy }) => {
         if (!reached(s.at)) return;
         const [x, y] = xy;
         ctx.fillStyle = '#fff';
@@ -518,15 +693,16 @@ export function HeroCarousel({
         ctx.arc(x, y, 6.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-
+      });
+      spots.forEach(({ s }, i) => {
+        if (!reached(s.at)) return;
         const place = placed.get(i);
         if (!place) return;
-        const { side, withNights } = place;
+        const { tx, ty, align, withNights } = place;
         const nt = nightsOf(s);
-        const tx = side === 'left' ? x - 17 : side === 'right' ? x + 17 : x;
-        const ty =
-          side === 'below' ? y + 10 + fs * 0.8 : side === 'above' ? y - 10 - fs * 0.3 : y - 2;
-        ctx.textAlign = side === 'left' ? 'right' : side === 'right' ? 'left' : 'center';
+        // The nights' line: 17px under the name's.
+        const ny = ty + 17;
+        ctx.textAlign = align;
         ctx.lineJoin = 'round';
         ctx.strokeStyle = 'rgb(255 255 255 / 0.92)';
         ctx.font = nameFont;
@@ -538,9 +714,9 @@ export function HeroCarousel({
           ctx.font = nightsFont;
           if ('letterSpacing' in ctx) (ctx as { letterSpacing: string }).letterSpacing = '2px';
           ctx.lineWidth = 3;
-          ctx.strokeText(nt, tx, y + 15);
+          ctx.strokeText(nt, tx, ny);
           ctx.fillStyle = '#0b5c85';
-          ctx.fillText(nt, tx, y + 15);
+          ctx.fillText(nt, tx, ny);
           if ('letterSpacing' in ctx) (ctx as { letterSpacing: string }).letterSpacing = '0px';
         }
       });
@@ -746,6 +922,54 @@ export function HeroCarousel({
     };
   }, [setActive]);
 
+  /* Beside the globe (a wide screen: journeys-index.css) the cards are a
+     list read down the page, not a rail. On a touch screen, with no pointer
+     to rest on a card and a tap opening the journey, the card passing the
+     middle of the screen is the chosen one, so the globe follows the
+     reading. Bound again for each new set of journeys. */
+  useEffect(() => {
+    const box = track.current;
+    if (!box) return;
+    const side = window.matchMedia('(min-width: 1100.02px) and (hover: none)');
+    let seen: IntersectionObserver | null = null;
+    const bind = () => {
+      const was = seen !== null;
+      seen?.disconnect();
+      seen = null;
+      if (!side.matches) {
+        // Back to a rail (a tablet turned upright): the card the globe shows
+        // is brought into view, rather than the rail's first.
+        const el = box.children[shown.current] as HTMLElement | undefined;
+        if (was && el) {
+          const edge = parseFloat(getComputedStyle(box).paddingLeft) || 0;
+          box.scrollLeft = Math.max(0, el.offsetLeft - edge);
+        }
+        return;
+      }
+      seen = new IntersectionObserver(
+        (entries) => {
+          // A card reached with Tab stays chosen: the page scrolling its link
+          // into view must not choose the card now mid-screen.
+          const held = document.activeElement;
+          if (held && box.contains(held) && held.matches(':focus-visible')) return;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const k = Array.prototype.indexOf.call(box.children, entry.target);
+            if (k >= 0) setActive(k);
+          }
+        },
+        { rootMargin: '-45% 0px -45% 0px' },
+      );
+      for (const card of Array.from(box.children)) seen.observe(card);
+    };
+    bind();
+    side.addEventListener('change', bind);
+    return () => {
+      side.removeEventListener('change', bind);
+      seen?.disconnect();
+    };
+  }, [ids, setActive]);
+
   /* A pointer that comes to rest on a card chooses it; one only passing over
      on its way down the page does not. */
   const point = (e: PointerEvent, k: number) => {
@@ -860,24 +1084,25 @@ export function HeroCarousel({
                   the cards' rows still line up across the rail. */}
               <div>
                 <p className="top">{x.country}</p>
-                <AvailabilityTag
-                  className="jxh-st"
-                  status={x.availability.status}
-                  limited={x.availability.limited}
-                />
+                <AvailabilityTag className="jxh-st" status={x.availability.status} />
               </div>
               <h3 id={`jxh-c-${x.slug}`}>{x.title}</h3>
               <p className="facts">
                 {x.facts.map((fact, i) => (
                   <Fragment key={fact}>
-                    {i > 0 && <span className="dot"> · </span>}
+                    {i > 0 && (
+                      <span className="dot">
+                        {' '}
+                        <i aria-hidden>●</i>{' '}
+                      </span>
+                    )}
                     {fact}
                   </Fragment>
                 ))}
               </p>
               <p className="foot">
                 <Link href={`/journeys/${x.slug}`} onFocus={() => setActive(k)}>
-                  View journey
+                  Explore the Journey
                   <span className="sr-only">: {x.title}</span>
                   {arrow}
                 </Link>

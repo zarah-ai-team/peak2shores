@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ButtonLink } from '@/components/ui/Button';
-import { SectionLabel, Tick } from '@/components/ui/Editorial';
+import { SectionLabel } from '@/components/ui/Editorial';
 import { Frame } from '@/components/ui/Frame';
 import { enterAt } from '@/lib/motion';
 
@@ -33,8 +33,7 @@ export default function NotFound() {
                 Home
               </ButtonLink>
             </div>
-            <p className="kicker mt-10 flex items-center gap-3">
-              <Tick />
+            <p className="kicker mt-10">
               Iconic places. Extraordinary experiences. Lifelong connections.
             </p>
           </div>

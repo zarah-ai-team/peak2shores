@@ -1,9 +1,15 @@
-import { placePhotos } from '@/components/journeys/placePhotos';
 import { availabilityText, type DepartureAvailability } from '@/lib/availability';
-import { flipbook, journeyTint } from '@/lib/data/flipbook';
+import { flipbook } from '@/lib/data/flipbook';
 import { placesLabel } from '@/lib/destinationGroups';
-import { fromPriceLabel } from '@/lib/journeyPrice';
-import { DATES_TBA, journeyAvailabilityOf, type Journey } from '@/lib/journeys';
+import { fromPriceLine } from '@/lib/journeyPrice';
+import { journeyModules } from '@/lib/journeyData';
+import { getJourney, isLive, journeyAvailabilityOf, type Journey } from '@/lib/journeys';
+import { DATE_ON_REQUEST, type CardPhoto } from '@/lib/journeyTypes';
+
+export type { CardPhoto } from '@/lib/journeyTypes';
+
+/** One row of a card's Itinerary: its places in order, after the country they lie in (`lead`). */
+export type CardRouteLine = { lead?: string; stops: string[] };
 
 /**
  * One journey as a card, the same on the Journeys page (The Collection) and
@@ -23,129 +29,54 @@ export type CollectionCardData = {
   days?: number;
   /** The months it departs in, earliest first; empty until the dates are set. */
   when: { ym: string; label: string }[];
-  /** The places on the route, in order, each once: the card’s Itinerary line. */
-  stops: string[];
-  /** The pills: the length and, once Marc sets it, the departure (a date or a year). */
+  /**
+   * The card's Itinerary, a row to a line: the journey's own card lines
+   * (`cardRoute`, in Marc's wording: "Switzerland – Lucerne ● Grindelwald …"
+   * over "Italy – Stresa ● Milan"), or the places of its map route, each
+   * once, as one line.
+   */
+  route: CardRouteLine[];
+  /** The one pill on the card: its length in days, never its nights ("13 days"). */
+  duration: string;
+  /**
+   * The length and, once Marc sets it, the departure (a date or a year), for
+   * the lists that give both (the ways-to-travel pages). The card itself
+   * shows the days alone (Marc's review of December 2026).
+   */
   facts: string[];
-  /** The price line, from fromPriceLabel(): "From $12,400 per person" or "Rates to be announced". */
-  price: string;
+  /**
+   * The price line, "From USD 12,400 per person", once Marc has set the rate
+   * (`priceFrom`). Absent until then, and the card then has no price line
+   * at all (Marc's review of December 2026: no "Rates to be announced").
+   */
+  price?: string;
+  /**
+   * The line about combining this journey with another (`cardCombine`): the
+   * partner journey's name, a link to its page, between `before` and `after`.
+   */
+  combine?: { before: string; title: string; href: string; after?: string };
   /**
    * Where it stands for booking, in Marc's words: the best of its departures
-   * ("Booking Now", "Guaranteed · Limited Availability", "Sold Out").
+   * ("Booking Now", "Guaranteed", "Sold Out").
    */
   status: string;
   /** The same as data, for a label drawn by its status. */
   availability: DepartureAvailability;
   soon?: boolean;
-  tint: string;
   /** The photographs to browse on the card, the lead one first. */
   imgs: CardPhoto[];
 };
 
-/**
- * A card's photograph. `pos` is where its crop centres (CSS object-position),
- * for a photograph whose subject is not in its middle.
- */
-export type CardPhoto = { src: string; alt: string; pos?: string };
-
-/* Each card's photographs, in the order of Marc's review of 23 November
-   2026: real photographs of places the journey visits, the client's own where
-   we have them (the journey flyers, the Journey Book, Marc's Drive). Most are
-   the place's own (placePhotos); a card that shows another names it here. */
-const cardPhotos: Record<string, CardPhoto[]> = {
-  // Marc's Zambezi at sunset (the journey's page opens on his elephant, so
-  // the card does not repeat it), then the route in order: Cape Town, the
-  // Winelands, Kapama and Victoria Falls.
-  'rhythm-of-southern-africa': [
-    {
-      src: '/images/drive/zimbabwe-zambezi-sunset-cruise.jpg',
-      alt: 'Boats on the Zambezi as the sun sets red over the river',
-      pos: '55% 50%',
-    },
-    placePhotos['Cape Town'],
-    placePhotos['Cape Winelands'],
-    placePhotos.Kapama,
-    placePhotos['Victoria Falls'],
-  ],
-  // Lucerne, Zermatt's lake and the Matterhorn, the Jungfrau region's train,
-  // Montreux, and Isola Bella off Stresa. Montreux, the 4th, is the Chillon /
-  // Lake Geneva photograph Marc chose from his Drive (point 18; Ishika's notes
-  // of 28 November 2026), cropped to keep the whole castle on a 5:4 card.
-  'swiss-elegance': [
-    placePhotos.Lucerne,
-    {
-      src: '/images/journeys/jy-zermatt-matterhorn-lake.jpg',
-      alt: 'The Matterhorn mirrored in a still alpine lake above Zermatt',
-    },
-    placePhotos.Grindelwald,
-    {
-      src: '/images/drive/switzerland-montreux-chillon-castle.jpg',
-      alt: 'Chillon Castle on the shore of Lake Geneva near Montreux, a swan on the clear blue water',
-      pos: '78% 50%',
-    },
-    placePhotos.Stresa,
-  ],
-  // The route in order. The first photograph was Sirmione's castle on Lake
-  // Garda, not Emilia-Romagna: the flyer's Bologna photograph opens the card
-  // instead, with the traveler's face kept in the crop.
-  'italy-uncovered': [
-    {
-      src: '/images/home/italian-experience.jpg',
-      alt: 'A smiling traveler holding a board of prosciutto and an aperitivo in an Italian salumeria',
-      pos: '50% 20%',
-    },
-    placePhotos['Motor Valley'],
-    placePhotos['Lake Garda'],
-    placePhotos.Verona,
-    placePhotos.Venice,
-  ],
-  // The route in order, Venice to Dubrovnik. Dubrovnik keeps its walls (its
-  // page points at the view from Mount Srđ).
-  'adriatic-collection': [
-    placePhotos.Venice,
-    placePhotos.Rovinj,
-    placePhotos.Split,
-    placePhotos.Hvar,
-    {
-      src: '/images/drive/croatia-dubrovnik-old-town-walls.jpg',
-      alt: 'Dubrovnik’s walls and the Lovrijenac fortress above clear Adriatic water',
-    },
-  ],
-  // The route in order, from Marc's Drive: Palermo, Monreale (part of the
-  // Palermo stay), Cefalù, the Valley of the Temples and Taormina's theatre.
-  'soul-of-sicily': [
-    {
-      src: '/images/drive/italy-palermo-maiolica-dome.jpg',
-      alt: 'A maiolica-tiled dome above the rooftops and churches of Palermo, the mountains beyond',
-      pos: '70% 50%',
-    },
-    {
-      src: '/images/drive/italy-monreale-cloister.jpg',
-      alt: 'Carved columns and arches in the cloister of Monreale Cathedral, the bell tower beyond',
-    },
-    placePhotos['Cefalù'],
-    placePhotos.Agrigento,
-    {
-      src: '/images/drive/italy-taormina-teatro-antico.jpg',
-      alt: 'The Teatro Antico of Taormina on its hilltop above the coast and Isola Bella',
-    },
-  ],
-  // The route in order, Puglia to Capri: Alberobello's trulli (from the
-  // Fasano stay), Matera, Polignano a Mare, Positano and the Faraglioni.
-  'dolce-vita-southern-italy': [
-    {
-      src: '/images/journeys/jy-dolce-alberobello-trulli.jpg',
-      alt: 'A row of whitewashed trulli in Alberobello, symbols painted on their conical stone roofs',
-    },
-    placePhotos.Matera,
-    placePhotos['Polignano a Mare'],
-    {
-      src: '/images/journeys/jy-dolce-positano.jpg',
-      alt: 'Positano’s colorful houses climbing the cliff above its beach, boats on the blue sea',
-    },
-    placePhotos.Capri,
-  ],
-};
+/* Each card’s photographs, in the order of the journey (Marc’s reviews of 23
+   November and December 2026): real photographs of places the journey
+   visits, the client’s own where we have them (the journey flyers, the
+   Journey Book, Marc’s Drive). Each journey’s list is `cardPhotos` in
+   src/lib/journeyData/<slug>/card.ts, written out in full: where a card
+   shows a place’s own photograph (placePhotos.ts), the list holds its own
+   copy of it. */
+const cardPhotos: Record<string, CardPhoto[]> = Object.fromEntries(
+  journeyModules.map((m) => [m.journey.slug, m.cardPhotos]),
+);
 
 /** A departure month, '2027-06', as the Month filter names it: "June 2027". */
 const monthLabel = (ym: string) =>
@@ -172,13 +103,48 @@ function departureMonths(j: Journey) {
     .map((ym) => ({ ym, label: monthLabel(ym) }));
 }
 
+/** A journey's name as its card and the home slider give it (the flipbook's), else the catalog's. */
+const cardTitle = (j: Pick<Journey, 'slug' | 'title'>) => flipbook[j.slug]?.title ?? j.title;
+
+/**
+ * The card's Itinerary lines: the journey's own (`cardRoute`), or each place
+ * on its map route once, in the order the journey reaches it, as one line.
+ * The route's shape points (`via`) are no places and are left out.
+ */
+function cardRoute(j: Journey): CardRouteLine[] {
+  const own = (j.cardRoute ?? []).filter((line) => line.stops.length > 0);
+  if (own.length > 0) return own;
+  const stops = Array.from(new Set((j.route ?? []).filter((s) => !s.via).map((s) => s.name)));
+  // A single place is no itinerary: the card then has no such line.
+  return stops.length > 1 ? [{ stops }] : [];
+}
+
+/**
+ * The line about combining the journey with another, its partner named as
+ * the partner's own card names it. No line when the partner has no page a
+ * visitor can open (not in the catalog, or not released yet).
+ */
+function cardCombine(j: Journey): CollectionCardData['combine'] {
+  if (!j.cardCombine) return undefined;
+  const partner = getJourney(j.cardCombine.slug);
+  if (!partner || partner.slug === j.slug || !isLive(partner) || partner.status === 'past')
+    return undefined;
+  return {
+    before: j.cardCombine.before,
+    title: cardTitle(partner),
+    href: `/journeys/${partner.slug}`,
+    after: j.cardCombine.after,
+  };
+}
+
 /** A journey as its card shows it. */
 export function toCollectionCard(j: Journey): CollectionCardData {
   const book = flipbook[j.slug];
   const availability = journeyAvailabilityOf(j);
+  const duration = `${j.days} days`;
   return {
     slug: j.slug,
-    title: book?.title ?? j.title,
+    title: cardTitle(j),
     // Its countries by place: 'Southern Africa' for the four of its journey.
     region: placesLabel(j.country),
     tagline: book?.tagline ?? j.lead,
@@ -189,15 +155,14 @@ export function toCollectionCard(j: Journey): CollectionCardData {
     inspire: j.inspire,
     days: j.days,
     when: departureMonths(j),
-    // Each place on the route once, in the order the journey reaches it.
-    stops: Array.from(new Set((j.route ?? []).map((s) => s.name))),
-    // The pills (chat notes of 9 November 2026): the days, then the departure
-    // (a date or just a year) once Marc sets it. The price has its own line.
-    facts: [`${j.days} days`, ...(j.departure && j.departure !== DATES_TBA ? [j.departure] : [])],
-    price: fromPriceLabel(j),
+    route: cardRoute(j),
+    duration,
+    facts: [duration, ...(j.departure && j.departure !== DATE_ON_REQUEST ? [j.departure] : [])],
+    // Only a rate Marc has set: no placeholder stands in for one.
+    price: fromPriceLine(j),
+    combine: cardCombine(j),
     status: availabilityText(availability),
     availability,
-    tint: journeyTint[j.slug] ?? '#1d4a66',
     imgs: (cardPhotos[j.slug] ?? []).filter(Boolean),
   };
 }

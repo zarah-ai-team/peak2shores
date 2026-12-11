@@ -14,19 +14,20 @@ export function journeyTagStatus(journey: {
   return journey.isNew ? 'new' : 'open';
 }
 
-/** What a journey's booking tag shows: a status, and Limited Availability with Guaranteed. */
-export type JourneyBookingTag = { status: DepartureStatus | 'past'; limited: boolean };
+/** What a journey's booking tag shows: one of the three statuses, or Departed. */
+export type JourneyBookingTag = {
+  status: DepartureStatus | 'past';
+};
 
 /**
  * A journey's booking tag, as the Journeys page's cards show it: the best of
- * its departures' statuses in Marc's words (Booking Now, Guaranteed, Sold Out;
- * his review of 23 November 2026), with Limited Availability where it shows.
- * No "New": the cards show none. A journey that has run shows Departed, as
- * its own page does (the Journeys page lists none).
+ * its departures' statuses in Marc's words (Booking Now, Guaranteed, Sold
+ * Out). No "New": the cards show none. A journey that has run shows Departed,
+ * as its own page does (the Journeys page lists none).
  */
 export function journeyBookingTag(
   status: JourneyStatus | undefined,
   availability: DepartureAvailability,
 ): JourneyBookingTag {
-  return status === 'past' ? { status: 'past', limited: false } : availability;
+  return status === 'past' ? { status: 'past' } : { status: availability.status };
 }

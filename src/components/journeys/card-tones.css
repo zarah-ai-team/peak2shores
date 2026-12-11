@@ -1,10 +1,13 @@
 /*
- * The journey cards' three colours, taken in turn by their place in the list
- * (cardTones.ts; Ishika's notes of 28 November 2026). Blues only, as the
- * journey cards have always been: no sand, beige or brown (the owner's
- * decision of 19 November 2026). The shades are the owner's choice of 30
- * November 2026: cobalt in place of the midnight navy, and azure in place of
- * the light stone, which read as washed out against the page.
+ * Three blues for a row of cards, taken in turn by their place in the list
+ * (cardTones.ts). Blues only: no sand, beige or brown (the owner's decision
+ * of 19 November 2026). The shades are the owner's choice of 30 November
+ * 2026.
+ *
+ * The journey cards no longer use them: since Marc's review of December 2026
+ * every journey card is on the house navy (collection-card.css). They stay
+ * for the hotel cards of the Destinations page (destinations.css) and for
+ * the azure of the dates and rates (journey-rates.css).
  *
  * - Cobalt: #1660a2. White text 6.5:1, its lines in white at 90% 5.6:1, the
  *   ice-blue labels 5.7:1.
@@ -20,7 +23,7 @@
   --card-azure: #0d72ac;
   /* A shade deeper, under the pointer (the itinerary's extension row). */
   --card-azure-deep: #0a5f91;
-  /* On the three cards, the small labels, ice-blue (water-blue would be
+  /* On the three blues, the small labels, ice-blue (water-blue would be
      3.7:1, 3.4:1 and 3.0:1 there). */
   --card-blue-label: #dff2fc;
 }

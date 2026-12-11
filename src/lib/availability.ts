@@ -1,11 +1,11 @@
 /**
  * Journey availability and booking status, after Marc's "Journey Availability &
- * Booking Status" notes in his website review of 23 November 2026.
+ * Booking Status" notes in his website review of 23 November 2026, as he
+ * standardized them in his review of 9 December 2026.
  *
- * Three statuses, in the order a departure moves through them:
- * Booking Now -> Guaranteed -> Sold Out. Limited Availability is not a status
- * of its own: it is a secondary indicator shown alongside Guaranteed when only
- * a few places remain ("GUARANTEED | LIMITED AVAILABILITY").
+ * Exactly three statuses, in the order a departure moves through them:
+ * Booking Now -> Guaranteed -> Sold Out. There is no other status and no
+ * secondary indicator beside one ("Limited Availability" is gone).
  *
  * The status belongs to each departure date, not to the journey, because two
  * departures of the same journey can be at different stages. A journey's card
@@ -16,72 +16,102 @@
  * The status follows the number of confirmed guests on a departure (0-9
  * Booking Now, 10-17 Guaranteed, 18 Sold Out), so it changes by itself when the
  * count is updated. Only confirmed reservations count: not inquiries, and not
- * requested places.
+ * requested places. The count itself is never shown to a visitor: no page
+ * says how many guests have booked a departure.
  *
- * Where the count lives: each departure's `confirmed` in the site's own data
- * files (a journey's `departures` in src/lib/journeys.ts; the Dates & Prices
- * rows in src/lib/data/journeyRates.ts), updated by the web team from the
- * Liberty offices' confirmed bookings. There is no booking system or CMS
- * behind the site today, so an inquiry or a requested place never reaches
+ * Where the count lives: each departure's `confirmed` in the journey's Dates
+ * & Prices (src/lib/journeyData/<slug>/rates.ts), updated by the web team
+ * from the Liberty offices' confirmed bookings. There is no booking system or
+ * CMS behind the site today, so an inquiry or a requested place never reaches
  * the count: only a booking confirmed by hand does.
  */
 
 export type DepartureStatus = 'booking-now' | 'guaranteed' | 'sold-out';
 
+/** The three statuses in the order a departure moves through them. */
+export const STATUSES: readonly DepartureStatus[] = ['booking-now', 'guaranteed', 'sold-out'];
+
 /** The smallest group a journey operates with. */
 export const MIN_GUESTS = 10;
 /** The largest group on any journey. */
 export const MAX_GUESTS = 18;
-/** At or below this many remaining places, a guaranteed departure shows Limited Availability. */
-export const LIMITED_FROM = 4;
 
 /** The guests a group journey takes, in words: "10–18 guests". */
 export const groupSizeLabel = `${MIN_GUESTS}–${MAX_GUESTS} guests`;
 
-export const availability: Record<
-  DepartureStatus,
-  {
-    /** The visual label, set in capitals by the design: "Booking Now". */
-    label: string;
-    /** The secondary description under or beside the label. */
-    secondary: string;
-    /** Marc's website wording, explaining what the status means. */
-    wording: string;
-    /** The booking call to action for a departure in this status. */
-    cta: string;
-    /** A second way on, where there is one. */
-    altCta?: string;
-  }
-> = {
+/** The booking deposit, per person, the client's way of writing a price: "USD 500". */
+export const BOOKING_DEPOSIT = 'USD 500';
+
+/**
+ * The booking concept in Marc's sentences (his review of 9 December 2026),
+ * held once: the Booking & Payment card of every journey, the words beside a
+ * departure's status and the guide on the Journeys page all read them here,
+ * so they can never differ. `guaranteed` is his line on when a departure is
+ * confirmed (the Sicily review, the latest of the four wordings he gives).
+ */
+export const booking = {
+  deposit: `Secure your place with a booking deposit of ${BOOKING_DEPOSIT} per person.`,
+  refund:
+    'Should Peaks2Shores not proceed with the scheduled departure, your booking deposit will be fully refunded or, at your preference, applied as a credit toward a personalized private journey.',
+  terms:
+    'All further details regarding deposits, payment schedules, cancellation policies and other booking conditions are outlined in our journey-specific Terms & Conditions.',
+  guaranteed: `Departures are officially guaranteed once the minimum of ${MIN_GUESTS} paying guests has been reached and all essential services have been reconfirmed.`,
+} as const;
+
+type StatusWords = {
+  /** The visual label, set in capitals by the design: "Booking Now". */
+  label: string;
+  /** What the status means, in the legend's words (Marc's review of 9 December 2026). */
+  meaning: string;
+  /**
+   * What follows from it for a traveller: when a departure is guaranteed and
+   * the deposit that secures a place, or the ways on once it is sold out.
+   * Marc's sentences throughout. Shown under the meaning.
+   */
+  detail: string;
+  /** The booking call to action for a departure in this status. */
+  cta: string;
+  /** A second way on, where there is one. */
+  altCta?: string;
+};
+
+const statusWords: Record<DepartureStatus, StatusWords> = {
   'booking-now': {
     label: 'Booking Now',
-    secondary: 'Reservations Open',
-    wording:
-      'Our journeys are open for reservations. With a minimum of 10 guests required, places can initially be requested while the group comes together. Once the minimum is reached, the journey will be confirmed.',
+    meaning: 'Reservations open; departure not yet guaranteed.',
+    detail: `${booking.guaranteed} ${booking.deposit} ${booking.refund}`,
     cta: 'Request your place',
   },
   guaranteed: {
     label: 'Guaranteed',
-    secondary: 'Departure Confirmed',
-    wording:
-      'The minimum group size has been reached and the journey is confirmed to go ahead. Reservations can now be secured with the required deposit as we move forward with confirming accommodations and experiences.',
+    meaning: 'Minimum group size reached and departure officially confirmed.',
+    detail: booking.deposit,
     cta: 'Secure your place',
   },
   'sold-out': {
     label: 'Sold Out',
-    secondary: 'Fully Booked',
-    wording:
-      'This journey has reached its maximum of 18 guests. Explore another available departure or let us create a personalized experience through our Private Travel collection.',
+    meaning: `All ${MAX_GUESTS} guest places have been reserved.`,
+    detail:
+      'Explore another available departure or let us create a personalized experience through our Private Travel collection.',
     cta: 'Explore other journeys',
     altCta: 'Discover private travel',
   },
 };
 
-/** The secondary indicator for a guaranteed departure that is nearly full. */
-export const limitedAvailability = {
-  label: 'Limited Availability',
-  wording: 'Only a few places remaining.',
-} as const;
+/**
+ * The three statuses in words. `wording` is the whole explanation as one
+ * text, the meaning and then the detail, for a place that shows it as a
+ * single note (the top of a booking form).
+ */
+export const availability: Record<DepartureStatus, StatusWords & { wording: string }> = {
+  'booking-now': withWording(statusWords['booking-now']),
+  guaranteed: withWording(statusWords.guaranteed),
+  'sold-out': withWording(statusWords['sold-out']),
+};
+
+function withWording(words: StatusWords): StatusWords & { wording: string } {
+  return { ...words, wording: `${words.meaning} ${words.detail}` };
+}
 
 /** A departure's status from its confirmed guest count. */
 export function statusFromGuests(confirmed: number): DepartureStatus {
@@ -90,38 +120,26 @@ export function statusFromGuests(confirmed: number): DepartureStatus {
   return 'booking-now';
 }
 
-/**
- * Whether a departure shows Limited Availability: only when guaranteed, and
- * either set by hand (`limited`) or when no more than LIMITED_FROM places remain.
- */
-export function isLimited(confirmed: number, limited?: boolean): boolean {
-  if (statusFromGuests(confirmed) !== 'guaranteed') return false;
-  return limited ?? MAX_GUESTS - confirmed <= LIMITED_FROM;
-}
-
-export type DepartureAvailability = { status: DepartureStatus; limited: boolean };
+export type DepartureAvailability = {
+  status: DepartureStatus;
+};
 
 /**
  * A journey's status from its departures: the best of them. Guaranteed if any
- * departure is guaranteed (limited only if every guaranteed one is limited),
- * otherwise Booking Now while any departure is open, and Sold Out only when
- * every departure is sold out. A journey with no departures yet is Booking Now.
+ * departure is guaranteed, otherwise Booking Now while any departure is open,
+ * and Sold Out only when every departure is sold out. A journey with no
+ * departures yet is Booking Now.
  */
 export function journeyAvailability(departures: DepartureAvailability[]): DepartureAvailability {
-  const guaranteed = departures.filter((d) => d.status === 'guaranteed');
-  if (guaranteed.length)
-    return { status: 'guaranteed', limited: guaranteed.every((d) => d.limited) };
+  if (departures.some((d) => d.status === 'guaranteed')) return { status: 'guaranteed' };
   if (departures.length && departures.every((d) => d.status === 'sold-out')) {
-    return { status: 'sold-out', limited: false };
+    return { status: 'sold-out' };
   }
-  return { status: 'booking-now', limited: false };
+  return { status: 'booking-now' };
 }
 
-/**
- * A departure as the data files hold it: its confirmed guests (absent, none
- * yet) and, where set by hand, whether it shows Limited Availability.
- */
-export type GuestCount = { confirmed?: number; limited?: boolean };
+/** A departure as the data files hold it: its confirmed guests (absent, none yet). */
+export type GuestCount = { confirmed?: number };
 
 /**
  * A departure still to come: it starts after today. One that has run (or set
@@ -132,12 +150,9 @@ export function isUpcoming({ start }: { start: string }, now = new Date()): bool
   return start > now.toISOString().slice(0, 10);
 }
 
-/** A departure's status and Limited Availability, from its confirmed guests. */
-export function departureAvailability({
-  confirmed = 0,
-  limited,
-}: GuestCount): DepartureAvailability {
-  return { status: statusFromGuests(confirmed), limited: isLimited(confirmed, limited) };
+/** A departure's status, from its confirmed guests. */
+export function departureAvailability({ confirmed = 0 }: GuestCount): DepartureAvailability {
+  return { status: statusFromGuests(confirmed) };
 }
 
 /** A journey's status from its departures as the data files hold them (see journeyAvailability). */
@@ -146,14 +161,11 @@ export function availabilityOf(departures: readonly GuestCount[] = []): Departur
 }
 
 /**
- * The status in words, with Limited Availability where it shows: "Booking
- * Now", "Guaranteed · Limited Availability". For a line of plain text (a
- * card's label, an aria label); the tags draw the two parts themselves.
+ * The status in words: "Booking Now", "Guaranteed", "Sold Out". For a line of
+ * plain text (a card's label, an aria label); the tags draw it themselves.
  */
-export function availabilityText({ status, limited }: DepartureAvailability): string {
-  return limited
-    ? `${availability[status].label} · ${limitedAvailability.label}`
-    : availability[status].label;
+export function availabilityText({ status }: Pick<DepartureAvailability, 'status'>): string {
+  return availability[status].label;
 }
 
 /** Where "Explore other journeys" leads from a sold-out journey or departure. */

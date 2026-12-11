@@ -33,6 +33,10 @@ const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLow
  * Marc's own; nothing here adds dates or prices. It replaces four boxed,
  * numbered cards (the owner's brief of 30 November 2026: they read as
  * generated, not designed).
+ *
+ * A stretch whose dates are not set yet (no figure in its `dates`) is listed
+ * by its name alone: the page never says that dates are "to be announced"
+ * (the client's review of December 2026).
  */
 export function JyCombinations({
   combinations,
@@ -108,7 +112,11 @@ export function JyCombinations({
                 <ol>
                   {s.rows.map((r) => (
                     <li key={`${r.dates}-${r.label}`} data-kind={r.kind}>
-                      <span className={/\d/.test(r.dates) ? 'd' : 'd tba'}>{r.dates}</span>{' '}
+                      {/\d/.test(r.dates) && (
+                        <>
+                          <span className="d">{r.dates}</span>{' '}
+                        </>
+                      )}
                       <span className="l">{r.label}</span>
                     </li>
                   ))}

@@ -472,8 +472,11 @@ export function JourneySlider({
                   ))}
                 </p>
               )}
+              {/* `data-fab-clear` on every slide's buttons: the floating
+                  "Connect" button steps aside rather than cover them (Marc's
+                  review of 9 December 2026). */}
               {s.soon ? (
-                <div className="acts">
+                <div className="acts" data-fab-clear>
                   <Link
                     className="btn btn-accent"
                     href="/plan#contact"
@@ -486,16 +489,16 @@ export function JourneySlider({
                   </Link>
                 </div>
               ) : (
-                // One button, "Explore the journey", to the journey's own page
+                // One button, "Explore the Journey", to the journey's own page
                 // (13 Nov; Ishika's notes of 9 Nov, item 3), in place of the
                 // pair "Request details" and "Itinerary & dates".
-                <div className="acts">
+                <div className="acts" data-fab-clear>
                   <Link
                     className="btn btn-accent"
                     href={`/journeys/${s.slug}`}
-                    aria-label={`Explore the journey: ${s.title}`}
+                    aria-label={`Explore the Journey: ${s.title}`}
                   >
-                    Explore the journey <Arrow />
+                    Explore the Journey <Arrow />
                   </Link>
                 </div>
               )}
@@ -518,7 +521,7 @@ export function JourneySlider({
           <p className="lead">
             New journeys to the places we know and love. The circle hears first.
           </p>
-          <div className="acts">
+          <div className="acts" data-fab-clear>
             <Link className="btn btn-accent" href="#circle">
               Join the circle <Arrow />
             </Link>
@@ -531,7 +534,8 @@ export function JourneySlider({
 
       <div className="side">
         {/* Up next: the following slides as small cards; gone on the finale.
-            The label says plainly that there is more to see. */}
+            The label says plainly that there is more to see. The floating
+            "Connect" button steps aside for the cards (`data-fab-clear`). */}
         <p className="nlab" aria-hidden>
           Up next
           <svg viewBox="0 0 24 24" focusable="false">
@@ -544,6 +548,7 @@ export function JourneySlider({
           aria-label="Up next"
           aria-hidden={onFin}
           inert={onFin}
+          data-fab-clear
         >
           {upNext.map((k) => {
             const s = slides[k];

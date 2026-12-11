@@ -13,7 +13,18 @@ export type HeroPlace = {
   alt: string;
   /** Where the photograph's crop centres (CSS object-position), when its subject is off the middle. */
   pos?: string;
+  /** Its crop on a phone held upright, where it differs from `pos` (`posNarrow` in lib/media.ts). */
+  posNarrow?: string;
 };
+
+/**
+ * A photograph's crop as custom properties, `--pos` and, for a phone held
+ * upright, `--pos-n` (jy-top.css sets the object-position from them), so the
+ * hero can crop a wide photograph on its subject on a laptop and on another
+ * part of it where a phone shows only a quarter of its width.
+ */
+const cropOf = (pos?: string, narrow?: string) =>
+  pos || narrow ? ({ '--pos': pos, '--pos-n': narrow } as CSSProperties) : undefined;
 
 /* The hero fills the screen's height, so on a screen taller than it is wide
    (a phone, an upright tablet) the landscape photograph is cropped to that
@@ -48,7 +59,8 @@ export function HeroStage({
   places,
   children,
 }: {
-  media: { src?: string; alt?: string };
+  /** The journey's own photograph; `pos` is where its crop centres, `posNarrow` where it does on a phone. */
+  media: { src?: string; alt?: string; pos?: string; posNarrow?: string };
   places: HeroPlace[];
   /** The breadcrumb, title and lead line, above the route. */
   children: ReactNode;
@@ -89,6 +101,7 @@ export function HeroStage({
             alt={media.alt ?? ''}
             fill
             priority
+            style={cropOf(media.pos, media.posNarrow)}
             sizes={HERO_SIZES}
             quality={85}
           />
@@ -102,7 +115,7 @@ export function HeroStage({
               alt={shown === k ? p.alt : ''}
               aria-hidden={shown !== k}
               fill
-              style={p.pos ? { objectPosition: p.pos } : undefined}
+              style={cropOf(p.pos, p.posNarrow)}
               sizes={HERO_SIZES}
               quality={85}
               onLoad={() => setReady((s) => plus(s, k))}

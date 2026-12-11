@@ -330,8 +330,9 @@ export const peaksToShores = {
 
 /**
  * The Experiences page's opening and introduction, in Marc's words (point
- * 45 of his reply, Ishika's change list of 28 Nov 2026). The headline is set
- * in capitals by the page's style, as Marc wrote it.
+ * 45 of his reply, Ishika's change list of 28 Nov 2026). Marc wrote the
+ * headline in capitals; the page sets it so (art.css), in an opening made
+ * like the ways' openings since 11 Dec 2026 (hero.css).
  */
 export const experiencesIntro = {
   headline: 'The Art of Experiencing the World',
@@ -474,7 +475,10 @@ export type HorizonJourney = {
   title: string;
   /** Its line in the Journey Book. */
   line: string;
-  /** Its photograph in the Journey Book (public/journey-book/img). */
+  /**
+   * Its photograph: the Journey Book's (public/journey-book/img), or one from
+   * Marc's Drive (public/images/drive) where he chose it.
+   */
   photo: { src: string; alt: string; pos?: string };
   /**
    * The slug of its journey page, for a journey that has or is getting one
@@ -522,10 +526,14 @@ export const horizon: HorizonJourney[] = [
     slug: 'kenya-tanzania',
     place: 'Kenya & Tanzania',
     title: 'From Savannah to the Indian Ocean',
-    line: 'An intimate exploration of Kenya & Tanzania.',
+    // The line from the Safari page's review (para 363), here at its source.
+    line: 'An extraordinary exploration of East Africa’s wilderness and Indian Ocean shores.',
+    // Not the Journey Book's villa: the Safari page shows that villa a
+    // section above this card. Tsavo, Kenya, from Marc's Drive (R073).
     photo: {
-      src: '/journey-book/img/kenya_villa.jpg',
-      alt: 'A thatched Swahili villa with a turquoise pool and bougainvillea on the Kenyan coast',
+      src: '/images/drive/kenya-tsavo-lodge-deck-elephants.jpg',
+      alt: 'Guests on a wooden lodge deck in Tsavo watching elephants at a waterhole at sunset',
+      pos: '58% 62%',
     },
   },
   {

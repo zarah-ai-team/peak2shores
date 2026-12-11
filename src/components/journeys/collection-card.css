@@ -8,6 +8,16 @@
   --pc-ink: #141d24;
   --pc-sky: var(--color-acqua);
   --pc-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* The one ground of every journey card: the house navy, #0e2f42 (Marc's
+     review of December 2026: "the same color (dark navy blue)", in place of
+     the cobalt, blue and azure the cards took in turn). The photograph's
+     fade, the strip over the join and the words all read this one colour, so
+     every card settles into it the same way. On it: white 13.8:1, the
+     description's white at 80% 9.1:1, the combining line's at 78% 8.7:1, the
+     ice-blue tagline 12:1 and the water-blue label and bullets 7.9:1. */
+  --tint: var(--color-navy);
+  /* The round bullet between the places of the Itinerary. */
+  --pc-dot: 0.375rem;
   box-sizing: border-box;
   position: relative;
   display: flex;
@@ -31,20 +41,6 @@
 }
 .pc * {
   box-sizing: border-box;
-}
-/* The card's colour, by its place in the list on show (CollectionCard's
-   `tone`; Ishika's notes of 28 November 2026): cobalt, blue and azure in
-   turn, the shades in card-tones.css. The words are white on all three, with
-   small adjustments for each below (search `data-tone`). Without a tone the
-   card keeps the house navy of its journey (`tint`). */
-.pc[data-tone='cobalt'] {
-  --tint: var(--card-cobalt);
-}
-.pc[data-tone='blue'] {
-  --tint: var(--card-blue);
-}
-.pc[data-tone='azure'] {
-  --tint: var(--card-azure);
 }
 @keyframes pc-rise {
   from {
@@ -121,7 +117,10 @@
     clip-path 0.9s cubic-bezier(0.77, 0, 0.18, 1),
     scale 1.2s var(--pc-ease);
 }
-/* The foot of the photograph settling into the colour of the place. */
+/* The foot of the photograph settling into the card's navy: one fade, the
+   same on every card whatever its photograph (Marc's review of December
+   2026). A light shade at the top keeps the two labels readable on a bright
+   sky. */
 .pc .pcg {
   position: absolute;
   inset: 0;
@@ -131,32 +130,27 @@
     180deg,
     rgb(0 0 0 / 0.2) 0%,
     transparent 22%,
-    transparent 70%,
+    transparent 66%,
     var(--tint) 100%
   );
 }
-/* The region and the booking state, each on one line: side by side on a
-   laptop. Below 1024px, where the two would share a line on one card and not
-   on the next, the state always takes the line below the region, so it
-   stands in the same place on every card (Marc's review of 23 November 2026:
-   "consistent ... positioning"). */
+/* The region at the photograph's top left and the booking status at its top
+   right, on every card and at every width (Marc's review of December 2026:
+   "the booking status indicator in the upper-right corner"). Where the two
+   do not fit one line (a long region on a narrow card), the status keeps
+   the corner and the region takes the line below it, at the left
+   (`wrap-reverse`: the second line is set above the first). The compact
+   card has the status alone, in the same corner. */
 .pc .pctop {
   position: absolute;
   z-index: 3;
-  left: 1.25rem;
-  right: 1.25rem;
-  top: 1.25rem;
+  left: 1.125rem;
+  right: 1.125rem;
+  top: 1.125rem;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-wrap: wrap-reverse;
   align-items: center;
   gap: 0.5rem;
-}
-@media (max-width: 1023.98px) {
-  .pc .pctop {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 .pc .pctop span {
   display: inline-flex;
@@ -173,12 +167,12 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-/* The state's longest words, "Guaranteed · Limited Availability", are wider
-   than a narrow card (More to discover's is 230px wide at 320): there, and
-   only there, they wrap inside the label rather than run past the card's
-   edge. Every shorter state keeps to one line. */
+/* A status too long for a narrow card (More to discover's is 230px wide at
+   320) wraps inside its label rather than run past the card's edge. Every
+   status of today keeps to one line. */
 .pc .pctop .st {
   max-width: 100%;
+  margin-left: auto;
   background: rgb(8 20 28 / 0.62);
   color: #fff;
   font-weight: 600;
@@ -199,6 +193,44 @@
 }
 .pc .pctop .st[data-status='sold-out'] i {
   background: #9fb1bc;
+}
+/* On a phone the two labels sit a little closer to the card's edges and to
+   each other, so the longest region ("Switzerland & Italy") and the status
+   share the one line from 375px up. */
+@media (max-width: 480px) {
+  .pc .pctop {
+    left: 0.875rem;
+    right: 0.875rem;
+    top: 0.875rem;
+    gap: 0.375rem;
+  }
+  .pc .pctop span {
+    padding-inline: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+}
+/* One row of labels on every card alike (Marc's review of December 2026:
+   one visual hierarchy and alignment across the collection). The row is
+   measured by its own width, wherever the card is placed: where the longest
+   region and the status would not share it at the labels' full spacing
+   ("Switzerland & Italy" beside "Booking Now" on a card two across on a
+   768px tablet, or one across on a 360px phone), every card's labels take a
+   little less room inside, the type unchanged. On the narrowest cards (a
+   320px phone) a long region still takes the line below the status. */
+.pc .pctop {
+  container: pctop / inline-size;
+}
+@container pctop (width < 20rem) {
+  .pc .pctop span {
+    padding-inline: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+}
+@container pctop (width < 19rem) {
+  .pc .pctop span {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.08em;
+  }
 }
 .pc .pcb {
   /* How far the words rise over the photograph's foot. */
@@ -240,7 +272,7 @@
   display: flex;
   justify-content: center;
   gap: 0;
-  margin-bottom: 1.125rem;
+  margin-bottom: 1.25rem;
 }
 .pc .dots button {
   width: 1.75rem;
@@ -275,94 +307,232 @@
     height: 44px;
   }
 }
+/* The words, with air between them (Marc's review of December 2026: "little
+   spacing between main title, subtitle, description, itinerary, and days"):
+   each part keeps a clear step from the one above it, and the steps grow
+   down the card, from the name and its tagline (0.75rem) to the description
+   (1rem), the itinerary (1.375rem) and the foot (1.5rem at the least). */
 .pc .pcb h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(1.625rem, 2.08vw, 2rem);
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 .pc .tl {
-  margin: 0.625rem 0 0.5rem;
+  margin: 0.75rem 0 0;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.0625rem;
+  line-height: 1.35;
   color: #dff2fc;
+  text-wrap: balance;
 }
+/* The description in full, Marc's own sentence, where the screen has the
+   room for it. */
 .pc .d {
-  margin: 0 0 1rem;
+  margin: 1rem 0 0;
   font-family: var(--font-ui);
   font-weight: 300;
   font-size: 0.84375rem;
-  line-height: 1.6;
-  color: rgb(255 255 255 / 0.78);
+  line-height: 1.65;
+  color: rgb(255 255 255 / 0.8);
+  text-wrap: pretty;
+}
+/* Where a card would not fit its screen, or its photograph would be left
+   too slight, the words give way a step at a time (CollectionCard marks the
+   list `data-tight`, 1 to 4), so the picture keeps its share of the card:
+   1. the description is held to three lines (the journey's page has it all);
+   2. the line about combining journeys goes;
+   3. the description goes (a small phone, or a short laptop screen);
+   4. the tagline goes (a small phone, upright at 320x568 or held sideways).
+   The name, the itinerary, the days and the button always stay. */
+[data-tight] .pc .d {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* Three lines on an upright phone too, so the card keeps within one screen
-   with its photograph; the journey's page has the rest. Where even the
-   smallest photograph would leave a card taller than the screen (a small
-   phone: CollectionCard marks the list `data-tight`), the line gives way. */
-[data-tight] .pc .d {
+[data-tight='2'] .pc .pcx,
+[data-tight='3'] .pc .pcx,
+[data-tight='4'] .pc .pcx {
   display: none;
 }
-/* A small phone, upright (320x568) or held sideways: the tagline gives way
-   too, and the itinerary keeps a step of its own below the name. */
-[data-tight] .pc .tl {
+[data-tight='3'] .pc .d,
+[data-tight='4'] .pc .d {
   display: none;
 }
-[data-tight] .pc .pit {
-  margin-top: 0.75rem;
+[data-tight='4'] .pc .tl {
+  display: none;
 }
 /* The itinerary (chat notes of 9 November 2026, after A&K's cards): a small
-   label, then the places in order. Never clamped: every stop is shown. */
+   label, then the places in order, a row to each line of the journey's own
+   card route ("Switzerland – …" over "Italy – …"). Never clamped: every stop
+   is shown. */
 .pc .pit {
-  margin: 0 0 1rem;
+  margin: 1.375rem 0 0;
   font-family: var(--font-ui);
   font-size: 0.84375rem;
-  line-height: 1.55;
-  color: rgb(255 255 255 / 0.9);
-  text-wrap: balance;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.92);
 }
-/* The compact card has no tagline under the name, so the itinerary keeps a
-   step of its own below it. */
-.pc.compact .pit {
-  margin-top: 1rem;
+/* The tightest cards have lost their tagline and description: the itinerary
+   keeps a step of its own below the name. (The compact card keeps its
+   tagline, so its itinerary steps down from it as The Collection's does.) */
+[data-tight='4'] .pc .pit {
+  margin-top: 1.125rem;
 }
 .pc .pit small {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.4375rem;
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--pc-sky);
 }
-/* The pills, the price line and the button sit at the card's foot, so they
-   line up across a row whether a card's itinerary takes one line or two. */
-.pc .ptags {
+/* One row of the itinerary. A row that runs past the card's width breaks
+   into even lines, and only between two places, after the bullet: a place
+   is one piece (`stop`) with its bullet and with its own country or its
+   pair, and goes to the next line whole. Only a piece wider than the card
+   itself breaks inside, after the dash or the slash, never inside a name
+   (`nb`). */
+.pc .pit-l {
+  display: block;
+  text-wrap: balance;
+}
+.pc .pit-l + .pit-l {
+  margin-top: 0.1875rem;
+}
+.pc .pit .stop {
+  display: inline-block;
+  max-width: 100%;
+}
+.pc .pit .nb {
+  white-space: nowrap;
+}
+/* The country a row or a place stands under, a shade firmer than its places. */
+.pc .pit b {
+  font-weight: 600;
+  color: #fff;
+}
+/* The round bullet between two places (Marc's review of December 2026:
+   "properly spaced bullet separators" in place of the small dots). Drawn, so
+   it is the same size on every screen whatever typeface would have carried
+   the "●" (the character stays in the text, at no size, for a copy of the
+   line). A space stands on each side of it, and its own margins add the
+   same again, so the space before and after is equal. In the water-blue of
+   the label above (7.9:1 on the navy). */
+.pc .pit .sep {
+  display: inline-block;
+  width: var(--pc-dot);
+  height: var(--pc-dot);
+  margin: 0 0.1875rem;
+  border-radius: 50%;
+  background: var(--pc-sky);
+  font-size: 0;
+  vertical-align: middle;
+}
+/* A screen reader does not hear the bullet; it hears a comma after the
+   place instead, so "Cape Town, Cape Peninsula" are two places to the ear
+   as well. Not seen, and not part of the line's own text. */
+.pc .pit .more::after {
+  content: ',';
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Combining this journey with another (Marc's review of December 2026: "a
+   subtle, elegantly designed feature beneath the itinerary"): one quiet line
+   over a hairline, a size under the itinerary's, the partner journey's name
+   a link to its page, in white with a water-blue underline. */
+.pc .pcx {
+  margin: 1.125rem 0 0;
+  padding-top: 0.9375rem;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.78);
+  text-wrap: pretty;
+}
+.pc .pcx a {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--pc-sky);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.4s var(--pc-ease);
+}
+@media (hover: hover) {
+  .pc .pcx a:hover {
+    color: var(--pc-sky);
+  }
+}
+/* A finger gets a 44px target without the line growing: the link's box is
+   taller than its words (an inline box's padding takes no room in the
+   line), reaching over the plain words above and below it only, and set
+   above them so a touch there is the link's. */
+@media (pointer: coarse) {
+  .pc .pcx a {
+    position: relative;
+    padding-block: 0.9375rem;
+  }
+}
+/* The keyboard's ring on the name itself, not on that taller box. */
+.pc .pcx a:focus-visible {
+  outline: none;
+}
+.pc .pcx a:focus-visible span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* The foot: the days and the button in one row, the days at the left and
+   the button taking the rest, so the words leave more of the card to its
+   photograph (Marc's review of December 2026: the cards must not be text-
+   heavy or hide the imagery; the days stood in a row of their own above the
+   button). It sits at the card's foot, so the days and the buttons line up
+   across a row of cards whatever stands above them. On a card too narrow
+   for the two side by side (More to discover on the narrowest phones) the
+   button takes a row of its own under the days. */
+.pc .pfoot {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4375rem;
+  align-items: center;
+  gap: 0.75rem 0.875rem;
   margin-top: auto;
-  margin-bottom: 1rem;
+  padding-top: 1.5rem;
+}
+/* The one pill: the days alone, no nights and no departure month (Marc's
+   review of December 2026). */
+.pc .ptags {
+  display: flex;
+  flex: none;
 }
 .pc .ptags span {
-  padding: 0.4375rem 0.75rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.14);
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
 }
-/* The price, after A&K's cards: one line over a hairline, above the button
-   (white at 92%: 5.3:1 on the blue card; 95% on the azure card, below). */
+/* The price, after A&K's cards: one line over a hairline, above the days
+   and the button. Only drawn once the journey has a rate: until then the
+   card has no price line and no hairline (no "Rates to be announced"). */
 .pc .pprice {
-  margin: 0 0 1.125rem;
+  order: -1;
+  flex: 0 0 100%;
+  margin: 0 0 0.25rem;
   padding-top: 0.875rem;
   border-top: 1px solid rgb(255 255 255 / 0.18);
   font-family: var(--font-ui);
@@ -372,6 +542,7 @@
   color: rgb(255 255 255 / 0.92);
 }
 .pc .pbtn {
+  flex: 1 1 11.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -406,52 +577,12 @@
     color: var(--pc-ink);
   }
 }
-/* The cobalt card (card-tones.css): its line a little whiter than the
-   default (90%: 5.6:1), its "Itinerary" label ice-blue (5.7:1; water-blue
-   would be 3.7:1 here) and its pills a shade darker, so their words read at
-   9:1. */
-.pc[data-tone='cobalt'] .d {
-  color: rgb(255 255 255 / 0.9);
-}
-.pc[data-tone='cobalt'] .pit small {
-  color: var(--card-blue-label);
-}
-.pc[data-tone='cobalt'] .ptags span {
-  background: rgb(6 28 41 / 0.3);
-}
-/* The blue card (card-tones.css): its line a little whiter than the default
-   (90%: 5.2:1), its "Itinerary" label ice-blue (5.2:1; water-blue would be
-   3.4:1 here) and its pills a shade darker, so their words read at 7.6:1. */
-.pc[data-tone='blue'] .d {
-  color: rgb(255 255 255 / 0.9);
-}
-.pc[data-tone='blue'] .pit small {
-  color: var(--card-blue-label);
-}
-.pc[data-tone='blue'] .ptags span {
-  background: rgb(6 28 41 / 0.22);
-}
-/* The azure card (card-tones.css), the lightest of the three: its tagline
-   and "Itinerary" label ice-blue (4.5:1), its lines and price in white at
-   95% (4.9:1) and its pills a shade darker than the blue card's, so their
-   words read at 7.6:1. */
-.pc[data-tone='azure'] .d,
-.pc[data-tone='azure'] .pit,
-.pc[data-tone='azure'] .pprice {
-  color: rgb(255 255 255 / 0.95);
-}
-.pc[data-tone='azure'] .pit small {
-  color: var(--card-blue-label);
-}
-.pc[data-tone='azure'] .ptags span {
-  background: rgb(6 28 41 / 0.3);
-}
 /* A phone held sideways (a short screen): there a photograph over the words
    leaves a card two screens tall, so the card is set out side by side, the
    photograph at the left and the words at the right, and the whole card is on
-   the screen at once. The lines under the tagline give way (the journey's
-   page has them), the dots sit over the photograph's foot and the region and
-   the state over its top, and the price stands beside the button. */
+   the screen at once. The description gives way (the journey's page has it),
+   the dots sit over the photograph's foot and the region and the status over
+   its top, and the days stand beside the button. */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1100px) {
   .pc {
     flex-direction: row;
@@ -474,12 +605,11 @@
         var(--tint) 100%
       );
   }
+  /* Over the photograph alone: the status at its top right. */
   .pc .pctop {
     left: 1rem;
     right: calc(56% + 1rem);
     top: 1rem;
-    flex-direction: column;
-    align-items: flex-start;
   }
   .pc .pcb,
   .pc.compact .pcb {
@@ -501,18 +631,31 @@
     width: 44%;
     margin: 0;
   }
-  .pc .d {
+  /* At every step of the fit as well: the first steps only hold the
+     description to three lines elsewhere. */
+  .pc .d,
+  [data-tight] .pc .d {
     display: none;
   }
+  .pc .tl {
+    margin-top: 0.5rem;
+  }
+  .pc .pit,
+  [data-tight='4'] .pc .pit {
+    margin-top: 0.75rem;
+  }
+  .pc .pcx {
+    margin-top: 0.75rem;
+    padding-top: 0.625rem;
+  }
   .pc .pfoot {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.625rem 1rem;
     padding-top: 0.875rem;
-    border-top: 1px solid rgb(255 255 255 / 0.18);
   }
   .pc .pprice {
+    order: 0;
+    flex: none;
     margin: 0;
     padding: 0;
     border: 0;
@@ -537,7 +680,8 @@
     transition: none;
   }
   .pc,
-  .pc .pcm img {
+  .pc .pcm img,
+  .pc .pcx a {
     transition: none;
   }
 }
