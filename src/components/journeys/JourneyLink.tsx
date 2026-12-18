@@ -22,8 +22,8 @@ export const PAIRED_ID = 'paired-journey';
  * The paired journey's title, tagline, days and stays are read from its own
  * record, and its lead picture where the page names no pictures; the label,
  * the text, and any facts, tables and notes are typed on this page, which
- * also says how several pictures are set (`photosLayout`: the composition
- * by default, equal tiles, or a small carousel). `places`
+ * also says how several pictures are set (`photosLayout`: one row of equal
+ * frames across the band, or a small carousel beside the words). `places`
  * stands in for the tagline only where the paired journey has none. Nothing
  * renders when the journey it names is not published.
  */

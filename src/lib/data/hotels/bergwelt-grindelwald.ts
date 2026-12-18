@@ -30,88 +30,129 @@ export const hotel: HotelRecord = {
       text: 'Grindelwald lies at the foot of the Eiger, with mountain railways and cable cars climbing from the village into the Jungfrau region.',
     },
   ],
-  photos: shots('© Bergwelt Grindelwald', 'https://bergwelt-grindelwald.com/en/', [
-    {
-      src: '/images/hotels/bergwelt-grindelwald/01-chalets-and-pool.jpg',
-      alt: 'Bergwelt Grindelwald’s timber chalet buildings above a steaming outdoor pool, snowy peaks behind',
-      width: 2400,
-      height: 2355,
-      tab: 'hotel',
-      card: true,
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/02-lounge.jpg',
-      alt: 'The lounge: orange armchairs and a long sofa beneath a timber ceiling and globe lights',
-      width: 2400,
-      height: 1601,
-      tab: 'hotel',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/07-room-with-mountain-view.jpg',
-      alt: 'A guest room with a wide bed and orange armchairs, floor-to-ceiling windows onto snowy slopes and forest',
-      width: 2560,
-      height: 1708,
-      tab: 'rooms',
-      source: 'https://bergwelt-grindelwald.com/en/rooms-suites/',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/08-suite-with-fireplace.jpg',
-      alt: 'A suite beneath timber beams, a hanging fireplace between the bed and a red sofa',
-      width: 2560,
-      height: 1708,
-      tab: 'rooms',
-      source: 'https://bergwelt-grindelwald.com/en/rooms-suites/',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/09-residence-living-room.jpg',
-      alt: 'A residence’s living room with deep sofas and sheepskins, its balcony looking out to the mountains',
-      width: 2560,
-      height: 1708,
-      tab: 'rooms',
-      source: 'https://bergwelt-grindelwald.com/en/rooms-suites/',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/03-grill-restaurant.jpg',
-      alt: 'A restaurant table laid with glasses and folded napkins, red banquettes and checked chairs around it',
-      width: 2400,
-      height: 1600,
-      tab: 'dining',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/04-pinte.jpg',
-      alt: 'A wood-paneled dining corner, a table for four laid beside the window',
-      width: 2400,
-      height: 1601,
-      tab: 'dining',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/11-bar.jpg',
-      alt: 'The bar: leather stools along a lit counter, bottles and wine shelves behind',
-      width: 2560,
-      height: 1707,
-      tab: 'dining',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/05-spa-fireplace.jpg',
-      alt: 'A spa rest room lined in pale wood, a round hanging fireplace in the middle',
-      width: 2400,
-      height: 1601,
-      tab: 'spa',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/10-spa-pool.jpg',
-      alt: 'The spa’s indoor pool in low light, two loungers beside the water and tall windows behind',
-      width: 2560,
-      height: 1707,
-      tab: 'spa',
-      source: 'https://bergwelt-grindelwald.com/en/fire-ice-spa/',
-    },
-    {
-      src: '/images/hotels/bergwelt-grindelwald/06-eiger-view.jpg',
-      alt: 'The Eiger framed by a window, chalet roofs in the foreground',
-      width: 2400,
-      height: 1601,
-      tab: 'nearby',
-    },
-  ]),
+  // The hotel's own press kit (Brandfolder, The Living Circle): the library Ishika sent on
+  // 2 Dec 2026. The card is its summer view of the hotel, as she asked on 12 Dec. Her emails
+  // say to credit the hotel and give no wording, so the credit stays as it was.
+  photos: shots(
+    '© Bergwelt Grindelwald',
+    'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press',
+    [
+      {
+        src: '/images/hotels/bergwelt-grindelwald/12-hotel-in-summer.jpg',
+        alt: 'Bergwelt Grindelwald in summer, seen from above: dark timber chalet buildings around a terrace courtyard, green meadows and forest below a steep rock face',
+        width: 2560,
+        height: 2156,
+        tab: 'hotel',
+        card: true,
+        // Nearly square: the card and the gallery keep the buildings and the courtyard.
+        pos: '50% 80%',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/t8tkfh5rpfkzgh284fxb89vw',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/13-facade-and-balconies.jpg',
+        alt: 'The hotel’s timber facade: three floors of balconies with chairs and small tables, the mountains reflected in the windows',
+        width: 2560,
+        height: 1708,
+        tab: 'hotel',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/f68pts7hx27k7kx4qxc6g',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/14-lobby-and-reception.jpg',
+        alt: 'The lobby: the reception desk beneath a ceiling of hanging glass-ball lights, a sofa with checked cushions in front',
+        width: 2560,
+        height: 1708,
+        tab: 'hotel',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/t9653jjxp2z27sq8nc3bj',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/15-luxury-junior-suite.jpg',
+        alt: 'A Luxury Junior Suite: a bed with a green checked headboard under timber beams, a blue bench at its foot and a wooden desk',
+        width: 2560,
+        height: 1708,
+        tab: 'rooms',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/smncvhgvkqp9sv4cm95xphc3',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/16-bedroom-with-mountain-view.jpg',
+        alt: 'A bedroom with a red checked headboard and a corner sofa, floor-to-ceiling windows onto a balcony and snowy slopes',
+        width: 2560,
+        height: 1708,
+        tab: 'rooms',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/2s4v95fcc9xb8ztxbbhvgn',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/17-balcony-with-mountain-view.jpg',
+        alt: 'A room’s balcony with two chairs and a small table, looking over chalet roofs to snow-capped peaks',
+        width: 2560,
+        height: 1708,
+        tab: 'rooms',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/gxnj3r8vvk4wx33p3x6z73xq',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/18-restaurant.jpg',
+        alt: 'The restaurant: laid tables with wine glasses, checked armchairs, copper pendant lamps and a wall of glass wine cabinets',
+        width: 2560,
+        height: 1707,
+        tab: 'dining',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/9srgr4bkwnwr2h29hvps8zfn',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/19-bar-counter.jpg',
+        alt: 'The bar: high-backed stools along a lit counter, bottles and wine shelves behind',
+        width: 2560,
+        height: 1707,
+        tab: 'dining',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/2txcm347h5p4kvk9nhbz8r',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/20-terrace-in-summer.jpg',
+        alt: 'The terrace in summer: laid tables and woven chairs under sunshades, trees and a wooden planter behind',
+        width: 2560,
+        height: 1708,
+        tab: 'dining',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/snkjbt3ftzpnmkpk94x5g29',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/21-outdoor-pool-in-summer.jpg',
+        alt: 'The outdoor pool in summer: sun loungers under a white parasol beside the water, a meadow and a mountainside behind',
+        width: 1707,
+        height: 2560,
+        tab: 'spa',
+        // An upright photograph: the frame keeps the parasol, the loungers and the water.
+        pos: '50% 72%',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/c8fzskg3pnxfvksr9c36n',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/22-spa-rest-room.jpg',
+        alt: 'A spa rest room lined in pale wood: a curved bench with cushions and a round hanging fireplace',
+        width: 2560,
+        height: 1708,
+        tab: 'spa',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/8857bz2b82cjzmkfc45p33m',
+      },
+      {
+        src: '/images/hotels/bergwelt-grindelwald/23-eiger-above-the-roof.jpg',
+        // The press kit files this photograph under "Eiger".
+        alt: 'A rock face of the Eiger in warm, low sunlight, rising above the hotel’s timber gable',
+        width: 1707,
+        height: 2560,
+        tab: 'nearby',
+        // An upright photograph: the frame keeps the skyline and the top of the gable.
+        pos: '50% 40%',
+        source:
+          'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/ktqq99bfgmnmwphvkvkbf26',
+      },
+    ],
+  ),
 };

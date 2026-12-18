@@ -11,12 +11,23 @@ export const journey: Journey = {
   slug: 'adriatic-collection',
   n: 'No. 04',
   title: 'The Adriatic Collection',
-  eyebrow: 'Italy, Istria and the Dalmatian Coast',
+  eyebrow: 'Italy ● Croatia',
   lead: 'Venice to Dubrovnik',
   blurb:
     'From the timeless elegance of Venice and the picturesque coastal towns of Istria to the sun-kissed islands of the Dalmatian Coast and the magnificent walled city of Dubrovnik, discover the rich heritage, authentic flavors and captivating beauty of the Adriatic.',
   country: 'Italy & Croatia',
   mainCountry: 'Croatia',
+  // "More journeys to discover", the three the client's copy document names
+  // for this journey, in its order (5 December 2026, part 12). It adds
+  // "Marc: The Soul of Sicily is another option"; the row shows three.
+  moreJourneys: ['swiss-elegance', 'italy-uncovered', 'dolce-vita-southern-italy'],
+  // The place whose own photographs this page shows, its credit exactly as
+  // the client gave it (Ishika's email of 13 December 2026): the Panorama
+  // Restaurant & Bar's, in the overview's collage and in Signature
+  // Experiences. The Dubrovnik Cable Car's press picture (Chapter Four)
+  // carries none: its press corner asks for no credit and the client gave
+  // no line for it.
+  photoCredits: ['Nautika d.o.o, Panorama Restaurant & Bar, Dubrovnik'],
   region: 'Venice to Dubrovnik',
   coords: [15.97, 43.51],
   /*
@@ -171,6 +182,11 @@ export const journey: Journey = {
   },
   flyer: {
     included: experience,
+    /* The journey's one tagline, under the title in the hero: the same line
+       as on its card and in the Journey Book (`book.tagline` in card.ts;
+       Marc's answer in Ishika's list of 12 December 2026). The hero shows
+       no "Venice to Dubrovnik". */
+    tagline: 'Timeless cities, hidden coves and the magic of the Adriatic.',
     introTitle: 'Timeless Cities, Hidden Coves & the Magic of the Adriatic',
     intro: [
       'Discover the extraordinary beauty and rich cultural heritage of the Adriatic, where centuries-old maritime traditions, picturesque coastal towns, enchanting islands and authentic Mediterranean flavors come together.',
@@ -178,16 +194,22 @@ export const journey: Journey = {
       'Meet passionate local artisans and producers, savor exceptional regional cuisine and wines, discover secluded island landscapes and embrace the relaxed elegance of Adriatic coastal living.',
       'Complemented by four exceptional luxury stays and thoughtfully incorporated leisure time, this journey invites you to discover the Adriatic beyond the ordinary.',
     ],
-    /* His themes (paragraph 1604), in the journey's order: Venetian
-       traditions, the Istrian coast at Rovinj, the Dalmatian coast at Split,
-       and a day among the islands. None of the four is used again on the page;
-       the one picture of Istrian gastronomy, the truffle hunter, is Signature
-       Experience 02. */
+    /* The four themes the client's copy document names for the collage
+       (5 December 2026, part 2; Marc's paragraph 1604), in its order:
+       Venetian traditions (a spritz and cicchetti above the Grand Canal),
+       Istrian gastronomy (the truffle hunter and his dog), Adriatic islands
+       (a yacht off Hvar) and coastal living (a table for two above the sea
+       on the terrace of the Panorama Restaurant in Dubrovnik: the
+       restaurant's own picture, whose credit is in `photoCredits`). The
+       first fills the large frame on the left; the fourth is the wide, low
+       frame, which the table and the sea fill with nothing tall cut. The
+       truffle hunter is Signature Experience 02 as well: it is the one
+       picture of Istrian gastronomy on file. */
     introPhotos: [
       'dr-italy-venice-spritz-grand-canal',
-      'client-hotel-rovinj',
-      'ac-card',
+      'dr-croatia-istria-truffle-hunter',
       'dep-adriatic',
+      'dr-croatia-dubrovnik-panorama-table-for-two',
     ],
     marcNote: {
       quote: [
@@ -204,11 +226,15 @@ export const journey: Journey = {
       'Immerse yourself in the timeless beauty of Dubrovnik, from its magnificent medieval walls to spectacular panoramic views over the Adriatic.',
     ],
     /* His four, with the pictures he links (paragraphs 1622-1630). The
-       pillars are ours, one each; he did not name them. His Panorama
-       Restaurant picture (paragraph 1630) is only 1280 × 685 in his Drive;
-       'ac-dubrovnik' is the same photograph at 2560 × 1370 (the Journey
-       Book's f_dubrovnik_hd.jpg), so this larger frame takes that copy. */
+       pillars are ours, one each; he did not name them. The fourth showed
+       the picture of the Panorama Restaurant's terrace from his Drive
+       (paragraph 1630; 'ac-dubrovnik', the Journey Book's copy of it); it
+       now shows the restaurant's own picture of that terrace (the client's
+       library of 13 December 2026), whose credit is in `photoCredits`.
+       `intro`: the section's opening line (Marc's answer in Ishika's list
+       of 12 December 2026). */
     signature: {
+      intro: 'Extraordinary moments, thoughtfully selected to capture the spirit of the Adriatic.',
       items: [
         {
           title: 'Behind the Scenes of Venetian Gondola Craftsmanship',
@@ -231,7 +257,7 @@ export const journey: Journey = {
         {
           title: 'Above the Rooftops of Dubrovnik — A Toast to the Adriatic',
           text: 'Discover the timeless beauty of Dubrovnik, wandering through its UNESCO-listed Old Town and along its legendary medieval walls before ascending Mount Srđ by cable car. Raise a glass overlooking the terracotta rooftops, the shimmering Adriatic and the islands beyond — a memorable moment to celebrate our journey along this extraordinary coastline.',
-          media: 'ac-dubrovnik',
+          media: 'dr-croatia-dubrovnik-panorama-terrace-parasols',
           pillar: 'discover',
         },
       ],
@@ -376,7 +402,11 @@ export const journey: Journey = {
         subtitle: 'Maritime Heritage, Timeless Beauty & the Jewel of the Adriatic',
         intro:
           'Conclude our Adriatic discoveries in one of the Mediterranean’s most captivating destinations. From the maritime traditions and celebrated oysters of Ston to Dubrovnik’s magnificent medieval walls, spectacular coastal views and elegant seaside hospitality, this final chapter provides a memorable conclusion to our journey.',
-        photos: ['dr-croatia-dubrovnik-rooftops'],
+        // The Dubrovnik Cable Car's own press picture of the cabin above the
+        // Old Town and Lokrum (the client's library of 13 December 2026; it
+        // asks for no credit), in place of the rooftops from his Drive, which
+        // stay the stay's photograph for /destinations.
+        photos: ['dr-croatia-dubrovnik-cable-car-old-town-lokrum'],
         stays: [
           {
             place: 'Dubrovnik',
@@ -440,10 +470,15 @@ export const journey: Journey = {
       { place: 'Split', name: 'Hotel Ambasador Split', label: 'Split, Croatia' },
       { place: 'Dubrovnik', name: 'Hotel Excelsior Dubrovnik', label: 'Dubrovnik, Croatia' },
     ],
-    /* His points 01 to 03 for this journey, and his words for 04 to 06
-       (paragraphs 1782-1793); the three shared titles and the closing quote
-       are the constants every journey shows. */
+    /* His points 01 to 03 for this journey (paragraphs 1782-1787). Points
+       04 to 06 are the standard wording of every journey, Swiss Elegance's
+       (standard text S3 of the client's copy document; Ishika's list of
+       12 December 2026); the three shared titles and the closing quote are
+       the constants every journey shows. `intro`: an opening line on every
+       journey (the same list); its words here are the document's own
+       suggestion for this journey, which Marc has still to confirm. */
     difference: {
+      intro: 'A more personal, thoughtfully paced and immersive way to experience the Adriatic.',
       items: [
         {
           title: 'The Adriatic Beyond the Expected',
@@ -462,11 +497,11 @@ export const journey: Journey = {
         },
       ],
       shared: {
-        time: 'Our journeys are thoughtfully paced, allowing you to immerse yourself in each destination while enjoying meaningful leisure time to explore, relax and experience the world at your own pace.',
+        time: 'Thoughtfully paced days balance inspiring discoveries with meaningful leisure time, allowing you to enjoy our exceptional hotels and explore independently.',
         connections:
-          'Beyond the iconic sights, our journeys are enriched by authentic encounters, distinctive experiences and thoughtfully curated moments that create a deeper connection with the destinations we visit.',
+          'Meaningful local encounters, expert guides, distinctive culinary experiences and carefully curated moments bring you closer to the spirit of each destination.',
         groups:
-          'With just 10 to 18 guests, our intimate small-group journeys offer a more personal, relaxed and enriching travel experience, complemented by exceptional hospitality and trusted local expertise.',
+          'With just 10–18 guests and a dedicated Peaks2Shores Journey Director accompanying the group throughout, enjoy a more intimate, personal and enriching travel experience.',
       },
     },
   },

@@ -30,9 +30,10 @@ import './stays.css';
  * confirmed is no longer marked on the page.
  *
  * The client's review of December 2026: one opening sentence on every journey
- * (`staysOpening`, or the journey's `staysIntro`); the accommodation
- * disclaimer below the cards, in small type (`staysDisclaimer`, or the
- * journey's `hotelsNote`); each card's button reads "Discover Your Stay";
+ * (`staysOpening`: Marc's ruling of 7 December makes it the standard line on
+ * every page, so a journey's own `staysIntro` is no longer read); the
+ * accommodation disclaimer below the cards, in small type (`staysDisclaimer`,
+ * or the journey's `hotelsNote`); each card's button reads "Discover Your Stay";
  * and the cards never leave one alone on a row: three across, six as three
  * by two, four as two by two (four across on a wide screen), five as three
  * and two (stays.css, by `data-n`).
@@ -134,12 +135,23 @@ function cardsOf(journey: Journey): StayCard[] {
   });
 }
 
-/** The credit line at the foot of a pop-up: each credit once. */
+/**
+ * The credit line at the foot of a pop-up: each credit once. A hotel's line
+ * that already names its photographs ("Photo: Kapama", "Photo credit: …",
+ * "All photographs are property of …") is the client's wording and is printed
+ * exactly as given. A copyright line reads "Photos © …" and a bare name
+ * "Photos: Cape Grace" ("Photo" for a single photograph). A town's
+ * photograph carries its own whole credit.
+ */
 function creditLine(photos: HotelPhoto[]) {
   const own = [...new Set(photos.filter((p) => !p.place).map((p) => p.credit))];
   const town = [...new Set(photos.filter((p) => p.place).map((p) => p.credit))];
-  const label = photos.filter((p) => !p.place).length === 1 ? 'Photo' : 'Photos';
-  return [...own.map((credit) => `${label} ${credit}`), ...town].join(' · ');
+  const line = (credit: string) => {
+    if (/^photo|\bphotograph/i.test(credit)) return credit;
+    const n = photos.filter((p) => !p.place && p.credit === credit).length;
+    return `${n === 1 ? 'Photo' : 'Photos'}${credit.startsWith('©') ? '' : ':'} ${credit}`;
+  };
+  return [...own.map(line), ...town].join(' · ');
 }
 
 /**
@@ -200,7 +212,7 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
           <p className="lab">Stays</p>
           <h2 id="jy-stay-h">Where you’ll stay</h2>
         </div>
-        <p className="say">{journey.flyer?.staysIntro ?? staysOpening}</p>
+        <p className="say">{staysOpening}</p>
       </div>
       <ul className="jst-grid" data-n={cards.length}>
         {cards.map((card) => (

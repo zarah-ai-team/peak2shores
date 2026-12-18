@@ -97,6 +97,11 @@ function visitAt(route: readonly RouteStop[], i: number) {
  * is still worked out from the whole route, so a place keeps its "Day trip"
  * or "Journey begins" however many stops around it are left off. Where a
  * name repeats, the place stands at its first stop that is not left off.
+ *
+ * On a phone a timeline of six places or more lists the main entries
+ * alone, the overnight stays: the secondary ones are in the page but not
+ * shown there (jy-top.css, 1b), so the hero keeps to the first screen.
+ * Nothing here changes for it.
  */
 function placesOf(j: Journey): HeroPlace[] {
   const stays = j.flyer?.parts.flatMap((p) => p.stays) ?? [];

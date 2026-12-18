@@ -132,7 +132,7 @@ export function departureRuns(j: Journey) {
 }
 
 /* The table's rows: each departure still to come, in date order, with its
-   prices in words ("USD 14,950", or "On request" until Marc supplies them)
+   price in words ("USD 14,950", or "On request" until Marc supplies it)
    and its status from its confirmed guests. */
 function rateRows(rates: JourneyRates): RateRow[] {
   return upcoming(rates).map((d) => ({
@@ -142,7 +142,6 @@ function rateRows(rates: JourneyRates): RateRow[] {
     ends: { ...dayOf(d.end), place: rates.ends },
     year: d.start.slice(0, 4),
     price: priceOrRequest(d.price),
-    single: priceOrRequest(d.single),
     withExtension: d.withExtension ? usd(d.withExtension) : undefined,
     status: departureAvailability(d).status,
     notes: d.notes ?? [],
@@ -203,9 +202,12 @@ function Lines({ items }: { items: readonly RateItem[] }) {
  * The first holds the departures as a ruled table, one structure however
  * many there are, under a sentence on the group and the price basis (the
  * journey's own, else the shared one) and over the legend of the three
- * statuses. A journey whose date Marc has not published shows, in place of
- * the table, its year and one line inviting an inquiry, with the page's
- * inquiry button; a journey that has run says so and leads on.
+ * statuses; with the table, among its small notes, the one line that a
+ * single supplement is available upon request (Marc's ruling of 7 December
+ * 2026: no column and no figure for it). A journey whose date Marc has not
+ * published shows, in place of the table, its year and one line inviting an
+ * inquiry, with the page's inquiry button; a journey that has run says so
+ * and leads on.
  *
  * The second sets out, in four cards on the light blue, what is included
  * (in groups under sub-headings where the data has them), what is not, the

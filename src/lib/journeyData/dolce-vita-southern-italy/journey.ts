@@ -2,6 +2,8 @@ import { groupSizeLabel, MAX_GUESTS } from '@/lib/availability';
 import { experience, type Journey } from '@/lib/journeyTypes';
 // The Soul of Sicily's dates, entered once, in its own Dates & Prices.
 import { rangeOf, rangesLine, sicilyDepartures } from '../soul-of-sicily/dates';
+// The one tagline, typed once: the card's and the Journey Book's.
+import { book } from './card';
 
 /*
  * La Dolce Vita in Southern Italy. Every word on the page is Marc's: his
@@ -13,19 +15,38 @@ import { rangeOf, rangesLine, sicilyDepartures } from '../soul-of-sicily/dates';
  * after-hours visit of the Vatican Museums (Day 12 of the extension) and
  * names Michelin nowhere. Both 2027 departures are his; no price is set yet
  * (the page reads "On request"), and no guest count is ever shown.
+ *
+ * The round of 17 December 2026 (the client's copy document of 5 December,
+ * pages 67 to 80, with Marc's reply of 7 December and Ishika's list of 12
+ * December, which overrule it): the hero carries the one tagline, the card's
+ * and the Journey Book's (`book.tagline`); the Difference opens with a line
+ * and words points 04 to 06 as every journey does; Day 12 names no clock
+ * time; the extension counts its days alone. The pictures of the same round:
+ * the overview's collage shows Puglia, Matera, Capri and the Amalfi Coast;
+ * Signature Experience 03 shows the paper museum's own photograph, credited
+ * in `photoCredits`; `moreJourneys` names the journeys under the page.
  */
 export const journey: Journey = {
   slug: 'dolce-vita-southern-italy',
   n: 'No. 05',
   title: 'Experience La Dolce Vita in Southern Italy',
-  eyebrow: 'Puglia, Basilicata, Sorrento, Amalfi Coast & Capri',
-  /* Marc's tagline, which is also his headline for the overview (so the
-     overview's label reads "The journey" alone). */
+  // The hero's label names the country alone: "JOURNEYS — ITALY" (his review).
+  eyebrow: 'Italy',
+  /* Marc's headline for the overview, whose label so reads "The journey"
+     alone. It is no longer the hero's line: that is the one tagline
+     (`flyer.tagline`). */
   lead: 'From Puglia to the Amalfi Coast and the Allure of Capri',
   blurb:
     'From the enchanting trulli of Puglia and the ancient stone-carved city of Matera to the Baroque elegance of Lecce, the spectacular Amalfi Coast and the timeless allure of Capri, discover the authentic flavors, rich traditions and effortless charm of Southern Italy.',
   country: 'Italy',
   mainCountry: 'Italy',
+  /* "More journeys to discover" under this page, as the copy document of
+     5 December 2026 names them (its part 12), in its order. */
+  moreJourneys: ['soul-of-sicily', 'italy-uncovered', 'adriatic-collection'],
+  /* The one place whose own photograph this page shows outside the hotel
+     pop-ups: the paper museum in Amalfi (Signature Experience 03). Its credit
+     word for word as the client's email of 13 December 2026 gives it. */
+  photoCredits: ['Museo della Carta di Amalfi - Cartiera Medievale del XIII secolo'],
   region: 'Puglia to Capri',
   coords: [16.2, 40.7],
   /* The journey as it is traveled, day by day. The hero's timeline lists the
@@ -146,7 +167,12 @@ export const journey: Journey = {
   },
   flyer: {
     included: experience,
-    tagline: 'From Puglia to the Amalfi Coast and the Allure of Capri',
+    /* One tagline, the same on the card, in the hero, on the flyer and in the
+       Journey Book (Marc's ruling of 7 December 2026; Ishika's list of 12
+       December): "A celebration of Italian heritage, coastal beauty and the
+       art of living well." Read from the Journey Book's record, so the two
+       cannot differ. */
+    tagline: book.tagline,
     /* The hero's timeline as Marc sets it out (paragraph 1978): "Puglia ●
        Matera ● Lecce ● Sorrento ● Amalfi Coast ● Capri". He gives no lines
        under the places, so each has the one the route works out for its
@@ -170,12 +196,26 @@ export const journey: Journey = {
       'We then journey west to the spectacular Sorrento Peninsula and Amalfi Coast before embracing the timeless glamour and natural beauty of Capri.',
       'Thoughtfully paced and complemented by exceptional hospitality, authentic local encounters and meaningful time to explore independently, this journey is an invitation to experience Southern Italy not simply as a destination, but as a way of life.',
     ],
-    // His "Separate extension reference" (paragraph 1993), under the introduction.
+    /* His "Separate extension reference" (paragraph 1993), under the
+       introduction: the combine line, The Soul of Sicily's name a link to its
+       page as on the card (the copy document's template: "combine line with
+       link"). */
     introNote: {
       text: 'For those wishing to continue their Italian discoveries, our optional three-night Rome extension and complementary journey, The Soul of Sicily, offer wonderful opportunities to personalize and extend the experience.',
+      link: { words: 'The Soul of Sicily', href: '/journeys/soul-of-sicily' },
     },
-    // Ostuni, Matera, Lecce and Positano, in the journey's order.
-    introPhotos: ['dv-sig-puglia', 'dv-sig-matera', 'dv-lecce', 'dv-card'],
+    /* The collage as the copy document of 5 December 2026 names it: "Puglia ·
+       Matera · Amalfi Coast · Capri". Set by its frames (one large picture,
+       two small ones, then a wide, low one): Ostuni, the White City, large;
+       Matera at dusk and the Faraglioni from the sea, small; Atrani on the
+       Amalfi Coast, the widest of the four and one of Marc's own, wide and
+       low. None of the four stands anywhere else on this page. */
+    introPhotos: [
+      'dv-sig-puglia',
+      'dv-sig-matera',
+      'dv-sig-capri-sea',
+      'dr-italy-amalfi-coast-village-aerial',
+    ],
     marcNote: {
       quote: [
         'What I particularly love about Southern Italy is the extraordinary contrast between the authenticity of Puglia, the fascinating cultural heritage of Matera and Lecce, and the timeless elegance of the Amalfi Coast and Capri.',
@@ -363,7 +403,8 @@ export const journey: Journey = {
       'Discover Capri from the sea aboard traditional private gozzo boats, exploring its dramatic coastline and iconic Faraglioni rock formations.',
       'Savor the extraordinary flavors of Southern Italy through authentic regional cuisine, exceptional dining experiences and memorable moments of Mediterranean hospitality.',
     ],
-    /* Marc's four, with his photographs. He names no pillar: Puglia's is a
+    /* Marc's four, with his photographs; the third now shows the paper
+       museum's own (below). He names no pillar: Puglia's is a
        lunch at a masseria (Taste), Lecce's its artisans (Connect), the Amalfi
        Coast's its heritage (Discover), Capri's the sea (Adventure). */
     signature: {
@@ -385,7 +426,11 @@ export const journey: Journey = {
         {
           title: 'Beyond the Icons of the Amalfi Coast',
           text: 'Discover a different side of the legendary Amalfi Coast through its centuries-old papermaking traditions, remarkable archaeological treasures and authentic cultural heritage, revealing stories that lie beyond its celebrated coastal landscapes.',
-          media: 'dr-italy-amalfi-paper-museum-workshop',
+          /* The museum's own photograph of its medieval mill, from the
+             library the client sent on 13 December 2026, credited in
+             `photoCredits`. Before it: the picture from Marc's Drive,
+             'dr-italy-amalfi-paper-museum-workshop'. */
+          media: 'dr-italy-amalfi-paper-museum-stampers',
           pillar: 'discover',
         },
         {
@@ -396,10 +441,15 @@ export const journey: Journey = {
         },
       ],
     },
-    /* Points 01 to 03 in Marc's words for this journey, and his words under
-       the three titles every journey shares (04 to 06); the titles and the
-       closing quote are the shared ones (lib/journeyDifference.ts). */
+    /* Points 01 to 03 in Marc's words for this journey. Points 04 to 06 are
+       the standard words every journey shares (the Swiss Elegance wording,
+       the copy document's standard text S3; Marc's ruling of 7 December
+       2026), as is the closing quote (lib/journeyDifference.ts). */
     difference: {
+      // An intro line on every journey (Ishika's list of 12 December 2026).
+      // This one is the copy document's suggestion for Southern Italy, which
+      // Marc has still to confirm word for word.
+      intro: 'A more personal, thoughtfully paced and immersive way to experience Southern Italy.',
       items: [
         {
           title: 'Southern Italy Beyond the Expected',
@@ -418,11 +468,11 @@ export const journey: Journey = {
         },
       ],
       shared: {
-        time: 'We believe that true luxury is not measured by how much we can fit into a day, but by the quality of the moments we experience. Our journeys are thoughtfully paced, balancing extraordinary discoveries with meaningful time to relax, explore independently and simply enjoy being there.',
+        time: 'Thoughtfully paced days balance inspiring discoveries with meaningful leisure time, allowing you to enjoy our exceptional hotels and explore independently.',
         connections:
-          'Through trusted local relationships, passionate artisans, expert guides and thoughtfully curated experiences, we create meaningful opportunities to connect with the people, traditions and stories that bring each destination to life.',
+          'Meaningful local encounters, expert guides, distinctive culinary experiences and carefully curated moments bring you closer to the spirit of each destination.',
         groups:
-          'With a maximum of just 18 guests, our intimate journeys allow for more meaningful encounters, greater flexibility, personalized attention and a relaxed, welcoming atmosphere throughout the experience.',
+          'With just 10–18 guests and a dedicated Peaks2Shores Journey Director accompanying the group throughout, enjoy a more intimate, personal and enriching travel experience.',
       },
     },
     // Marc: "guests should be able to indicate their interest in the Rome
@@ -469,11 +519,13 @@ export const journey: Journey = {
           meals: 'Breakfast',
         },
         {
+          /* The evening as the copy document of 5 December 2026 words it,
+             without the clock time ("no exact timings on the page"). */
           n: 12,
           title: 'Rome at Leisure & an Exclusive Evening at the Vatican',
           subtitle:
             'The luxury of time and a truly extraordinary encounter with artistic masterpieces.',
-          text: 'Enjoy a leisurely day discovering Rome at your own pace. Wander through its enchanting piazzas and historic streets, explore elegant boutiques, savor an authentic Italian lunch or simply embrace the Roman art of la dolce vita.\n\nThis evening, one of the most extraordinary highlights of our Rome extension awaits: an exclusive after-hours tour of the Vatican Museums and the Sistine Chapel (St. Peter’s Basilica not included).\n\nBeginning at 7:30 PM, our privately guided, two-and-a-half-hour experience offers a rare opportunity to discover the Vatican’s magnificent galleries, extraordinary artistic treasures and Michelangelo’s breathtaking masterpieces away from the usual daytime crowds.\n\nImmerse yourself in centuries of art, history and spirituality in a more intimate and atmospheric setting — a truly privileged experience and an unforgettable finale to our Italian journey.',
+          text: 'Enjoy a leisurely day discovering Rome at your own pace. Wander through its enchanting piazzas and historic streets, explore elegant boutiques, savor an authentic Italian lunch or simply embrace the Roman art of la dolce vita.\n\nThis evening, one of the most extraordinary highlights of our Rome extension awaits: an exclusive after-hours tour of the Vatican Museums and the Sistine Chapel (St. Peter’s Basilica not included).\n\nOur privately guided, two-and-a-half-hour evening experience offers a rare opportunity to discover the Vatican’s magnificent galleries, extraordinary artistic treasures and Michelangelo’s breathtaking masterpieces away from the usual daytime crowds.\n\nImmerse yourself in centuries of art, history and spirituality in a more intimate and atmospheric setting — a truly privileged experience and an unforgettable finale to our Italian journey.',
           overnight: 'Anantara Palazzo Naiadi Rome',
           meals: 'Breakfast',
         },
@@ -490,19 +542,20 @@ export const journey: Journey = {
         nights: 3,
         hotelId: 'anantara-palazzo-naiadi-rome',
       },
-      /* Marc's four, in his order. The Colosseum he links is not among the
-         files supplied, so the site's own photograph of it stays. */
+      /* Marc's four, in his order. The Colosseum is the picture Ishika sent
+         for this extension (her email of 12 December 2026). */
       photos: [
         { media: 'dr-italy-pompeii-ruins', label: 'Ancient Pompeii' },
-        { media: 'dv-rome-colosseum', label: 'The Colosseum' },
+        { media: 'dr-italy-rome-colosseum-spring', label: 'The Colosseum' },
         { media: 'dr-italy-rome-st-peters-dome', label: 'The Vatican' },
         { media: 'dr-italy-rome-piazza-navona-aerial', label: 'Piazza Navona' },
       ],
       adds: 'Adds 3 nights · 13 days in all',
-      // Marc's table, in place of the "Adds" and "Dates" rows.
+      // Marc's table, in place of the "Adds" and "Dates" rows; the whole
+      // journey in days alone (the copy document of 5 December 2026).
       facts: [
         { label: 'Extension', value: '3 nights' },
-        { label: 'Total journey including Rome', value: '13 days / 12 nights' },
+        { label: 'Total journey including Rome', value: '13 days' },
         { label: 'Spring 2027', value: 'May 17 – 20' },
         { label: 'Autumn 2027', value: 'October 11 – 14' },
         { label: 'Accommodation', value: 'Anantara Palazzo Naiadi Rome' },
@@ -528,21 +581,17 @@ export const journey: Journey = {
         },
         {
           title: 'Southern Italy & Sicily',
-          length: '10 + 8 / Journey days',
+          length: '10 + 8 days',
           text: 'Combine two signature journeys, with personalized arrangements connecting your Southern Italian and Sicilian discoveries.',
           href: '/journeys/soul-of-sicily',
           cta: 'Explore The Soul of Sicily',
         },
         {
-          /* His list (review of 9 December 2026) gives this way's words but
-             no button line, and says nothing about its button: so it keeps
-             the one the site has, as the way above it does (a question for
-             him; screen readers hear each with its way's title). */
+          /* No button: the copy document of 5 December 2026 lists this way
+             with a dash in its Button column. */
           title: 'The Ultimate Southern Italian Experience',
           length: '22 days',
           text: 'Southern Italy, our three-night Rome extension and The Soul of Sicily, with personalized transition arrangements between Rome and Sicily.',
-          href: '/journeys/soul-of-sicily',
-          cta: 'Explore The Soul of Sicily',
         },
       ],
       dates: [

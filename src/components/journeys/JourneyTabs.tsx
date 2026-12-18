@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HIDE_AFTER } from '@/components/layout/Header';
 import { ButtonLink } from '@/components/ui/Button';
 import { availability, type DepartureStatus } from '@/lib/availability';
@@ -9,7 +9,29 @@ import { PRICE_ON_REQUEST } from '@/lib/journeyTypes';
 import { OpenJourneyForm } from './forms/JourneyForms';
 import './journey-tabs.css';
 
-export type JourneyTab = { id: string; label: string };
+export type JourneyTab = {
+  id: string;
+  label: string;
+  /**
+   * The tab's full name where `label` is its short one: "Journey Highlights"
+   * for "Highlights". Shown in place of `label` at every width; on a laptop,
+   * from 1280px, only while every tab still fits beside the booking block
+   * (see JourneyTabs).
+   */
+  long?: string;
+};
+
+/**
+ * From this width (Tailwind's `xl`) the tabs stand beside the booking block
+ * without scrolling, so a full name (`long`) shows only while it fits.
+ */
+const LONG_NAMES_FROM = '(min-width: 80rem)';
+
+/** The room, in px, the tabs keep to spare before a full name is shown again. */
+const LONG_NAME_SPARE = 8;
+
+/** A tab's name that is not the one on show: out of sight and out of the flow, still measured. */
+const NAME_AWAY = 'invisible absolute';
 
 /**
  * The bar's price while a journey has none. A price slot elsewhere reads "On
@@ -37,6 +59,14 @@ export type JourneyGlance = {
 
 /** Which ends of a tab strip that scrolls sideways have tabs hidden past them. */
 type Edge = 'start' | 'end' | 'both';
+
+/** The ends of the strip with tabs hidden past them, where it scrolls sideways. */
+const edgeOf = (list: HTMLElement): Edge | null => {
+  const max = list.scrollWidth - list.clientWidth;
+  const start = list.scrollLeft > 1;
+  const end = list.scrollLeft < max - 1;
+  return start && end ? 'both' : start ? 'start' : end ? 'end' : null;
+};
 
 /** Where "Explore other journeys" leads once every departure is sold out. */
 const OTHER_JOURNEYS = '/journeys#collection';
@@ -91,13 +121,32 @@ function arrivalKind(): 'visit' | 'traverse' | 'restore' {
 }
 
 /**
- * The journey page's menu, after A&K: Overview │ Itinerary │ Stays │ Dates &
- * Rates │ Essential information, pinned at the top once the hero has passed.
- * The tab whose section is under the bar is marked current as the page
- * scrolls. The tabs are plain anchor links, so they work before hydration and
+ * The journey page's menu, after A&K: Journey Highlights │ Itinerary │ Stays
+ * │ Dates & Prices │ Essential information, pinned at the top once the hero
+ * has passed. The tab whose section is under the bar is marked current as
+ * the page scrolls; above the first tab's section the first tab is current,
+ * so on a journey's page "Journey Highlights" stays current while the reader
+ * is still in "The journey" before it, and no later tab lights up there (the
+ * first tab was "Overview" until December 2026; #overview still leads to
+ * "The journey"). The tabs are plain anchor links, so they work before hydration and
  * every section keeps its own address. Where the tabs are wider than their
  * room they scroll sideways: the current one is kept in view, and the end
  * with tabs hidden past it fades out.
+ *
+ * A tab may carry a full name beside its short one (`long`: the first tab
+ * of a journey's page, "Journey Highlights" for "Highlights"; Marc's ruling
+ * of 7 December 2026 that the menu reads "Journey Highlights"). The full
+ * name shows on a laptop, from 1280px, where the bar holds every tab beside
+ * the booking block: on all six journeys it does at 1280px (measured 17
+ * December 2026: 15px to spare with eight tabs and with nine, 16px with
+ * seven). To make that room the tabs of a menu of eight or more sit a
+ * little closer on the narrowest laptops alone, from 1280px to 1343px;
+ * from 1344px the bar has the room at its usual spacing. Below 1280px the
+ * tabs scroll sideways beside the booking block in any case, so the full
+ * name shows there too (as the ruling asks). Should the tabs on a laptop
+ * ever not fit with the full name (a price in the booking block, a longer
+ * button, a larger text size), the short one takes its place, and the full
+ * one returns once there is room for it. Type sizes never change.
  *
  * The header steps aside on a scroll down and the bar moves up to the very
  * top of the screen in its place, at every size, and back under the header
@@ -150,6 +199,8 @@ export function JourneyTabs({
   const [current, setCurrent] = useState(tabs[0]?.id);
   const [edge, setEdge] = useState<Edge | null>(null);
   const [barOn, setBarOn] = useState(false);
+  // No room for a tab's full name (`long`) where the screen's width would show it.
+  const [tight, setTight] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const withBar = !!glance;
@@ -342,7 +393,9 @@ export function JourneyTabs({
       const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const line = Math.max(window.innerHeight * 0.3, pad + 2);
       // The lowest section on the page whose top has passed it — by position,
-      // since the menu need not list the sections in page order.
+      // since the menu need not list the sections in page order. Until one
+      // has (the hero, and "The journey" above the Journey Highlights), the
+      // first tab.
       let active = sections[0]?.id;
       let best = -Infinity;
       for (const el of sections) {
@@ -371,12 +424,7 @@ export function JourneyTabs({
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
-    const update = () => {
-      const max = list.scrollWidth - list.clientWidth;
-      const start = list.scrollLeft > 1;
-      const end = list.scrollLeft < max - 1;
-      setEdge(start && end ? 'both' : start ? 'start' : end ? 'end' : null);
-    };
+    const update = () => setEdge(edgeOf(list));
     update();
     // The strip and each tab: a tab widens when its font arrives after the
     // first measure, while the strip itself keeps its size.
@@ -389,6 +437,64 @@ export function JourneyTabs({
       list.removeEventListener('scroll', update);
     };
   }, [tabs]);
+
+  // A tab's full name ("Journey Highlights") shows at every width as the
+  // page is first drawn. Here, on a laptop (from 1280px, where the tabs do not
+  // scroll), it gives way to the short name wherever the tabs would then no
+  // longer all fit beside the booking block, and returns once they would again with a little to spare, so the
+  // bar never switches back and forth at the edge.
+  useEffect(() => {
+    const list = listRef.current;
+    const row = list?.parentElement;
+    const full = list?.querySelector<HTMLElement>('[data-name="long"]');
+    const short = list?.querySelector<HTMLElement>('[data-name="short"]');
+    if (!list || !row || !full || !short) return;
+    const laptop = window.matchMedia(LONG_NAMES_FROM);
+    const fit = () => {
+      if (!laptop.matches) {
+        setTight(false);
+        return;
+      }
+      const rowStyle = getComputedStyle(row);
+      const listStyle = getComputedStyle(list);
+      const px = (value: string) => parseFloat(value) || 0;
+      // The widest the strip may be: the bar less its gutters, the booking
+      // block and the gap before it (the strip's own side margins are
+      // negative, so they add to its room).
+      const beside = list.nextElementSibling?.getBoundingClientRect().width ?? 0;
+      const room =
+        row.clientWidth -
+        px(rowStyle.paddingLeft) -
+        px(rowStyle.paddingRight) -
+        (beside ? beside + px(rowStyle.columnGap) : 0) -
+        px(listStyle.marginLeft) -
+        px(listStyle.marginRight);
+      const shown = getComputedStyle(full).position !== 'absolute';
+      const extra = full.getBoundingClientRect().width - short.getBoundingClientRect().width;
+      setTight(
+        shown ? list.scrollWidth > room + 0.5 : list.scrollWidth + extra > room - LONG_NAME_SPARE,
+      );
+    };
+    // The bar, the strip and the booking block, and each tab: a tab widens
+    // when its font arrives, the block when its price does.
+    const resize = new ResizeObserver(fit);
+    resize.observe(row);
+    for (const el of row.children) resize.observe(el);
+    list.querySelectorAll('li').forEach((li) => resize.observe(li));
+    laptop.addEventListener('change', fit);
+    return () => {
+      resize.disconnect();
+      laptop.removeEventListener('change', fit);
+    };
+  }, [tabs]);
+
+  // The first tab's name has just changed: the strip's ends are read again
+  // before the screen is drawn, so it never shows, even for a moment, the
+  // fade of tabs that are no longer hidden.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (list) setEdge(edgeOf(list));
+  }, [tight]);
 
   /* Where the tabs overflow, a mouse wheel over the strip moves it sideways
      (while it can still move that way), and a tab reached by the keyboard
@@ -432,9 +538,9 @@ export function JourneyTabs({
   // The phone's and tablet's booking bar: on once the hero has gone up off
   // the screen or under the fixed header, off again while the footer is on
   // the screen. The header hides the strip of the screen it covers, so the
-  // hero counts as gone once it has passed beneath it: the Overview tab,
-  // which lands with the hero's foot just at the header's, brings the bar up
-  // too.
+  // hero counts as gone once it has passed beneath it: a link to the
+  // overview (#overview), which lands with the hero's foot just at the
+  // header's, brings the bar up too.
   useEffect(() => {
     if (!withBar) return;
     const hero = document.querySelector('[data-hero]');
@@ -475,6 +581,14 @@ export function JourneyTabs({
       </OpenJourneyForm>
     );
 
+  // A menu with a full name to show, and eight tabs or more: on the
+  // narrowest laptops (1280px to 1343px) its tabs sit a little closer than
+  // `data-many` sets them (journey-tabs.css), nine closer than eight, so the
+  // full name fits beside the booking block; the current tab's line is drawn
+  // in by as much, to stay the width of its name. From 1344px the usual
+  // spacing has the room. Spacing only.
+  const closer = !tabs.some((tab) => tab.long) ? 0 : tabs.length > 8 ? 2 : tabs.length > 7 ? 1 : 0;
+
   return (
     <>
       <nav
@@ -493,7 +607,7 @@ export function JourneyTabs({
               // they share the bar with the booking block, or (on a tablet)
               // are too many for its width.
               glance ? 'xl:gap-4' : 'md:gap-4'
-            }`}
+            } ${closer === 2 ? 'xl:max-[84rem]:!gap-[0.0625rem]' : ''}`}
           >
             {tabs.map((tab) => {
               const on = tab.id === current;
@@ -510,12 +624,40 @@ export function JourneyTabs({
                     className={`nav-label relative flex min-h-14 items-center px-1.5 transition-colors focus-visible:-outline-offset-2 duration-300 max-md:!text-[0.6875rem] max-md:!leading-[0.75rem] max-md:!tracking-[0.1em] after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-transform after:duration-300 ${
                       glance ? 'md:px-2.5 xl:px-3' : 'md:px-3'
                     } ${
+                      closer === 2
+                        ? 'xl:max-[84rem]:!px-[0.375rem] xl:max-[84rem]:after:!inset-x-[0.375rem]'
+                        : closer === 1
+                          ? 'xl:max-[84rem]:!px-[0.4375rem] xl:max-[84rem]:after:!inset-x-[0.4375rem]'
+                          : ''
+                    } ${
                       on
                         ? 'text-ink after:scale-x-100 after:bg-acqua-deep'
                         : 'text-muted after:scale-x-0 after:bg-acqua-deep hover:text-ink'
                     }`}
                   >
-                    {tab.label}
+                    {/* Both names are in the page; the one not on show is
+                        out of sight, out of the flow and unread (hidden
+                        from assistive technology too), and still measured.
+                        The full name, unless a laptop's bar has no room
+                        for it (`tight`): then the short one. */}
+                    {tab.long ? (
+                      <>
+                        <span
+                          data-name="long"
+                          className={`whitespace-nowrap ${tight ? NAME_AWAY : ''}`}
+                        >
+                          {tab.long}
+                        </span>
+                        <span
+                          data-name="short"
+                          className={`whitespace-nowrap ${tight ? '' : NAME_AWAY}`}
+                        >
+                          {tab.label}
+                        </span>
+                      </>
+                    ) : (
+                      tab.label
+                    )}
                   </a>
                 </li>
               );

@@ -3,11 +3,14 @@ import type { DifferenceIconName, JourneyFlyer } from './journeyTypes';
 /*
  * "The Peaks2Shores Difference": what every journey's section shares, held
  * once (the client's review of December 2026). Each journey has six points:
- * the first three are its own (`difference.items`), the last three carry the
- * same titles on every journey, with the journey's own words under each
- * (`difference.shared`), and one closing quote ends the section everywhere.
- * A journey's data types neither the three titles nor the quote. Constants
- * and one helper only, so any file may import from here.
+ * the first three are its own (`difference.items`); the last three are the
+ * same on every journey, titles and words alike (Marc's ruling of 7 December
+ * 2026: the Swiss Elegance wording everywhere, the client's standard text
+ * S3), and one closing quote ends the section everywhere (S4). Both are held
+ * here and nowhere else: whatever a journey's data gives for them
+ * (`difference.shared`, `difference.closing`) is not read, so no journey can
+ * drift from them. Constants and one helper only, so any file may import
+ * from here.
  */
 
 /** The section's headline, the same on every journey. */
@@ -16,11 +19,26 @@ export const DIFFERENCE_TITLE = 'The Peaks2Shores Difference';
 /** The in-page menu's name for the section. */
 export const DIFFERENCE_TAB = 'The Difference';
 
-/** Points 04 to 06: the same three titles on every journey, in this order. */
+/** Points 04 to 06: the same three on every journey, word for word, in this order. */
 export const DIFFERENCE_SHARED = [
-  { key: 'time', title: 'The Luxury of Time', icon: 'time' },
-  { key: 'connections', title: 'Authentic Connections & Signature Moments', icon: 'connect' },
-  { key: 'groups', title: 'Small Groups. Personal Attention.', icon: 'group' },
+  {
+    key: 'time',
+    title: 'The Luxury of Time',
+    icon: 'time',
+    text: 'Thoughtfully paced days balance inspiring discoveries with meaningful leisure time, allowing you to enjoy our exceptional hotels and explore independently.',
+  },
+  {
+    key: 'connections',
+    title: 'Authentic Connections & Signature Moments',
+    icon: 'connect',
+    text: 'Meaningful local encounters, expert guides, distinctive culinary experiences and carefully curated moments bring you closer to the spirit of each destination.',
+  },
+  {
+    key: 'groups',
+    title: 'Small Groups. Personal Attention.',
+    icon: 'group',
+    text: 'With just 10–18 guests and a dedicated Peaks2Shores Journey Director accompanying the group throughout, enjoy a more intimate, personal and enriching travel experience.',
+  },
 ] as const;
 
 /** The drawings of points 01 to 03 where a journey names none. */
@@ -37,18 +55,15 @@ export type DifferencePoint = { title: string; text: string; icon: DifferenceIco
 
 /**
  * A journey's points in the order they are numbered: its own (01 to 03), then
- * the shared three with this journey's words, where it gives them.
+ * the three every journey shares (04 to 06), in the standard words.
  */
 export function differencePoints(difference: Difference): DifferencePoint[] {
-  const shared = difference.shared;
   return [
     ...difference.items.map((item, i) => ({
       title: item.title,
       text: item.text,
       icon: item.icon ?? OWN_ICONS[i % OWN_ICONS.length],
     })),
-    ...(shared
-      ? DIFFERENCE_SHARED.map(({ key, title, icon }) => ({ title, text: shared[key], icon }))
-      : []),
+    ...DIFFERENCE_SHARED.map(({ title, text, icon }) => ({ title, text, icon })),
   ];
 }

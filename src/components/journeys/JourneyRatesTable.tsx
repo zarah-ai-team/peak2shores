@@ -20,8 +20,6 @@ export type RateRow = {
   year: string;
   /** 'USD 14,950', or 'On request' until the price is supplied. */
   price: string;
-  /** The single supplement, as `price`. */
-  single: string;
   /** With the journey's extension, where this departure has a price for both. */
   withExtension?: string;
   /** Where it stands: Booking Now, Guaranteed or Sold Out. */
@@ -29,12 +27,17 @@ export type RateRow = {
   notes: string[];
 };
 
-/** The columns, in Marc's words (his review of 9 December 2026), the same on every journey. */
+/**
+ * The columns, in Marc's words (his review of 9 December 2026), the same on
+ * every journey. There is no single-supplement column and no single
+ * supplement figure anywhere (his ruling of 7 December 2026): one price per
+ * person, and one note with the table that a single supplement is available
+ * upon request (JyDates).
+ */
 const COLUMNS = {
   begins: 'Journey Begins',
   ends: 'Journey Ends',
   price: 'Price per Person',
-  single: 'Single Supplement',
   availability: 'Availability',
 } as const;
 
@@ -43,9 +46,9 @@ const count = (n: number) => `${n} ${n === 1 ? 'departure' : 'departures'}`;
 
 /**
  * The Dates & Prices table, after A&K's: a ruled table with a row for each
- * departure (journey begins, journey ends, price per person, single
- * supplement, availability) and a Details button that opens a line beneath
- * it with the prices again, the price with the extension where there is one,
+ * departure (journey begins, journey ends, price per person, availability)
+ * and a Details button that opens a line beneath it with the price again,
+ * the price with the extension where there is one,
  * the departure's notes, and its status in Marc's words with the next step it
  * offers: "Request your place" while booking now and "Secure your place"
  * once guaranteed, each opening the booking form on that departure; once
@@ -107,9 +110,6 @@ export function JourneyRatesTable({
             <th scope="col" className="num">
               {COLUMNS.price}
             </th>
-            <th scope="col" className="num">
-              {COLUMNS.single}
-            </th>
             <th scope="col">{COLUMNS.availability}</th>
             <th scope="col">
               <span className="sr-only">Details</span>
@@ -139,9 +139,6 @@ export function JourneyRatesTable({
                   <td className="num rt-p" data-k={COLUMNS.price}>
                     {r.price}
                   </td>
-                  <td className="num rt-s" data-k={COLUMNS.single}>
-                    {r.single}
-                  </td>
                   <td className="rt-av" data-k={COLUMNS.availability}>
                     <AvailabilityTag status={r.status} />
                   </td>
@@ -163,16 +160,12 @@ export function JourneyRatesTable({
                   </td>
                 </tr>
                 <tr className="rt-x" id={panel} hidden={!isOpen}>
-                  <td colSpan={6}>
+                  <td colSpan={5}>
                     <div className="rt-xc">
                       <dl className="rt-facts">
                         <div>
                           <dt>Per person, double or twin occupancy</dt>
                           <dd>{r.price}</dd>
-                        </div>
-                        <div>
-                          <dt>Single supplement</dt>
-                          <dd>{r.single}</dd>
                         </div>
                         {extensionLabel && r.withExtension && (
                           <div>

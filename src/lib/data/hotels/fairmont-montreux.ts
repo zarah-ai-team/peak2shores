@@ -29,6 +29,16 @@ export const hotel: HotelRecord = {
       text: 'The hotel looks over Lake Geneva from the heart of Montreux; Chillon Castle and the Lavaux vineyard terraces are a short trip along the shore.',
     },
   ],
+  // Ishika's emails of 2 and 13 December 2026: the hotel's own photo library
+  // (its Accor folders Rooms & Suites, Restaurants & Bars and Spa) now fills
+  // The Rooms and Dining, gives the spa its indoor pool and adds the palace
+  // above its outdoor pool. The library's Hotel and Destination folders could
+  // not be opened on 17 December (their links had expired), so the aerial, the
+  // hall, the fitness room and the boat on the lake stay as they were, from
+  // the hotel's website. Her emails give no credit wording for this hotel
+  // ("Credit the hotel"), so the credit is unchanged. The library's links are
+  // a staff member's share links, and they expire: the source stays the
+  // hotel's own pages.
   photos: shots(
     '© Fairmont Hotels & Resorts, part of Accor',
     'https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace.html',
@@ -36,6 +46,7 @@ export const hotel: HotelRecord = {
       {
         // Marc asked for a photograph of the palace on the lake (28 Nov
         // 2026): the hotel's own aerial, its card in place of the facade.
+        // The client's document of 5 Dec 2026 says "Keep photo" for this card.
         src: '/images/hotels/fairmont-montreux/07-palace-on-the-lake.jpg',
         alt: 'Fairmont Le Montreux Palace from the air, its yellow Belle Époque facade and gardens on the shore of Lake Geneva, Montreux on the hillside behind',
         width: 2560,
@@ -44,10 +55,10 @@ export const hotel: HotelRecord = {
         card: true,
       },
       {
-        src: '/images/hotels/fairmont-montreux/01-belle-epoque-facade.jpg',
-        alt: 'The Belle Époque facade of Fairmont Le Montreux Palace, the Swiss flag on its roof',
-        width: 2400,
-        height: 1601,
+        src: '/images/hotels/fairmont-montreux/12-palace-above-the-outdoor-pool.jpg',
+        alt: 'The long Belle Époque facade of Fairmont Le Montreux Palace, the Swiss flag on its roof, above the hotel’s outdoor pool, sun loungers and a glass pavilion with yellow awnings',
+        width: 2560,
+        height: 1707,
         tab: 'hotel',
       },
       {
@@ -58,31 +69,45 @@ export const hotel: HotelRecord = {
         tab: 'hotel',
       },
       {
-        src: '/images/hotels/fairmont-montreux/03-lake-view-room.jpg',
-        alt: 'A light guest room in soft blues, a balcony door open to Lake Geneva',
-        width: 2400,
-        height: 1601,
+        src: '/images/hotels/fairmont-montreux/13-deluxe-lake-view-room.jpg',
+        alt: 'A Deluxe Lake View Room in pale blue and cream, a painting of misty mountains above the bed, the balcony door open to Lake Geneva and the mountains',
+        width: 2560,
+        height: 1707,
         tab: 'rooms',
         source:
           'https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/rooms.html',
       },
       {
-        src: '/images/hotels/fairmont-montreux/08-suite-living-room.jpg',
-        alt: 'A suite’s living room in blues beneath a crystal chandelier, a tall window between long curtains',
+        src: '/images/hotels/fairmont-montreux/14-signature-lake-view-suite.jpg',
+        alt: 'A Signature Lake View Suite: a sitting room with a blue sofa beneath a chandelier, the bedroom through a wide opening, balcony doors onto the lake',
         width: 2560,
-        height: 1921,
+        height: 1677,
         tab: 'rooms',
       },
       {
-        src: '/images/hotels/fairmont-montreux/04-glass-roofed-restaurant.jpg',
-        alt: 'A restaurant under a glass roof, tables laid beside tall windows on the lake',
-        width: 2400,
-        height: 1601,
+        src: '/images/hotels/fairmont-montreux/15-balcony-over-the-lake.jpg',
+        alt: 'A room’s balcony with a wrought-iron railing, a table and two chairs, above the hotel’s gardens, Lake Geneva and the Alps beyond',
+        width: 2560,
+        height: 1708,
+        tab: 'rooms',
+      },
+      {
+        src: '/images/hotels/fairmont-montreux/16-la-palmeraie.jpg',
+        alt: 'La Palmeraie, the breakfast restaurant: tables laid in white along a wall of glass, the dome of Le Petit Palais, the lake and the mountains outside',
+        width: 2560,
+        height: 1708,
         tab: 'dining',
       },
       {
-        src: '/images/hotels/fairmont-montreux/09-funky-claudes-bar.jpg',
-        alt: 'Funky Claude’s Bar: a bartender behind the long wooden bar, leather stools along the counter',
+        src: '/images/hotels/fairmont-montreux/17-la-terrasse-du-petit-palais.jpg',
+        alt: 'La Terrasse du Petit Palais: tables laid in white on the terrace beside a wrought-iron railing, pine trees and a glimpse of the lake behind',
+        width: 2560,
+        height: 1780,
+        tab: 'dining',
+      },
+      {
+        src: '/images/hotels/fairmont-montreux/18-funky-claudes-bar.jpg',
+        alt: 'Funky Claude’s Bar: a bartender mixing a drink behind the long wooden bar, leather stools along the counter, shelves of bottles behind him',
         width: 2560,
         height: 1707,
         tab: 'dining',
@@ -90,13 +115,11 @@ export const hotel: HotelRecord = {
           'https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/dining.html',
       },
       {
-        src: '/images/hotels/fairmont-montreux/05-indoor-pool.jpg',
-        alt: 'The indoor pool, guests in the water and daylight through the windows',
-        width: 2400,
-        height: 1601,
+        src: '/images/hotels/fairmont-montreux/19-spa-indoor-pool.jpg',
+        alt: 'The Fairmont Spa’s indoor pool behind a curved glass wall, loungers along its far side and the gardens through the windows',
+        width: 2560,
+        height: 1705,
         tab: 'spa',
-        source:
-          'https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/wellness.html',
       },
       {
         src: '/images/hotels/fairmont-montreux/10-fitness-lake-view.jpg',
@@ -106,13 +129,6 @@ export const hotel: HotelRecord = {
         tab: 'spa',
         source:
           'https://www.fairmont.com/en/hotels/montreux/fairmont-le-montreux-palace/wellness.html',
-      },
-      {
-        src: '/images/hotels/fairmont-montreux/06-balcony-lake-view.jpg',
-        alt: 'A wrought-iron balcony above the gardens, Lake Geneva and the Alps beyond',
-        width: 2400,
-        height: 1601,
-        tab: 'hotel',
       },
       {
         src: '/images/hotels/fairmont-montreux/11-boat-on-lake-geneva.jpg',

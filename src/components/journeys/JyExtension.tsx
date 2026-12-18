@@ -42,8 +42,9 @@ export function JyExtensionRow({ flyer }: { flyer: JourneyFlyer }) {
  * Elegance, and Swiss Elegance before Italy Uncovered), in the partner
  * pattern (PartnerBanner). The partner journey's title, tagline and days are
  * its own record's; the label, the text, the route and the pictures are this
- * page's, the pictures set as the composition the client asked to keep
- * unless the journey's data says otherwise (`photosLayout`). The two
+ * page's, the pictures set in one row of equal frames across the band (the
+ * client's wireframe of December 2026) unless the journey's data asks for
+ * the small carousel (`photosLayout`). The two
  * journeys' days together are counted from both records, the
  * day one ends being the day the other begins. A combined price shows only
  * once a departure carries one (`withExtension` in the journey's rates):

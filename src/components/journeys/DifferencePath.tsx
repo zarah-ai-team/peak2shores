@@ -3,11 +3,12 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /**
- * The six points of "The Peaks2Shores Difference" as one path, read as a
- * story (difference.css draws every state): the path is marked `data-anim`
- * once the script runs, then each point is marked `data-seen` as it comes
- * up the screen, so its drawing fills with the brand blue, the line on to
- * the next point draws down, and its words rise in.
+ * The six points of "The Peaks2Shores Difference" (difference.css draws
+ * every state and lays them out: a grid of three across on a laptop, two on
+ * a tablet, a path of one under another on a phone): the list is marked
+ * `data-anim` once the script runs, then each point is marked `data-seen` as
+ * it comes up the screen, so its drawing fills with the brand blue and its
+ * words rise in; on a phone the line on to the next point draws down too.
  *
  * Nothing is hidden until the script has run: points already on screen (a
  * reload further down, a link to #difference) are marked seen at once, and

@@ -774,11 +774,13 @@
   }
 }
 
-/* -- 2. Overview, after the notes of 5 November 2026 --------------------------
-   Editorial and balanced: the label and tagline over a fine rule; the
-   journey's line in italic beside the figures, set as large serif numerals
-   between hairlines; then the highlights, each with a fine line star, and
-   Marc's note as a pull quote rather than a boxed card. */
+/* -- 2. Overview ("The journey"), after the notes of 5 November 2026 ----------
+   Arranged as the client's wireframe of December 2026: two columns on a
+   laptop, the label, the headline and the introduction on the left; on the
+   right the figures, set as large serif numerals between hairlines, Marc's
+   note and the private-travel line; the journey's pictures across the page
+   under both (jy-top.css). The Journey Highlights, each with a fine line
+   star, are a section of their own after it (jy-highlights.css). */
 .jy.intro {
   padding: clamp(5rem, 9vw, 8.5rem) var(--gut) clamp(4.5rem, 8.5vw, 8rem);
   background: var(--paper);
@@ -790,9 +792,10 @@
   gap: 0.875rem;
   color: var(--lake);
 }
+/* The label and the headline open the left column; the introduction follows
+   them at the distance the headline kept from its rule before. */
 .jy.intro .ov-head {
   padding-bottom: clamp(2rem, 3.4vw, 3rem);
-  border-bottom: 1px solid var(--rule);
 }
 .jy.intro h2 {
   max-width: 22ch;
@@ -801,12 +804,34 @@
   color: var(--ink);
   text-wrap: balance;
 }
+/* The left column a little wider than the right, 9 to 7, as the wireframe
+   draws them (it was 7 to 5 while the pictures stood in the right column):
+   Marc's note keeps a comfortable measure beside his portrait. */
 .jy.intro .ov-body {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 7fr);
   gap: 2.5rem clamp(2.5rem, 6.7vw, 6rem);
   align-items: start;
-  padding-top: clamp(2rem, 3.4vw, 3rem);
+}
+/* In two columns the left one is as tall as the right, and the line on
+   combining the journey (`.ov-note`, jy-top.css) stands at its foot, level
+   with the end of the right column, where the introduction is the shorter
+   of the two; under a longer one it follows at its usual distance. The
+   "Read the full introduction" button keeps its own width. */
+@media (min-width: 801px) {
+  .jy.intro .ov-main {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .jy.intro .ov-intro {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .jy.intro .ov-intro .ov-toggle {
+    align-self: flex-start;
+  }
 }
 /* The journey's opening words (the owner's brief of 30 November 2026: the
    overview's type "looks awkward"): set as a magazine's standfirst, in the
@@ -874,6 +899,18 @@
   /* The fold keeps the first paragraph's margin inside it. */
   padding-top: 0.0625rem;
 }
+/* In two columns (from 801px) an introduction marked `data-wide` shows whole
+   and its button is away: beside Marc's note, folded, it would end well
+   above the note's card (JyIntro, IntroMore). On a phone it folds as the
+   others do. The button's own `display` is overridden after its rule,
+   below. */
+@media (min-width: 801px) {
+  .jy.intro .ov-rest[data-wide] {
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
 /* "Read the full introduction": the page's text link, with a chevron that
    turns as the rest opens. */
 .jy.intro .ov-toggle {
@@ -921,6 +958,11 @@
   .jy.intro .ov-toggle {
     min-height: 44px;
     align-items: flex-end;
+  }
+}
+@media (min-width: 801px) {
+  .jy.intro .ov-toggle[data-wide] {
+    display: none;
   }
 }
 /* On paper the introduction prints whole, without its button (after the
@@ -986,58 +1028,9 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-/* "Want to take this journey privately?" and its "Learn More", under the
-   figures and the pictures: jy-top.css. */
-/* Marc's note, then the Journey Highlights (JyIntro): side by side, the note
-   in the narrower column on the left and the highlights in two columns of
-   their own on the right, so the two stand about as tall as each other; one
-   above the other from 800px down. */
-.jy.intro .ov-more {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 3rem clamp(2.5rem, 6.7vw, 6rem);
-  align-items: start;
-  margin-top: clamp(3.5rem, 6vw, 5.5rem);
-}
-.jy.intro .ov-more.solo {
-  grid-template-columns: minmax(0, 1fr);
-}
-.jy.intro .ov-more.solo .note {
-  max-width: 46rem;
-}
-.jy.intro .hl ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.25rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.jy.intro .hl li {
-  display: grid;
-  grid-template-columns: 1.125rem minmax(0, 1fr);
-  gap: 0.875rem;
-  padding: 1.125rem 0 1.25rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: #2c3741;
-  transition: border-color 0.4s var(--ease);
-}
-@media (hover: hover) {
-  .jy.intro .hl li:hover {
-    border-top-color: var(--brand);
-  }
-}
-.jy.intro .hl svg {
-  width: 1.125rem;
-  height: 1.125rem;
-  margin-top: 0.1875rem;
-  fill: none;
-  stroke: var(--brand);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-}
+/* Marc's note, in the figures' column, and "Want to take this journey
+   privately?" with its "Learn More" under it: the note's words and sign-off
+   here, its card and the private-travel line in jy-top.css. */
 .jy.intro .note {
   position: relative;
   margin: 0;
@@ -1061,9 +1054,6 @@
   color: var(--ink);
 }
 .jy.intro .note figcaption {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
   font-size: 0.8125rem;
@@ -1092,9 +1082,7 @@
   margin-bottom: -0.375rem;
 }
 @media (max-width: 800px) {
-  .jy.intro .ov-body,
-  .jy.intro .ov-more,
-  .jy.intro .hl ul {
+  .jy.intro .ov-body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1111,8 +1099,8 @@
     font-size: 1.875rem;
   }
 }
-/* The figures' column measures itself, so the figures and the pictures under
-   them can follow its width (jy-top.css). */
+/* The figures' column measures itself, so Marc's note in it can follow its
+   width (jy-top.css). */
 .jy.intro .side {
   container-type: inline-size;
 }
@@ -1218,9 +1206,12 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-/* The banner's pictures are in jy-mid.css: the composition the client asked
-   to keep (`.xcomp`, once `.collage` here), the equal tiles (`.xpics`) and
-   the small carousel (`.xcar`); the client's review of December 2026. */
+/* The banner's pictures are in jy-mid.css, as the client's wireframe of
+   December 2026 sets them: two to four in one row of equal frames across the
+   band (`.xpics`), one alone in a single frame beside the words (`.xone`),
+   or the small carousel (`.xcar`). The two columns of `.jy.ext` above are
+   for the single frame and the carousel; the row makes the band one column
+   (jy-mid.css). */
 
 /* -- 4. Dates & rates ----------------------------------------------------------- */
 .jy.dep {
@@ -1452,6 +1443,83 @@
   right: var(--gut);
   bottom: 0;
   border-top: 1px solid var(--rule);
+}
+
+/* -- 5a. The photographs' credits (JyCredits) -----------------------------------
+   One small line at the foot of the journey's page, after Essential
+   information and before "More journeys to discover", for the places whose
+   own photographs the page shows outside the hotel pop-ups (the client's
+   rule of 13 December 2026: one credits line on the page, never on a
+   photograph). Nothing new in its look: the line is the page's small print
+   as it stands under the dates table (`.dp-foot`: its size and muted ink),
+   on the section's own paper and gutters, and its link is drawn as the
+   overview's (`.ov-note a`). With the line, the hairline that closes the
+   page before "More journeys to discover" runs under it, and the room
+   Essential information kept above that hairline is shared out above and
+   below the line. A journey without credits has no line and nothing here
+   applies. */
+.jy.ess:has(+ .jcr) {
+  padding-bottom: clamp(2.5rem, 4.2vw, 4rem);
+}
+.jy.jcr {
+  padding: 0 max(var(--gut), calc((100% - 82rem) / 2)) clamp(5rem, 9vw, 8rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.jy.jcr:has(+ .mtd) {
+  padding-bottom: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+.jy.jcr:has(+ .mtd)::after {
+  content: '';
+  position: absolute;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: 0;
+  border-top: 1px solid var(--rule);
+}
+.jy.jcr .dp-foot {
+  max-width: 54rem;
+  margin: 0;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.jy.jcr a {
+  position: relative;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--lake);
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+  transition:
+    color 0.4s var(--ease),
+    text-decoration-color 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .jy.jcr a:hover {
+    color: var(--color-brand-deep);
+    text-decoration-color: currentColor;
+  }
+}
+.jy.jcr a:focus-visible {
+  outline: 2px solid var(--lake);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+/* To a finger the link is a 44px target, an unseen band centred on its words. */
+@media (pointer: coarse) {
+  .jy.jcr a::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jy.jcr a {
+    transition: none;
+  }
 }
 
 /* -- The in-page menu's booking (JourneyTabs) ---------------------------------------

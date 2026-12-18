@@ -29,7 +29,7 @@ export const hotel: HotelRecord = {
       text: 'The lodge stands on its rock high above Zermatt’s rooftops, and its own taxi brings guests up from the railway station, the taxi terminal or the heliport.',
     },
   ],
-  photos: shots('© THE OMNIA AG', 'https://the-omnia.com/en/gallery', [
+  photos: shots('Photo: The Omnia, Zermatt', 'https://the-omnia.com/en/gallery', [
     {
       // Marc asked for a brighter photograph of the outside (28 Nov 2026):
       // the hotel's own, from its contact page, cut to a landscape frame

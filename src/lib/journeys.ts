@@ -249,7 +249,8 @@ export const filterGroups: {
     label: 'Destination',
     // Southern Africa first (Marc's bestseller), one choice for the four
     // countries of its journey, as on the Destinations page and in the menu.
-    options: ['Southern Africa', 'Switzerland', 'Italy', 'Croatia'],
+    // China last, as its journey is (China Reimagined, No. 07).
+    options: ['Southern Africa', 'Switzerland', 'Italy', 'Croatia', 'China'],
     match: (j, v) => goesTo(j, v),
   },
 ];

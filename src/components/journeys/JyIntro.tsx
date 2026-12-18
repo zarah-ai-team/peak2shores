@@ -9,7 +9,7 @@ import { IntroMore } from './IntroMore';
 import './journey-editorial.css';
 import './jy-top.css';
 
-/* The overview of a journey’s page (see JourneyEditorial.tsx for the page as a whole). */
+/* "The journey", the overview of a journey’s page (see JourneyEditorial.tsx for the page as a whole). */
 
 /** Bespoke Private Travel's own page: where "Learn More" leads (the client's review of 9 December 2026). */
 const PRIVATE_PAGE = '/experiences/private';
@@ -17,27 +17,54 @@ const PRIVATE_PAGE = '/experiences/private';
 /** A headline longer than this is set a size smaller, so it keeps to three lines. */
 const LONG_TITLE = 44;
 
-/** The overview's pictures: one alone, two, three or four in one tidy group, or six in two rows of three. */
+/**
+ * Beside Marc's note on a laptop, an introduction of up to this many
+ * paragraphs after its opening one shows whole, without "Read the full
+ * introduction": folded, it would end well above the note's card beside it.
+ * A longer one keeps its fold there and shows one more paragraph before it;
+ * every one folds on a phone as before.
+ */
+const WHOLE_BESIDE_NOTE = 3;
+
+/** The overview's pictures: one alone, two, three or four in one tidy group, or six. */
 const picsOf = (keys: readonly MediaKey[]) => {
   const all = keys.map((k) => getMedia(k)).filter((m) => m.src);
   return all.slice(0, all.length >= 6 ? 6 : 4);
 };
 
 /**
- * The pictures' `sizes`, by how many share the figures' column (all but the
- * gutters up to 800px, about 36vw above; jy-top.css): one alone spans it,
- * two stand two across, three or six three across, and four two by two
- * (four across where the one column is 36rem or more, from about 618px up
- * to 800px).
+ * A picture's `sizes`, by how many make the group and where it stands in it
+ * (jy-top.css). The group runs the page's width, all but the gutters. Up to
+ * 800px it is an even grid: one alone spans it, two stand two across, three
+ * or six three across, and four two by two (four across from 618px). From
+ * 801px it is the collage: one alone spans the page and two share it; of
+ * three, four or six the first takes the left half, and the others a quarter
+ * each (the fourth of four the half under the two beside it), or a sixth each
+ * of six (the fifth a third).
  */
-const sizesOf = (n: number) =>
-  n === 1
-    ? '(max-width: 800px) 94vw, 37vw'
-    : n === 3 || n === 6
-      ? '(max-width: 800px) 31vw, 13vw'
-      : n === 4
-        ? '(max-width: 617px) 46vw, (max-width: 800px) 23vw, 19vw'
-        : '(max-width: 800px) 46vw, 19vw';
+const sizesOf = (n: number, i: number) => {
+  const grid =
+    n === 1
+      ? '(max-width: 800px) 94vw'
+      : n === 3 || n === 6
+        ? '(max-width: 800px) 31vw'
+        : n === 4
+          ? '(max-width: 617px) 46vw, (max-width: 800px) 23vw'
+          : '(max-width: 800px) 46vw';
+  const collage =
+    n === 1
+      ? '94vw'
+      : n === 2 || i === 0
+        ? '47vw'
+        : n === 6
+          ? i === 4
+            ? '31vw'
+            : '16vw'
+          : n === 4 && i === 3
+            ? '47vw'
+            : '23vw';
+  return `${grid}, ${collage}`;
+};
 
 /**
  * A note's paragraphs: one string for each (`quote: ['…', '…']`), or, in a
@@ -50,7 +77,15 @@ const parasOf = (text: string | string[]) =>
     .map((p) => p.trim())
     .filter(Boolean);
 
-/* -- 2. Overview: the journey in a line, Marc's note and its highlights ------- */
+/* -- 2. The journey: its introduction, figures, Marc's note and pictures -------
+   Arranged as the client's wireframe "Marc's new structure" (December 2026,
+   section 2). On a laptop two columns: on the left the label, the headline,
+   the introduction and the line on combining the journey; on the right the
+   three figures, Marc's note as a card with his portrait beside his words,
+   and the private-travel line. Under both, across the page, the journey's
+   pictures as one collage. On a phone the same pieces in that order, one
+   under the other. The Journey Highlights are a section of their own after
+   this one (JyHighlights.tsx). The section keeps its address, #overview. */
 
 export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFlyer }) {
   const stays = flyer.parts.flatMap((p) => p.stays);
@@ -59,10 +94,9 @@ export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFl
      journey's own line (flyer.tagline), so the two never repeat each other. */
   const tagline = flyer.tagline ? journey.lead : (flipbook[journey.slug]?.tagline ?? journey.lead);
   const title = flyer.introTitle ?? tagline;
-  const highlights = flyer.highlights ?? [];
   /* Marc's introduction, where he has written one, opens the overview in
      place of the blurb: its first paragraph as the standfirst, the rest as
-     body text, before the highlights. */
+     body text. */
   const [lede, ...more] = flyer.intro?.length ? flyer.intro : [journey.blurb];
   /* Marc's note, on every journey that has one, in one or two paragraphs. */
   const note = flyer.marcNote ? parasOf(flyer.marcNote.quote) : [];
@@ -76,33 +110,51 @@ export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFl
     [slept, slept === 1 ? 'Stay' : 'Stays'],
     [countries, countries === 1 ? 'Country' : 'Countries'],
   ];
-  const both = highlights.length > 0 && note.length > 0;
 
   return (
     <section className="jy intro" id="overview" aria-labelledby="jy-intro-h">
-      <div className="ov-head">
-        {/* The lead beside the label, unless the heading is the lead itself. */}
-        <p className="lab">
-          {title === journey.lead ? 'The journey' : `The journey · ${journey.lead}`}
-        </p>
-        <h2 id="jy-intro-h" className={title.length > LONG_TITLE ? 'long' : undefined}>
-          {title}
-        </h2>
-      </div>
       {/* A long introduction keeps the figures beside it as it is read. */}
       <div className={more.length > 1 ? 'ov-body long' : 'ov-body'}>
-        {more.length > 0 || flyer.introNote ? (
-          <div className="ov-intro">
-            <p className="it">{lede}</p>
-            {/* The rest under a "Read more" where it runs long (IntroMore). */}
-            {more.length > 0 && <IntroMore paras={more} />}
-            {/* Marc's line under the introduction: set apart, never folded. */}
-            {flyer.introNote && <IntroNote note={flyer.introNote} />}
+        {/* The left column: the label, the headline, the introduction and
+            the line on combining the journey. */}
+        <div className="ov-main">
+          <div className="ov-head">
+            {/* The lead beside the label, unless the heading is the lead itself. */}
+            <p className="lab">
+              {title === journey.lead ? 'The journey' : `The journey · ${journey.lead}`}
+            </p>
+            <h2 id="jy-intro-h" className={title.length > LONG_TITLE ? 'long' : undefined}>
+              {title}
+            </h2>
           </div>
-        ) : (
-          <p className="it">{lede}</p>
-        )}
-        <div className={pics.length > 0 ? 'side has-pics' : 'side'}>
+          {more.length > 0 || flyer.introNote ? (
+            <div className="ov-intro">
+              <p className="it">{lede}</p>
+              {/* The rest under a "Read more" where it runs long (IntroMore);
+                  beside Marc's note on a laptop it shows whole, or, a long
+                  one, a paragraph more before the fold, so the two columns
+                  end closer together. */}
+              {more.length > 0 && (
+                <IntroMore
+                  paras={more}
+                  wide={
+                    note.length === 0
+                      ? undefined
+                      : more.length <= WHOLE_BESIDE_NOTE
+                        ? 'whole'
+                        : 'more'
+                  }
+                />
+              )}
+              {/* Marc's line under the introduction: set apart, never folded. */}
+              {flyer.introNote && <IntroNote note={flyer.introNote} />}
+            </div>
+          ) : (
+            <p className="it">{lede}</p>
+          )}
+        </div>
+        {/* The right column: the figures, Marc's note, the private-travel line. */}
+        <div className={note.length > 0 ? 'side has-note' : 'side'}>
           <dl className="nums">
             {nums.map(([n, k]) => (
               <div key={k}>
@@ -111,25 +163,34 @@ export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFl
               </div>
             ))}
           </dl>
-          {/* The journey's places in a few photographs: the same size, on one
-              grid, none over another. */}
-          {pics.length > 0 && (
-            <ul className="ov-pics" data-n={pics.length}>
-              {pics.map((m) => (
-                <li key={m.src}>
-                  <Image
-                    src={m.src!}
-                    alt={m.alt ?? ''}
-                    fill
-                    sizes={sizesOf(pics.length)}
-                    style={m.pos ? { objectPosition: m.pos } : undefined}
-                  />
-                </li>
-              ))}
-            </ul>
+          {/* A note from Marc, on every journey that has one: a card, his
+              portrait on the left and beside it the label, his words and his
+              name (in a narrow card the portrait stands beside his name,
+              under the words; jy-top.css). */}
+          {note.length > 0 && (
+            <figure className={note.join(' ').length > 320 ? 'note long' : 'note'}>
+              <span className="pic">
+                <Image src="/brand/marc.webp" alt="" width={1150} height={1400} sizes="104px" />
+              </span>
+              <p className="lab">A note from Marc</p>
+              <span className="qm" aria-hidden>
+                “
+              </span>
+              <blockquote>
+                {note.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </blockquote>
+              <figcaption>
+                <span className="who">
+                  <b>{site.founder.name}</b>
+                  {site.founder.role}, {site.name}
+                </span>
+              </figcaption>
+            </figure>
           )}
-          {/* Under the journey's figures and pictures. The floating "Connect
-              with our team" steps aside rather than cover its link
+          {/* Under the figures and the note. The floating "Connect with our
+              team" steps aside rather than cover its link
               (`data-fab-clear`). */}
           <div className="priv" data-fab-clear>
             <p>Want to take this journey privately?</p>
@@ -141,53 +202,23 @@ export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFl
         </div>
       </div>
 
-      {/* Marc's note first, then the Journey Highlights, on every screen (the
-          client's review of December 2026: the note is 2.3, the highlights
-          2.4); side by side on a laptop, the note on the left. */}
-      {(highlights.length > 0 || note.length > 0) && (
-        <div className={both ? 'ov-more' : 'ov-more solo'}>
-          {note.length > 0 && (
-            <figure className={note.join(' ').length > 320 ? 'note long' : 'note'}>
-              <p className="lab">A note from Marc</p>
-              <span className="qm" aria-hidden>
-                “
-              </span>
-              <blockquote>
-                {note.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </blockquote>
-              <figcaption>
-                <span className="pic">
-                  <Image
-                    src="/brand/marc.webp"
-                    alt=""
-                    width={1150}
-                    height={1400}
-                    sizes="(max-width: 600px) 84px, 96px"
-                  />
-                </span>
-                <span className="who">
-                  <b>{site.founder.name}</b>
-                  {site.founder.role}, {site.name}
-                </span>
-              </figcaption>
-            </figure>
-          )}
-          {highlights.length > 0 && (
-            <section className="hl" aria-labelledby="jy-hl-h">
-              <h3 id="jy-hl-h">Journey Highlights</h3>
-              <ul>
-                {highlights.map((h) => (
-                  <li key={h}>
-                    <Star />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
+      {/* The journey's places in a few photographs, across the page under
+          both columns: one collage with even gaps and straight outer edges
+          (jy-top.css). */}
+      {pics.length > 0 && (
+        <ul className="ov-pics" data-n={pics.length}>
+          {pics.map((m, i) => (
+            <li key={m.src}>
+              <Image
+                src={m.src!}
+                alt={m.alt ?? ''}
+                fill
+                sizes={sizesOf(pics.length, i)}
+                style={m.pos ? { objectPosition: m.pos } : undefined}
+              />
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );
@@ -224,15 +255,6 @@ function IntroNote({ note }: { note: NonNullable<JourneyFlyer['introNote']> }) {
       {words}
       {note.text.slice(at + link.words.length)}
     </p>
-  );
-}
-
-/** A highlight's mark: a fine star, drawn in line like the site's other icons. */
-function Star() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 3.5l2.5 5.4 5.9.7-4.4 4 1.2 5.9L12 16.6l-5.2 2.9 1.2-5.9-4.4-4 5.9-.7z" />
-    </svg>
   );
 }
 

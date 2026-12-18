@@ -3,15 +3,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import '@/components/home/home.css';
 import '@/components/experiences/art.css';
+import '@/components/experiences/looks.css';
 import '@/components/experiences/hero.css';
 import { Cinema } from '@/components/experiences/Cinema';
 import { FilmPrint } from '@/components/experiences/FilmPrint';
 import { WayReveal } from '@/components/experiences/WayReveal';
 import { WaysRail } from '@/components/experiences/WaysRail';
-import { coverSizes, type FrameStep, type FrameWidth } from '@/components/experiences/kit/sizes';
+import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { PILLARS, PillarSymbol, isPillar, type PillarId } from '@/components/ui/PillarSymbol';
 import { getPageContent, pageMetadata } from '@/lib/content';
-import { experiencesIntro, type ExperiencePhoto } from '@/lib/data/copy';
+import { experiencesIntro, type Experience } from '@/lib/data/copy';
 import { ways } from '@/lib/data/home';
 import { wayPages } from '@/lib/data/ways';
 
@@ -35,18 +36,18 @@ const opening = {
 /**
  * Experiences: the art of experiencing the world (Ishika's change list of 28
  * Nov 2026, item 3; Marc's point 45). In the homepage's language (home.css
- * supplies the .hc tokens, labels and buttons; art.css the rest):
+ * supplies the .hc tokens, labels and buttons; art.css and looks.css the rest):
  *
  *   01 the opening — a full-bleed film under Marc's headline and subline,
  *      made like the ways' openings (hero.css; the user's note of 11 Dec) ·
  *   02 his introduction, and the four pillars' symbols as an index ·
- *   03 the four pillars, of equal weight, each a spread on a pale-blue table
- *      (the user's choice of 11 December 2026, "prints on the table", after
- *      the Figma frame he gave, made more playful): its symbol on a disc of
- *      the pillar's own blue, its name and Marc's line in the middle, and
- *      around them its three pictures as tilted photographic prints — a
- *      photograph from the journeys, a short film and one more photograph —
- *      never one over another, the spread alternating ·
+ *   03 the four pillars, of equal weight, each on a pale-blue panel: its
+ *      symbol on a disc of the pillar's own blue, its name and Marc's line,
+ *      and its three pictures, straight, as one lead photograph with the
+ *      film and a third photograph as a pair beside it, the sides
+ *      alternating (look C, "Lead photograph": the user's choice of 18
+ *      December 2026 among three, after Marc's note that the tilted prints
+ *      of 11 December were not for him; looks.css) ·
  *   04 the ways to travel, a card each leading to its own page, in one row
  *      that slides sideways as the homepage's does (the user's choice of 11
  *      December 2026) ·
@@ -115,50 +116,13 @@ export default async function ExperiencesPage() {
         </nav>
       </section>
 
-      {/* 03 — The four pillars, of equal weight: a spread each. */}
-      <div className="xa-pillars">
-        {pillars.map((x) => {
-          const pillar: PillarId = isPillar(x.slug) ? x.slug : 'taste';
-          const spread = SPREADS[pillar];
-          const slot = (lay: Lay) => ({
-            className: `xa-slot is-${lay.area}`,
-            style: layStyle(lay),
-          });
-          return (
-            <WayReveal
-              key={x.slug}
-              id={x.slug}
-              className={`xa-ch is-${spread.comp} p-${pillar}`}
-              labelledBy={`${x.slug}-title`}
-            >
-              {/* `data-no-settle`: the spread has its own entrance (art.css),
-                  so the site's scroll slide-in leaves its parts alone. The
-                  words come first, for a screen reader; the grid places
-                  them in the middle. */}
-              <div className="xa-txt" data-no-settle>
-                <span className="xa-sym" aria-hidden>
-                  <PillarSymbol pillar={pillar} size="100%" weight={1.25} />
-                </span>
-                <h2 id={`${x.slug}-title`}>{x.title}</h2>
-                <p className="xa-line">{x.body}</p>
-              </div>
-              <div {...slot(spread.lead)} data-no-settle>
-                <Print photo={x.lead} lay={spread.lead} />
-              </div>
-              <div {...slot(spread.film)} data-no-settle>
-                <FilmPrint
-                  still={x.film.still}
-                  alt={x.film.alt}
-                  video={x.film.src}
-                  sizes={coverSizes(x.film.still, printFrame(spread.film))}
-                />
-              </div>
-              <div {...slot(spread.photo)} data-no-settle>
-                <Print photo={x.photo} lay={spread.photo} />
-              </div>
-            </WayReveal>
-          );
-        })}
+      {/* 03 — The four pillars, of equal weight: a panel each. `data-look`
+          names the layout looks.css draws (look C, the user's choice of 18
+          December 2026); its rules hang on it. */}
+      <div className="xa-pillars" data-look="c">
+        {pillars.map((x, i) => (
+          <PillarPanel key={x.slug} x={x} flip={i % 2 === 1} />
+        ))}
       </div>
 
       {/* 04 — The ways to travel, each with its own page, in one sliding row. */}
@@ -205,134 +169,149 @@ export default async function ExperiencesPage() {
   );
 }
 
-/* -- The spreads ----------------------------------------------------------
-   Where each pillar's three pictures lie on its table (art.css, "03 The four
-   pillars"). The table has three columns, a print's width on either side of
-   a wider middle; the middle holds the pillar's landscape print and its
-   words, above or below it (`a`: the print above, `b`: the words above),
-   and the two side prints lie one high and one low, so that each spread has
-   a diagonal and the diagonals alternate down the page: / \ / \. The film
-   lies right, left, left, right. On a tablet the three prints
-   lie in a row under the words, and on a phone the landscape print goes
-   across the table with the other two as a pair below it: there each print
-   is tilted by its place (art.css), and these widths and heights rest. */
+/* -- The pillars' pictures (looks.css) --------------------------------------
+   Each pillar shows three pictures, straight: a wide lead photograph over
+   three fifths of the panel, and beside it, under the words, the film and
+   the third photograph as a pair of upright plates that ends on the lead's
+   lower edge; the sides alternate down the page. On a tablet the three lie
+   in one row under the words; on a phone the lead goes across, with the
+   pair below. The film is an upright 4:5 cut, 544px wide (its still the same
+   crop), so it keeps a 4:5 plate of a size it can fill: the largest picture
+   is always a photograph. (The user's choice of 18 December 2026, look C of
+   three; the tilted prints of 11 December are gone.) */
 
-/** A column of the table: the left print, the middle, the right print. */
-type Area = 's1' | 'c' | 's2';
+/** One of a pillar's two photographs (the third picture is its film). */
+type Shot = 'lead' | 'photo';
 
-/** One print on its table. */
-type Lay = {
-  area: Area;
-  /** The print's width, a share of its column (from 900px). */
-  w: number;
-  /** How far down its column it lies, a share of the column's width (from 900px). */
-  y?: number;
-  /** The shape of its picture (width over height). */
-  ratio: number;
-  /** Its tilt on a laptop, in degrees; a step less from 900px to 1099px. */
-  tilt: number;
-  /** How far it drifts as the table is scrolled past, in rem (wide screens). */
-  drift: number;
+/** Which of a pillar's two photographs is its wide lead. */
+const LEAD: Record<PillarId, Shot> = {
+  // The terrace over Lucerne.
+  taste: 'photo',
+  // The feast.
+  connect: 'lead',
+  // Karnak.
+  discover: 'lead',
+  // The yacht off Hvar.
+  adventure: 'photo',
 };
 
-type Spread = { comp: 'a' | 'b'; lead: Lay; film: Lay; photo: Lay };
-
-const SPREADS: Record<PillarId, Spread> = {
-  // The landscape above the words; the cellar low on the left, the film high
-  // on the right; the two side prints fan out.
-  taste: {
-    comp: 'a',
-    lead: { area: 's1', w: 0.96, y: 0.42, ratio: 3 / 4, tilt: -4, drift: 1.25 },
-    photo: { area: 'c', w: 0.9, ratio: 3 / 2, tilt: 2, drift: 0.625 },
-    film: { area: 's2', w: 0.84, y: 0.2, ratio: 4 / 5, tilt: 3.5, drift: 1.75 },
-  },
-  // The words above the feast; the film high on the left, the cheesemaker
-  // low on the right; the side prints lean in.
-  connect: {
-    comp: 'b',
-    film: { area: 's1', w: 0.84, y: 0.04, ratio: 4 / 5, tilt: 3, drift: 1.75 },
-    lead: { area: 'c', w: 0.96, ratio: 6 / 5, tilt: -1.5, drift: 0.625 },
-    photo: { area: 's2', w: 0.92, y: 0.62, ratio: 3 / 4, tilt: -3.5, drift: 1.25 },
-  },
-  // Karnak above the words; the film low on the left, Monreale high on the
-  // right; fanning out.
-  discover: {
-    comp: 'a',
-    film: { area: 's1', w: 0.84, y: 0.42, ratio: 4 / 5, tilt: -3.5, drift: 1.75 },
-    lead: { area: 'c', w: 0.96, ratio: 3 / 2, tilt: 1.5, drift: 0.625 },
-    photo: { area: 's2', w: 1, y: 0.08, ratio: 3 / 2, tilt: 4, drift: 1.25 },
-  },
-  // The words above Hvar; Victoria Falls high on the left, the film low on
-  // the right; leaning in.
-  adventure: {
-    comp: 'b',
-    lead: { area: 's1', w: 0.96, y: 0.04, ratio: 3 / 4, tilt: 3.5, drift: 1.25 },
-    photo: { area: 'c', w: 0.9, ratio: 3 / 2, tilt: -1.5, drift: 0.625 },
-    film: { area: 's2', w: 0.84, y: 0.62, ratio: 4 / 5, tilt: -3, drift: 1.75 },
-  },
+/**
+ * Where a plate crops a photograph of another shape: the point it keeps
+ * (CSS object-position; the photograph's own otherwise). looks.css reads it
+ * from the plate (`--pos`).
+ */
+const CROPS: Partial<Record<PillarId, Partial<Record<Shot, string>>>> = {
+  // The terrace as the lead (5:4), clear of the house at its right edge.
+  taste: { photo: '45% 50%' },
+  connect: { lead: '50% 60%' },
+  // Karnak around the traveler; Monreale on its arcade and tower.
+  discover: { lead: '57% 50%', photo: '76% 50%' },
 };
 
-/** The order the prints are laid down in: left to right. */
-const ORDER: Record<Area, number> = { s1: 0, c: 1, s2: 2 };
+/* A plate's frame at each screen width, for its `sizes` (coverSizes). The
+   panel's inner width is 75rem at most: 1200px from about 1890px, 1080px
+   from 1280px to 1440px (the root size is 90% there, globals.css), about
+   84-85% of the screen from 900px, 83-86% on a tablet, and the screen less
+   64px on a phone. The lead is 3.4 parts of 5.4, the pair one part each; the
+   lead grows a little taller than 5:4 where the words beside it run long.
+   On a tablet the three share one height in a row; on a phone the lead goes
+   across (3:2) and the other two are a pair. */
+const paired: FrameStep[] = [
+  ['(min-width: 480px)', '44vw', 4 / 5],
+  [null, '42vw', 4 / 5],
+];
+const FRAMES = {
+  lead: [
+    ['(min-width: 1440px)', '710px', 1.15],
+    ['(min-width: 1280px)', '639px', 1.15],
+    ['(min-width: 1100px)', '50vw', 1.15],
+    ['(min-width: 641px)', '37.5vw', 5 / 4],
+    ['(min-width: 480px)', '90vw', 3 / 2],
+    [null, '87vw', 3 / 2],
+  ],
+  pair: [
+    ['(min-width: 1440px)', '209px', 4 / 5],
+    ['(min-width: 1280px)', '188px', 4 / 5],
+    ['(min-width: 1100px)', '15vw', 4 / 5],
+    ['(min-width: 641px)', '24vw', 4 / 5],
+    ...paired,
+  ],
+} satisfies Record<string, FrameStep[]>;
 
-/** A print's place as art.css reads it, on the slot that holds it. */
-function layStyle(lay: Lay): CSSProperties {
-  return {
-    '--w': `${lay.w * 100}%`,
-    '--y': `${(lay.y ?? 0) * 100}%`,
-    '--ar': `${lay.ratio}`,
-    '--r': `${lay.tilt}deg`,
-    '--p': `${lay.drift}rem`,
-    '--i': ORDER[lay.area],
-  } as CSSProperties;
-}
+/** One of a pillar's three pictures: which, its place, its frame. */
+type Plate = { shot: Shot | 'film'; place: string; frame: FrameStep[] };
 
-/* A print's picture, measured: the width of its column at each screen width
-   (art.css), times the print's share of it, in the print's shape. The table
-   stops growing with the page's measure, 82rem; on a laptop the root size
-   grows from 90% at 1440px to 100% at about 1890px (globals.css), so from
-   1440px the columns grow only a little, to the px given, their largest. A
-   side column is about 23% of the screen from 641px up; the middle about
-   31%. On a phone the pair's pictures are 36-39% of the screen and the one
-   across the table 73-77%, the larger shares on a larger phone. A tablet's
-   row and a phone's pair hold every print at 94% of its column. */
-function printFrame(lay: Lay): FrameStep[] {
-  const side = lay.area !== 'c';
-  const px = (n: number) => `${Math.ceil(n)}px` as FrameWidth;
-  const vw = (n: number) => `${Math.ceil(n * 10) / 10}vw` as FrameWidth;
+/** A pillar's three pictures in the order the page shows (and reads) them. */
+function platesOf(pillar: PillarId): Plate[] {
+  const lead = LEAD[pillar];
   return [
-    ['(min-width: 1440px)', px((side ? 330 : 445) * lay.w), lay.ratio],
-    ['(min-width: 900px)', vw((side ? 23.5 : 31.8) * lay.w), lay.ratio],
-    ['(min-width: 641px)', vw((side ? 23.8 : 31) * 0.94), lay.ratio],
-    ['(min-width: 480px)', vw(side ? 39 : 77.1), lay.ratio],
-    [null, vw(side ? 37.4 : 73.6), lay.ratio],
+    { shot: lead, place: 'is-main', frame: FRAMES.lead },
+    { shot: 'film', place: 'is-film', frame: FRAMES.pair },
+    { shot: lead === 'lead' ? 'photo' : 'lead', place: 'is-pair', frame: FRAMES.pair },
   ];
 }
 
-/** A photograph as a print: the picture, and its place in the white foot. */
-function Print({ photo, lay }: { photo: ExperiencePhoto; lay: Lay }) {
+/** A pillar: its words first, then its three plates. */
+function PillarPanel({ x, flip }: { x: Experience; flip: boolean }) {
+  const pillar: PillarId = isPillar(x.slug) ? x.slug : 'taste';
+  const crops = CROPS[pillar] ?? {};
   return (
-    <figure className="xa-print">
-      <div className="xa-shot">
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          sizes={coverSizes(photo.src, printFrame(lay))}
-          className="fill"
-          style={photo.pos ? { objectPosition: photo.pos } : undefined}
-        />
+    <WayReveal
+      id={x.slug}
+      className={`xa-ch p-${pillar}${flip ? ' is-flip' : ''}`}
+      labelledBy={`${x.slug}-title`}
+    >
+      {/* `data-no-settle`: the pillar has its own entrance (looks.css), so
+          the site's scroll slide-in leaves its parts alone. The words come
+          first, for a screen reader. */}
+      <div className="xa-txt" data-no-settle>
+        <span className="xa-sym" aria-hidden>
+          <PillarSymbol pillar={pillar} size="100%" weight={1.25} />
+        </span>
+        <h2 id={`${x.slug}-title`}>{x.title}</h2>
+        <p className="xa-line">{x.body}</p>
       </div>
-      {/* A print without a place keeps its foot, empty, so that every print
-          has the same proportions. */}
-      <figcaption className="xa-foot" aria-hidden={photo.place ? undefined : true}>
-        {photo.place && (
-          <>
-            <span className="dot" aria-hidden />
-            {photo.place}
-          </>
-        )}
-      </figcaption>
-    </figure>
+      <div className="xl-pics" data-no-settle>
+        {platesOf(pillar).map((plate, i) => {
+          // `--i`: its turn in the entrance.
+          const style = { '--i': i } as CSSProperties;
+          if (plate.shot === 'film') {
+            return (
+              <FilmPrint
+                key="film"
+                still={x.film.still}
+                alt={x.film.alt}
+                video={x.film.src}
+                sizes={coverSizes(x.film.still, plate.frame)}
+                className={plate.place}
+                style={style}
+              />
+            );
+          }
+          const photo = x[plate.shot];
+          // Where its frame crops it, for looks.css (`.xl-frame > img`).
+          const held = { ...style, '--pos': crops[plate.shot] ?? photo.pos } as CSSProperties;
+          return (
+            <figure key={plate.shot} className={`xl-fig ${plate.place}`} style={held}>
+              <div className="xl-frame">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes={coverSizes(photo.src, plate.frame)}
+                  className="fill"
+                />
+              </div>
+              {photo.place && (
+                <figcaption className="xl-cap">
+                  <span className="dot" aria-hidden />
+                  {photo.place}
+                </figcaption>
+              )}
+            </figure>
+          );
+        })}
+      </div>
+    </WayReveal>
   );
 }

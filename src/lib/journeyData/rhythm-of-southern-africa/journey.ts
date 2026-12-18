@@ -21,17 +21,38 @@ import { experience, type Journey } from '@/lib/journeyTypes';
  * paragraph of Day 3, the stays' opening line and disclaimer, and the six
  * points of The Peaks2Shores Difference. He asked for shorter day texts
  * without supplying them: they are shortened by cutting only, no word added.
+ *
+ * The round of 17 December 2026 (the client's copy document of 5 December,
+ * pages 8-18, with Marc's later rulings): the overview's label names the
+ * route without "From" and its headline is kept; his note for this page (13
+ * December); Chobe by land and water takes the place of the Zambia elephant
+ * encounter among the four Signature Experiences; the stays open with the
+ * line every journey shares; and points 04 to 06 of The Peaks2Shores
+ * Difference carry the wording every journey shares. Its pictures: the
+ * overview's four placed for the collage's frames, and under the large
+ * photographs of Chapters One and Three the evenings the client's Content
+ * Library covers (the sunset catamaran, GOLD Restaurant, The Boma), each
+ * credited in `photoCredits`.
  */
 export const journey: Journey = {
   slug: 'rhythm-of-southern-africa',
   n: 'No. 01',
   title: 'The Rhythm of Southern Africa',
   eyebrow: 'South Africa ● Zimbabwe ● Botswana ● Zambia',
-  lead: 'From Cape Town to Victoria Falls',
+  // The route as the overview's label gives it, "The journey · Cape Town to
+  // Victoria Falls" (the client's copy document of 5 December 2026, page 10).
+  // The overview's headline is the flyer's introTitle.
+  lead: 'Cape Town to Victoria Falls',
   blurb:
     'From Cape Town’s spectacular coastline and celebrated wine estates to the untamed wilderness of Greater Kruger, the mighty Victoria Falls and the wildlife-rich waters of the Chobe River, discover the remarkable diversity of Southern Africa.',
   country: 'South Africa & Zimbabwe & Botswana & Zambia',
   mainCountry: 'South Africa',
+  // The places whose own photographs this page shows, each credit exactly as
+  // the client gave it (Ishika's email of 13 December 2026), in the order the
+  // pictures come: the sunset catamaran and GOLD Restaurant in Chapter One,
+  // The Boma in Chapter Three. No `moreJourneys`: the client's copy document
+  // names none for this page ("Keep as live").
+  photoCredits: ['Mirage Catamaran', 'GOLD Restaurant', 'Victoria Falls Safari Collection'],
   region: 'Cape Town to Victoria Falls',
   coords: [24.5, -25.5],
   /* Marc's journey map: the three hubs, with the Cape Peninsula and the
@@ -116,6 +137,8 @@ export const journey: Journey = {
     included: experience,
     // Marc's review of 9 December 2026, paragraph 551; the card carries the same line (card.ts).
     tagline: 'From the shores of Cape Town to the wild heart of Africa.',
+    // The overview's headline, as it is live (the same document: "Keep as live").
+    introTitle: 'From Cape Town to Victoria Falls',
     intro: [
       'There are places in the world that stay with you long after you return home. Southern Africa is undoubtedly one of them.',
       'It is a land of extraordinary contrasts — where mountains meet oceans, vineyards unfold beneath dramatic landscapes, wildlife roams freely across vast wilderness reserves, and mighty rivers sustain some of the most remarkable natural environments on Earth.',
@@ -126,24 +149,41 @@ export const journey: Journey = {
       'Thoughtfully paced, personally curated and enriched by authentic encounters, extraordinary landscapes and exceptional hospitality, The Rhythm of Southern Africa invites us to discover not simply the beauty of Africa, but its remarkable spirit.',
       'Africa is not simply a place you visit. It is a place you feel.',
     ],
-    /* The overview's four pictures (paragraphs 558-560), in the order he
-       links them, which is also the route's: two from the Cape Peninsula day
-       (Cape Town chapter), a young lion (Greater Kruger) and the group with
-       an elephant in Zambia (Victoria Falls chapter). Two are small
-       originals, fine at this size. */
+    /* The overview's four pictures, the four of his review (paragraphs
+       558-560; the client's copy document of 5 December 2026, page 10:
+       "Marc's four Drive photos"), placed for the collage's frames (17
+       December 2026): his group at the Cape of Good Hope in the large frame
+       on the left; the young lion (Greater Kruger) and the group with an
+       elephant in Zambia in the two small frames, which suit their small
+       originals; and the coast below Cape Point in the wide, low frame, which
+       a landscape fills (the standing group was cut there). */
     introPhotos: [
       'dr-south-africa-guests-cape-of-good-hope',
-      'dr-south-africa-cape-point-cliffs',
       'dr-south-africa-safari-young-lion-grass',
       'dr-zambia-elephant-encounter-group',
+      'dr-south-africa-cape-point-cliffs',
     ],
+    // A note from Marc: the text he chose for this page, word for word
+    // (Ishika's email of 13 December 2026).
+    marcNote: {
+      quote:
+        'Some places stay with you. For me, it was standing at Cape Point, sharing lunch at the Elephant Café and feeling the spray of Victoria Falls. This journey is how I would want to experience Southern Africa again: four countries, three exceptional retreats, and every moment taken at an unhurried pace.',
+    },
     parts: [
       {
         // Paragraphs 603-604; his "VINYARDS" set right as "Vineyards". The
         // heading names the chapter's place, as on every journey (ruling R25).
         title: 'Chapter One – Cape Town',
         subtitle: 'Iconic Mountains, Captivating Coastlines & Storied Vineyards',
-        photos: ['dr-south-africa-cape-town-aerial-table-mountain'],
+        // Under the chapter's large photograph, two of its evenings in the
+        // places' own photographs (the client's Content Library, 13 December
+        // 2026): the sunset catamaran of Day 2 and GOLD Restaurant of Day 5.
+        // Their credits are in `photoCredits`.
+        photos: [
+          'dr-south-africa-cape-town-aerial-table-mountain',
+          'dr-south-africa-cape-town-mirage-catamaran-aerial',
+          'dr-south-africa-cape-town-gold-restaurant-guests-drumming',
+        ],
         stays: [
           {
             place: 'Cape Town',
@@ -252,7 +292,16 @@ export const journey: Journey = {
         // (ruling R25).
         title: 'Chapter Three – Victoria Falls',
         subtitle: 'The Wonders of the Zambezi & Beyond',
-        photos: ['dr-zimbabwe-victoria-falls-aerial'],
+        // Under the chapter's large photograph, its first and last evenings:
+        // the sunset on the Zambezi of Day 8 (Marc's Drive) and the dancers
+        // of The Boma, the farewell dinner of Day 11 (the Victoria Falls
+        // Safari Collection's own photograph; its credit is in
+        // `photoCredits`).
+        photos: [
+          'dr-zimbabwe-victoria-falls-aerial',
+          'sa-zambezi',
+          'dr-zimbabwe-boma-dinner-dancers',
+        ],
         stays: [
           {
             place: 'Victoria Falls',
@@ -331,9 +380,10 @@ export const journey: Journey = {
     // Marc's revised disclaimer for this journey, "hotels and lodges" (paragraph 629), under the cards.
     hotelsNote:
       'Our featured hotels and lodges are subject to availability at the time of confirmation. Should an alternative be required, we will carefully select a property of comparable quality and character.',
-    // Marc's revised opening for the stays (paragraph 627).
-    staysIntro:
-      'Each of our three exceptional retreats reflects the character of its surroundings. From Cape Town’s elegant waterfront to the African wilderness and the banks of the mighty Zambezi, our carefully selected stays offer distinctive hospitality, comfort and the luxury of time to truly enjoy each destination.',
+    /* No opening line of its own: the stays open with the line every journey
+       shares (staysOpening in data/homeHotels.ts), as the client's list of 12
+       December 2026 asks: "The standard hotel introduction on every page,
+       including Southern Africa". */
     // Marc's suggested call to action for extensions, word for word.
     invite: {
       text: 'Your African adventure doesn’t have to end here. Let us help you create a personalized extension to make your journey even more extraordinary.',
@@ -349,11 +399,12 @@ export const journey: Journey = {
       'Encounter elephants at Zambia’s remarkable Elephant Café and discover Botswana’s Chobe National Park by land and water.',
       'Witness the majesty of Victoria Falls, ‘The Smoke That Thunders,’ and celebrate your African adventure with a memorable farewell Boma dinner.',
     ],
-    /* Four of Marc's twelve revised experiences (paragraphs 575-591), one or
-       two from each chapter, in his words, with the pictures that hold the
-       section's wide frames: 01, 06, 09 (his own picture for it) and 11. The
-       other eight (02-05, 07, 08, 10, 12), with the pictures he linked for
-       them, are listed in the round's report, ready to swap in. */
+    /* Four of Marc's twelve revised experiences (paragraphs 575-591), in his
+       words: his 01, 06, 10 and 11, the four he confirmed on 5 December 2026
+       (Table Mountain, the Kapama safari, Chobe by land and water, Victoria
+       Falls; the client's list of 12 December: "Please replace the Zambia
+       elephant encounter with Chobe"). The other eight (02-05, 07-09, 12)
+       stay in the day-by-day itinerary. */
     signature: {
       intro:
         'Handpicked experiences that bring us closer to the landscapes, cultures, flavors and spirit of Southern Africa.',
@@ -371,10 +422,11 @@ export const journey: Journey = {
           pillar: 'adventure',
         },
         {
-          title: 'Zambia – An Extraordinary Elephant Encounter',
-          text: 'Journey by boat to the renowned Elephant Café, where a memorable elephant encounter is complemented by exceptional riverside dining overlooking the Zambezi.',
-          media: 'dr-zambia-elephant-encounter-guest',
-          pillar: 'connect',
+          title: 'Botswana – Chobe by Land & Water',
+          text: 'Discover the remarkable wildlife of Chobe National Park from two distinct perspectives, exploring its untamed landscapes by safari vehicle and its wildlife-rich riverbanks by boat.',
+          // Marc's own photograph of elephants on the Chobe floodplain.
+          media: 'sa-chobe',
+          pillar: 'adventure',
         },
         {
           title: 'Victoria Falls – The Smoke That Thunders',
@@ -386,8 +438,10 @@ export const journey: Journey = {
     },
     /* Marc's six points (paragraphs 639-646): 01 to 03 are this journey's,
        "Seamlessly Connected" folded into the first; 04 to 06 carry the
-       shared titles (journeyDifference.ts) with his words for this journey.
-       The closing quote is the shared one. */
+       shared titles (journeyDifference.ts) and, since 17 December 2026, the
+       wording every journey shares (the Swiss Elegance wording, his decision
+       of 5 December: "our exceptional hotels", "the spirit of each
+       destination"). The closing quote is the shared one. */
     difference: {
       intro: 'A more personal, thoughtfully paced and immersive way to experience Southern Africa.',
       items: [
@@ -408,9 +462,9 @@ export const journey: Journey = {
         },
       ],
       shared: {
-        time: 'Thoughtfully paced days balance inspiring discoveries with meaningful leisure time, allowing you to enjoy our exceptional retreats and explore independently.',
+        time: 'Thoughtfully paced days balance inspiring discoveries with meaningful leisure time, allowing you to enjoy our exceptional hotels and explore independently.',
         connections:
-          'Meaningful local encounters, expert guides, distinctive culinary experiences and carefully curated moments bring you closer to the spirit of Southern Africa.',
+          'Meaningful local encounters, expert guides, distinctive culinary experiences and carefully curated moments bring you closer to the spirit of each destination.',
         groups:
           'With just 10–18 guests and a dedicated Peaks2Shores Journey Director accompanying the group throughout, enjoy a more intimate, personal and enriching travel experience.',
       },

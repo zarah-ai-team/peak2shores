@@ -1,30 +1,34 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Cinema, lean } from '@/components/experiences/Cinema';
 
 /**
- * A pillar's film as a print on the Experiences page (art.css, "03 The four
- * pillars"): the still in the film's own 4:5 frame with the silent film over
- * it (Cinema), and in the print's white foot, where a photograph has its
- * place, a small control that pauses and plays it. The film plays on its own
- * as before; under reduced motion, with a data saver on or on a 2G link it
- * holds its still, and the control offers to play it. The reader's choice
- * then stands. Where the browser blocks the film from playing on its own,
- * the control says Play, and a press starts it there and then.
+ * A pillar's film on the Experiences page, as one of its three plates
+ * (looks.css): the still in the film's own 4:5 frame with the silent film
+ * over it (Cinema), and under it, where a photograph has its caption, a
+ * small control that pauses and plays it. The film plays on its own; under
+ * reduced motion, with a data saver on or on a 2G link it holds its still,
+ * and the control offers to play it. The reader's choice then stands. Where
+ * the browser blocks the film from playing on its own, the control says
+ * Play, and a press starts it there and then.
  */
 export function FilmPrint({
   still,
   alt,
   video,
   sizes,
-  pos,
+  className,
+  style,
 }: {
   still: string;
   alt: string;
   video: string;
   sizes: string;
-  pos?: string;
+  /** Its place among the pillar's plates (`is-…`). */
+  className: string;
+  /** What its plate reads (`--i`, its turn in the entrance). */
+  style?: CSSProperties;
 }) {
   const frame = useRef<HTMLElement>(null);
   // What the film does on its own: play, unless less motion or a lighter
@@ -66,24 +70,23 @@ export function FilmPrint({
   };
 
   return (
-    <figure ref={frame} className="xa-print">
-      <div className="xa-shot">
+    <figure ref={frame} className={`xl-fig ${className}`} style={style}>
+      <div className="xl-frame">
         {/* One frame for the still and the film, which zooms as one on hover. */}
-        <div className="xa-reel">
+        <div className="xl-reel">
           <Cinema
             still={still}
             alt={alt}
             video={video}
             sizes={sizes}
-            pos={pos}
             playing={on}
             onRefused={refused}
           />
         </div>
       </div>
-      {/* The foot holds a control, not a caption: the figure keeps the
-          still's own description. */}
-      <div className="xa-foot">
+      {/* The line under it holds a control, not a caption: the figure keeps
+          the still's own description. */}
+      <div className="xl-cap">
         <button
           type="button"
           className="xa-cue"

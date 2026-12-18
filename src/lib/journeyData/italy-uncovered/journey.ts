@@ -22,6 +22,14 @@ export const journey: Journey = {
     'From the celebrated culinary traditions of Emilia-Romagna and Italy’s legendary automotive heritage to the enchanting shores of Lake Garda, the romantic charm of Verona and the timeless allure of Venice.',
   country: 'Italy',
   mainCountry: 'Italy',
+  // "More journeys to discover", the three the client's copy document names
+  // for this journey, in its order (5 December 2026, part 12).
+  moreJourneys: ['swiss-elegance', 'adriatic-collection', 'dolce-vita-southern-italy'],
+  // The places whose own photographs this page shows, each credit exactly as
+  // the client gave it (Ishika's email of 13 December 2026), in the order
+  // the pictures come: the Pagani Museum in the overview's collage, the
+  // Parmigiano Reggiano Consortium's in Signature Experiences.
+  photoCredits: ['Pagani Automobili', 'Parmigiano Reggiano Consortium'],
   region: 'Bologna to Venice',
   coords: [11.34, 44.49],
   /*
@@ -125,9 +133,15 @@ export const journey: Journey = {
     after: '.',
   },
   days: 9,
-  // One departure in 2027, its date not yet set (paragraph 1125).
-  departure: '2027',
-  departureWindow: '2027',
+  // One departure in 2027 (paragraph 1125). It begins on June 19 (Marc's
+  // ruling of 7 December 2026; Ishika's list of 12 December); its last day,
+  // June 27, is counted from the nine days and still to be confirmed. The
+  // same dates stand in this journey's rates.ts.
+  departure: 'June 2027',
+  departureWindow: 'June 19 – 27, 2027',
+  departureISO: '2027-06-19',
+  departureMonths: ['2027-06'],
+  departures: [{ start: '2027-06-19', end: '2027-06-27' }],
   group: groupSizeLabel,
   groupMax: MAX_GUESTS,
   hostedByMarc: false,
@@ -172,8 +186,15 @@ export const journey: Journey = {
       text: 'Experience Italy Uncovered as a journey in its own right, or seamlessly combine it with our Swiss Elegance, Italian Lakes & Milanese Flair journey for an extraordinary 21-day discovery of Switzerland and northern Italy.',
       link: { words: 'Swiss Elegance, Italian Lakes & Milanese Flair', href: '#extension' },
     },
-    // Four of the journey's places beside the introduction (paragraph 1159).
-    introPhotos: ['ie-bologna-flyer', 'ie-card', 'ie-verona', 'ie-venice'],
+    /* The collage under the introduction (paragraph 1159): the four places
+       the client's copy document names, in its order (5 December 2026:
+       "Bologna · Motor Valley · Lake Garda · Venice"). The flyer's Bologna
+       photograph takes the large frame; Motor Valley is the hall of the
+       Pagani Museum, from Pagani's own press kit (the red Ferrari is
+       Signature Experience 01, just below); Lake Garda is Sirmione's
+       waterfront (the panorama is the hero's and Chapter Two's); and the
+       Grand Canal, a wide view, takes the wide, low frame. */
+    introPhotos: ['ie-bologna-flyer', 'dr-italy-pagani-museum-hall', 'ie-card', 'ie-venice'],
     // Founder's Perspective (paragraphs 1167-1168).
     marcNote: {
       quote: [
@@ -192,7 +213,10 @@ export const journey: Journey = {
     /* Marc's four, with his photographs (paragraphs 1184-1198). He names no
        pillar: the Ferrari at the wheel (Adventure), the producers' table
        (Taste), Lake Garda from the water (Discover), the gondola makers
-       (Connect), as Lecce's artisans are on La Dolce Vita. */
+       (Connect), as Lecce's artisans are on La Dolce Vita. The second
+       photograph is the Parmigiano Reggiano Consortium's own (the client's
+       library of 13 December 2026), in place of the stock one from his
+       Drive; its credit is in `photoCredits`. */
     signature: {
       intro:
         'Exceptional moments that take us beyond the expected, bringing us closer to Italy’s extraordinary traditions, passionate people and distinctive way of life.',
@@ -206,7 +230,7 @@ export const journey: Journey = {
         {
           title: 'The Culinary Soul of Emilia-Romagna',
           text: 'Meet the passionate producers behind some of Italy’s most celebrated culinary treasures, from Parmigiano Reggiano and Prosciutto di Parma to traditional balsamic vinegar, complemented by an authentic lunch with a family-owned producer.',
-          media: 'dr-italy-parma-parmigiano-cheesemaker',
+          media: 'dr-italy-parmigiano-reggiano-wheel-tapping',
           pillar: 'taste',
         },
         {
@@ -344,8 +368,10 @@ export const journey: Journey = {
                 meals: 'Breakfast & Farewell Dinner with Wines',
                 highlight: 'Our farewell dinner at Do Forni',
                 // Paragraph 1294, set apart from what the day includes.
+                // The copy document of 5 December 2026: "Optional: a visit to …"; the
+                // page prints the label "Optional" itself.
                 optional:
-                  'For those wishing to explore further, optional experiences may include a visit to the colorful islands of Murano and Burano or an encounter with Venice’s celebrated Carnival mask-making traditions.',
+                  'A visit to the colorful islands of Murano and Burano or an encounter with Venice’s celebrated Carnival mask-making traditions.',
               },
               {
                 n: 9,
@@ -365,10 +391,15 @@ export const journey: Journey = {
       { place: 'Lake Garda', name: 'Quellenhof Luxury Resort Lazise' },
       { place: 'Venice', name: 'NH Collection Venezia Grand Hotel Palazzo dei Dogi' },
     ],
-    staysIntro:
-      'From a historic grand hotel in the heart of Bologna to an exceptional wellness retreat near the shores of Lake Garda and an elegant Venetian palazzo, our three handpicked properties reflect the distinctive character, heritage and hospitality of northern Italy.',
-    // Marc's points 01-03 for this journey, then his words for 04-06 (paragraphs 1370-1381).
+    // No `staysIntro`: the standard hotel introduction stands on every page
+    // (Marc's ruling of 7 December 2026; Ishika's list of 12 December), in
+    // place of the paragraph this journey had of its own.
+
+    // Marc's intro line and his points 01-03 for this journey; 04-06 in the
+    // wording every journey shares, Swiss Elegance's (his ruling of 7 December
+    // 2026; Ishika's list of 12 December).
     difference: {
+      intro: 'A more personal, thoughtfully paced and immersive way to experience northern Italy.',
       items: [
         {
           title: 'Italy Beyond the Expected',
@@ -387,11 +418,11 @@ export const journey: Journey = {
         },
       ],
       shared: {
-        time: 'Our journeys are thoughtfully paced, allowing time not only to discover extraordinary places but also to relax, explore independently and truly appreciate each destination.',
+        time: 'Thoughtfully paced days balance inspiring discoveries with meaningful leisure time, allowing you to enjoy our exceptional hotels and explore independently.',
         connections:
-          'We believe the most meaningful travel experiences come from genuine connections, privileged insights and thoughtfully curated moments that bring us closer to the people, traditions and cultures of the destinations we visit.',
+          'Meaningful local encounters, expert guides, distinctive culinary experiences and carefully curated moments bring you closer to the spirit of each destination.',
         groups:
-          'With just 10–18 guests, our journeys offer a more intimate, personal and enriching way to discover the world, complemented by trusted local expertise and attentive hospitality.',
+          'With just 10–18 guests and a dedicated Peaks2Shores Journey Director accompanying the group throughout, enjoy a more intimate, personal and enriching travel experience.',
       },
     },
     /*

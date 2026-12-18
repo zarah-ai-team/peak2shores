@@ -9,18 +9,28 @@
  * (for the NH Collection hotels, whose pages refuse automated readers, from
  * the group's own newsroom and website, Minor Hotels); nothing in them comes
  * from anywhere else.
- * The photographs come from the hotel's official website or its group's
- * official image servers, saved under public/images/hotels/<id>/ at up to
- * 2400px wide (2560px for the three added on 25 Nov); each carries the credit
- * the hotel gives and the page it was taken from, and each is listed on
+ * The photographs are each hotel's own. Where the client has sent the hotel's
+ * media library (Ishika's emails of 2 and 13 Dec 2026) they come from it,
+ * since 17 Dec 2026: Hotel Schweizerhof Luzern, Bergwelt Grindelwald, Fairmont
+ * Le Montreux Palace, Grand Hotel Majestic, Hotel Excelsior Dubrovnik, Cape
+ * Grace, Kapama River Lodge, Palm River Hotel, Hilton Sorrento Palace and five
+ * of the China hotels (some keep a photograph from the hotel's website beside
+ * them). The others' come from the hotel's official website or its group's
+ * official image servers. They are saved under public/images/hotels/<id>/ at
+ * up to 2560px wide (the first ones, of 18 Nov, at up to 2400px). Each carries
+ * its credit (the client's line for the hotel where she gave one, else as the
+ * hotel gives it) and a public page of the hotel (its media page or its
+ * website, never a library's private share link), and each is listed on
  * /credits.
  *
  * Marc's review of 23 Nov 2026: on Swiss Elegance, Hotel Schweizerhof Luzern
  * replaces the Mandarin Oriental Palace in Lucerne, The Omnia replaces the
  * Grand Hotel Zermatterhof in Zermatt, and Villa e Palazzo Aminta replaces
- * Hotel La Palma in Stresa. Their photographs are from their own websites
- * (the owner's approval of 25 Nov; the hotels' own approval is pending
- * through Ishika). Villa e Palazzo Aminta's site offers its photographs at
+ * Hotel La Palma in Stresa. Their photographs were taken from their own
+ * websites (the owner's approval of 25 Nov; the hotels' own approval is
+ * pending through Ishika); Hotel Schweizerhof Luzern's are from its media
+ * page since 17 Dec 2026, its card still the one from its website.
+ * Villa e Palazzo Aminta's site offers its photographs at
  * 1024px (its view of the villa at 1600px), so they are shown at that size
  * until the hotel sends larger ones.
  *
@@ -32,8 +42,9 @@
  *
  * For the hotels of Italy Uncovered, The Adriatic Collection and The Soul of
  * Sicily, the empty tabs were filled from the same official sources, and the
- * Hotel Excelsior Dubrovnik now shows its own photographs, from its page on
- * adriaticluxuryhotels.com. Where a hotel's site shows its town only in agency
+ * Hotel Excelsior Dubrovnik shows its own photographs (from Adriatic Luxury
+ * Hotels' media library since 17 Dec 2026, each linked to the hotel's page on
+ * adriaticluxuryhotels.com). Where a hotel's site shows its town only in agency
  * photographs, Nearby shows a licensed photograph of the town instead
  * (`place: true`, with its own credit; Wikimedia Commons or the site's library).
  *
@@ -66,6 +77,12 @@ import { hotel as patriaPalaceLecce } from './hotels/patria-palace-lecce';
 import { hotel as hiltonSorrentoPalace } from './hotels/hilton-sorrento-palace';
 import { hotel as puntaTragaraCapri } from './hotels/punta-tragara-capri';
 import { hotel as anantaraPalazzoNaiadiRome } from './hotels/anantara-palazzo-naiadi-rome';
+import { hotel as ritzCarltonBeijingFinancialStreet } from './hotels/ritz-carlton-beijing-financial-street';
+import { hotel as ritzCarltonXian } from './hotels/ritz-carlton-xian';
+import { hotel as stRegisChengdu } from './hotels/st-regis-chengdu';
+import { hotel as victoriaIsabella } from './hotels/victoria-isabella';
+import { hotel as wyndhamGrandYichang } from './hotels/wyndham-grand-yichang';
+import { hotel as waldorfAstoriaShanghai } from './hotels/waldorf-astoria-shanghai';
 
 export * from './hotelTypes';
 
@@ -103,9 +120,13 @@ export const hotels: HotelRecord[] = [
   /* -- The Rhythm of Southern Africa ------------------------------------------------
      Marc's email of 28 Nov 2026. Each hotel's "The Hotel" tab opens with Marc's
      own description of it; the other tabs are our words from the facts the hotel
-     publishes. Photographs from each hotel's official website: Cape Grace's
-     media centre (capegrace.com, its image server dq5r178u4t83b.cloudfront.net),
-     kapama.com and palmriverhotel.com. Kapama River Lodge's suite photographs
+     publishes. Photographs from each hotel's media library, as the client sent
+     them (Ishika's emails of 2 and 13 Dec 2026): Cape Grace's media centre
+     (capegrace.com), Kapama's agent gallery (kapama.com) and the Palm River
+     Hotel's own library. The cards of Cape Grace and the Palm River Hotel are
+     the earlier photographs from their websites, kept at Marc's word of 8 Dec;
+     Kapama River Lodge's card is the photograph of its lounge from Marc's
+     Drive. Kapama River Lodge's suite photographs
      show the lodge's suites in general: Marc asks for the suite category
      offered to our guests, still to be confirmed with Liberty Southern Africa. */
   capeGraceCapeTown,
@@ -146,10 +167,11 @@ export const hotels: HotelRecord[] = [
      Capri stays Hotel Punta Tragara. Each "The Hotel" tab opens with Marc's own
      description where he wrote one. Photographs from each hotel's official
      website or press room: Borgo Egnazia's site and its press room
-     (egnazia-press.vercel.app, linked from its Media Hub), Patria Palace's and
-     the Hilton Sorrento Palace's own sites (hiltonsorrentopalace.it; hilton.com
-     refuses automated readers), and the Anantara's from the Minor Hotels
-     newsroom media kit and anantara.com. Hotel Punta Tragara's site
+     (egnazia-press.vercel.app, linked from its Media Hub), Patria Palace's own
+     site, and the Anantara's from the Minor Hotels newsroom media kit and
+     anantara.com. The Hilton Sorrento Palace's are from the library the client
+     sent on 13 Dec 2026, each linked to the hotel's own site
+     (hiltonsorrentopalace.it). Hotel Punta Tragara's site
      (manfredihotels.com) refuses automated readers, so its photographs are not
      saved yet: it shows licensed photographs of Capri (`place: true`) until
      the hotel or Liberty Italy supplies its own. */
@@ -158,6 +180,25 @@ export const hotels: HotelRecord[] = [
   hiltonSorrentoPalace,
   puntaTragaraCapri,
   anantaraPalazzoNaiadiRome,
+
+  /* -- China Reimagined ------------------------------------------------------------
+     The client's copy document of 5 December 2026 and Marc's brief of 1 December
+     (The St. Regis Chengdu: his ruling of 7 December). Each "The Hotel" tab is
+     Marc's own description; the other tabs are our words from the facts on each
+     hotel's, and the cruise line's, official website. The Victoria Isabella, the
+     ship of the three nights on the Yangtze, is held as a hotel so that it has
+     its card and pop-up. Five show their own photographs, from the library the
+     client gave for each in December 2026, each linked to the hotel's (the
+     cruise line's) official website. The Ritz-Carlton Beijing, Financial
+     Street has none of its own yet (requested from the China office on
+     5 December 2026): it shows Marc's photograph of the Temple of Heaven, as a
+     photograph of a place (`place: true`), until they arrive. */
+  ritzCarltonBeijingFinancialStreet,
+  ritzCarltonXian,
+  stRegisChengdu,
+  victoriaIsabella,
+  wyndhamGrandYichang,
+  waldorfAstoriaShanghai,
 ];
 
 const normal = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();

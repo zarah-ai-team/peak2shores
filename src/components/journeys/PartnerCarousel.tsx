@@ -8,8 +8,8 @@ import type { PartnerPhoto } from './PartnerBanner';
 /**
  * A partner section's pictures as a small carousel (`photosLayout:
  * 'carousel'`; the client's review of December 2026, for the Southern Italy
- * section of The Soul of Sicily): one frame the size of the composition, one
- * picture at a time with its place's name on the pill.
+ * section of The Soul of Sicily): one frame beside the words, the size of a
+ * single picture's, one picture at a time with its place's name on the pill.
  *
  * It is worked as the site's other photographs are (the journey cards, the
  * hotel pop-up): round Previous and Next buttons over the frame's sides, a

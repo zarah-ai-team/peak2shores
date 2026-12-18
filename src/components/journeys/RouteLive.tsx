@@ -71,8 +71,8 @@ const LONG_LINE = 100;
 /** How wide a chapter's photographs are drawn: across the stays' column, or half of it. */
 const partPhotoSizes = (one: boolean) =>
   one
-    ? '(max-width: 599px) 86vw, (max-width: 1023px) 60vw, 42vw'
-    : '(max-width: 599px) 43vw, (max-width: 1023px) 30vw, 21vw';
+    ? '(max-width: 599px) 86vw, (max-width: 1023px) 60vw, 44vw'
+    : '(max-width: 599px) 43vw, (max-width: 1023px) 30vw, 22vw';
 
 /**
  * A leg of the route: its path, how it is traveled and the markers it leaves
@@ -153,6 +153,13 @@ const BOAT =
  * map shows the whole route. Opening a stay, or a place on the map, takes you
  * there. The play button tours the stays on its own instead (the pointer over
  * the map pauses it), and any scroll hands the map back to your reading.
+ *
+ * The stays are the left, wider column and the map stands on their right,
+ * pinned in view while they are read (the client's wireframe of December
+ * 2026). The map stays first in the markup, as a phone shows it, riding above
+ * the stays; itinerary.css puts it on the right where the two stand side by
+ * side. Under the map, its key: the two kinds of place (overnight, along the
+ * way) and the ways the route is traveled.
  *
  * The land is drawn on the server and handed in as `children`.
  */
@@ -955,6 +962,22 @@ export function RouteLive({
           </div>
 
           <div className="jr-foot">
+            {/* The places' key, on its own line above the rest (the client's
+                wireframe of December 2026): the dot of a place the journey
+                sleeps in and, where the map marks any, the smaller dot of a
+                place along the way. */}
+            <span className="jr-pkey">
+              <span>
+                <i aria-hidden />
+                Overnight
+              </span>
+              {markers.some((m) => m.minor && !m.arrival) && (
+                <span>
+                  <i className="minor" aria-hidden />
+                  Along the way
+                </span>
+              )}
+            </span>
             <span>{summary}</span>
             <span className="jr-key">
               {legend.map((l) => (

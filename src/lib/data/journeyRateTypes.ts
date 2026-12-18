@@ -12,9 +12,21 @@
  *  - the sentence under "Additional information" (INFORMATION_INTRO);
  *  - the standard statements of "Pricing & Journey Details" (PRICING), around
  *    which a journey sets only its own lines (`details`, `detailsAfter`);
- *  - the whole of "Booking & Payment" (BOOKING_PAYMENT).
+ *  - the whole of "Booking & Payment" (BOOKING_PAYMENT);
+ *  - the common lines of "What’s Not Included" (NOT_INCLUDED_COMMON), which
+ *    follow a journey's own lines (`notIncluded`).
  * The sentence under "Dates and prices" has a shared default (RATES_INTRO)
- * that a journey may replace with its own (`intro`).
+ * that a journey may replace with its own (`intro`), only where the
+ * client's copy document gives that journey one (Swiss Elegance).
+ *
+ * The shared texts are the standard texts of the client's copy document of
+ * 5 December 2026 (its template, S5 to S10), word for word, with Marc's
+ * ruling of 7 December applied: one price per person, double occupancy, and
+ * no single-supplement column or figure anywhere, for good. A departure
+ * therefore has no field for one, and wherever a standard text spoke of
+ * single occupancy it now says that a single supplement is available upon
+ * request (SINGLE_SUPPLEMENT_NOTE: in the Dates & Prices introduction and in
+ * Pricing & Journey Details).
  */
 
 import type { RateIconName } from '@/components/journeys/RateIcon';
@@ -37,8 +49,6 @@ export type RateDeparture = {
    * it out until Marc supplies the price: the cell then reads "On request".
    */
   price?: string;
-  /** The single supplement, written as `price`. Left out: "On request". */
-  single?: string;
   /**
    * With the journey's extension, per person, where a combined price exists
    * for this departure, written as `price`. Left out on every departure: the
@@ -78,7 +88,10 @@ export type JourneyRates = {
    * (accommodation, meals, transportation, experiences, personal support).
    */
   included: RateItem[] | RateGroup[];
-  /** What’s Not Included. */
+  /**
+   * What’s Not Included: the journey's own lines (its flight line first),
+   * then the lines every journey shares. Build it with `notIncluded`.
+   */
   excluded: RateItem[];
   /**
    * Pricing & Journey Details: the journey's own lines only, set between the
@@ -98,10 +111,20 @@ export type JourneyRates = {
 /* -- The shared texts ------------------------------------------------------------ */
 
 /**
- * The sentence under "Dates and prices" where a journey gives none of its
- * own: Marc's for The Soul of Sicily, the latest of his four versions.
+ * The one thing the site says about a single supplement, in Marc's words
+ * (his ruling of 7 December 2026). It stands wherever a standard text spoke
+ * of single occupancy: as the last sentence of the Dates & Prices
+ * introduction and as a line of Pricing & Journey Details. No figure, ever.
  */
-export const RATES_INTRO = `Each departure travels with a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests. Prices are per person in US dollars, based on double or twin occupancy.`;
+export const SINGLE_SUPPLEMENT_NOTE = 'Single supplement available upon request.';
+
+/**
+ * The sentence under "Dates and prices" where a journey gives none of its
+ * own: the client's standard introduction (S5 of the copy document of 5
+ * December 2026), word for word, its last sentence on single occupancy
+ * replaced by SINGLE_SUPPLEMENT_NOTE (Marc's ruling of 7 December).
+ */
+export const RATES_INTRO = `Each departure welcomes a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests. Prices are per person in US dollars, based on double or twin occupancy. ${SINGLE_SUPPLEMENT_NOTE}`;
 
 /**
  * In place of the table while a journey has no published date: one line that
@@ -110,7 +133,7 @@ export const RATES_INTRO = `Each departure travels with a minimum of ${MIN_GUEST
  */
 export const DATES_ON_INQUIRY = 'We will gladly share the departure date with you on inquiry.';
 
-/** The sentence under "Additional information", the same on every journey. */
+/** The sentence under "Additional information", the same on every journey (the client's standard text S6). */
 export const INFORMATION_INTRO =
   'Everything you need to know about what’s included in your journey, additional expenses and our booking process.';
 
@@ -124,29 +147,31 @@ export const INFORMATION_HEADINGS = {
 
 /**
  * The standard statements of Pricing & Journey Details, the same on every
- * journey. Marc words them a little differently in each review; these are
- * the Sicily review's, his latest (4 December 2026).
+ * journey. The client's copy document words them a little differently from
+ * journey to journey; the price basis and the group size here are the
+ * sentences of its one standard text for those two facts (S5, the Dates &
+ * Prices introduction), so a page says each the same way in both places,
+ * and the single supplement is Marc's sentence. When a departure is
+ * guaranteed has no standard text in the document: it stays Marc's line of
+ * the Sicily review (4 December 2026), held in lib/availability.ts.
  */
 export const PRICING = {
   basis: {
     icon: 'tag',
     text: 'Prices are per person in US dollars, based on double or twin occupancy.',
   },
-  single: {
-    icon: 'single',
-    text: 'A single supplement applies for guests requesting their own room.',
-  },
+  single: { icon: 'single', text: SINGLE_SUPPLEMENT_NOTE },
   group: {
     icon: 'group',
-    text: `Each departure travels with a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests.`,
+    text: `Each departure welcomes a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests.`,
   },
   guaranteed: { icon: 'check', text: booking.guaranteed },
 } as const satisfies Record<string, RateItem>;
 
 /**
  * Pricing & Journey Details as the card lists it: the price basis and the
- * single supplement, the journey's own lines, the group and when a departure
- * is guaranteed, then any lines of its own that close the card.
+ * note on the single supplement, the journey's own lines, the group and when
+ * a departure is guaranteed, then any lines of its own that close the card.
  */
 export function pricingDetails(
   rates: Pick<JourneyRates, 'details' | 'detailsAfter'> = {},
@@ -164,13 +189,43 @@ export function pricingDetails(
 /**
  * Booking & Payment, identical on every journey: Marc's three sentences (the
  * later version, which he wrote for Italy Uncovered, The Adriatic Collection
- * and The Soul of Sicily). The card adds the link to the booking terms.
+ * and The Soul of Sicily; the client's standard text S7). The card adds the
+ * link to the booking terms.
  */
 export const BOOKING_PAYMENT: readonly RateItem[] = [
   { icon: 'card', text: booking.deposit },
   { icon: 'shield', text: booking.refund },
   { icon: 'document', text: booking.terms },
 ];
+
+/**
+ * What’s Not Included, the lines every journey shares, word for word and in
+ * this order: the client's standard text S10 ("the same on every journey";
+ * "each journey adds its own flight line"), which her email of 12 December
+ * 2026 confirms for the new journeys too. Held without a closing full stop,
+ * as S10 lists them; `notIncluded` closes them as the journey's own lines
+ * are closed.
+ */
+export const NOT_INCLUDED_COMMON = [
+  { icon: 'sparkle', text: 'Optional experiences and activities during leisure time' },
+  { icon: 'glass', text: 'Meals and beverages not specified in the itinerary' },
+  { icon: 'sparkle', text: 'Personal expenses and spa treatments' },
+  { icon: 'shield', text: 'Travel and medical insurance, which we strongly recommend' },
+  { icon: 'passport', text: 'Applicable passport, visa and entry fees' },
+  { icon: 'gratuity', text: 'Gratuities not specifically included' },
+] as const satisfies readonly RateItem[];
+
+/**
+ * A journey's What’s Not Included: its own lines first (its flight line,
+ * then any line that is this journey's alone and no rewording of a common
+ * one), then the common lines. Those take a closing full stop where every
+ * one of the journey's own lines has one, so each list reads in one style
+ * (the lists of La Dolce Vita and Southern Africa carry none).
+ */
+export function notIncluded(own: RateItem[]): RateItem[] {
+  const stop = own.length > 0 && own.every((line) => line.text.endsWith('.')) ? '.' : '';
+  return [...own, ...NOT_INCLUDED_COMMON.map((line) => ({ ...line, text: `${line.text}${stop}` }))];
+}
 
 /** Whether "What’s Included" is given in groups. */
 export function isGrouped(included: JourneyRates['included']): included is RateGroup[] {

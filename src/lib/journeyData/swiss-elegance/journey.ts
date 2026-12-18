@@ -5,14 +5,24 @@ import { combineFaq, experience, type Journey } from '@/lib/journeyTypes';
  * Swiss Elegance, Italian Lakes & Milanese Flair, in Marc's words (his
  * review of December 2026): the tagline, introduction, highlights and note,
  * four Signature Experiences, both chapters day by day, the Italian
- * extension, the stays' opening line and The Peaks2Shores Difference. No
- * departure date is published yet (rates.ts).
+ * extension and The Peaks2Shores Difference; the card's and the overview's
+ * combine lines and the label of the Italy Uncovered band as in the client's
+ * copy document of 5 December 2026. One departure, June 7 to 19, 2027 (Marc
+ * gave the day it begins; its row is in rates.ts).
  *
- * The route: the six places the journey sleeps in, which alone make the
+ * The pictures of the round of 17 December 2026: the overview's collage
+ * shows the four places the copy document names, set for the collage's
+ * frames, the wide one Jungfrau Railways' own photograph, credited in
+ * `photoCredits`; Chapter Two opens with the Milan photograph the client
+ * offers for it; `moreJourneys` names the journeys under the page.
+ *
+ * The route: the six places the journey sleeps in, the main entries of the
  * hero's timeline (his paragraph 758); the places visited along the way
- * that the days name (Bern, Gstaad, Lavaux, the Simplon Pass, Lake Orta),
- * on the map only (`timeline: false`); and shape points (`via`) that keep
- * each leg in its valley, over its pass or on the lake. Rail where the days
+ * that the days name, of which Bern, Gstaad, Lavaux and Lake Orta stand on
+ * the timeline too, lighter (the client's copy document of 5 December 2026,
+ * "Along the way (lighter)"), and the Simplon Pass on the map only
+ * (`timeline: false`); and shape points (`via`) that keep each leg in its
+ * valley, over its pass or on the lake. Rail where the days
  * travel by train (the GoldenPass, the Valais to Zermatt, and the only way
  * out of car-free Zermatt, to Täsch), boat for the Lake Geneva cruise,
  * road for the rest. Chillon Castle, 3 km from Montreux, is a shape point:
@@ -26,11 +36,20 @@ export const journey: Journey = {
   n: 'No. 02',
   title: 'Swiss Elegance, Italian Lakes & Milanese Flair',
   eyebrow: 'Switzerland ● Italy',
-  lead: 'From Lucerne to Milan',
+  lead: 'Lucerne to Milan',
   blurb:
     'From Switzerland’s majestic Alpine peaks, pristine lakes and charming villages to the timeless elegance of the Italian Lakes and the cosmopolitan flair of Milan.',
   country: 'Switzerland & Italy',
   mainCountry: 'Switzerland',
+  /* "More journeys to discover" under this page, the three the client's copy
+     document of 5 December 2026 names for it (part 12), in its order. */
+  moreJourneys: ['italy-uncovered', 'adriatic-collection', 'dolce-vita-southern-italy'],
+  /* The one place whose own photograph this page shows outside the hotel
+     pop-ups: Jungfrau Railways (the Lauterbrunnen Valley, in the overview's
+     collage). The client's email of 13 December 2026 gives the library and
+     no credit line; the library's own terms of use ask for this notice. The
+     wording is for the client to confirm. */
+  photoCredits: ['© Jungfrau Railways'],
   region: 'Lucerne to Milan',
   coords: [8.31, 47.05],
   route: [
@@ -68,7 +87,7 @@ export const journey: Journey = {
     { name: 'via', coords: [7.786, 46.94], via: true },
     { name: 'via', coords: [7.638, 46.906], via: true },
     { name: 'via', coords: [7.563, 46.93], via: true },
-    { name: 'Bern', coords: [7.4474, 46.948], timeline: false, step: 'next' },
+    { name: 'Bern', coords: [7.4474, 46.948], step: 'next' },
     // By road to Thun, along the south shore of Lake Thun to Interlaken and
     // up the Lütschine valley to Grindelwald.
     { name: 'via', coords: [7.49, 46.928], via: true, by: 'road' },
@@ -115,7 +134,7 @@ export const journey: Journey = {
     { name: 'via', coords: [7.39, 46.628], via: true },
     { name: 'via', coords: [7.373, 46.555], via: true },
     { name: 'via', coords: [7.31, 46.517], via: true },
-    { name: 'Gstaad', coords: [7.2856, 46.475], by: 'rail', timeline: false, step: 'next' },
+    { name: 'Gstaad', coords: [7.2856, 46.475], by: 'rail', step: 'next' },
     // The GoldenPass on to Montreux, by Château-d'Oex and Les Avants.
     { name: 'via', coords: [7.26, 46.49], via: true },
     { name: 'via', coords: [7.21, 46.488], via: true },
@@ -131,7 +150,7 @@ export const journey: Journey = {
     { name: 'via', coords: [6.79, 46.465], via: true },
     { name: 'via', coords: [6.745, 46.478], via: true },
     { name: 'via', coords: [6.71, 46.49], via: true },
-    { name: 'Lavaux', coords: [6.6868, 46.5025], by: 'boat', timeline: false, step: 'next' },
+    { name: 'Lavaux', coords: [6.6868, 46.5025], by: 'boat', step: 'next' },
     // By road along the shore to Chillon Castle, then by train up the Rhône
     // valley to Visp and the Mattertal to Zermatt.
     { name: 'via', coords: [6.728, 46.491], via: true, by: 'road' },
@@ -180,7 +199,7 @@ export const journey: Journey = {
     { name: 'via', coords: [8.432, 45.928], via: true },
     { name: 'via', coords: [8.405, 45.877], via: true },
     { name: 'via', coords: [8.412, 45.818], via: true },
-    { name: 'Lake Orta', coords: [8.4071, 45.7975], timeline: false, step: 'next' },
+    { name: 'Lake Orta', coords: [8.4071, 45.7975], step: 'next' },
     // Over the hills by Armeno and Gignese to Stresa.
     { name: 'via', coords: [8.44, 45.82], via: true, by: 'road' },
     { name: 'via', coords: [8.508, 45.865], via: true, by: 'road' },
@@ -207,9 +226,24 @@ export const journey: Journey = {
     { lead: 'Switzerland', stops: ['Lucerne', 'Grindelwald', 'Montreux', 'Zermatt'] },
     { lead: 'Italy', stops: ['Stresa', 'Milan'] },
   ],
+  /* The card's combine line (the client's copy document of 5 December 2026):
+     "Continue with Italy Uncovered for a 21-day journey." The partner's name
+     is its card's own, a link to its page. The word joiner keeps "21-day"
+     on one line. */
+  cardCombine: {
+    before: 'Continue with ',
+    slug: 'italy-uncovered',
+    after: ' for a 21-\u2060day journey.',
+  },
   days: 13,
-  departure: '2027',
-  departureWindow: '2027',
+  // The one departure: it begins June 7, 2027 (Marc's ruling of 7 December
+  // 2026) and Day 13 is June 19, the day Italy Uncovered begins. Its row,
+  // status and price are in rates.ts.
+  departure: 'June 2027',
+  departureWindow: 'June 7 – 19, 2027',
+  departureISO: '2027-06-07',
+  departureMonths: ['2027-06'],
+  departures: [{ start: '2027-06-07', end: '2027-06-19' }],
   group: groupSizeLabel,
   groupMax: MAX_GUESTS,
   hostedByMarc: false,
@@ -230,17 +264,40 @@ export const journey: Journey = {
     // Under the title in the hero; the card and the Journey Book read the
     // same words (`book.tagline` in card.ts).
     tagline: 'Where Storybook Villages Meet Italy’s Stunning Contrasts',
-    // The overview's headline as on the live page, under its label "The
-    // journey · From Lucerne to Milan" (ruling R34; GEN-168).
+    // The overview's headline, under its label "The journey · Lucerne to
+    // Milan" (the client's copy document of 5 December 2026).
     introTitle: 'Where Storybook Villages Meet Italy’s Stunning Contrasts',
     intro: [
       'From Switzerland’s pristine lakes, majestic Alpine peaks and storybook villages to the timeless elegance of the Italian Lakes and the cosmopolitan flair of Milan, this personally curated journey celebrates two countries of extraordinary beauty and captivating contrasts.',
       'Experience legendary mountain railways, scenic lake cruises, historic cities, celebrated vineyards and exceptional culinary traditions. Discover authentic Alpine hamlets, journey across spectacular mountain passes and unwind in handpicked luxury hotels that reflect the distinctive character of each destination.',
       'Inspired by our founder’s Swiss heritage, this journey is a particularly personal expression of the Peaks2Shores philosophy.',
     ],
-    // No pictures are named for the overview: one of each chapter's places,
-    // none repeating the hero, the Signature Experiences or a stay's own.
-    introPhotos: ['dr-switzerland-lucerne-water-tower', 'dest-private', 'se-zermatt', 'se-milan'],
+    // The combine line under the introduction, the partner's name linked to
+    // its band on this page (the client's copy document: "Links to section 6").
+    // The word joiner keeps "21-day" on one line.
+    introNote: {
+      text: 'Continue into Emilia-Romagna, Lake Garda and Venice with Italy Uncovered, for a 21-\u2060day journey.',
+      link: { words: 'Italy Uncovered', href: '#extension' },
+    },
+    // The overview's collage: the four places the client's copy document
+    // names (5 December 2026: "Lucerne · the Jungfrau region or Zermatt with
+    // the Matterhorn · Lavaux / Lake Geneva · Lake Maggiore or Milan"), set
+    // for the collage's frames. Lucerne, large on the left; Chillon Castle on
+    // Lake Geneva and Milan's Duomo in the two small frames; and in the wide,
+    // low frame the Lauterbrunnen Valley of Day 5, Jungfrau Railways' own
+    // wide photograph (its credit is in `photoCredits`). None is a Signature
+    // Experience's or a chapter's picture; the Duomo is the Milan stay's
+    // too, far down the page, as the journey has two photographs of Milan
+    // and two of Lake Maggiore for five places on this page. Until
+    // 17 December 2026: 'dest-private' (the Eiger above Grindelwald) and
+    // 'se-zermatt' in the small frames and 'se-milan' in the wide one, which
+    // cut the cathedral.
+    introPhotos: [
+      'dr-switzerland-lucerne-water-tower',
+      'dr-switzerland-montreux-chillon-castle',
+      'se-milan',
+      'dr-switzerland-lauterbrunnen-valley-staubbach-falls',
+    ],
     marcNote: {
       quote:
         'Switzerland is where my own journey began. Sharing the extraordinary beauty of my homeland, its traditions and some of my favorite places and experiences is something particularly close to my heart. Combined with the effortless elegance of northern Italy, this journey captures the very essence of Peaks2Shores.',
@@ -313,14 +370,14 @@ export const journey: Journey = {
                 title: 'Lake Lucerne & Bürgenstock Elegance',
                 text: 'Cruise first class across the shimmering waters of Lake Lucerne before ascending by historic funicular to the iconic Bürgenstock Resort.\n\nEnjoy breathtaking views across the lake and surrounding mountains, complemented by a leisurely lunch at this celebrated resort.\n\nReturn to Lucerne for an afternoon and evening at leisure, allowing time to explore independently or simply enjoy the exceptional surroundings of our hotel.',
                 overnight: 'Hotel Schweizerhof Luzern',
-                meals: 'Breakfast & Lunch',
+                meals: 'Breakfast, Lunch',
               },
               {
                 n: 3,
                 title: 'Historic Lucerne & the Majesty of Mount Pilatus',
                 text: 'Our adventure begins with the spectacular Golden Round Trip to Mount Pilatus, combining a scenic lake cruise with an ascent aboard the world’s steepest cogwheel railway.\n\nEnjoy an Alpine lunch at Pilatus Kulm, surrounded by extraordinary mountain panoramas, before descending aboard the Dragon Ride cable car and panoramic gondola.\n\nBack in Lucerne, discover the beautifully preserved Old Town, historic squares and iconic Chapel Bridge during a guided walking tour.\n\nThis evening, savor Swiss culinary traditions at the historic Zunfthausrestaurant Pfistern.',
                 overnight: 'Hotel Schweizerhof Luzern',
-                meals: 'Breakfast, Lunch & Dinner',
+                meals: 'Breakfast, Lunch, Dinner',
               },
             ],
           },
@@ -337,7 +394,7 @@ export const journey: Journey = {
                 title: 'Switzerland’s Historic Capital & the Bernese Alps',
                 text: 'Depart Lucerne for Bern, Switzerland’s charming capital, where a guided walking tour reveals the medieval streets, historic arcades and distinctive character of its beautifully preserved Old Town.\n\nEnjoy lunch at Altes Tramdepot before continuing into the spectacular landscapes of the Bernese Oberland.\n\nOur home for the next two nights is the contemporary Bergwelt Grindelwald, surrounded by some of Switzerland’s most iconic mountain scenery.\n\nEnjoy the remainder of the evening at leisure.',
                 overnight: 'Bergwelt Grindelwald',
-                meals: 'Breakfast & Lunch',
+                meals: 'Breakfast, Lunch',
               },
               {
                 n: 5,
@@ -380,7 +437,7 @@ export const journey: Journey = {
                 title: 'Storied Vineyards, Medieval Castles & the Allure of Zermatt',
                 text: 'Begin the day with a scenic first-class cruise along Lake Geneva, arriving in Lutry beneath the UNESCO-listed terraced vineyards of Lavaux.\n\nDiscover Switzerland’s distinctive winemaking traditions during a tasting at Domaine du Daley, followed by a memorable lunch at Le Deck, overlooking the vineyards, lake and distant Alpine peaks.\n\nContinue to the magnificent Chillon Castle for a guided journey through centuries of Swiss history.\n\nOur adventure then takes us into the heart of the Valais region, arriving by train in the legendary car-free mountain village of Zermatt.\n\nConclude the day with a traditional Swiss dinner.',
                 overnight: 'The Omnia',
-                meals: 'Breakfast, Lunch & Dinner',
+                meals: 'Breakfast, Lunch, Dinner',
               },
               {
                 n: 8,
@@ -388,8 +445,11 @@ export const journey: Journey = {
                 text: 'Discover a more intimate side of Zermatt as we ascend aboard the Matterhorn Express to Furi.\n\nExplore traditional Alpine hamlets, historic wooden barns and picturesque mountain landscapes before continuing on foot to the dramatic Gorner Gorge, where glacial waters have sculpted remarkable rock formations over centuries.\n\nReturn to Zermatt for an afternoon and evening entirely at leisure. Explore the charming car-free village, discover its boutiques and cafés or unwind in the exceptional surroundings of our mountain retreat.',
                 overnight: 'The Omnia',
                 meals: 'Breakfast',
+                // The copy document of 5 December 2026: "Optional, at additional cost:
+                // excursions to Gornergrat or Matterhorn Glacier Paradise." The page
+                // prints the label "Optional" itself.
                 optional:
-                  'Optional excursions to Gornergrat or Matterhorn Glacier Paradise may be arranged at additional cost.',
+                  'At additional cost: excursions to Gornergrat or Matterhorn Glacier Paradise.',
               },
             ],
           },
@@ -398,6 +458,14 @@ export const journey: Journey = {
       {
         title: 'Chapter Two – The Italian Lakes & Milan',
         subtitle: 'Lakeside Elegance, La Dolce Vita & Cosmopolitan Flair',
+        // The chapter's large picture, one of the two wide ones the client
+        // offers for it (Ishika's email of 12 December 2026: "Lake Maggiore
+        // … or Milan"): Milan, the Piazza del Duomo at sunset. Her Lake
+        // Maggiore picture ('dr-italy-lake-maggiore-isola-bella-alps') is
+        // the photograph of Signature Experience 04, so it would show twice
+        // on this page, both times large. The Milan one is the flyer's Milan
+        // photograph in full, so the Milan stay below shows another.
+        photos: ['dr-italy-milan-duomo-piazza-sunset'],
         stays: [
           {
             place: 'Stresa & Lake Maggiore',
@@ -414,14 +482,14 @@ export const journey: Journey = {
                 title: 'From Majestic Alpine Peaks to Michelin-Starred Italian Indulgence',
                 text: 'Bid farewell to Zermatt as we journey through the spectacular landscapes of the Swiss Alps, crossing the historic Simplon Pass into northern Italy.\n\nDiscover one of the region’s lesser-known treasures, the enchanting Lake Orta, where an exceptional tasting menu with expertly paired wines awaits us at a Michelin-starred restaurant. Savor the creativity and culinary traditions of northern Italy in an intimate and picturesque lakeside setting.\n\nContinue to Stresa on the shores of magnificent Lake Maggiore, our home for the next two nights. Enjoy the remainder of the afternoon at leisure, exploring the charming lakeside town or unwinding in the elegant surroundings of our hotel.\n\nThis evening, come together for a delightful Italian welcome dinner at Villa e Palazzo Aminta, celebrating the beginning of our Italian discoveries.\n\nFrom majestic Alpine peaks to enchanting Italian lakeshores, today beautifully captures the very essence of Peaks2Shores.',
                 overnight: 'Villa e Palazzo Aminta, Stresa',
-                meals: 'Breakfast, Lunch & Dinner',
+                meals: 'Breakfast, Lunch, Dinner',
               },
               {
                 n: 10,
                 title: 'Island Palaces, Enchanting Gardens & Italian Lakeside Living',
                 text: 'Discover the timeless beauty of Lake Maggiore during an exclusive, privately guided exploration of the magnificent Borromean Islands, traveling between the islands aboard our private boat.\n\nExplore the extraordinary Baroque palace and magnificent terraced gardens of Isola Bella, as well as the enchanting botanical gardens and historic residence of Isola Madre.\n\nEnjoy a leisurely lunch with wine pairings on the picturesque Isola dei Pescatori, a charming island that has retained much of its traditional fishing village character.\n\nFollowing our island discoveries, return to Villa e Palazzo Aminta for the remainder of the afternoon and evening at leisure. Unwind in the elegant surroundings of our hotel or explore the charming streets and waterfront of Stresa at your own pace.',
                 overnight: 'Villa e Palazzo Aminta, Stresa',
-                meals: 'Breakfast & Lunch',
+                meals: 'Breakfast, Lunch',
               },
             ],
           },
@@ -431,21 +499,25 @@ export const journey: Journey = {
             tagline:
               'Two nights at Palazzo Cordusio Gran Meliá, discovering Milan’s extraordinary architectural and cultural heritage, celebrated culinary traditions and sophisticated cosmopolitan lifestyle.',
             doing: [],
-            media: 'se-milan-flyer',
+            // The Duomo's facade under an evening sky. Until 17 December 2026
+            // the flyer's Milan photograph ('se-milan-flyer'): it is a crop
+            // of the wide photograph that now opens this chapter, so the two
+            // would show the same picture one under the other.
+            media: 'se-milan',
             days: [
               {
                 n: 11,
                 title: 'From Lakeside Romance to Milanese Sophistication',
                 text: 'Bid farewell to the enchanting shores of Lake Maggiore as we journey to Milan, Italy’s celebrated capital of fashion, design and sophisticated urban living.\n\nDiscover the city’s most iconic landmarks during a privately guided exploration, including the magnificent Duomo and its spectacular rooftop terraces, as well as the legendary Teatro alla Scala, one of the world’s most celebrated opera houses.\n\nEnjoy lunch and the remainder of the afternoon at leisure, with time to discover Milan’s elegant boutiques, historic streets and vibrant café culture or simply unwind in the luxurious surroundings of our hotel.\n\nAs evening unfolds, embrace the art of the Italian aperitivo with rooftop cocktails overlooking the Milanese skyline, followed by an exceptional and stylish dinner.',
                 overnight: 'Palazzo Cordusio Gran Meliá, Milan',
-                meals: 'Breakfast & Dinner',
+                meals: 'Breakfast, Dinner',
               },
               {
                 n: 12,
                 title: 'The Luxury of Time – Milan, Your Way',
                 text: 'Today is entirely yours to experience Milan at your own pace.\n\nDiscover the prestigious boutiques of the Quadrilatero della Moda, wander through the charming artistic neighborhood of Brera, explore the city’s museums and galleries or linger over an espresso in one of its elegant historic cafés.\n\nAlternatively, simply enjoy the exceptional surroundings of Palazzo Cordusio and embrace the Italian art of dolce far niente – the sweetness of doing nothing.\n\nThis evening, come together for a memorable farewell dinner at a traditional Milanese restaurant in the atmospheric Navigli district.\n\nSavor authentic regional specialties and Italian wines as we celebrate our extraordinary journey from Switzerland’s majestic Alpine peaks to the enchanting Italian Lakes and the sophisticated streets of Milan.',
                 overnight: 'Palazzo Cordusio Gran Meliá, Milan',
-                meals: 'Breakfast & Dinner',
+                meals: 'Breakfast, Dinner',
               },
               {
                 n: 13,
@@ -464,7 +536,9 @@ export const journey: Journey = {
     // Villa e Palazzo Aminta in place of the Mandarin Oriental Palace, the
     // Grand Hotel Zermatterhof and Hotel La Palma. Bergwelt Grindelwald as
     // his review of December 2026 names it. The addresses are the hotels'
-    // own, as in their records (data/hotels).
+    // own, as in their records (data/hotels). The section opens with the
+    // line every journey shares (the client's rulings of 7 and 12 December
+    // 2026), so no `staysIntro` is set here.
     hotels: [
       {
         place: 'Lucerne',
@@ -489,11 +563,9 @@ export const journey: Journey = {
         url: 'https://www.melia.com/en/hotels/italy/milan/palazzo-cordusio-gran-melia',
       },
     ],
-    staysIntro:
-      'From historic lakeside grand hotels and intimate Alpine retreats to elegant Italian residences, our handpicked properties reflect the distinctive character, heritage and hospitality of each destination.',
     extension: {
       tab: 'Italian extension',
-      kicker: 'Optional 8-night Italian extension',
+      kicker: 'Let the journey continue',
       row: 'Continue from Milan with Italy Uncovered',
       tag: '+8 nights',
       title: 'Italy Uncovered',

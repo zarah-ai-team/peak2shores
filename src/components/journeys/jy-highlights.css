@@ -1,0 +1,68 @@
+/*
+ * Journey Highlights (JyHighlights): a section of its own between "The
+ * journey" and the Signature Experiences (the client's wireframe "Marc's new
+ * structure", December 2026, section 3). Its heading is set like the page's
+ * other section headings (the Signature Experiences' below it), and each
+ * highlight keeps the look it had in the overview: the fine star, the text
+ * and a hairline above. On the house stone, the page's pale blue (as Dates
+ * and prices), between the paper of "The journey" and the blue-grey band of
+ * the Signature Experiences. Scoped to `.jy.jhl`.
+ */
+
+.jy.jhl {
+  padding: clamp(4.5rem, 8vw, 7.5rem) var(--gut);
+  background: var(--color-stone);
+  color: var(--ink);
+}
+.jy.jhl h2 {
+  max-width: 20ch;
+  margin: 0;
+  font-size: clamp(2.125rem, 3.6vw, 3.5rem);
+  text-wrap: balance;
+}
+/* Six highlights: three across in two rows on a laptop, two across on a
+   tablet, one under the other on a phone. Any other number fills the rows
+   in the same way. */
+.jy.jhl ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.75rem, 3vw, 3rem);
+  margin: clamp(2.5rem, 4.4vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jy.jhl li {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 1.125rem 0 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #2c3741;
+  transition: border-color 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .jy.jhl li:hover {
+    border-top-color: var(--brand);
+  }
+}
+.jy.jhl li svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.25rem;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+@media (max-width: 1023.98px) {
+  .jy.jhl ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .jy.jhl ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -541,6 +541,9 @@ export const horizon: HorizonJourney[] = [
     place: 'China',
     title: 'China Reimagined',
     line: 'Where ancient wonders meet modern marvels.',
+    // Its page (the client's copy document of 5 December 2026): while that
+    // journey is in the catalog, China is no longer "coming soon".
+    journey: 'china-reimagined',
     photo: {
       src: '/journey-book/img/china.jpg',
       alt: 'The Temple of Heaven in Beijing framed by a painted gateway and a paper parasol',

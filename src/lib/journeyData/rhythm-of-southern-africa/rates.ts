@@ -1,18 +1,27 @@
-import type { JourneyRates } from '@/lib/data/journeyRateTypes';
+import { notIncluded, type JourneyRates } from '@/lib/data/journeyRateTypes';
 
 /*
  * The Rhythm of Southern Africa: Marc's primary departure (his email of 28
- * November 2026). The selling price and single supplement are to be provided
- * separately, so the table reads "On request"; further departures in May and
- * June may be added once the hotels and lodges are reconfirmed. No guest
- * count is ever shown. Pricing & Journey Details and Booking & Payment are
- * the texts every journey shares (journeyRateTypes.ts); `details` holds only
- * this journey's own line, in Marc's words (his review of 9 December 2026).
- * What's Included and What's Not Included are his revised lists of that
- * review, word for word and in his order (paragraphs 660-674 and 685-691).
+ * November 2026), Saturday July 10 to Wednesday July 21, 2027, beginning in
+ * Cape Town and ending in Johannesburg (the client's copy document of 5
+ * December 2026). The selling price is to be provided separately, so the
+ * table reads "On request"; further departures in May and June may be added
+ * once the hotels and lodges are reconfirmed. No single supplement and no
+ * guest count is ever shown. Pricing & Journey Details and Booking &
+ * Payment are the texts every journey shares (journeyRateTypes.ts);
+ * `details` holds only this journey's own line, in Marc's words (his review
+ * of 9 December 2026).
+ * What's Included is his revised list of that review, word for word and in
+ * his order (paragraphs 660-674). What's Not Included is his flight line,
+ * then the common lines every journey shares (the copy document's block
+ * S10): the same lines as his list (paragraphs 685-691), two of them now in
+ * the standard wording ("Travel and medical insurance, which we strongly
+ * recommend", "Applicable passport, visa and entry fees").
  */
 export const rates: JourneyRates = {
   currency: 'USD',
+  begins: 'Cape Town',
+  ends: 'Johannesburg',
   departures: [
     {
       start: '2027-07-10',
@@ -64,15 +73,9 @@ export const rates: JourneyRates = {
       text: 'Dedicated Peaks2Shores Journey Director accompanying the group throughout',
     },
   ],
-  excluded: [
+  excluded: notIncluded([
     { icon: 'plane', text: 'International flights to Cape Town and from Johannesburg' },
-    { icon: 'sparkle', text: 'Optional experiences and activities during leisure time' },
-    { icon: 'glass', text: 'Meals and beverages not specified in the itinerary' },
-    { icon: 'sparkle', text: 'Personal expenses and spa treatments' },
-    { icon: 'shield', text: 'Travel and medical insurance' },
-    { icon: 'passport', text: 'Applicable visa and entry fees' },
-    { icon: 'gratuity', text: 'Gratuities not specifically included' },
-  ],
+  ]),
   details: [
     {
       icon: 'route',

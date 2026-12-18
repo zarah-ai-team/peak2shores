@@ -24,6 +24,7 @@ import {
 import { horizon, type HorizonJourney } from '@/lib/data/copy';
 import { journeyRank } from '@/lib/data/flipbook';
 import { destinationGroupOf, destinationRank } from '@/lib/destinationGroups';
+import { toCollectionCard } from '@/lib/journeyCards';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { getMedia, type MediaKey } from '@/lib/media';
 import { fromPriceLine } from '@/lib/journeyPrice';
@@ -192,6 +193,10 @@ const TAGLINE: Record<string, string> = {
   // remarkable countries while enjoying the comfort and elegance of three
   // exceptional retreats").
   'southern-africa': 'Four countries, three exceptional retreats.',
+  // The client's own sentence about the country, word for word: the first of
+  // the journey's introduction in the copy document of 5 December 2026 (page
+  // 83). A draft, like all of China's text, until Marc signs it off.
+  china: 'Few destinations hold such a sweep of history, culture and ambition as China.',
 };
 
 /**
@@ -246,6 +251,11 @@ function photoOf(key: MediaKey | undefined): StoryPhoto | null {
   if (!key) return null;
   const slot = getMedia(key);
   return slot.src ? { src: slot.src, alt: slot.alt ?? slot.label } : null;
+}
+
+/** The photographs on a journey's card on the Journeys page, the lead one first. */
+function cardPhotosOf(journey: Journey | undefined): StoryPhoto[] {
+  return journey ? toCollectionCard(journey).imgs.map(({ src, alt }) => ({ src, alt })) : [];
 }
 
 /** A country with no scene of its own: its photograph, no cut-out. */
@@ -332,6 +342,10 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
       photoOf(journey.cardMedia),
       photoOf(journey.listMedia),
       photoOf(journey.promoMedia),
+      // Where the country's own photograph is the journey's frame (China:
+      // the Great Wall at sunset), the next of the photographs on its card
+      // on the Journeys page, so its card here is not left without one.
+      ...cardPhotosOf(catalog.find((j) => j.slug === journey.slug)),
     ),
   }));
 

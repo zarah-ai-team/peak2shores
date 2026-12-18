@@ -5,6 +5,7 @@ import { WayReveal } from '@/components/experiences/WayReveal';
 import { availabilityText } from '@/lib/availability';
 import { getJourneys } from '@/lib/content';
 import { horizon, type HorizonJourney } from '@/lib/data/copy';
+import { flipbook } from '@/lib/data/flipbook';
 import type { WayLegacyPage, WayPhoto } from '@/lib/data/ways/types';
 import { fromPriceLine } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
@@ -165,10 +166,13 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
           </div>
           <ul className="wy-jlist wy-jlist-soon">
             {/* Booking now: the journey's own card photograph, and a link
-                straight to its page (Marc's email of 28 Nov 2026). */}
+                straight to its page (Marc's email of 28 Nov 2026). Its line is
+                its one tagline, read where the cards read it (Marc's ruling of
+                7 December 2026), not the headline of its overview. */}
             {bookingNow.map((journey) => {
               const photo = getMedia(journey.cardMedia ?? journey.listMedia);
-              const facts = [journey.lead, journey.departureWindow].filter((fact) => !unset(fact));
+              const tagline = flipbook[journey.slug]?.tagline ?? journey.lead;
+              const facts = [tagline, journey.departureWindow].filter((fact) => !unset(fact));
               return (
                 <li key={journey.slug}>
                   <Link href={`/journeys/${journey.slug}`} className="wy-jcard">

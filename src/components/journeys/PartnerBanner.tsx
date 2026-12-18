@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { Arrow } from '@/components/ui/Button';
 import type { Journey } from '@/lib/journeys';
 import { flipbook } from '@/lib/data/flipbook';
@@ -18,15 +19,21 @@ import './jy-mid.css';
  * the paired-journey box (JyLink: La Dolce Vita in Southern Italy and The
  * Soul of Sicily) both draw it.
  *
- * The pictures are set one of three ways (`layout`, from the journey's
- * `photosLayout`). 'composition', the default, is the composition the client
- * asked to keep ("Retain the existing three destination images", "Retain the
- * existing four-image composition"): one picture a single frame, two side by
- * side, three or four as one tall picture with the others stacked beside
- * it. 'tiles' sets them as equal, separate pictures. 'carousel' shows one at
- * a time in a frame the size of the composition (PartnerCarousel: "a small
- * image carousel", his words for the Southern Italy section of The Soul of
- * Sicily). One picture alone is a single frame in every layout.
+ * The band is arranged as the client's wireframe of December 2026 has it
+ * ("Combine / extend"): the label, the title, the tagline and the text
+ * across the top; the route with the two journeys' days together; the
+ * tables and notes where the journey has them; then the pictures in one row
+ * of equal frames across the band, and the button under them. Two, three or
+ * four pictures make a row of two, three or four frames: the row never
+ * holds an empty one. Until then the pictures stood beside the words as a
+ * composition, one tall picture with the others stacked.
+ *
+ * `layout` (the journey's `photosLayout`) is read for one thing: 'carousel'
+ * shows the pictures one at a time in a single frame beside the words
+ * (PartnerCarousel: "a small image carousel", the client's words for the
+ * Southern Italy section of The Soul of Sicily). 'composition', the default,
+ * and 'tiles' both give the row. One picture alone is a single frame beside
+ * the words, whatever the layout.
  *
  * What belongs to the partner journey is read from its own record, so it
  * never differs from that journey's card and page: its title and its card's
@@ -36,7 +43,11 @@ import './jy-mid.css';
 
 export type PartnerPhoto = { src: string; alt: string; label?: string; tone: string; pos?: string };
 export type PartnerTable = { title: string; head: string[]; rows: string[][] };
-/** How a partner section sets its pictures (`photosLayout` in the journey's data). */
+/**
+ * How a partner section sets its pictures (`photosLayout` in the journey's
+ * data): 'carousel' is one frame beside the words; the other two are the row
+ * of equal frames (see above).
+ */
 export type PartnerLayout = 'composition' | 'tiles' | 'carousel';
 
 /** A journey's title as its own page and card give it. */
@@ -106,38 +117,40 @@ const unbroken = (cell: string) =>
     .replace(/(\p{L}) (?=\d)/gu, '$1\u00a0');
 
 /**
- * How wide a tile's picture is drawn, by how many the group holds
- * (jy-mid.css): the group is the banner's right half on a laptop and the
- * width of the page below 1101px.
+ * The frame of each of `n` pictures in the row (jy-mid.css), for
+ * `coverSizes`. Wider than a phone, `n` columns of the band less its
+ * margins, as tall as clamp(15rem, 24vw, 22rem): 240px up to 1000px wide,
+ * 24vw at most beyond. Four to a row are each narrower than they are tall
+ * there, so a frame of their height in width, as wide as tall, describes
+ * them; two or three are given by their column's width, and their shape
+ * where it is narrowest (601px wide) and beyond 1000px. Narrower than that,
+ * four stand two by two (from 760px down) and two side by side, 4:3 each;
+ * three stay side by side, upright 3:4 (from 600px down).
  */
-const tileSizes = (count: number) =>
-  count === 1
-    ? '(min-width: 1101px) 50vw, 100vw'
-    : count === 2
-      ? '(min-width: 1101px) 25vw, 50vw'
-      : count === 3
-        ? '(min-width: 1101px) 17vw, 33vw'
-        : '(min-width: 1101px) 25vw, (min-width: 601px) 25vw, 50vw';
+function rowFrame(n: number): FrameStep[] {
+  if (n >= 4) {
+    return [
+      ['(max-width: 760px)', '47vw', 4 / 3],
+      ['(max-width: 1000px)', '240px', 1],
+      [null, '24vw', 1],
+    ];
+  }
+  const column = Math.ceil(94 / n);
+  return [
+    ['(max-width: 600px)', `${column}vw`, n === 3 ? 3 / 4 : 4 / 3],
+    ['(max-width: 1000px)', `${column}vw`, (column * 6.01) / 240],
+    [null, `${column}vw`, column / 24],
+  ];
+}
 
 /**
- * A frame as tall as the composition (jy-mid.css: 36vw on a laptop, 20rem
- * on a phone): the single picture, the carousel's, each of two, and the
- * tall first of three or four. A landscape photograph is cut to the frame's
- * height, so it is drawn about one and a half times as wide as the frame is
- * tall, wider than the frame itself (480px on a phone).
+ * The single frame beside the words (jy-mid.css: 36vw tall on a laptop,
+ * half the screen's width on a tablet, 20rem on a phone): one picture, or
+ * the carousel's. A landscape photograph is cut to the frame's height, so
+ * it is drawn about one and a half times as wide as the frame is tall,
+ * wider than the frame itself on a phone (480px).
  */
-const TALL = '(min-width: 1101px) 54vw, (min-width: 601px) 65vw, 30rem';
-/** The same frame the width of the page on a tablet: one picture, or the carousel. */
 const WIDE = '(min-width: 1101px) 54vw, (min-width: 481px) 100vw, 30rem';
-/** The pictures stacked beside the tall one: two of them, or three. */
-const stackedSizes = (count: number) =>
-  count === 3
-    ? '(min-width: 1101px) 27vw, (min-width: 601px) 42vw, 60vw'
-    : '(min-width: 1101px) 22vw, 42vw';
-
-/** A composition's picture `i` of `count`. */
-const compositionSizes = (count: number, i: number) =>
-  count === 1 ? WIDE : count === 2 || i === 0 ? TALL : stackedSizes(count);
 
 export function PartnerBanner({
   id,
@@ -167,7 +180,7 @@ export function PartnerBanner({
   tables?: PartnerTable[];
   notes?: string[];
   photos: PartnerPhoto[];
-  /** How the pictures are set (see above). Left out: the composition. */
+  /** 'carousel': one frame, one picture at a time. Left out, or the other two: the row (see above). */
   layout?: PartnerLayout;
   /** The partner journey's page. */
   href: string;
@@ -177,7 +190,13 @@ export function PartnerBanner({
   /* One picture is a single frame however the journey asks for its pictures:
      a carousel of one has nothing to turn. */
   const carousel = layout === 'carousel' && photos.length > 1;
-  const tiles = layout === 'tiles';
+  /* Two to four pictures stand in one row across the band, under the words
+     and over the button; a single frame (one picture, or the carousel)
+     stands beside the words, the button under them or under the tables. */
+  const row = photos.length > 1 && !carousel;
+  /* How the pictures stand, for jy-mid.css: 'row', or one 'frame'. */
+  const pics = photos.length === 0 ? undefined : row ? 'row' : 'frame';
+  const frame = row ? rowFrame(photos.length) : [];
   const button = (
     <div className="xctas">
       <Link className="btn btn-blue" href={href}>
@@ -185,9 +204,54 @@ export function PartnerBanner({
       </Link>
     </div>
   );
+  /* The tables and the notes, the width of the band: with the words, above
+     the row of pictures; under a single frame, where the button closes them. */
+  const details = more && (
+    <div className="xmore">
+      {tables.length > 0 && (
+        <div className="xtables" data-n={tables.length}>
+          {tables.map((t) => (
+            <table key={t.title} className="xtable">
+              <caption>{t.title}</caption>
+              <thead>
+                <tr>
+                  {t.head.map((h) => (
+                    <th key={h} scope="col">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.rows.map((r) => (
+                  <tr key={r.join('|')}>
+                    {r.map((cell, i) =>
+                      i === 0 ? (
+                        <th key={`${i}-${cell}`} scope="row">
+                          {cell}
+                        </th>
+                      ) : (
+                        <td key={`${i}-${cell}`}>{unbroken(cell)}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+      )}
+      {notes.map((n) => (
+        <p key={n} className="xnote">
+          {n}
+        </p>
+      ))}
+      {!row && button}
+    </div>
+  );
 
   return (
-    <section className="jy ext" id={id} aria-labelledby={`${id}-h`}>
+    <section className="jy ext" id={id} aria-labelledby={`${id}-h`} data-pics={pics}>
       <div className="ext-c">
         <p className="lab">{label}</p>
         <h2 id={`${id}-h`}>{title}</h2>
@@ -220,75 +284,54 @@ export function PartnerBanner({
             ))}
           </dl>
         )}
-        {/* The one button: here, or under the tables where the section has them. */}
-        {!more && button}
+        {/* The one button: here beside a single frame; else under the
+            tables, or under the row of pictures. */}
+        {!more && !row && button}
+        {row && details}
       </div>
 
-      {photos.length > 0 &&
-        (carousel ? (
-          <PartnerCarousel photos={photos} sizes={WIDE} label={`Photographs of ${title}`} />
-        ) : (
-          /* The composition (`xcomp`) or the equal tiles (`xpics`); `data-n`
-             is how many pictures there are. */
-          <ul className={tiles ? 'xpics' : 'xcomp'} data-n={photos.length}>
-            {photos.map((p, i) => (
+      {row ? (
+        /* The row (`xpics`), a column for each picture (`data-n`, how many
+           there are), and the button under it. */
+        <div className="xrow">
+          <ul className="xpics" data-n={photos.length}>
+            {photos.map((p) => (
               <li key={p.src} style={{ background: p.tone }}>
                 <Image
                   className="fill"
                   src={p.src}
                   alt={p.alt}
                   fill
-                  sizes={tiles ? tileSizes(photos.length) : compositionSizes(photos.length, i)}
+                  sizes={coverSizes(p.src, frame)}
                   style={p.pos ? { objectPosition: p.pos } : undefined}
                 />
                 {p.label && <span className="xpill">{p.label}</span>}
               </li>
             ))}
           </ul>
-        ))}
-
-      {more && (
-        <div className="xmore">
-          {tables.length > 0 && (
-            <div className="xtables" data-n={tables.length}>
-              {tables.map((t) => (
-                <table key={t.title} className="xtable">
-                  <caption>{t.title}</caption>
-                  <thead>
-                    <tr>
-                      {t.head.map((h) => (
-                        <th key={h} scope="col">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {t.rows.map((row) => (
-                      <tr key={row.join('|')}>
-                        {row.map((cell, i) =>
-                          i === 0 ? (
-                            <th key={`${i}-${cell}`} scope="row">
-                              {cell}
-                            </th>
-                          ) : (
-                            <td key={`${i}-${cell}`}>{unbroken(cell)}</td>
-                          ),
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ))}
-            </div>
-          )}
-          {notes.map((n) => (
-            <p key={n} className="xnote">
-              {n}
-            </p>
-          ))}
           {button}
         </div>
+      ) : (
+        <>
+          {photos.length > 0 &&
+            (carousel ? (
+              <PartnerCarousel photos={photos} sizes={WIDE} label={`Photographs of ${title}`} />
+            ) : (
+              /* One picture: a single frame (`xone`). */
+              <div className="xone" style={{ background: photos[0].tone }}>
+                <Image
+                  className="fill"
+                  src={photos[0].src}
+                  alt={photos[0].alt}
+                  fill
+                  sizes={WIDE}
+                  style={photos[0].pos ? { objectPosition: photos[0].pos } : undefined}
+                />
+                {photos[0].label && <span className="xpill">{photos[0].label}</span>}
+              </div>
+            ))}
+          {details}
+        </>
       )}
     </section>
   );

@@ -30,69 +30,88 @@ export const hotel: HotelRecord = {
     },
   ],
   photos: [
-    ...shots('© Hilton Sorrento Palace', 'https://www.hiltonsorrentopalace.it/en/gallery/', [
+    // The hotel’s own photographs, from the library the client sent on 13 December 2026
+    // (Content Library: Italy > Amalfi Coast > Hilton Sorrento Palace), under the credit
+    // line her email gives. The library has no photograph of the surroundings, so Nearby
+    // keeps the photograph of Sorrento below.
+    ...shots('Hilton Sorrento Palace', 'https://www.hiltonsorrentopalace.it/en/', [
       {
-        src: '/images/hotels/hilton-sorrento-palace/01-hotel-at-dusk.jpg',
-        alt: 'The hotel and its lit pools from the air at dusk, Sorrento and the Bay of Naples beyond',
+        src: '/images/hotels/hilton-sorrento-palace/09-hotel-from-the-air.jpg',
+        alt: 'Hilton Sorrento Palace from the air: curved white terraces with blue and green balconies above the pools, their loungers and green umbrellas, a wooded hillside behind',
         width: 2560,
-        height: 2352,
+        height: 1920,
         tab: 'hotel',
         card: true,
       },
       {
-        src: '/images/hotels/hilton-sorrento-palace/02-hotel-and-pools.jpg',
-        alt: 'The hotel’s white terraced buildings above its gardens and turquoise pools',
+        src: '/images/hotels/hilton-sorrento-palace/10-pools-and-bay-at-dusk.jpg',
+        alt: 'The hotel’s lit pools from above at dusk, Sorrento, the Bay of Naples and Mount Vesuvius beyond',
         width: 2560,
-        height: 1920,
+        height: 1707,
         tab: 'hotel',
       },
       {
-        src: '/images/hotels/hilton-sorrento-palace/03-deluxe-room.jpg',
-        alt: 'A Deluxe room in white and blue, the bed facing a balcony with a view of the sea',
+        src: '/images/hotels/hilton-sorrento-palace/11-citrus-garden.jpg',
+        alt: 'A guest in a sun hat walks a pergola path between citrus trees and white hydrangeas in the hotel’s garden',
+        width: 2560,
+        height: 1707,
+        tab: 'hotel',
+      },
+      {
+        src: '/images/hotels/hilton-sorrento-palace/12-fireplace-lounge.jpg',
+        alt: 'The fireplace lounge: curved yellow sofas around a round open fire beneath a large woven hood',
+        width: 2560,
+        height: 1707,
+        tab: 'hotel',
+      },
+      {
+        src: '/images/hotels/hilton-sorrento-palace/13-executive-sea-view-room.jpg',
+        alt: 'An Executive sea view room in white and gray, the balcony door open to the Bay of Naples and Mount Vesuvius',
         width: 2560,
         height: 1920,
         tab: 'rooms',
-        source: 'https://www.hiltonsorrentopalace.it/en/stay/',
       },
       {
-        src: '/images/hotels/hilton-sorrento-palace/04-garden-suite.jpg',
-        alt: 'A suite with a deep-blue wall behind the bed and turquoise cushions, a sitting room beyond',
+        src: '/images/hotels/hilton-sorrento-palace/14-superior-sea-view-room.jpg',
+        alt: 'A Superior sea view room with a turquoise headboard, its balcony with a table and two chairs looking over Sorrento to the sea',
         width: 2560,
-        height: 1707,
+        height: 1703,
         tab: 'rooms',
-        source: 'https://www.hiltonsorrentopalace.it/en/stay/',
       },
       {
-        src: '/images/hotels/hilton-sorrento-palace/05-ristorante-sorrento.jpg',
-        alt: 'Ristorante Sorrento: tables by a tall window onto Sorrento, the bay and Mount Vesuvius',
-        width: 2560,
-        height: 1710,
-        tab: 'dining',
-        source: 'https://www.hiltonsorrentopalace.it/en/dine/',
-      },
-      {
-        src: '/images/hotels/hilton-sorrento-palace/06-terrace.jpg',
-        alt: 'A terrace of wicker armchairs among flowers, the Bay of Naples and Mount Vesuvius beyond',
+        src: '/images/hotels/hilton-sorrento-palace/15-happyssimo-rooftop-bar.jpg',
+        alt: 'Happyssimo, the rooftop bar: armchairs with green cushions around laid tables behind glass, Sorrento and the bay beyond in golden light',
         width: 2560,
         height: 1707,
         tab: 'dining',
-        source: 'https://www.hiltonsorrentopalace.it/en/dine/',
       },
       {
-        src: '/images/hotels/hilton-sorrento-palace/07-indoor-pool.jpg',
-        alt: 'The indoor pool beneath painted frescoes and columns, loungers along its edge',
+        src: '/images/hotels/hilton-sorrento-palace/16-terrace-and-vesuvius.jpg',
+        alt: 'Tables and woven armchairs on a terrace among flowering plants, Mount Vesuvius across the Bay of Naples',
+        width: 2560,
+        height: 1707,
+        tab: 'dining',
+      },
+      {
+        src: '/images/hotels/hilton-sorrento-palace/17-agrumeto-restaurant.jpg',
+        alt: 'L’Agrumeto restaurant: tables and wicker armchairs set among trees and ferns',
+        width: 2560,
+        height: 1707,
+        tab: 'dining',
+      },
+      {
+        src: '/images/hotels/hilton-sorrento-palace/18-outdoor-pool.jpg',
+        alt: 'An outdoor pool with loungers and green umbrellas along its edge, the Pagoda restaurant’s wooden canopy and the hotel behind',
+        width: 2560,
+        height: 1706,
+        tab: 'spa',
+      },
+      {
+        src: '/images/hotels/hilton-sorrento-palace/19-indoor-pool-frescoes.jpg',
+        alt: 'The indoor Affresco pool, its walls painted with columns, arches and statues, blue loungers along the edge',
         width: 2560,
         height: 1920,
         tab: 'spa',
-        source: 'https://www.hiltonsorrentopalace.it/en/about/',
-      },
-      {
-        src: '/images/hotels/hilton-sorrento-palace/08-rooftop-pool.jpg',
-        alt: 'A long pool on a terrace above Sorrento, loungers beside it and the sea beyond',
-        width: 2560,
-        height: 1707,
-        tab: 'spa',
-        source: 'https://www.hiltonsorrentopalace.it/en/about/',
       },
     ]),
     {
@@ -101,7 +120,10 @@ export const hotel: HotelRecord = {
       width: 2560,
       height: 1707,
       tab: 'nearby',
-      credit: 'Photo of Sorrento: Nick Fewings, Unsplash',
+      // A stock picture: the line says what it shows and names no one, as the
+      // client asks (free stock is never credited; Ishika, 13 December 2026).
+      // Its author stays on /credits.
+      credit: 'Photo of Sorrento',
       source:
         'https://unsplash.com/photos/aerial-view-of-city-buildings-near-body-of-water-during-daytime-a61Cp6eFkPg',
       place: true,

@@ -1,5 +1,6 @@
 import { availability, availabilityText, BOOKING_DEPOSIT, STATUSES } from '@/lib/availability';
 import { getJourneys, getSiteSettings } from '@/lib/content';
+import { flipbook } from '@/lib/data/flipbook';
 import { fromPriceLine } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 
@@ -38,6 +39,11 @@ export async function GET() {
       .join(', ');
   };
 
+  /* A journey's one tagline, the same as on its card, its page's hero, its
+     flyer and the Journey Book (Marc's ruling of 7 December 2026), read where
+     the cards read it; a journey without one keeps its lead line. */
+  const taglineOf = (j: (typeof journeys)[number]) => flipbook[j.slug]?.tagline ?? j.lead;
+
   const lines = [
     `# ${site.name}`,
     '',
@@ -55,7 +61,7 @@ export async function GET() {
     '',
     ...journeys.map(
       (j) =>
-        `- [${j.title}](${url(`/journeys/${j.slug}`)}): ${j.country}, ${j.region}. ${facts(j)}. ${j.lead}`,
+        `- [${j.title}](${url(`/journeys/${j.slug}`)}): ${j.country}, ${j.region}. ${facts(j)}. ${taglineOf(j)}`,
     ),
     '',
     '## Key pages',

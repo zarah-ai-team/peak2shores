@@ -21,6 +21,10 @@ export const journey: Journey = {
     'Ancient wonders, timeless traditions and Mediterranean beauty, from the aristocratic palaces of Palermo to the volcanic slopes of Mount Etna.',
   country: 'Italy',
   mainCountry: 'Italy',
+  // "More journeys to discover", as the client's copy document of 5 December
+  // 2026 names them (part 12). La Dolce Vita is not among them: it has its
+  // own section higher up this page.
+  moreJourneys: ['swiss-elegance', 'italy-uncovered', 'adriatic-collection'],
   region: 'Palermo to Taormina',
   coords: [14.2, 37.6],
   /* The hero's timeline shows Marc's four places (Palermo, Cefalù along the
@@ -111,11 +115,30 @@ export const journey: Journey = {
       'Step behind the doors of historic palaces, discover extraordinary artistic treasures, connect with passionate local artisans and producers, and savor the distinctive flavors and celebrated wines of Sicily.',
       'Complemented by three exceptional luxury stays and thoughtfully incorporated leisure time, this journey invites you to embrace the warmth, character and unmistakable charm of Sicilian life.',
     ],
-    // The journey's places in four pictures from Marc's Drive that the page
-    // shows nowhere else, in the order of the route: the cloister of
-    // Monreale, Cefalù below La Rocca, the Valley of the Temples and a lane
-    // off Taormina's Corso Umberto.
-    introPhotos: ['sc-list', 'home-jr-sicily', 'sc-temples', 'sc-taormina'],
+    /* The combine line under the introduction (the client's copy document of
+       5 December 2026, part 2), the Southern Italy journey's name linked to
+       its section further down the page: the paired journey's box, whose
+       address is PAIRED_ID in JourneyLink.tsx. */
+    introNote: {
+      text: 'Begin your Italian discoveries with Experience La Dolce Vita in Southern Italy and our optional Rome extension.',
+      link: { words: 'Experience La Dolce Vita in Southern Italy', href: '#paired-journey' },
+    },
+    /* The journey's places in four pictures from Marc's Drive, in the order
+       of the route and of the client's copy document of 5 December 2026
+       ("Palermo / Palazzo Gangi · Cefalù · Valley of the Temples · Taormina
+       or Etna"), each chosen for its frame in the collage: Palermo Cathedral
+       from its square, the large one; Cefalù below La Rocca and the Valley
+       of the Temples, the two small ones; Taormina's Teatro Antico above the
+       coast, a wide picture for the wide, low frame. None stands in another
+       section of this page; the hero shows the first three while the reader
+       points at their places (placePhotos.ts). A photograph of Palazzo
+       Gangi may take the first place once Liberty Sicily sends one. */
+    introPhotos: [
+      'dr-italy-palermo-cathedral',
+      'home-jr-sicily',
+      'sc-temples',
+      'dr-italy-taormina-teatro-antico',
+    ],
     marcNote: {
       quote: [
         'What I particularly love about Sicily is its extraordinary personality. There is a wonderful authenticity to the island, from its centuries-old culinary traditions and magnificent architectural heritage to the warmth and passion of its people.',
@@ -324,6 +347,10 @@ export const journey: Journey = {
     // The Peaks2Shores Difference (his review, paragraphs 2603-2615); the
     // titles of points 04 to 06 and the closing line are shared.
     difference: {
+      // An intro line on every journey (the client's list of 12 December
+      // 2026). This one is the copy document's suggestion for Sicily, which
+      // Marc has still to confirm word for word.
+      intro: 'A more personal, thoughtfully paced and immersive way to experience Sicily.',
       items: [
         {
           title: 'Sicily Beyond the Expected',
@@ -341,18 +368,21 @@ export const journey: Journey = {
           text: 'From a historic grand hotel in Palermo to an extraordinary retreat within the Valley of the Temples and an elegant Mediterranean sanctuary in Taormina, each property has been thoughtfully selected to complement the character of its destination.',
         },
       ],
+      // Points 04 to 06 in the standard wording, the same on every journey
+      // (the Swiss Elegance wording; the client's list of 12 December 2026).
       shared: {
-        time: 'Thoughtfully paced itineraries with meaningful time at leisure, allowing you to explore independently, enjoy exceptional surroundings or simply embrace the pleasure of being in the moment.',
+        time: 'Thoughtfully paced days balance inspiring discoveries with meaningful leisure time, allowing you to enjoy our exceptional hotels and explore independently.',
         connections:
-          'Privileged access, personal encounters and thoughtfully curated experiences that create a deeper connection to the destinations we visit and the people who bring them to life.',
+          'Meaningful local encounters, expert guides, distinctive culinary experiences and carefully curated moments bring you closer to the spirit of each destination.',
         groups:
-          'With a minimum of 10 and a maximum of 18 guests, our intimate group journeys foster genuine connections, personalized attention and a more relaxed and enriching travel experience.',
+          'With just 10–18 guests and a dedicated Peaks2Shores Journey Director accompanying the group throughout, enjoy a more intimate, personal and enriching travel experience.',
       },
     },
     /* Combining the two Italian journeys (his review, paragraphs 2549-2597):
-       his label, words, tables and notes, and his four pictures in a small
-       carousel. The title, tagline and stays are read from La Dolce Vita's
-       own record. */
+       his label, words and tables, and four pictures in a small carousel.
+       The two lines under the tables and the days in the first table are as
+       the client's copy document of 5 December 2026 words them. The title,
+       tagline and stays are read from La Dolce Vita's own record. */
     link: {
       kicker: 'Begin your journey in Southern Italy',
       slug: 'dolce-vita-southern-italy',
@@ -366,9 +396,13 @@ export const journey: Journey = {
       after: 'stays',
       photosLayout: 'carousel',
       photos: [
+        // The file Marc linked for "Puglia and its distinctive trulli
+        // architecture" (his review, paragraph 2591): it shows Polignano a
+        // Mare. Pictures follow his links, so it stays until he says which
+        // he means (the trulli of Alberobello are 'dr-italy-alberobello-trulli-street').
         { media: 'dr-italy-polignano-a-mare-aerial', label: 'Puglia' },
-        // Held near its top, so the wide tablet frame keeps the bell tower's spire clear of its edge.
-        { media: 'dv-sig-matera', label: 'Matera', pos: '50% 15%' },
+        // The Sassi below the cathedral, the picture the client sent for this section (12 December 2026).
+        { media: 'dr-italy-matera-sassi-cathedral-ravine', label: 'Matera' },
         { media: 'dr-italy-amalfi-coast-village-aerial', label: 'Amalfi Coast' },
         // Held near its top, so the wide tablet frame keeps both Faraglioni summits and the hotel.
         { media: 'dr-italy-capri-punta-tragara-aerial', label: 'Capri', pos: '50% 10%' },
@@ -379,9 +413,10 @@ export const journey: Journey = {
           title: 'Journey Combination Overview',
           head: ['Journey', 'Duration'],
           rows: [
-            ['Experience La Dolce Vita in Southern Italy', '10 days · 9 nights'],
+            // Days alone for the two journeys, as the copy document of 5 December 2026 lists them.
+            ['Experience La Dolce Vita in Southern Italy', '10 days'],
             ['Optional Rome Extension', '3 nights'],
-            ['The Soul of Sicily', '8 days · 7 nights'],
+            ['The Soul of Sicily', '8 days'],
           ],
         },
         {
@@ -396,8 +431,8 @@ export const journey: Journey = {
         },
       ],
       notes: [
-        'The coordinated dates also provide guests with the flexibility to enjoy additional independent time in Italy before continuing to Sicily.',
-        'For those combining both journeys, including the Rome extension, we can assist with personalizing the arrangements between the two journeys.',
+        'The coordinated dates also give guests time to enjoy Italy independently before continuing to Sicily.',
+        'For guests combining both journeys, including the Rome extension, our team can personalize the arrangements in between.',
       ],
     },
   },

@@ -45,8 +45,10 @@ export const staysNote =
   'A curated selection of hotels and lodges that capture the spirit and standard of our stays. Final properties are thoughtfully chosen for each journey and may vary by departure.';
 
 /**
- * The opening line of "Where you'll stay" on every journey page (the client's
- * review of December 2026), unless a journey sets its own (`staysIntro`).
+ * The opening line of "Where you'll stay" on every journey page: the
+ * client's standard hotel introduction (S1 of the copy document of 5
+ * December 2026). Marc's ruling of 7 December: the same line on every page,
+ * so the section shows it whatever a journey's own `staysIntro` says.
  */
 export const staysOpening =
   'Handpicked luxury properties, selected for their character, exceptional hospitality and authentic sense of place.';
@@ -55,8 +57,9 @@ export const staysOpening =
  * The accommodation disclaimer, in small type below the hotel cards on every
  * journey page (the client's review of December 2026: one standard wording,
  * in place of the note above and of the "intended hotels" line of 27 Nov
- * 2026), unless a journey sets its own (`hotelsNote`: The Rhythm of Southern
- * Africa's names its lodges).
+ * 2026; S2 of the copy document), unless a journey sets its own
+ * (`hotelsNote`: The Rhythm of Southern Africa's says "hotels and lodges",
+ * and a journey with a cruise may name its ship).
  */
 export const staysDisclaimer =
   'Our featured hotels are subject to availability at the time of confirmation. Should an alternative be required, we will carefully select a property of comparable quality and character.';

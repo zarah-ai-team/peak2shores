@@ -1,21 +1,33 @@
-import type { JourneyRates } from '@/lib/data/journeyRateTypes';
+import {
+  notIncluded,
+  SINGLE_SUPPLEMENT_NOTE,
+  type JourneyRates,
+} from '@/lib/data/journeyRateTypes';
 
 /*
  * Swiss Elegance, Italian Lakes & Milanese Flair: one departure in 2027,
- * whose date Marc has not published yet (his review of 9 December 2026), so
- * no departure is entered and the page invites an inquiry in place of the
- * table. Enter the date here, and in the journey's record, when he gives it:
- * it must meet Italy Uncovered's, which begins as this journey ends in Milan.
- * The opening sentence, What's Included (his 18 lines, in his order: hotels,
- * meals, transport, experiences, personal support), What's Not Included and
+ * Monday June 7 to Saturday June 19 (13 days). Marc gave the day it begins,
+ * June 7 (his reply of 7 December 2026, in Ishika's list of 12 December);
+ * the day it ends is Day 13 of the client's day-by-day table (June 19), the
+ * day Italy Uncovered begins, so a guest can continue from Milan. It begins
+ * in Lucerne and ends in Milan (the client's copy document of 5 December).
+ * The selling price is to follow, so the table reads "On request"; a single
+ * supplement is never shown (journeyRateTypes.ts).
+ * The opening sentence is this journey's own, as its tab of the copy
+ * document gives it (section 9), its last sentence on single occupancy
+ * replaced by the note on the single supplement (his ruling of 7 December).
+ * What's Included (his 18 lines, in his order: hotels, meals, transport,
+ * experiences, personal support), What's Not Included (his flight line,
+ * then the common lines every journey shares, the document's block S10) and
  * the lines of `details` are his; Pricing & Journey Details and Booking &
  * Payment are otherwise the texts every journey shares (journeyRateTypes.ts).
  */
 export const rates: JourneyRates = {
   currency: 'USD',
-  intro:
-    'Designed for an intimate group of just 10–18 guests, this journey offers a more personal and enriching travel experience. Prices are per person in US dollars, based on double occupancy. Single occupancy is available at a supplement.',
-  departures: [],
+  intro: `Designed for an intimate group of just 10–18 guests, this journey offers a more personal and enriching travel experience. Prices are per person in US dollars, based on double occupancy. ${SINGLE_SUPPLEMENT_NOTE}`,
+  begins: 'Lucerne',
+  ends: 'Milan',
+  departures: [{ start: '2027-06-07', end: '2027-06-19', confirmed: 0 }],
   included: [
     { icon: 'hotel', text: '12 nights at six handpicked luxury hotels.' },
     { icon: 'meal', text: 'Daily breakfast, beginning on Day 2.' },
@@ -50,15 +62,9 @@ export const rates: JourneyRates = {
       text: 'Dedicated Peaks2Shores Journey Director accompanying the group throughout.',
     },
   ],
-  excluded: [
+  excluded: notIncluded([
     { icon: 'plane', text: 'International flights to Zurich and from Milan.' },
-    { icon: 'sparkle', text: 'Optional experiences and activities during leisure time.' },
-    { icon: 'glass', text: 'Meals and beverages not specified in the itinerary.' },
-    { icon: 'sparkle', text: 'Personal expenses and spa treatments.' },
-    { icon: 'shield', text: 'Travel and medical insurance.' },
-    { icon: 'passport', text: 'Applicable visa and entry fees.' },
-    { icon: 'gratuity', text: 'Gratuities not specifically included.' },
-  ],
+  ]),
   details: [
     { icon: 'route', text: 'The journey begins in Lucerne and concludes in Milan.' },
     {

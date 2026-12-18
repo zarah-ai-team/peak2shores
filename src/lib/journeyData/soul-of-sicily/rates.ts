@@ -1,4 +1,4 @@
-import type { JourneyRates } from '@/lib/data/journeyRateTypes';
+import { notIncluded, type JourneyRates } from '@/lib/data/journeyRateTypes';
 
 /*
  * The Soul of Sicily: Marc's two departures for 2027, Saturday May 22 to
@@ -7,16 +7,25 @@ import type { JourneyRates } from '@/lib/data/journeyRateTypes';
  * These two are the journey's dates everywhere: its record, its cards and
  * La Dolce Vita's page read them from here (dates.ts), so a change of date
  * is made here only.
- * The selling prices and single supplements are to be provided separately,
- * so the table reads "On request". What's Included (his twelve lines: seven
- * breakfasts, five lunches and two dinners) and What's Not Included (his
- * six) are his, in his order, as are the lines of `details` and
- * `detailsAfter`; Pricing & Journey Details and Booking & Payment are
- * otherwise the texts every journey shares (journeyRateTypes.ts), and the
- * opening sentence is the shared one, which is his for this journey.
+ * The selling prices are to be provided separately, so the table reads "On
+ * request"; a single supplement is never shown (journeyRateTypes.ts). The
+ * journey begins in Palermo and ends in Catania, as the client's copy
+ * document of 5 December 2026 has its table (the last night is in Taormina;
+ * the departure transfers go to Catania Airport). What's Included (his
+ * twelve lines: seven breakfasts, five lunches and two dinners) is in that
+ * document's order, the same on every journey (accommodation, meals,
+ * transport, experiences, people; his ruling of 7 December), with "Journey
+ * Director" as on every page. What's Not Included is his flight line, then
+ * the common lines every journey shares (the copy document's block S10), in
+ * place of the five lines of his own wording. The lines of `details` and
+ * `detailsAfter` are his; Pricing & Journey Details and Booking & Payment
+ * are otherwise the texts every journey shares (journeyRateTypes.ts), and
+ * the opening sentence is the shared one.
  */
 export const rates: JourneyRates = {
   currency: 'USD',
+  begins: 'Palermo',
+  ends: 'Catania',
   departures: [
     {
       start: '2027-05-22',
@@ -37,15 +46,10 @@ export const rates: JourneyRates = {
       text: 'Seven nights at three handpicked five-star hotels in Palermo, Agrigento and Taormina.',
     },
     {
-      icon: 'guide',
-      text: 'A dedicated Peaks2Shores Journey Leader throughout, complemented by expert local guides and specialists.',
-    },
-    { icon: 'car', text: 'Private transportation throughout the journey.' },
-    {
       icon: 'meal',
       text: 'Daily breakfast, five lunches and two dinners, including welcome and farewell dinners.',
     },
-    { icon: 'wine', text: 'Selected wines, beverages, refreshments and tastings.' },
+    { icon: 'car', text: 'Private transportation throughout the journey.' },
     { icon: 'ticket', text: 'Private visit to Palermo’s magnificent Palazzo Gangi.' },
     {
       icon: 'ticket',
@@ -61,16 +65,16 @@ export const rates: JourneyRates = {
       icon: 'guide',
       text: 'Guided discoveries of Palermo, Cefalù, the Valley of the Temples and Taormina.',
     },
+    { icon: 'wine', text: 'Selected wines, beverages, refreshments and tastings.' },
     { icon: 'ticket', text: 'All entrance fees for included sightseeing and experiences.' },
+    {
+      icon: 'guide',
+      text: 'A dedicated Peaks2Shores Journey Director throughout, complemented by expert local guides and specialists.',
+    },
   ],
-  excluded: [
+  excluded: notIncluded([
     { icon: 'plane', text: 'International flights to Palermo and from Catania.' },
-    { icon: 'shield', text: 'Travel insurance, which we strongly recommend.' },
-    { icon: 'glass', text: 'Meals and beverages not specifically listed as included.' },
-    { icon: 'sparkle', text: 'Optional activities and experiences.' },
-    { icon: 'passport', text: 'Passport and visa fees.' },
-    { icon: 'gratuity', text: 'Gratuities not specifically included in the journey.' },
-  ],
+  ]),
   details: [
     {
       icon: 'route',

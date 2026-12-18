@@ -30,7 +30,7 @@ export const hotel: HotelRecord = {
     },
   ],
   photos: shots(
-    '© Maistra Hospitality Group',
+    'Photo: Maistra Hospitality Group',
     'https://www.maistra.com/properties/grand-park-hotel-rovinj/',
     [
       {

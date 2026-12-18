@@ -4,21 +4,33 @@
  * (PartnerBanner: the extension banner and the paired-journey box) and of the
  * optional row on the itinerary's timeline (OptionalBranch). The banner's
  * base (its navy ground, label, title, text, route, facts and button) stays
- * in journey-editorial.css under `.jy.ext`; this file adds its pictures (the
- * composition, the equal tiles and the small carousel), the several
- * paragraphs, the tables and the notes. Scoped to `.jy`.
+ * in journey-editorial.css under `.jy.ext`; this file adds how the band is
+ * arranged, its pictures (the row of equal frames, the single frame and the
+ * small carousel), the several paragraphs, the tables and the notes. Scoped
+ * to `.jy`.
  */
 
 /* -- The partner banner ------------------------------------------------------ */
 
-/* The text over the pictures' middle on a laptop; a long text keeps to the
-   top, so the two columns start on one line. */
+/* How the band is arranged (the client's wireframe of December 2026,
+   "Combine / extend"). With two to four pictures (`data-pics='row'`) it is
+   one column, read from the top: the label, the title, the tagline and the
+   text; the route with the two journeys' days; the tables and notes where
+   the journey has them; the pictures in one row across the band; the button
+   under them. With a single frame (`data-pics='frame'`: one picture, or the
+   carousel) the frame stands beside the words on a laptop, the words over
+   its middle, as the base rule sets it (journey-editorial.css). */
 section.jy.ext {
   row-gap: clamp(2.25rem, 4vw, 3.5rem);
 }
-/* Straight after the navy Combinations (Dolce Vita), a hairline marks where
-   the one section ends and the other begins. */
-.jy.jco + .jy.ext {
+section.jy.ext:not([data-pics='frame']) {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Two navy bands that meet (the paired journey's box and "Your journey, your
+   way" on La Dolce Vita, in either order): a hairline marks where the one
+   section ends and the other begins. */
+.jy.jco + .jy.ext,
+.jy.ext + .jy.jco {
   border-top: 1px solid rgb(255 255 255 / 0.12);
 }
 .jy.ext h2 {
@@ -34,6 +46,26 @@ section.jy.ext {
 .jy.ext .xtx .tx {
   max-width: none;
 }
+/* Across the top of the band, the title and the text have the band's width
+   to run in: a long title takes two lines, not three, and a paragraph two
+   or three, not five. */
+section.jy.ext[data-pics='row'] h2 {
+  max-width: 28ch;
+}
+section.jy.ext[data-pics='row'] .xtx {
+  max-width: 46rem;
+}
+/* The button now follows the pictures: where the facts close the words,
+   they keep no room for it. The tables and notes, where the journey has
+   them, follow the facts (or the route, or the text) at the same distance
+   as the button did. */
+section.jy.ext[data-pics='row'] .xfacts:last-child {
+  margin-bottom: 0;
+}
+.jy.ext .xroute + .xmore,
+.jy.ext .xtx + .xmore {
+  margin-top: 2rem;
+}
 /* A route of many stops (Swiss Elegance has six) shares the width evenly,
    each name free to wrap under its dot. */
 .jy .xroute[data-n] li {
@@ -46,10 +78,10 @@ section.jy.ext {
 .jy .xroute[data-n] b {
   text-wrap: balance;
 }
-/* Five or six stops beside the pictures: the names a size smaller, and on a
+/* Five or six stops: the names a size smaller. Beside a single frame on a
    small laptop (1101-1279px), where the column is too narrow for six names
    in one row ("Grindelwald" ran into "Montreux"), three across in two rows,
-   as on a phone. */
+   as on a phone; across the band (`data-pics='row'`) the six keep one row. */
 @media (min-width: 800.02px) {
   .jy .xroute[data-n='5'] b,
   .jy .xroute[data-n='6'] b {
@@ -57,22 +89,22 @@ section.jy.ext {
   }
 }
 @media (min-width: 1100.02px) and (max-width: 1279.98px) {
-  .jy .xroute[data-n='5'],
-  .jy .xroute[data-n='6'] {
+  .jy.ext[data-pics='frame'] .xroute[data-n='5'],
+  .jy.ext[data-pics='frame'] .xroute[data-n='6'] {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem 0.75rem;
   }
-  .jy .xroute[data-n='5']::before,
-  .jy .xroute[data-n='6']::before {
+  .jy.ext[data-pics='frame'] .xroute[data-n='5']::before,
+  .jy.ext[data-pics='frame'] .xroute[data-n='6']::before {
     display: none;
   }
-  .jy .xroute[data-n='5'] li:last-child,
-  .jy .xroute[data-n='6'] li:last-child {
+  .jy.ext[data-pics='frame'] .xroute[data-n='5'] li:last-child,
+  .jy.ext[data-pics='frame'] .xroute[data-n='6'] li:last-child {
     text-align: left;
   }
-  .jy .xroute[data-n='5'] li:last-child::before,
-  .jy .xroute[data-n='6'] li:last-child::before {
+  .jy.ext[data-pics='frame'] .xroute[data-n='5'] li:last-child::before,
+  .jy.ext[data-pics='frame'] .xroute[data-n='6'] li:last-child::before {
     left: 0;
     right: auto;
   }
@@ -85,9 +117,10 @@ section.jy.ext {
   margin-top: 2rem;
 }
 
-/* The pictures, set one of three ways by the journey's data (`photosLayout`):
-   the composition (`.xcomp`, the default), equal tiles (`.xpics`) or a small
-   carousel (`.xcar`). `data-n` is how many pictures a group holds. */
+/* The pictures: two to four in a row of equal frames across the band
+   (`.xpics`; `data-n` is how many it holds), one alone in a single frame
+   beside the words (`.xone`), or one at a time in a small carousel there
+   (`.xcar`, where the journey's data asks for it: `photosLayout`). */
 
 /* The place's name on a small dark pill, the same in all three: a soft
    shadow alone fell to 1.6:1 over a bright photograph. */
@@ -110,50 +143,22 @@ section.jy.ext {
   overflow-wrap: anywhere;
 }
 
-/* The composition, as the client asked to keep it ("Retain the existing
-   three destination images", "Retain the existing four-image composition"):
-   one frame of a set height holding one tall picture and, beside it, the
-   others stacked, two or three of them. Two pictures stand side by side; one
-   fills the frame. The proportions, the space between the pictures and the
-   corners are the ones the banner had before December 2026. */
-.jy .xcomp {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 0.75rem;
+/* One picture alone: a single frame of a set height beside the words, with
+   the corners the banner's pictures have always had. */
+.jy .xone {
+  position: relative;
   align-self: center;
   height: clamp(22rem, 36vw, 32rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.jy .xcomp li {
-  position: relative;
   overflow: hidden;
   border-radius: 0.875rem;
   background: #0b2534;
 }
-.jy .xcomp[data-n='1'] {
-  grid-template-columns: minmax(0, 1fr);
-}
-.jy .xcomp[data-n='2'] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.jy .xcomp[data-n='3'] {
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-}
-.jy .xcomp[data-n='4'] {
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-}
-.jy .xcomp[data-n='3'] li:first-child,
-.jy .xcomp[data-n='4'] li:first-child {
-  grid-row: 1 / -1;
-}
 
-/* The small carousel (PartnerCarousel): one frame the size of the
-   composition, one picture at a time, round Previous and Next buttons over
-   its sides and a dot for each picture under it. A sideways swipe on the
-   frame turns the picture (useSwipe marks it); scrolling up and down, and
-   zooming, stay the page's. */
+/* The small carousel (PartnerCarousel): one frame beside the words, the
+   size of a single picture's, one picture at a time, round Previous and
+   Next buttons over its sides and a dot for each picture under it. A
+   sideways swipe on the frame turns the picture (useSwipe marks it);
+   scrolling up and down, and zooming, stay the page's. */
 .jy .xcar {
   align-self: center;
   min-width: 0;
@@ -295,14 +300,21 @@ section.jy.ext {
   }
 }
 
-/* The equal tiles: clearly separate pictures with one space between them,
-   none larger than the rest. Four make two by two; three or two stand side
-   by side; one is a single picture. */
+/* The row (the client's wireframe of December 2026: until then the
+   pictures stood beside the words as a composition, one tall picture with
+   the others stacked): equal frames in one row across the band, one space
+   between them, none larger than the rest. Each picture is a column of the
+   row, so four make four frames, three make three and two make two, and the
+   row never holds an empty frame. As tall as the row of pictures of the
+   Rome extension (addon.css), its neighbor on La Dolce Vita. The space
+   between the pictures and their corners are the ones the banner had. The
+   button stands under the row. */
 .jy .xpics {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  align-self: center;
+  height: clamp(15rem, 24vw, 22rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -310,25 +322,16 @@ section.jy.ext {
 .jy .xpics li {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
   border-radius: 0.875rem;
   background: #0b2534;
 }
-.jy .xpics[data-n='1'] {
-  grid-template-columns: minmax(0, 1fr);
-}
-.jy .xpics[data-n='2'] li {
-  aspect-ratio: 3 / 4;
-}
-.jy .xpics[data-n='3'] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.jy .xpics[data-n='3'] li {
-  aspect-ratio: 3 / 5;
+.jy.ext .xrow .xctas {
+  margin-top: 2rem;
 }
 
-/* Under the two columns, the width of the banner: the tables side by side,
-   the notes, then the button. */
+/* The width of the banner: the tables side by side, then the notes; with
+   the words above the row of pictures, or under a single frame, where the
+   button closes them. */
 .jy.ext .xmore {
   grid-column: 1 / -1;
   padding-top: clamp(1.75rem, 3vw, 2.5rem);
@@ -431,28 +434,15 @@ section.jy.ext {
   }
 }
 
-/* A tablet: the text, then the pictures the width of the page. One picture
-   alone in the frame (a single picture, or the carousel's) would be cut to
-   a strip at the composition's height there, losing its sky and its
+/* A tablet: the words, then a single frame the width of the page. One
+   picture alone in the frame (a single picture, or the carousel's) would be
+   cut to a strip at its laptop height there, losing its sky and its
    foreground, so that frame is taller: half the screen's width, 20rem at
-   the least. The tiles stand all in one row so the banner stays compact. */
+   the least. The row of pictures stays a row, as on a laptop. */
 @media (max-width: 1100px) {
-  .jy .xcomp[data-n='1'],
+  .jy .xone,
   .jy .xcar-frame {
     height: clamp(20rem, 50vw, 32rem);
-  }
-  .jy .xpics[data-n='4'] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .jy .xpics[data-n='4'] li,
-  .jy .xpics[data-n='3'] li {
-    aspect-ratio: 3 / 4;
-  }
-  .jy .xpics[data-n='2'] li {
-    aspect-ratio: 4 / 3;
-  }
-  .jy .xpics[data-n='1'] li {
-    aspect-ratio: 16 / 9;
   }
 }
 /* Below 801px the route is a grid of stops, three across
@@ -460,9 +450,7 @@ section.jy.ext {
    two on a phone, never three and one; two stand side by side. Four keep
    2rem between them, so a long name wraps under its dot instead of running
    up to the next ("Fasano & the Valle d’Itria" came within 12px of
-   "Lecce"). The composition's frame is 20rem tall from here down, as it was
-   (the single picture and the carousel keep the tablet's rule above, which
-   comes to 20rem on a phone). */
+   "Lecce"). */
 @media (max-width: 800px) {
   .jy .xroute[data-n='4'] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -471,27 +459,35 @@ section.jy.ext {
   .jy .xroute[data-n='2'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jy .xcomp:not([data-n='1']) {
-    height: 20rem;
+}
+/* Four pictures in one row would each be a sliver from here down (under
+   170px wide and 240px tall): they stand two by two, 4:3 each, still equal
+   and never three and one. */
+@media (max-width: 760px) {
+  .jy .xpics[data-n='4'] {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+  }
+  .jy .xpics[data-n='4'] li {
+    aspect-ratio: 4 / 3;
   }
 }
-/* A phone: four as two by two, three still side by side; the tables one
-   under another, a long cell free to wrap. */
+/* A phone: three pictures still side by side, upright, two side by side;
+   the tables one under another, a long cell free to wrap. */
 @media (max-width: 600px) {
   .jy .xroute[data-n='4'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .jy .xpics {
     gap: 0.5rem;
+    height: auto;
   }
-  .jy .xpics[data-n='4'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .jy .xpics[data-n='4'] li {
+  .jy .xpics li {
     aspect-ratio: 4 / 3;
   }
-  .jy .xpics[data-n='1'] li {
-    aspect-ratio: 4 / 3;
+  .jy .xpics[data-n='3'] li {
+    aspect-ratio: 3 / 4;
   }
   .jy .xpill {
     left: 0.375rem;
@@ -509,12 +505,9 @@ section.jy.ext {
     font-size: 0.625rem;
     letter-spacing: 0.08em;
   }
-  /* The composition's stacked pictures are about 150px wide on a phone and
-     under 140px on the narrowest: there the name is a size smaller, so
-     "Lake Maggiore" keeps one line, with a softer corner should a longer
-     name still wrap. */
-  .jy .xcomp[data-n='3'] li + li .xpill,
-  .jy .xcomp[data-n='4'] li + li .xpill {
+  /* Four two by two are about 170px wide on a phone and under 140px on the
+     narrowest: a softer corner there should a long name wrap. */
+  .jy .xpics[data-n='4'] .xpill {
     border-radius: 0.75rem;
   }
   .jy .xtables {
@@ -534,15 +527,14 @@ section.jy.ext {
 }
 
 /* The narrowest phones (320 to 374px): every name sits a little closer, so
-   "Lake Maggiore" keeps one line on a picture half the screen wide; on the
-   composition's stacked pictures and on three tiles side by side, under
-   140px and 100px wide, it is a size smaller as well. */
+   "Lake Maggiore" keeps one line on a picture half the screen wide; on four
+   pictures two by two and on three side by side, under 140px and 100px
+   wide, it is a size smaller as well. */
 @media (max-width: 374.98px) {
   .jy .xpill {
     letter-spacing: 0.08em;
   }
-  .jy .xcomp[data-n='3'] li + li .xpill,
-  .jy .xcomp[data-n='4'] li + li .xpill {
+  .jy .xpics[data-n='4'] .xpill {
     padding: 0.25rem 0.4375rem;
     font-size: 0.625rem;
     letter-spacing: 0.06em;

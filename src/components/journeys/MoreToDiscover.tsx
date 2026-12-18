@@ -26,8 +26,14 @@ const countriesOf = (j: Pick<Journey, 'country'>) => j.country.split(/\s*&\s*/);
  * "More to discover in Switzerland" showed the Adriatic and Italian
  * journeys), "to discover" kept together so every page breaks it the same
  * way. It can name the journey's own country again once there are several
- * journeys to a country. The journeys sharing a country with this one come
- * first, then the rest, each group in Marc's order.
+ * journeys to a country.
+ *
+ * Which journeys: those the client's copy document names for this page, in
+ * her order (the journey's `moreJourneys`, by slug; 17 December 2026), each
+ * shown only while it is published and still to come, and never the page's
+ * own. Where fewer than three remain, or the journey names none, the row is
+ * filled by the rule it had before: the journeys sharing a country with
+ * this one first, then the rest, each group in Marc's order.
  *
  * Three cards across on a laptop and wider. On a tablet the row is swiped
  * sideways with two cards across, and on a phone with one card and the edge
@@ -39,12 +45,16 @@ const countriesOf = (j: Pick<Journey, 'country'>) => j.country.split(/\s*&\s*/);
 export async function MoreToDiscover({ current }: { current: Journey }) {
   const own = countriesOf(current);
   const shares = (j: Journey) => countriesOf(j).some((c) => own.includes(c));
-  const others = (await getJourneys())
+  const ranked = (await getJourneys())
     .filter((j) => j.slug !== current.slug && j.status !== 'past')
     .sort(
       (a, b) => Number(shares(b)) - Number(shares(a)) || journeyRank(a.slug) - journeyRank(b.slug),
-    )
-    .slice(0, LIMIT);
+    );
+  // The journeys named for this page first, then the rule's, none twice.
+  const named = (current.moreJourneys ?? []).flatMap(
+    (slug) => ranked.find((j) => j.slug === slug) ?? [],
+  );
+  const others = [...new Set([...named, ...ranked])].slice(0, LIMIT);
   if (others.length === 0) return null;
 
   return (

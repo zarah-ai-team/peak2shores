@@ -10,7 +10,7 @@ import type { JourneyBook } from '@/lib/journeyTypes';
 /**
  * The Rhythm of Southern Africa first (Marc's email of 28 November 2026: "a
  * particularly prominent position"), then Switzerland, Italy, the Adriatic,
- * Southern Italy and Sicily. A journey not listed follows.
+ * Southern Italy, Sicily and China. A journey not listed follows.
  */
 export const journeyOrder = [
   'rhythm-of-southern-africa',
@@ -19,6 +19,8 @@ export const journeyOrder = [
   'adriatic-collection',
   'dolce-vita-southern-italy',
   'soul-of-sicily',
+  // China Reimagined, the seventh journey (the client's copy document of 5 December 2026).
+  'china-reimagined',
 ];
 
 /** A journey's place in Marc's order; unplaced journeys after. */

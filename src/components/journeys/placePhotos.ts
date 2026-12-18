@@ -124,6 +124,28 @@ export const placePhotos: Record<string, { src: string; alt: string; pos?: strin
     src: '/images/se-milan.jpg',
     alt: 'The marble facade of Milan’s Duomo on the cathedral square',
   },
+  // The places along the way on the Swiss Elegance hero's timeline (the
+  // client's copy document of 5 December 2026: Bern, Gstaad, Lavaux and Lake
+  // Orta), from Marc's Drive, so that pointing at them shows them as it does
+  // the stays. Gstaad is the meadows above the village: the photograph of
+  // its promenade's chalets is full of shop signs. Lake Orta has no
+  // photograph in the library yet, so pointing at it changes nothing.
+  // `pos` keeps Bern's clock face and Gstaad's mountains in the hero's wide
+  // crop (both photographs are upright).
+  Bern: {
+    src: '/images/drive/switzerland-bern-zytglogge.jpg',
+    alt: 'The Zytglogge clock tower and its astronomical clock in Bern’s old town at dusk',
+    pos: '50% 47%',
+  },
+  Gstaad: {
+    src: '/images/drive/switzerland-gstaad-meadow.jpg',
+    alt: 'A footpath across green Alpine meadows above Gstaad, a wooden barn and a railway line below the mountains',
+    pos: '50% 58%',
+  },
+  Lavaux: {
+    src: '/images/drive/switzerland-lavaux-vineyard-terraces.jpg',
+    alt: 'The terraced vineyards of Lavaux sloping down to Lake Geneva, the Alps across the water',
+  },
   // Italy Uncovered (Marc's review of 9 December 2026): Bologna is his Chapter
   // One photograph (paragraph 1225), Motor Valley the Ferrari he asks for
   // everywhere (paragraph 1080), Food Valley his Parmigiano Reggiano

@@ -1,23 +1,33 @@
-import type { JourneyRates } from '@/lib/data/journeyRateTypes';
+import { notIncluded, type JourneyRates } from '@/lib/data/journeyRateTypes';
 import { rangeWithYear, sicilyDepartures } from '../soul-of-sicily/dates';
 
 /*
  * La Dolce Vita in Southern Italy: Marc's two departures (his email of 27
- * November 2026). Pricing is to be finalized after the hotel selection and
- * costing review with Liberty Italy, so the table reads "On request", and no
- * guest count ever is shown. What's included follows his day-by-day (meals,
- * transfers, experiences) and his decisions of 28 November (Ishika's change
- * list, item 7): the transfer from Naples port to Naples Airport on Day 10
- * is included. The dates of the Rome extension and of The Soul of Sicily in
- * the notes are his coordinated dates (his review of 9 December 2026); The
- * Soul of Sicily's are read from its own Dates & Prices, spring with spring
- * and autumn with autumn.
+ * November 2026), each beginning in Bari and ending in Naples (the client's
+ * copy document of 5 December 2026). Pricing is to be finalized after the
+ * hotel selection and costing review with Liberty Italy, so the table reads
+ * "On request"; no single supplement and no guest count is ever shown.
+ * What's included follows his day-by-day (meals, transfers, experiences)
+ * and his decisions of 28 November (Ishika's change list, item 7): the
+ * transfer from Naples port to Naples Airport on Day 10 is included; the
+ * Journey Director's line closes the list (his ruling of 7 December:
+ * accommodation, meals, transport, experiences, people, as the copy
+ * document reorders it). The dates of the Rome extension and of The Soul of
+ * Sicily in the notes are his coordinated dates (his review of 9 December
+ * 2026); The Soul of Sicily's are read from its own Dates & Prices, spring
+ * with spring and autumn with autumn.
+ * What's Not Included: the flight line, then this journey's own line on the
+ * Rome extension and The Soul of Sicily, then the common lines every
+ * journey shares (the copy document's block S10), in place of four lines
+ * worded otherwise, and with the line on gratuities the page lacked.
  * Pricing & Journey Details and Booking & Payment are the texts every
  * journey shares (journeyRateTypes.ts); he supplied no line of this
  * journey's own for the first, so `details` keeps the site's.
  */
 export const rates: JourneyRates = {
   currency: 'USD',
+  begins: 'Bari',
+  ends: 'Naples',
   departures: [
     {
       start: '2027-05-08',
@@ -58,10 +68,6 @@ export const rates: JourneyRates = {
       text: 'Private motorboat crossings to and from Capri, with luggage handling',
     },
     {
-      icon: 'guide',
-      text: 'A dedicated Peaks2Shores Journey Director throughout, supported by expert local guides and specialists',
-    },
-    {
       icon: 'ticket',
       text: 'Alberobello, Ostuni and the Valle d’Itria, and Matera’s Sassi with an expert local guide',
     },
@@ -79,18 +85,18 @@ export const rates: JourneyRates = {
     },
     { icon: 'boat', text: 'Capri from the sea aboard traditional private gozzo boats' },
     { icon: 'glass', text: 'A farewell aperitivo and dinner on Capri' },
+    {
+      icon: 'guide',
+      text: 'A dedicated Peaks2Shores Journey Director throughout, supported by expert local guides and specialists',
+    },
   ],
-  excluded: [
+  excluded: notIncluded([
     { icon: 'plane', text: 'International flights to Bari and from Naples' },
     {
       icon: 'route',
       text: 'The optional Rome extension and The Soul of Sicily, each available as an addition',
     },
-    { icon: 'shield', text: 'Travel insurance, which we strongly recommend' },
-    { icon: 'glass', text: 'Meals and drinks not listed as included' },
-    { icon: 'sparkle', text: 'Optional activities and personal expenses' },
-    { icon: 'passport', text: 'Passport and visa fees' },
-  ],
+  ]),
   details: [
     {
       icon: 'route',

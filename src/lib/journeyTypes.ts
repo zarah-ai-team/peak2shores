@@ -336,11 +336,18 @@ export type JourneyFlyer = {
     label?: string;
   }[];
   /**
-   * This journey's own note on its hotels, shown under "Where you'll stay" in
-   * place of the shared one (that the final hotels may vary by departure).
+   * This journey's own accommodation disclaimer, in small type below the
+   * hotel cards of "Where you'll stay", in place of the standard one
+   * (`staysDisclaimer` in data/homeHotels.ts, the client's standard text S2):
+   * Southern Africa's says "hotels and lodges", China's names its ship.
    */
   hotelsNote?: string;
-  /** The stays section's opening line, in place of the shared one. */
+  /**
+   * No longer read: the standard hotel introduction stands on every journey
+   * (Marc's ruling of 7 December 2026; `staysOpening` in data/homeHotels.ts,
+   * shown by Stays.tsx whatever is set here). The field is kept so that
+   * older data still passes the type check; set it on no journey.
+   */
   staysIntro?: string;
   /**
    * An invitation after the itinerary (Marc's call to action for a
@@ -348,7 +355,11 @@ export type JourneyFlyer = {
    * with `addOn` (one of `addOns`) already ticked.
    */
   invite?: { text: string; cta: string; addOn?: string };
-  /** The overview's starred highlights, two columns (launch brief stay texts). */
+  /**
+   * The Journey Highlights, six on every journey: a section of their own
+   * after "The journey", three across on a laptop, and the in-page menu's
+   * first entry (JyHighlights; the client's wireframe of December 2026).
+   */
   highlights?: string[];
   /**
    * The journey's signature experiences, each with its photograph, in a
@@ -364,8 +375,10 @@ export type JourneyFlyer = {
    * "The Peaks2Shores Difference": what sets the journey apart, as short
    * titled points, in a section of its own with an in-page menu entry. The
    * title defaults to "The Peaks2Shores Difference", the menu's name for it
-   * (`tab`) to "The Difference"; `closing` is a last line set apart under the
-   * points.
+   * (`tab`) to "The Difference". The journey's own: `intro` and points 01
+   * to 03 (`items`). Points 04 to 06 and the closing quote are the same on
+   * every journey and held once, in lib/journeyDifference.ts (Marc's ruling
+   * of 7 December 2026); `shared` and `closing` here are no longer read.
    */
   difference?: {
     title?: string;
@@ -378,12 +391,13 @@ export type JourneyFlyer = {
      */
     items: { title: string; text: string; icon?: DifferenceIconName }[];
     /**
-     * Points 04 to 06, whose titles are the same on every journey
-     * (DIFFERENCE_SHARED in lib/journeyDifference.ts): this journey's words
-     * for each. They follow `items` (points 01 to 03), in this order.
+     * No longer read: points 04 to 06 are the same on every journey, titles
+     * and words (DIFFERENCE_SHARED in lib/journeyDifference.ts, the client's
+     * standard text S3). Kept so that data which still sets it passes the
+     * type check.
      */
     shared?: { time: string; connections: string; groups: string };
-    /** Left out: the closing quote every journey shares (DIFFERENCE_CLOSING). */
+    /** No longer read: every journey closes on the one quote (DIFFERENCE_CLOSING, standard text S4). */
     closing?: string;
   };
   /**
@@ -475,15 +489,17 @@ export type JourneyFlyer = {
     slug: string;
     cta: string;
     /**
-     * Its pictures, the first the tall one of the composition. `pos` (a CSS
-     * object-position, "62% 50%") moves a picture's subject into its frame
-     * here, where the picture's own position in the media library does not suit.
+     * Its pictures, two to four in one row of equal frames across the band
+     * (the client's wireframe of December 2026); one alone stands in a
+     * single frame beside the words. `pos` (a CSS object-position,
+     * "62% 50%") moves a picture's subject into its frame here, where the
+     * picture's own position in the media library does not suit.
      */
     photos: { media: MediaKey; label: string; pos?: string }[];
     /**
-     * How the banner sets its pictures. Left out, 'composition': one tall
-     * picture with the others stacked beside it. 'tiles': equal, separate
-     * pictures. 'carousel': one picture at a time in one frame.
+     * How the banner sets its pictures. 'carousel': one picture at a time
+     * in one frame beside the words. Left out ('composition'), or 'tiles':
+     * the row of equal frames; the two no longer differ (PartnerBanner).
      */
     photosLayout?: 'composition' | 'tiles' | 'carousel';
     /**
@@ -512,7 +528,7 @@ export type JourneyFlyer = {
     tab?: string;
     /** Its pictures, two to four (`pos` as on `extension.photos`). Left out: the paired journey's lead picture. */
     photos?: { media: MediaKey; label: string; pos?: string }[];
-    /** How its pictures are set, as `extension.photosLayout`. Left out: 'composition'. */
+    /** How its pictures are set, as `extension.photosLayout`: the row of equal frames unless 'carousel'. */
     photosLayout?: 'composition' | 'tiles' | 'carousel';
     /** Its route. Left out: the paired journey's own stays and nights; `[]` shows none. */
     route?: { place: string; nights: number }[];
@@ -523,9 +539,10 @@ export type JourneyFlyer = {
     /** Lines under the tables. */
     notes?: string[];
     /**
-     * Where the box stands on the page, and its menu entry with it: after the itinerary with the
-     * other partner sections ('itinerary', the default), after the stays ('stays'), or after the
-     * ways to combine the journey ('combinations').
+     * No longer read: on every journey the box stands with the other sections that combine or
+     * extend the journey, after the itinerary and before the ways to combine it, and its menu
+     * entry with it (the client's wireframe of December 2026, section 6; the journey's page).
+     * Kept so that data which still sets it passes the type check.
      */
     after?: 'itinerary' | 'stays' | 'combinations';
   };
@@ -594,6 +611,26 @@ export type Journey = {
    * first of `country`.
    */
   mainCountry?: string;
+  /**
+   * The journeys shown under this one in "More journeys to discover", by slug
+   * and in this order, where the client's copy document names them (17 Dec
+   * 2026). A slug that is not published, has departed or is this journey's
+   * own is skipped; where fewer than three remain the row is filled by its
+   * own rule, and without the field that rule picks all three: the journeys
+   * sharing a country first, then the rest, in Marc's order (MoreToDiscover).
+   */
+  moreJourneys?: string[];
+  /**
+   * The credit lines of the places whose own photographs this page shows
+   * outside the hotel pop-ups (a museum, a restaurant, a railway), each exactly
+   * as the client gave it. Shown as one small line at the foot of the page and
+   * never on a photograph (the client's credit rule of 13 Dec 2026), after
+   * Essential information: "Photographs: A · B." (JyCredits, which leaves
+   * out a label an entry brings with it, "Photo:" or "Photo credit:", and
+   * prints each credit once). Hotels are credited in their pop-ups and free
+   * stock is never credited: neither belongs here. No entries, no line.
+   */
+  photoCredits?: string[];
   region: string;
   /** Where the journey sits on the globe: [longitude, latitude]. */
   coords: [number, number];

@@ -97,6 +97,8 @@ export type StoryPlace = {
  *   out at sea, behind the wooded island's tree line.
  * - Southern Africa: a game drive at sunset (the client's photograph), the
  *   name in the warm sky, in front of the land (no cut-out yet).
+ * - China: the Great Wall at sunset (one of the pictures Marc chose for
+ *   China), the name in the evening sky over the watchtower (no cut-out yet).
  *
  * `width` and `height` are the photograph's own; `skyline` is read from the
  * skyline the cut-out script prints for it (where its land first rises, across
@@ -154,6 +156,25 @@ export const SCENES: Record<string, StoryScene> = {
     skyline: 0.4,
     sink: 0,
     shade: 0.14,
+  },
+  // The Great Wall at sunset, from the pictures Marc chose for China (17
+  // December 2026): the name in the evening sky, its foot along the far
+  // ridge, so the watchtower stands whole beneath it. No cut-out yet: the
+  // name stands in front. On a laptop the picture is shown from nearer its
+  // top (`y`), which leaves air between the header and the name on a short
+  // screen; on a phone the watchtower is brought to the middle (`xNarrow`).
+  // The veil holds the white name against the bright sky beside the sun.
+  china: {
+    src: '/images/drive/china-great-wall-watchtower-sunset.jpg',
+    cutout: null,
+    width: 2560,
+    height: 1707,
+    x: 0.5,
+    xNarrow: 0.4,
+    y: 0.4,
+    skyline: 0.4,
+    sink: 0,
+    shade: 0.24,
   },
 };
 

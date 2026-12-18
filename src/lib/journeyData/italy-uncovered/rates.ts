@@ -1,24 +1,34 @@
-import type { JourneyRates } from '@/lib/data/journeyRateTypes';
+import { notIncluded, type JourneyRates } from '@/lib/data/journeyRateTypes';
 
 /*
- * Italy Uncovered: one departure in 2027, set to begin in Bologna as Swiss
- * Elegance ends in Milan, whose date Marc has not published yet (his review
- * of 9 December 2026). So no departure is entered and the page invites an
- * inquiry in place of the table. Enter the date here, and in the journey's
- * record, when he gives it; a price for both journeys together goes in the
- * departure's `withExtension` once he sets one. His words, from Liberty
- * Italy's itinerary and costing of 30 November 2026 (paragraphs 1401-1466):
- * the opening sentence, What's Included in his four groups and in his
- * order, What's Not Included, the lines of `details`, and the Ferrari
- * driving requirements, which close Pricing & Journey Details rather than
- * the itinerary (paragraph 1453). Pricing & Journey Details and Booking &
+ * Italy Uncovered: one departure in 2027, Saturday June 19 to Sunday June 27
+ * (9 days), beginning in Bologna the day Swiss Elegance ends in Milan. Marc
+ * gave the day it begins, June 19 (his reply of 7 December 2026, in Ishika's
+ * list of 12 December); the day it ends is counted from its nine days, and
+ * is for him to confirm. It begins in Bologna and ends in Venice (the
+ * client's copy document of 5 December). The selling price is to follow, so
+ * the table reads "On request"; a price for both journeys together goes in
+ * the departure's `withExtension` once he sets one. The opening sentence is
+ * the shared one (the document's standard introduction). His words, from
+ * Liberty Italy's itinerary and costing of 30 November 2026 (paragraphs
+ * 1401-1466): What's Included under his four headings, the lines of
+ * `details`, and the Ferrari driving requirements, which close Pricing &
+ * Journey Details rather than the itinerary (paragraph 1453). In What's
+ * Included the Journey Director's line, word for word, now closes the
+ * experiences, after them and before the inclusions for guests combining
+ * both journeys: his ruling of 7 December puts the people last on every
+ * journey (accommodation, meals, transport, experiences, people), where his
+ * list had the line under "Transportation & Journey Support"; the headings
+ * are as he wrote them. What's Not Included is his flight line, then the
+ * common lines every journey shares (the document's block S10), in place of
+ * the five lines of his own wording. Pricing & Journey Details and Booking &
  * Payment are otherwise the texts every journey shares (journeyRateTypes.ts).
  */
 export const rates: JourneyRates = {
   currency: 'USD',
-  intro:
-    'Each departure is limited to 10–18 guests. Prices are per person in US dollars (USD), based on double occupancy. Single occupancy is available at a supplement.',
-  departures: [],
+  begins: 'Bologna',
+  ends: 'Venice',
+  departures: [{ start: '2027-06-19', end: '2027-06-27', confirmed: 0 }],
   included: [
     {
       title: 'Accommodation & Hospitality',
@@ -46,10 +56,6 @@ export const rates: JourneyRates = {
         { icon: 'boat', text: 'Private water taxi transfer to our Venetian hotel.' },
         // Marc's "water taci" set right.
         { icon: 'boat', text: 'Departure water taxi transfer to Venice Marco Polo Airport.' },
-        {
-          icon: 'guide',
-          text: 'A dedicated English-speaking Peaks2Shores Journey Director throughout the journey, complemented by knowledgeable local guides and specialists.',
-        },
       ],
     },
     {
@@ -100,6 +106,11 @@ export const rates: JourneyRates = {
           icon: 'ticket',
           text: 'Entrance fees for all specifically included visits and experiences.',
         },
+        // The people, last of the journey's own inclusions (Marc's ruling of 7 December 2026).
+        {
+          icon: 'guide',
+          text: 'A dedicated English-speaking Peaks2Shores Journey Director throughout the journey, complemented by knowledgeable local guides and specialists.',
+        },
       ],
     },
     {
@@ -111,17 +122,7 @@ export const rates: JourneyRates = {
       ],
     },
   ],
-  excluded: [
-    { icon: 'plane', text: 'International flights.' },
-    { icon: 'shield', text: 'Travel and medical insurance, which we strongly recommend.' },
-    { icon: 'glass', text: 'Meals and beverages not specifically listed as included.' },
-    { icon: 'sparkle', text: 'Optional activities, spa treatments and personal expenses.' },
-    { icon: 'passport', text: 'Passport and visa fees.' },
-    {
-      icon: 'gratuity',
-      text: 'Gratuities for services not specifically included in the journey.',
-    },
-  ],
+  excluded: notIncluded([{ icon: 'plane', text: 'International flights.' }]),
   details: [
     {
       icon: 'route',

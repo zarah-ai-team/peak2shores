@@ -1,10 +1,28 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react';
 import { keepPlace } from '@/lib/keepPlace';
 
 /** How many of the paragraphs after the opening one show before "Read more". */
 const KEEP = 1;
+
+/** Where "The journey" stands in two columns (journey-editorial.css). */
+const TWO_COLUMNS = '(min-width: 801px)';
+const watchColumns = (onChange: () => void) => {
+  const mq = window.matchMedia(TWO_COLUMNS);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
+const inColumns = () => window.matchMedia(TWO_COLUMNS).matches;
+const notYet = () => false;
 
 /**
  * The body of Marc's introduction on a journey's overview (JyIntro), under
@@ -18,11 +36,24 @@ const KEEP = 1;
  * for them as well. An introduction of two paragraphs or fewer shows whole,
  * without the button.
  *
+ * `wide`: what changes where the overview stands in two columns (from
+ * 801px), beside Marc's note, so the introduction does not end well above the
+ * note's card; a phone keeps the fold as it is. 'whole': the rest shows whole
+ * and the button is away (`data-wide`, journey-editorial.css), and the rest
+ * is in reach of screen readers and the keyboard there. 'more': one more
+ * paragraph shows before the fold. The second takes effect once the page has
+ * hydrated.
+ *
  * Marc's last line, where short, is his closing thought ("It is a place you
  * feel."): set apart in the serif's italic (`ip end`).
  */
-export function IntroMore({ paras }: { paras: string[] }) {
+export function IntroMore({ paras, wide }: { paras: string[]; wide?: 'whole' | 'more' }) {
   const [open, setOpen] = useState(false);
+  /* In two columns now (false until the page has hydrated: the stylesheet
+     already shows a 'whole' rest there). */
+  const columns = useSyncExternalStore(watchColumns, inColumns, notYet);
+  const whole = wide === 'whole' && columns;
+  const keep = wide === 'more' && columns ? KEEP + 1 : KEEP;
   const [full, setFull] = useState<number | null>(null);
   /* Closing folds the rest away at once (`data-snap`), so the page can move
      by what it lost in the same frame; opening glides. `pressed` is where
@@ -34,8 +65,8 @@ export function IntroMore({ paras }: { paras: string[] }) {
   const id = useId();
 
   const folds = paras.length > KEEP + 1;
-  const shown = folds ? paras.slice(0, KEEP) : paras;
-  const hidden = folds ? paras.slice(KEEP) : [];
+  const shown = folds ? paras.slice(0, keep) : paras;
+  const hidden = folds ? paras.slice(keep) : [];
   const classOf = (p: string, k: number) =>
     k === paras.length - 1 && paras.length > 1 && p.length <= 100 ? 'ip end' : 'ip';
 
@@ -80,12 +111,13 @@ export function IntroMore({ paras }: { paras: string[] }) {
             className="ov-rest"
             data-open={open ? '' : undefined}
             data-snap={snap ? '' : undefined}
-            inert={!open}
+            data-wide={wide === 'whole' ? '' : undefined}
+            inert={!open && !whole}
             style={full ? ({ '--full': `${full}px` } as CSSProperties) : undefined}
           >
             <div>
               {hidden.map((p, k) => (
-                <p key={p} className={classOf(p, k + KEEP)}>
+                <p key={p} className={classOf(p, k + keep)}>
                   {p}
                 </p>
               ))}
@@ -95,6 +127,7 @@ export function IntroMore({ paras }: { paras: string[] }) {
             ref={button}
             type="button"
             className="ov-toggle"
+            data-wide={wide === 'whole' ? '' : undefined}
             aria-expanded={open}
             aria-controls={id}
             onClick={(e) => {

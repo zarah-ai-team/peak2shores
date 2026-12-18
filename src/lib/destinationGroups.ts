@@ -5,6 +5,9 @@
  * The Destinations page and the site menu both read this list, so a country
  * the catalog names on its own ('Zimbabwe') is shown under the one place
  * ('Southern Africa') in both. A country no group names stands on its own.
+ * China follows them: the country of the seventh journey, China Reimagined
+ * (the client's copy document of 5 December 2026), last as its journey is in
+ * Marc's order.
  */
 export const DESTINATION_GROUPS: readonly { slug: string; country: string; countries: string[] }[] =
   [
@@ -16,6 +19,7 @@ export const DESTINATION_GROUPS: readonly { slug: string; country: string; count
       country: 'Southern Africa',
       countries: ['Southern Africa', 'South Africa', 'Zimbabwe', 'Botswana', 'Zambia'],
     },
+    { slug: 'china', country: 'China', countries: ['China'] },
   ];
 
 /** The group a catalog country belongs to, if any. */

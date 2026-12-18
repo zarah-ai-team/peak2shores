@@ -26,6 +26,9 @@ const homeFrames: Record<string, MediaKey> = {
   // A small boat beneath the arch of Capri's Faraglioni (the journey's page
   // opens on the Faraglioni from above).
   'dolce-vita-southern-italy': 'home-jr-dolce-vita',
+  // The Great Wall at sunset, from the pictures Marc chose for China (the
+  // journey's page opens on his Temple of Heaven).
+  'china-reimagined': 'dr-china-great-wall-watchtower-sunset',
 };
 
 /* The flipbook's journeys still to come, as slides. */
@@ -110,6 +113,7 @@ const titlePlaces: Record<string, string[]> = {
   'adriatic-collection': ['Adriatic'],
   'soul-of-sicily': ['Sicily'],
   'dolce-vita-southern-italy': ['Southern Italy'],
+  'china-reimagined': ['China'],
 };
 
 /* Where a wide crop of the frame centres, when the middle would cut a face. */

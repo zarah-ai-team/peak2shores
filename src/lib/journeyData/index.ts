@@ -6,6 +6,7 @@ import * as italyUncovered from './italy-uncovered';
 import * as adriaticCollection from './adriatic-collection';
 import * as dolceVitaSouthernItaly from './dolce-vita-southern-italy';
 import * as soulOfSicily from './soul-of-sicily';
+import * as chinaReimagined from './china-reimagined';
 
 /**
  * Everything the site holds about one journey, a folder each: its record
@@ -20,7 +21,7 @@ export type JourneyModule = {
 };
 
 /**
- * The journeys in catalog order (the order of "No. 01" to "No. 06"). Read
+ * The journeys in catalog order (the order of "No. 01" to "No. 07"). Read
  * through the files that serve the site: journeys.ts (the catalog),
  * data/journeyRates.ts, data/flipbook.ts and journeyCards.ts. The files in
  * these folders import types and plain constants only (journeyTypes.ts,
@@ -34,4 +35,5 @@ export const journeyModules: JourneyModule[] = [
   adriaticCollection,
   dolceVitaSouthernItaly,
   soulOfSicily,
+  chinaReimagined,
 ];

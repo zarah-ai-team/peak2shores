@@ -999,6 +999,25 @@ html[data-dz-open] {
     aspect-ratio: 4 / 5;
   }
 }
+/* However many cards there are, each keeps a quarter of the row on a laptop
+   and a half on a tablet, as when there were four, and a row that is not
+   full stands centred under the heading (three since China Reimagined
+   opened, 17 December 2026). A phone keeps its swiped row below. */
+@media (min-width: 640.02px) {
+  .dz-soon {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dz-soon > li {
+    flex: 0 0 calc((100% - 3 * clamp(1rem, 1.6vw, 1.75rem)) / 4);
+  }
+}
+@media (min-width: 640.02px) and (max-width: 1099.98px) {
+  .dz-soon > li {
+    flex-basis: calc((100% - clamp(1rem, 1.6vw, 1.75rem)) / 2);
+  }
+}
 /* A phone: one row, swiped sideways, the next card showing at the edge. The
    row's own padding leaves room for a card's focus ring. */
 @media (max-width: 640px) {

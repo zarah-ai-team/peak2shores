@@ -29,27 +29,40 @@ export const hotel: HotelRecord = {
       text: 'Kapama Private Game Reserve covers 15,000 hectares of bushveld in the Greater Kruger, home to the Big Five and some 350 bird species. Twice-daily game drives in open vehicles, with a guide and an assistant guide, set out from the lodge.',
     },
   ],
-  /* Marc's review of 9 December 2026 (paragraph 622) replaces the entrance
-     at dusk with "a more inviting photograph" on the card: the pop-up opens
-     on the lodge's lounge too, and the entrance follows it. */
-  photos: shots('© Kapama Private Game Reserve', 'https://kapama.com/kapama-river-lodge/', [
+  /* The lodge's own photographs, from its library for travel agents (Ishika's
+     emails of 2 and 13 December 2026; her credit line: "Photo: Kapama"). The
+     pop-up opens on the restaurant and its fire pits at dusk.
+     The suite our guests are given is still to be confirmed (her email of
+     2 December), so the two room photographs are described as suites of the
+     lodge and name no category; the library files the first under its Tamboti
+     Superior suites and the second under its Marula suites. */
+  photos: shots('Photo: Kapama', 'https://kapama.com/kapama-agent-section/', [
     {
-      src: '/images/hotels/kapama-river-lodge/02-entrance-lounge.jpg',
-      alt: 'A lounge under a high thatched roof, cream armchairs before lit niches and the stone walls of the lodge',
-      width: 1600,
-      height: 1080,
-      tab: 'hotel',
-    },
-    {
-      src: '/images/hotels/kapama-river-lodge/01-entrance-at-dusk.jpg',
-      alt: 'A thatched entrance pavilion at Kapama at dusk, the Kapama name on a stone wall and the bush around it',
+      src: '/images/hotels/kapama-river-lodge/11-restaurant-and-fire-pits-at-dusk.jpg',
+      alt: 'The restaurant building at Kapama River Lodge at dusk, lit behind its glass front, a sunken stone seating area with two fire pits before it and the bush beside it',
       width: 2000,
-      height: 1333,
+      height: 1334,
       tab: 'hotel',
     },
-    /* The card's photograph, the one he links, from his Drive ("Kapama River
-       Lodge lounge area.jpg"). A small web copy (1100 px wide), so it comes
-       last in the pop-up's gallery, after the larger photographs. */
+    {
+      src: '/images/hotels/kapama-river-lodge/12-check-in-lounge.jpg',
+      alt: 'The lodge’s open-sided check-in lounge: sofas, armchairs and a wooden coffee table on a woven rug beside a stone wall, trees outside',
+      width: 2560,
+      height: 1710,
+      tab: 'hotel',
+    },
+    {
+      src: '/images/hotels/kapama-river-lodge/13-arrival-pavilion-at-nightfall.jpg',
+      alt: 'The lodge’s arrival pavilion at nightfall, its thatched gable roof lit from within above the entrance steps',
+      width: 2560,
+      height: 1707,
+      tab: 'hotel',
+    },
+    /* The card's photograph stays the one Marc chose and links in his review
+       of 9 December 2026 (paragraph 622, "a more inviting photograph" than the
+       entrance), from his Drive ("Kapama River Lodge lounge area.jpg"). A
+       small web copy (1100 px wide), so it comes last in the pop-up's
+       gallery, after the larger photographs. */
     {
       src: '/images/drive/south-africa-kapama-river-lodge-lounge.jpg',
       alt: 'Thatched lounge with a chandelier and fireplace at Kapama River Lodge',
@@ -57,64 +70,64 @@ export const hotel: HotelRecord = {
       height: 733,
       tab: 'hotel',
       card: true,
+      source: 'https://kapama.com/kapama-river-lodge/',
     },
     {
-      src: '/images/hotels/kapama-river-lodge/03-tamboti-superior-suite.jpg',
-      alt: 'A suite at Kapama River Lodge: a wide bed and armchairs before glass doors onto a balcony over the bush',
-      width: 2000,
-      height: 1334,
+      src: '/images/hotels/kapama-river-lodge/14-tamboti-superior-suite-bedroom.jpg',
+      alt: 'A suite at Kapama River Lodge under a beamed ceiling: the bed, armchairs, a desk below a lit oval mirror and sliding glass doors to the bush',
+      width: 2560,
+      height: 1707,
       tab: 'rooms',
     },
     {
-      src: '/images/hotels/kapama-river-lodge/04-suite.jpg',
-      alt: 'A suite under a beamed ceiling, the bed facing open glass doors and the bushveld beyond',
+      src: '/images/hotels/kapama-river-lodge/15-marula-suite-bedroom.jpg',
+      alt: 'A suite at the lodge: a bed between two lamps under timber beams, a hide-covered chest at its foot and doors open to a deck over the bush',
       width: 2560,
       height: 1690,
       tab: 'rooms',
     },
     {
-      src: '/images/hotels/kapama-river-lodge/05-boma.jpg',
-      alt: 'The lodge’s open-air Boma at dusk, a fire burning in its pit before the lit dining pavilion',
-      width: 1920,
-      height: 850,
+      src: '/images/hotels/kapama-river-lodge/16-xitsumbeni-restaurant-and-deck.jpg',
+      alt: 'Xitsumbeni restaurant: tables laid with lanterns on the covered wooden deck and in the open dining room under woven lampshades, the bush beyond',
+      width: 2560,
+      height: 1708,
       tab: 'dining',
     },
     {
-      src: '/images/hotels/kapama-river-lodge/06-siyadla.jpg',
-      alt: 'Siyadla’s dining room, tables laid before a stone fireplace with a fire burning',
-      width: 1600,
-      height: 1080,
+      src: '/images/hotels/kapama-river-lodge/17-boma-dinner-tables-and-fire.jpg',
+      alt: 'The Boma: dinner tables under a timber pergola hung with woven lanterns, a fire burning on the sand in front',
+      width: 2560,
+      height: 1708,
       tab: 'dining',
     },
     {
-      src: '/images/hotels/kapama-river-lodge/07-main-pool-and-cocktail-bar.jpg',
-      alt: 'The lodge’s main pool and cocktail bar from the air, loungers along the water and the bush around',
-      width: 1519,
-      height: 966,
+      src: '/images/hotels/kapama-river-lodge/18-spa-pool-pavilions-and-elephant.jpg',
+      alt: 'The Spa & Wellness Centre: thatched pavilions with day beds over the pool, an elephant drinking at the pool’s edge',
+      width: 2560,
+      height: 1702,
       tab: 'spa',
     },
     {
-      src: '/images/hotels/kapama-river-lodge/08-spa-pool.jpg',
-      alt: 'The spa’s lap pool between thatched treatment rooms under a cloudy sky',
+      src: '/images/hotels/kapama-river-lodge/19-lodge-pool-at-dusk.jpg',
+      alt: 'The lodge’s swimming pool at dusk from a covered terrace with loungers and lanterns, parasols and sunbeds along the far side',
       width: 2560,
       height: 1707,
       tab: 'spa',
     },
+    /* On the reserve: from the library's Activities and Wildlife folders. */
     {
-      src: '/images/hotels/kapama-river-lodge/09-elephant-on-the-reserve.jpg',
-      alt: 'An elephant in tall golden grass on Kapama Private Game Reserve',
-      width: 1600,
-      height: 1080,
+      src: '/images/hotels/kapama-river-lodge/20-leopard-on-a-game-drive.jpg',
+      alt: 'A leopard walking along a sandy track on Kapama Private Game Reserve, guests in an open game-drive vehicle behind it',
+      width: 2560,
+      height: 1709,
       tab: 'nearby',
-      source: 'https://kapama.com/',
     },
     {
-      src: '/images/hotels/kapama-river-lodge/10-rhinos-on-a-game-drive.jpg',
-      alt: 'Two white rhinos crossing a track in front of guests in an open game-drive vehicle',
-      width: 1980,
-      height: 1080,
+      src: '/images/hotels/kapama-river-lodge/21-elephant-family-at-a-waterhole.jpg',
+      alt: 'Two elephants and two calves drinking at a waterhole on Kapama Private Game Reserve',
+      width: 2560,
+      height: 1707,
       tab: 'nearby',
-      source: 'https://kapama.com/game-drives/',
     },
   ]),
 };

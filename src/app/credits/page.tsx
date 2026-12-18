@@ -15,7 +15,9 @@ type Credit = {
   slot: string;
   /**
    * `client` marks media Peaks2Shores supplied itself, `hotel` a hotel's own
-   * photograph (the hotel pop-ups on the journey pages); anything else is stock.
+   * photograph (the hotel pop-ups on the journey pages), `venue` the own
+   * photograph of a place or an experience on a journey (a museum, a
+   * restaurant, a railway; shown on the journey pages); anything else is stock.
    */
   source?: string;
   title: string;
@@ -39,9 +41,12 @@ const libraries: Record<string, string> = {
   shutterstock: 'Shutterstock',
 };
 
-/** The website a hotel's photograph comes from, "schweizerhof-luzern.ch". */
+/** The website a hotel's or a place's photograph comes from, "schweizerhof-luzern.ch". */
 const siteOf = (row: Credit) =>
   row.pageUrl ? new URL(row.pageUrl).hostname.replace(/^www\./, '') : '';
+
+/** A hotel's or a place's own photograph: not stock, and listed apart from it. */
+const isOwners = (row: Credit) => row.source === 'hotel' || row.source === 'venue';
 
 const authorOf = (row: Credit) => {
   const library = libraries[row.source ?? ''];
@@ -77,7 +82,7 @@ const TITLE_TARGET =
 /**
  * One table of credits: the photograph (linked to its source page), who it is
  * credited to, and a last column (the license for stock, the website it comes
- * from for a hotel's photograph). Below 640px each row stacks.
+ * from for a hotel's or a place's own photograph). Below 640px each row stacks.
  *
  * `lastKind` says what that last column holds. A `license` is a few words that
  * never break: below 640px it stands beside the author, so a credit takes two
@@ -131,13 +136,11 @@ function CreditTable({
             >
               {row.pageUrl ? (
                 // A stock photograph's page holds its license; the page a
-                // hotel's photograph was taken from does not, so it is a plain
-                // link.
+                // hotel's or a place's own photograph is linked to does not,
+                // so it is a plain link.
                 <a
                   href={row.pageUrl}
-                  rel={
-                    row.source === 'hotel' ? 'noopener noreferrer' : 'noopener noreferrer license'
-                  }
+                  rel={isOwners(row) ? 'noopener noreferrer' : 'noopener noreferrer license'}
                   className={`prose-link ${TITLE_TARGET}`}
                 >
                   {titleOf(row)}
@@ -164,7 +167,8 @@ function CreditTable({
 }
 
 /**
- * Attribution for the stock photography, and for the hotels' own photographs.
+ * Attribution in three lists: the stock photography, the hotels' own
+ * photographs, and the own photographs of the places the journeys visit.
  *
  * Most frames are Unsplash (no attribution required, credited as a courtesy);
  * the few Wikimedia Commons frames are CC BY-SA and do require visible credit.
@@ -174,8 +178,18 @@ function CreditTable({
  *
  * The hotels' photographs (the hotel pop-ups on the journey pages, and a few
  * elsewhere: the homepage, Where we stay, the ways to travel) come from each
- * hotel's official website; they are listed apart, credited as the hotel
- * gives it, each linked to the page it was taken from.
+ * hotel's media library or its official website; they are listed apart,
+ * credited as the hotel gives it, each linked to a public page of the hotel
+ * (its media page or its website, never a library's private share link).
+ *
+ * The third list holds the photographs a journey page shows that belong to a
+ * place or an experience on the journey (a museum, a restaurant, a railway;
+ * `source: 'venue'`), from its media library or its website. Each journey
+ * page names them in one line at its foot (`photoCredits`, JyCredits), which
+ * links here. The credit is the client's line for it where she gave one, and
+ * the owner's name otherwise; the link is a public page of the owner. Nothing
+ * here may suggest a partnership or a sponsorship (the client's rule of
+ * 13 December 2026), and free stock is not credited on the journey pages.
  *
  * The films and photographs the client supplied are recorded in
  * `reports/image-asset-plan.md`, not in the manifest, because everything under
@@ -186,17 +200,19 @@ function CreditTable({
 export default function CreditsPage() {
   const all = (Object.values(credits) as Credit[]).sort((a, b) => a.slot.localeCompare(b.slot));
   const stock = all.filter(
-    (row) => row.source !== 'hotel' && (row.source !== 'client' || (row.author && row.licence)),
+    (row) => !isOwners(row) && (row.source !== 'client' || (row.author && row.licence)),
   );
   const hotels = all.filter((row) => row.source === 'hotel');
+  const venues = all.filter((row) => row.source === 'venue');
 
   return (
     <>
       <PageTitle kicker="Credits" title="Photography." variant="stacked">
         The photographs and films listed below are used under the licenses shown. Each links to its
         source on Unsplash, Pexels or Wikimedia Commons, where the license text and the author’s
-        full attribution can be found. The hotels’ own photographs follow, each credited to its
-        hotel and linked to the hotel’s page it comes from.
+        full attribution can be found. Two more lists follow: the hotels’ own photographs, and
+        photographs from the places we visit, each credited to its owner and linked to the owner’s
+        media page or website.
       </PageTitle>
 
       {/* The table is several screens tall, so the default 15% threshold is
@@ -220,12 +236,34 @@ export default function CreditsPage() {
             </h2>
             <p className="prose-body-sm measure m-0 mb-6">
               Most are shown in the hotel pop-ups on the journey pages, a few elsewhere on the site.
-              Each photograph is the hotel’s own, taken from its official website and credited as
-              the hotel gives it.
+              Each photograph is the hotel’s own, from its media library or its official website,
+              and credited as the hotel gives it.
             </p>
             <CreditTable
               rows={hotels}
               caption="Hotel photograph, credit and source"
+              authorHead="Credit"
+              lastHead="Website"
+              last={siteOf}
+              lastKind="website"
+            />
+          </Reveal>
+        </section>
+      )}
+
+      {venues.length > 0 && (
+        <section className="container-site pb-section-sm" aria-labelledby="credits-venues">
+          <Reveal amount={0}>
+            <h2 id="credits-venues" className="h3 m-0 mb-4">
+              Photographs from the places we visit
+            </h2>
+            <p className="prose-body-sm measure m-0 mb-6">
+              Each is the owner’s own photograph, from its media library or its website, and
+              credited to its owner.
+            </p>
+            <CreditTable
+              rows={venues}
+              caption="Photograph from a place we visit, credit and source"
               authorHead="Credit"
               lastHead="Website"
               last={siteOf}

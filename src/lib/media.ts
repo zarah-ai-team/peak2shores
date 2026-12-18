@@ -2585,6 +2585,291 @@ export const media = {
     alt: 'Victoria Falls seen from above, the Zambezi dropping into the gorge beside the Victoria Falls Bridge',
     pos: '45% 68%',
   },
+  'dr-italy-rome-colosseum-spring': {
+    label: 'Drive · italy rome colosseum spring',
+    brief: 'Ishika’s email of 12 Dec 2026 (pictures), added 17 Dec 2026.',
+    tone: '#647a90',
+    src: '/images/drive/italy-rome-colosseum-spring.jpg',
+    alt: 'The Colosseum in Rome in bright spring light, its arches framed by fresh green branches',
+  },
+  'dr-italy-lake-maggiore-isola-bella-alps': {
+    label: 'Drive · italy lake maggiore isola bella alps',
+    brief: 'Ishika’s email of 12 Dec 2026 (pictures), added 17 Dec 2026.',
+    tone: '#517995',
+    src: '/images/drive/italy-lake-maggiore-isola-bella-alps.jpg',
+    alt: 'Isola Bella and its terraced palace gardens on the blue water of Lake Maggiore, snow-capped Alps beyond',
+  },
+  'dr-italy-milan-duomo-piazza-sunset': {
+    label: 'Drive · italy milan duomo piazza sunset',
+    brief: 'Ishika’s email of 12 Dec 2026 (pictures), added 17 Dec 2026.',
+    tone: '#546779',
+    src: '/images/drive/italy-milan-duomo-piazza-sunset.jpg',
+    alt: 'Piazza del Duomo in Milan at sunset, the cathedral and the Galleria Vittorio Emanuele II glowing under an orange sky',
+  },
+  'dr-zimbabwe-victoria-falls-zambezi-aerial': {
+    label: 'Drive · zimbabwe victoria falls zambezi aerial',
+    brief: 'Ishika’s email of 12 Dec 2026 (pictures), added 17 Dec 2026.',
+    tone: '#4e5e70',
+    src: '/images/drive/zimbabwe-victoria-falls-zambezi-aerial.jpg',
+    alt: 'Victoria Falls from the air, the wide Zambezi and its green islands pouring into the gorge beside the bridge',
+    pos: '50% 62%',
+  },
+  'dr-italy-matera-sassi-cathedral-ravine': {
+    label: 'Drive · italy matera sassi cathedral ravine',
+    brief: 'Ishika’s email of 12 Dec 2026 (pictures), added 17 Dec 2026.',
+    tone: '#6f7c88',
+    src: '/images/drive/italy-matera-sassi-cathedral-ravine.jpg',
+    alt: 'The Sassi of Matera, stone houses climbing to the cathedral bell tower above the green ravine',
+  },
+  'dr-china-great-wall-watchtower-sunset': {
+    label: 'Drive · china great wall watchtower sunset',
+    brief: 'Marc’s China destination imagery (Drive), added 17 Dec 2026.',
+    tone: '#647a90',
+    src: '/images/drive/china-great-wall-watchtower-sunset.jpg',
+    alt: 'The Great Wall of China climbing over green hills to a watchtower as the sun sets behind the mountains',
+  },
+  'dr-italy-parmigiano-reggiano-wheel-tapping': {
+    label: 'Drive · italy parmigiano reggiano wheel tapping',
+    brief:
+      'The Parmigiano Reggiano Consortium’s own library (the client’s Drive link of 13 Dec 2026), added 17 Dec 2026. Credit line on the page: Parmigiano Reggiano Consortium.',
+    tone: '#384551',
+    src: '/images/drive/italy-parmigiano-reggiano-wheel-tapping.jpg',
+    alt: 'An expert tapping a wheel of Parmigiano Reggiano with a small hammer in an aging warehouse, shelves of wheels on both sides',
+    pos: '35% 50%',
+  },
+  'dr-italy-pagani-museum-hall': {
+    label: 'Drive · italy pagani museum hall',
+    brief:
+      'Pagani Automobili’s press kit (the client’s Drive link of 13 Dec 2026), added 17 Dec 2026. Credit line on the page: Pagani Automobili.',
+    tone: '#506273',
+    src: '/images/drive/italy-pagani-museum-hall.jpg',
+    alt: 'A silver Pagani on a low platform in the hall of the Pagani Museum, more cars and framed drawings behind it',
+  },
+  'dr-italy-palermo-cathedral': {
+    label: 'Drive · italy palermo cathedral',
+    brief:
+      'Marc’s Drive (Destinations / Italy / Sicily); on the site since 27 Nov 2026 as the hero’s picture of Palermo (placePhotos.ts). Key added 17 Dec 2026 for The Soul of Sicily’s collage.',
+    tone: '#5c7084',
+    src: '/images/drive/italy-palermo-cathedral.jpg',
+    alt: 'Palermo Cathedral seen from its square, its towers, dome and palm trees under a sky of scattered clouds',
+  },
+  'dr-italy-taormina-teatro-antico': {
+    label: 'Drive · italy taormina teatro antico',
+    brief:
+      'Marc’s Drive (Destinations / Italy / Sicily); the fifth photograph of The Soul of Sicily’s card (card.ts). Key added 17 Dec 2026 for the collage’s wide frame, held low so the theatre stays whole.',
+    tone: '#5f7488',
+    src: '/images/drive/italy-taormina-teatro-antico.jpg',
+    alt: 'The Teatro Antico of Taormina on its hilltop above the coast and Isola Bella',
+    pos: '50% 78%',
+  },
+  'dr-italy-amalfi-paper-museum-stampers': {
+    label: 'Drive · italy amalfi paper museum stampers',
+    brief:
+      'The Museo della Carta di Amalfi’s own library (Ishika’s email of 13 Dec 2026), added 17 Dec 2026. Credited on the page, never on the picture.',
+    tone: '#536577',
+    src: '/images/drive/italy-amalfi-paper-museum-stampers.jpg',
+    alt: 'Wooden stamping hammers and stone troughs under the rock vault of the medieval paper mill at the Paper Museum of Amalfi',
+  },
+  'dr-south-africa-cape-town-mirage-catamaran-aerial': {
+    label: 'Drive · south africa cape town mirage catamaran aerial',
+    brief:
+      'Mirage Catamaran gallery, from the client’s Content Library (Ishika’s email of 13 Dec 2026), added 17 Dec 2026. A 1200px original: for small frames only.',
+    tone: '#546779',
+    src: '/images/drive/south-africa-cape-town-mirage-catamaran-aerial.jpg',
+    alt: 'The Mirage sailing catamaran seen from above on turquoise water, guests seated on its open deck',
+  },
+  'dr-south-africa-cape-town-gold-restaurant-guests-drumming': {
+    label: 'Drive · south africa cape town gold restaurant guests drumming',
+    brief:
+      'GOLD Restaurant image library, from the client’s Content Library (Ishika’s email of 13 Dec 2026), added 17 Dec 2026.',
+    tone: '#36424e',
+    src: '/images/drive/south-africa-cape-town-gold-restaurant-guests-drumming.jpg',
+    alt: 'Guests at a dinner table at GOLD Restaurant in Cape Town clapping and playing djembe drums, two drummers on the stage before them',
+  },
+  'dr-croatia-dubrovnik-panorama-terrace-parasols': {
+    label: 'Drive · croatia dubrovnik panorama terrace parasols',
+    brief:
+      'Panorama Restaurant & Bar photo gallery (nautikarestaurants.com), the source named in Ishika’s email of 13 Dec 2026; added 17 Dec 2026. A 1900px original.',
+    tone: '#56697c',
+    src: '/images/drive/croatia-dubrovnik-panorama-terrace-parasols.jpg',
+    alt: 'Tables set under white parasols on the terrace of the Panorama Restaurant on Mount Srđ, Dubrovnik’s Old Town and the Adriatic far below',
+    pos: '50% 60%',
+  },
+  'dr-croatia-dubrovnik-panorama-terraces-sunset': {
+    label: 'Drive · croatia dubrovnik panorama terraces sunset',
+    brief:
+      'Panorama Restaurant & Bar photo gallery (nautikarestaurants.com), the source named in Ishika’s email of 13 Dec 2026; added 17 Dec 2026. A 1900px original.',
+    tone: '#576a7d',
+    src: '/images/drive/croatia-dubrovnik-panorama-terraces-sunset.jpg',
+    alt: 'The terraces of the Panorama Restaurant beside the upper cable car station on Mount Srđ at sunset, guests at tables under white parasols, the coast and islands beyond',
+    pos: '62% 68%',
+  },
+  'dr-croatia-dubrovnik-cable-car-old-town-lokrum': {
+    label: 'Drive · croatia dubrovnik cable car old town lokrum',
+    brief:
+      'Dubrovnik Cable Car press corner (dubrovnikcablecar.com/press-corner), the source named in Ishika’s email of 13 Dec 2026; added 17 Dec 2026. The press corner asks for no credit line.',
+    tone: '#586b7e',
+    src: '/images/drive/croatia-dubrovnik-cable-car-old-town-lokrum.jpg',
+    alt: 'A cable car cabin high above Dubrovnik’s walled Old Town and the island of Lokrum, the Adriatic stretching to the horizon',
+    pos: '50% 45%',
+  },
+  'dr-switzerland-montreux-chillon-castle': {
+    label: 'Drive · switzerland montreux chillon castle',
+    brief:
+      'Marc’s Drive: the Chillon / Lake Geneva photograph of the journey card (Ishika’s notes of 28 Nov 2026). Given a key on 17 Dec 2026 for the Swiss Elegance overview collage.',
+    tone: '#647a90',
+    src: '/images/drive/switzerland-montreux-chillon-castle.jpg',
+    alt: 'Chillon Castle on the shore of Lake Geneva near Montreux, a Swiss flag flying from a boat in the foreground',
+    pos: '40% 45%',
+  },
+  'dr-switzerland-lauterbrunnen-valley-staubbach-falls': {
+    label: 'Drive · switzerland lauterbrunnen valley staubbach falls',
+    brief:
+      'Jungfrau Railways media library (dam.jungfrau.ch), from the client’s list of 13 Dec 2026. Credit © Jungfrau Railways, wording to be confirmed by the client. Added 17 Dec 2026.',
+    tone: '#5f7388',
+    src: '/images/drive/switzerland-lauterbrunnen-valley-staubbach-falls.jpg',
+    alt: 'Lauterbrunnen in its cliff-walled valley in summer, the Staubbach Falls dropping from the rock face above the village and snowy peaks at the head of the valley',
+    pos: '45% 20%',
+  },
+  'dr-croatia-dubrovnik-panorama-table-for-two': {
+    label: 'Drive · croatia dubrovnik panorama table for two',
+    brief:
+      'Panorama Restaurant & Bar photo gallery (nautikarestaurants.com), the source named in Ishika’s email of 13 Dec 2026; added 17 Dec 2026. A 1900px square original.',
+    tone: '#3c4957',
+    src: '/images/drive/croatia-dubrovnik-panorama-table-for-two.jpg',
+    alt: 'A table laid for two with wine glasses at the terrace railing of the Panorama Restaurant on Mount Srđ, the blue Adriatic far below',
+    pos: '50% 55%',
+  },
+  'dr-china-great-wall-watchtower-green-hills': {
+    label: 'Drive · china great wall watchtower green hills',
+    brief:
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit.',
+    tone: '#526476',
+    src: '/images/drive/china-great-wall-watchtower-green-hills.jpg',
+    alt: 'The Great Wall of China running over green hills to a watchtower under a blue sky with white clouds',
+    pos: '50% 100%',
+  },
+  'dr-china-chengdu-giant-pandas-resting': {
+    label: 'Drive · china chengdu giant pandas resting',
+    brief:
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit.',
+    tone: '#536678',
+    src: '/images/drive/china-chengdu-giant-pandas-resting.jpg',
+    alt: 'Two giant pandas resting side by side on a platform of logs in Chengdu',
+    pos: '50% 62%',
+  },
+  'dr-china-chengdu-panda-base-eating-bamboo': {
+    label: 'Drive · china chengdu panda base eating bamboo',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#55687a',
+    src: '/images/drive/china-chengdu-panda-base-eating-bamboo.jpg',
+    alt: 'A giant panda sitting among bamboo stalks and eating a shoot at the panda base in Chengdu',
+    pos: '50% 85%',
+  },
+  'dr-china-chengdu-panda-base-panda-in-tree': {
+    label: 'Drive · china chengdu panda base panda in tree',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#586b7f',
+    src: '/images/drive/china-chengdu-panda-base-panda-in-tree.jpg',
+    alt: 'A giant panda in the fork of a tree at the panda base in Chengdu',
+    pos: '36% 30%',
+  },
+  'dr-china-xian-tang-paradise-night': {
+    label: 'Drive · china xian tang paradise night',
+    brief:
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit.',
+    tone: '#323d48',
+    src: '/images/drive/china-xian-tang-paradise-night.jpg',
+    alt: 'A pavilion in Tang Paradise park, Xi’an, lit in gold against the night sky',
+  },
+  'dr-china-xian-calligraphy-class-guests-writing': {
+    label: 'Drive · china xian calligraphy class guests writing',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#697f96',
+    src: '/images/drive/china-xian-calligraphy-class-guests-writing.jpg',
+    alt: 'Guests writing Chinese characters with brushes at a long table during a calligraphy class in Xi’an, their teacher at the head of the table',
+    pos: '50% 100%',
+  },
+  'dr-china-xian-calligraphy-class-teacher': {
+    label: 'Drive · china xian calligraphy class teacher',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#697f96',
+    src: '/images/drive/china-xian-calligraphy-class-teacher.jpg',
+    alt: 'A calligrapher in a red jacket pointing to a character on a board before guests at a class in Xi’an',
+    pos: '30% 42%',
+  },
+  'dr-china-chengdu-sichuan-cuisine-museum-chef': {
+    label: 'Drive · china chengdu sichuan cuisine museum chef',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#576a7d',
+    src: '/images/drive/china-chengdu-sichuan-cuisine-museum-chef.jpg',
+    alt: 'A chef in whites and a purple apron cooking at a wok station at the Sichuan Cuisine Museum in Chengdu',
+    pos: '50% 70%',
+  },
+  'dr-china-chengdu-sichuan-opera-performer': {
+    label: 'Drive · china chengdu sichuan opera performer',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#36414d',
+    src: '/images/drive/china-chengdu-sichuan-opera-performer.jpg',
+    alt: 'A masked Sichuan opera performer with a red fan on stage in Chengdu, musicians behind him',
+    pos: '50% 84%',
+  },
+  'dr-china-chongqing-hongyadong-night': {
+    label: 'Drive · china chongqing hongyadong night',
+    brief:
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit.',
+    tone: '#323d48',
+    src: '/images/drive/china-chongqing-hongyadong-night.jpg',
+    alt: 'The stilted houses of Hongyadong in Chongqing lit in gold at night, below the city’s towers',
+    pos: '62% 60%',
+  },
+  'dr-china-yangtze-gorge-green-river-boats': {
+    label: 'Drive · china yangtze gorge green river boats',
+    brief:
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit. Only 1200 px wide: small frames only.',
+    tone: '#465665',
+    src: '/images/drive/china-yangtze-gorge-green-river-boats.jpg',
+    alt: 'Small boats on a green river winding between steep, forest-covered cliffs in the gorges of the Yangtze',
+  },
+  'dr-china-yangtze-victoria-isabella-ship': {
+    label: 'Drive · china yangtze victoria isabella ship',
+    brief:
+      'The client’s Drive, Victoria Isabella Yangtze cruise (17 Dec 2026): the cruise line’s own picture. Credit line not given by the client yet.',
+    tone: '#697f96',
+    src: '/images/drive/china-yangtze-victoria-isabella-ship.jpg',
+    alt: 'The river cruise ship Victoria Isabella on the Yangtze, hills in the haze behind her',
+    pos: '60% 50%',
+  },
+  'dr-china-shanghai-lujiazui-skyline-dusk': {
+    label: 'Drive · china shanghai lujiazui skyline dusk',
+    brief:
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit. Only 1600 px wide: small frames only.',
+    tone: '#60758a',
+    src: '/images/drive/china-shanghai-lujiazui-skyline-dusk.jpg',
+    alt: 'The skyline of Lujiazui in Shanghai at dusk, with the Oriental Pearl Tower and the Shanghai Tower, seen across the Huangpu River',
+  },
+  'dr-china-shanghai-huangpu-night-skyline': {
+    label: 'Drive · china shanghai huangpu night skyline',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#323d48',
+    src: '/images/drive/china-shanghai-huangpu-night-skyline.jpg',
+    alt: 'The lit towers of Lujiazui in Shanghai at night, seen across the Huangpu River, with an illuminated cruise boat on the water',
+  },
+  'dr-china-shanghai-rooftop-terrace-dinner': {
+    label: 'Drive · china shanghai rooftop terrace dinner',
+    brief: 'The client’s Drive, China experiences (17 Dec 2026): no credit line needed.',
+    tone: '#323d48',
+    src: '/images/drive/china-shanghai-rooftop-terrace-dinner.jpg',
+    alt: 'Tables set for dinner on a rooftop terrace in Shanghai at night, the lit towers of Lujiazui beyond',
+  },
+  'dr-china-shanghai-yuyuan-bazaar-dusk': {
+    label: 'Drive · china shanghai yuyuan bazaar dusk',
+    brief:
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit.',
+    tone: '#576a7e',
+    src: '/images/drive/china-shanghai-yuyuan-bazaar-dusk.jpg',
+    alt: 'The lit pavilions of the Yuyuan bazaar in Shanghai’s Old Town at dusk, people crossing the square',
+  },
 } as const satisfies Record<string, MediaSlot>;
 
 export type MediaKey = keyof typeof media;

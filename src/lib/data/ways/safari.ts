@@ -98,7 +98,9 @@ export const safari: WayPage = {
     {
       // The five destinations, each with the three photographs the client
       // linked for it (the dots change them). Not linked yet: the destination
-      // pages are to come (para 284).
+      // pages are to come (para 284). After them Victoria Falls, which his
+      // review names as a way to extend a safari (para 227): added on the
+      // client's request of 12 Dec 2026, with the one photograph she links.
       kind: 'gallery',
       layout: 'rail',
       label: 'Explore Africa',
@@ -211,6 +213,25 @@ export const safari: WayPage = {
           kicker: 'Rwanda',
           title: 'An encounter beyond the extraordinary.',
           text: 'Venture into the mist-covered forests of the Land of a Thousand Hills for an unforgettable encounter with endangered mountain gorillas and discover Rwanda’s inspiring conservation story.',
+        },
+        {
+          // "Victoria Falls on the Safari page" (Ishika's email of 12 Dec
+          // 2026): the words are Signature Experience 04 of The Rhythm of
+          // Southern Africa, "Victoria Falls – The Smoke That Thunders" and
+          // its paragraph, unchanged; the place stands as the card's small
+          // line and the rest of the title under it, as on the five cards
+          // before. The photograph is the one she links (in media.ts as
+          // 'dr-zimbabwe-victoria-falls-zambezi-aerial'): a wide picture, so
+          // the upright frame keeps the mist, the gorge and the long curtain
+          // of water.
+          photo: {
+            src: '/images/drive/zimbabwe-victoria-falls-zambezi-aerial.jpg',
+            alt: 'Victoria Falls from the air: the wide Zambezi and its green islands pouring over the long curtain of the falls, mist rising from the gorge',
+            pos: '38% 50%',
+          },
+          kicker: 'Victoria Falls',
+          title: 'The Smoke That Thunders.',
+          text: 'Witness the breathtaking power of Victoria Falls, known locally as Mosi-oa-Tunya, where cascading waters and rising mist create one of nature’s most awe-inspiring spectacles.',
         },
       ],
     },

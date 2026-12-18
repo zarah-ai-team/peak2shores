@@ -14,9 +14,9 @@
 }
 
 /* -- A date with its month in full ----------------------------------------------
-   "September 22, 2027" is wider than its cell on a 320px phone, beside a
-   tablet's three other facts just above 700px, and in the six columns of a
-   1000px screen or a tablet held sideways. Rather than run into the next
+   "September 22, 2027" is wider than its cell on a 320px phone, and can be
+   beside a tablet's two other facts just above 700px or in the five columns
+   of a 1000px screen or a tablet held sideways. Rather than run into the next
    column or past the screen, it then takes a second line for its year: the
    month and day are held together (JyDates.tsx), so that is its only break.
    Where it fits, it keeps to one line, as before. */
@@ -24,7 +24,7 @@
   white-space: normal;
 }
 /* So that most dates do fit: on the narrowest phones the date is a size
-   smaller ("October 16, 2027" keeps to its half of the row), and in the six
+   smaller ("October 16, 2027" keeps to its half of the row), and in the five
    columns from 1000px to 1100px each fact has a little less space beside it. */
 @media (min-width: 1000px) and (max-width: 1100px) {
   .jy .rt thead th,

@@ -141,27 +141,54 @@ const SOURCE_NAMES = {
   shutterstock: 'Shutterstock',
 };
 
-/** CREDITS.md's section for the hotels' own photographs, linked to the page each was taken from. */
+/** The website a row links to, "schweizerhof-luzern.ch". */
+const site = (r) => new URL(r.pageUrl).hostname.replace(/^www\./, '');
+
+/** CREDITS.md's section for the hotels' own photographs, each linked to a public page of its hotel. */
 function hotelSection(hotels) {
-  const site = (r) => new URL(r.pageUrl).hostname.replace(/^www\./, '');
   return `
 ## Hotel photographs
 
 The hotel pop-ups on the journey pages (\`src/components/journeys/Stays.tsx\`,
-data in \`src/lib/data/hotels.ts\`) show each hotel's own photographs, taken
-from the hotel's official website or its group's official image server on
-18 November 2026, resized to at most 2400px wide and saved under
-\`public/images/hotels/<hotel>/\`. Each is credited as the hotel gives it, in the
-pop-up and on \`/credits\`; \`credits.json\` also records the download URL.
+data in \`src/lib/data/hotels/<hotel>.ts\`) show each hotel's own photographs,
+from its media library or its official website (or its group's official image
+server), resized to at most 2560px wide and saved under
+\`public/images/hotels/<hotel>/\` (one card photograph under
+\`public/images/drive/\`). Each is credited as the hotel gives it, in the
+pop-up and on \`/credits\`. \`credits.json\` links each to a public page of the
+hotel (its media page or its website, never a library's private share link)
+and records the download URL only where the file sits on the hotel's own
+public website.
 
-**Before launch:** none of these photographs came with stated terms of use.
-Confirm with each hotel, or its press office, that they may be shown this way.
-The Hotel Excelsior Dubrovnik shows the licensed Pexels frame
-\`home-jr-adriatic\` until its own photographs are supplied.
+**Before launch:** the photographs taken from a hotel's website came without
+stated terms of use. Confirm with each of those hotels, or its press office,
+that they may be shown this way. The media libraries are the ones the client
+sent (the emails of 2 and 13 December 2026).
 
 | Slot | File | Source | Credit |
 | --- | --- | --- | --- |
 ${hotels.map((r) => `| \`${r.slot}\` | ${r.file} | [${site(r)}](${r.pageUrl}) | ${r.author} |`).join('\n')}
+`;
+}
+
+/** CREDITS.md's section for the own photographs of the places the journeys visit (`source: 'venue'`). */
+function venueSection(venues) {
+  return `
+## Photographs from the places we visit
+
+A few photographs on the journey pages belong to a place or an experience on
+the journey (a museum, a restaurant, a railway). Each is the owner's own, from
+its media library or its website, saved under \`public/images/drive/\`. The
+journey's page names them in one line at its foot (\`photoCredits\` in
+\`src/lib/journeyData/<journey>/journey.ts\`, printed by
+\`src/components/journeys/JyCredits.tsx\`), and each has a row on \`/credits\`,
+linked to a public page of the owner. The credit is the client's line for it
+where one was given, and the owner's name otherwise. A credit is never written
+on a photograph, and no credit may suggest a sponsorship or an endorsement.
+
+| Slot | File | Source | Credit |
+| --- | --- | --- | --- |
+${venues.map((r) => `| \`${r.slot}\` | ${r.file} | [${site(r)}](${r.pageUrl}) | ${r.author} |`).join('\n')}
 `;
 }
 
@@ -177,7 +204,10 @@ function writeCreditsMd(all) {
   // The hotels' own photographs (the hotel pop-ups) are not stock: they get a
   // section of their own below the stock table.
   const hotels = bySource('hotel');
-  const licensed = rows.filter((r) => !['client', 'hotel'].includes(sourceOf(r)));
+  // Nor are the own photographs of the places the journeys visit (a museum, a
+  // restaurant, a railway): a third section, below the hotels'.
+  const venues = bySource('venue');
+  const licensed = rows.filter((r) => !['client', 'hotel', 'venue'].includes(sourceOf(r)));
   const stock = bySource('unsplash');
   const pexels = bySource('pexels');
   const commons = bySource('wikimedia');
@@ -228,7 +258,7 @@ source page itself. None of it was shot for Peaks2Shores; see
 ${licensed
   .map((r) => `| \`${r.slot}\` | ${r.file} | ${link(r)} | ${authorOf(r)} | ${r.licence} |`)
   .join('\n')}
-${hotels.length ? hotelSection(hotels) : ''}`;
+${hotels.length ? hotelSection(hotels) : ''}${venues.length ? venueSection(venues) : ''}`;
   writeFileSync(creditsMdPath, md, 'utf8');
   // A stock row without a name reads "<library> contributor", here and on /credits.
   const unnamed = licensed.filter((r) => !r.author);
