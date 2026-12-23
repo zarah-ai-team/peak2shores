@@ -133,7 +133,7 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   border-radius: 999px;
   background: rgb(8 20 28 / 0.6);
   color: #fff;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.2em;
   line-height: 1.4;
@@ -373,7 +373,7 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
 }
 .jy .xtable thead th {
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -388,7 +388,7 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
 }
 @media (max-width: 22.49rem) {
   .jy .xtable thead th {
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
   }
 }
 .jy .xtable tbody th,
@@ -473,42 +473,39 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
     aspect-ratio: 4 / 3;
   }
 }
-/* A phone: three pictures still side by side, upright, two side by side;
-   the tables one under another, a long cell free to wrap. */
+/* A phone: still one row of equal pictures, swiped sideways to the screen's
+   edges, one and the edge of the next (as the Rome extension's row,
+   addon.css): shown all at once, two, three or four stood 110 to 170px wide,
+   their names in 9 and 10px letters. The tables stand one under another, a
+   long cell free to wrap. */
 @media (max-width: 600px) {
   .jy .xroute[data-n='4'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jy .xpics {
-    gap: 0.5rem;
+  .jy .xrail {
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .jy .xrail::-webkit-scrollbar {
+    display: none;
+  }
+  /* As wide as its pictures, so the last one too comes to rest at the margin. */
+  .jy .xpics,
+  .jy .xpics[data-n='4'] {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100vw - 2 * var(--gut)) * 0.82);
+    width: max-content;
     height: auto;
   }
   .jy .xpics li {
     aspect-ratio: 4 / 3;
-  }
-  .jy .xpics[data-n='3'] li {
-    aspect-ratio: 3 / 4;
-  }
-  .jy .xpill {
-    left: 0.375rem;
-    bottom: 0.375rem;
-    max-width: calc(100% - 0.75rem);
-    padding: 0.25rem 0.5rem;
-    letter-spacing: 0.12em;
-  }
-  /* Three side by side are narrow: the name a size smaller so "Lake Garda"
-     stays on one line, and a softer corner for the name that still wraps on
-     the narrowest phone. */
-  .jy .xpics[data-n='3'] .xpill {
-    padding: 0.25rem 0.4375rem;
-    border-radius: 0.625rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.08em;
-  }
-  /* Four two by two are about 170px wide on a phone and under 140px on the
-     narrowest: a softer corner there should a long name wrap. */
-  .jy .xpics[data-n='4'] .xpill {
-    border-radius: 0.75rem;
+    scroll-snap-align: start;
   }
   .jy .xtables {
     grid-template-columns: minmax(0, 1fr);
@@ -525,27 +522,14 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
     padding-right: 0.75rem;
   }
 }
-
-/* The narrowest phones (320 to 374px): every name sits a little closer, so
-   "Lake Maggiore" keeps one line on a picture half the screen wide; on four
-   pictures two by two and on three side by side, under 140px and 100px
-   wide, it is a size smaller as well. */
-@media (max-width: 374.98px) {
-  .jy .xpill {
-    letter-spacing: 0.08em;
+/* Much larger words (globals.css): the route two by two, and a table wider
+   than the screen slides in its own frame. */
+@media (max-width: 19.99em) {
+  .jy .xroute[data-n] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jy .xpics[data-n='4'] .xpill {
-    padding: 0.25rem 0.4375rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.06em;
-  }
-  .jy .xpics[data-n='3'] .xpill {
-    left: 0.1875rem;
-    bottom: 0.1875rem;
-    max-width: calc(100% - 0.375rem);
-    padding: 0.1875rem 0.3125rem;
-    font-size: 0.5625rem;
-    letter-spacing: 0.03em;
+  .jy .xtables {
+    overflow-x: auto;
   }
 }
 

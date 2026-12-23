@@ -157,7 +157,7 @@
   border: 0;
   border-bottom: 1px solid transparent;
   background: none;
-  font: 500 0.6875rem/1 var(--sans);
+  font: 500 var(--type-label) / 1 var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--lake);
@@ -525,6 +525,13 @@
   .jy .rt-av {
     grid-column: auto;
   }
+  .jy .rt-row > [data-k]::before {
+    font-size: var(--type-label);
+  }
+  /* The last departure's details end clear of what follows the table. */
+  .jy .rt-x:last-child:not([hidden]) {
+    padding-bottom: 1.25rem;
+  }
   .jy .rt-t {
     grid-column: 1 / -1;
   }
@@ -558,11 +565,16 @@
     gap: 0.875rem;
   }
 }
-/* The narrowest phones: the column names close up a little, so that "Price
+/* The narrower phones: the column names close up a little, so that "Price
    per Person" keeps to one line and the price and the status stand level. */
-@media (max-width: 359.98px) {
+@media (max-width: 374.98px) {
   .jy .rt-row > [data-k]::before {
     letter-spacing: 0.12em;
+  }
+}
+@media (max-width: 343.98px) {
+  .jy .rt-row > [data-k]::before {
+    letter-spacing: 0.06em;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -576,7 +588,7 @@
    On paper after the stone of Additional information: the guide's topics as a
    ruled grid in the table's lines (an ink rule above and below, hairlines
    between the tiles), each with its icon, its name in the serif and a line on
-   what it covers; beneath, a band for the PDF guide. */
+   what it covers; beneath, the band "Download the journey flyer" (FlyerForm). */
 .jy.ess {
   padding: clamp(5rem, 9vw, 8rem) max(var(--gut), calc((100% - 82rem) / 2));
   background: var(--paper);
@@ -673,16 +685,225 @@
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   line-height: 1.35;
 }
-.jy .ess-soon {
-  flex: none;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--rule);
+/* "Download the journey flyer" (the client's list of 21 December 2026, B3):
+   the band's words, then the email field and its button with the Privacy
+   Policy box and The Circle's line under them. From 1024px the form stands
+   beside the words; narrower, under them. The field is a white pill edged in
+   ink at a third, 16px text (no zoom on iOS), the button the ink pill of the
+   journey page (`.btn-ink`). Every rule is scoped to `.ess-fly`, so it holds
+   whatever order the stylesheets arrive in. */
+.jy .ess-pdf .ess-fly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+@media (min-width: 64em) {
+  .jy .ess-pdf .ess-fly {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+/* "Before you travel" keeps to one line (`.jy.ess .lab`, above); the band's
+   own label may wrap on a phone rather than run out of the band. */
+.jy.ess .ess-pdf .lab {
+  white-space: normal;
+}
+.jy .ess-fly .ess-fly-r:focus {
+  outline: none;
+}
+.jy .ess-fly .ess-fly-f {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+.jy .ess-fly .ess-fly-in {
+  flex: 1 1 13rem;
+  min-width: 0;
+  min-height: var(--pill-h);
+  margin: 0;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(20 29 36 / 0.34);
   border-radius: 999px;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.25;
+}
+.jy .ess-fly .ess-fly-in::placeholder {
   color: var(--muted);
+  opacity: 1;
+}
+.jy .ess-fly .ess-fly-in:focus {
+  outline: 2px solid var(--color-brand-deep);
+  outline-offset: 1px;
+  border-color: var(--color-brand-deep);
+}
+.jy .ess-fly .ess-fly-in[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+.jy .ess-fly .ess-fly-go {
+  flex: none;
+}
+.jy .ess-fly .ess-fly-go[aria-disabled='true'] {
+  cursor: progress;
+}
+/* The Privacy Policy box (as under the site's Circle fields: edged in the
+   muted ink, navy once ticked, the error red after a send without it), then
+   The Circle's line. */
+.jy .ess-fly .ess-fly-c {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.jy .ess-fly .ess-fly-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 24px;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .jy .ess-fly .ess-fly-tick {
+    min-height: 44px;
+  }
+}
+.jy .ess-fly .ess-fly-box-i {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.jy .ess-fly .ess-fly-box-i input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1.5px solid var(--muted);
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.jy .ess-fly .ess-fly-box-i input:checked {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+}
+.jy .ess-fly .ess-fly-box-i input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+.jy .ess-fly .ess-fly-box-i input:focus-visible {
+  outline: 2px solid var(--color-brand-deep);
+  outline-offset: 2px;
+}
+.jy .ess-fly .ess-fly-box-i svg {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.jy .ess-fly .ess-fly-box-i input:checked + svg {
+  display: block;
+}
+.jy .ess-fly .ess-fly-c a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.jy .ess-fly .ess-fly-circle {
+  margin: 0;
+}
+.jy .ess-fly .ess-fly-e {
+  margin: 0.5rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-error);
+}
+.jy .ess-fly .ess-fly-e:empty {
+  margin: 0;
+}
+.jy .ess-fly .ess-fly-n {
+  margin: 0.75rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.jy .ess-fly .ess-fly-n:first-child {
+  margin-top: 0;
+}
+.jy .ess-fly .ess-fly-n a {
+  color: var(--lake);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .jy .ess-fly .ess-fly-box-i svg {
+    stroke: CanvasText;
+  }
+}
+/* To a finger the Privacy Policy link is a 44px target: an invisible band
+   centred on its words. */
+@media (pointer: coarse) {
+  .jy .ess-fly .ess-fly-c a {
+    position: relative;
+  }
+  .jy .ess-fly .ess-fly-c a::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 2.75rem;
+    transform: translateY(-50%);
+  }
+}
+/* On a phone the words keep their place beside the icon and the form takes
+   the band's whole width under them. */
+@media (max-width: 600px) {
+  .jy .ess-pdf .ess-fly {
+    display: contents;
+  }
+  .jy .ess-pdf .ess-fly-txt {
+    grid-column: 2;
+  }
+  .jy .ess-pdf .ess-fly-box {
+    grid-column: 1 / -1;
+  }
+  .jy .ess-fly .ess-fly-in,
+  .jy .ess-fly .ess-fly-go {
+    flex: none;
+    width: 100%;
+  }
+}
+/* On a phone what went wrong stands right under the field and its button:
+   under the small print the booking bar could hide it. */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .jy .ess-pdf .ess-fly-box {
+    display: flex;
+    flex-direction: column;
+  }
+  .jy .ess-fly .ess-fly-c {
+    order: 1;
+  }
 }
 /* "Before you travel" in one line (the owner's note of 25 November 2026): on a
    laptop the six topics stand in a single row of the ruled band. A landscape
@@ -752,16 +973,13 @@
   .jy .ess-g h3 {
     margin-top: 0.5rem;
   }
-  /* On a phone the box's words keep the width beside the icon, and "Coming
-     soon" goes under them, rather than squeezing them to a word a line. */
+  /* On a phone the box's words keep the width beside the icon, top-aligned
+     with it, rather than squeezing them to a word a line. (Its "Coming soon"
+     label went at launch: the client's list of 21 December 2026.) */
   .jy .ess-pdf {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
-  }
-  .jy .ess-pdf .ess-soon {
-    grid-column: 2;
-    justify-self: start;
   }
 }
 

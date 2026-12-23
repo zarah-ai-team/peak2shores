@@ -144,7 +144,10 @@ export function Header({
       // does, so the header steps aside however slowly the page is scrolled
       // down and at any frame rate (a 120Hz screen halves a frame's move),
       // and the bar takes the top as the owner decided on 25 November 2026.
-      const step = document.querySelector('[data-journey-tabs]') ? run : delta;
+      // The Experiences page does the same: its four pillars fill the window
+      // (PillarStage), and a header left there would cut their photographs.
+      const byDistance = document.querySelector('[data-journey-tabs], [data-header-aside]');
+      const step = byDistance ? run : delta;
       // The jump of a move to another page (to its top, or to the part its
       // address names, such as /journeys#availability from a journey's page)
       // is not a scroll up or down: until this is set up for the new page the

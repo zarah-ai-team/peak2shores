@@ -10,7 +10,7 @@ export type ButtonVariant =
    phone and at 1888px, scaling down to a 10.5px label and no less than 40px
    tall on a laptop. Any touch screen keeps the 44px minimum. */
 const base =
-  'btn inline-flex min-h-(--btn-h) items-center justify-start gap-3 font-ui font-medium text-(length:--type-button) leading-none tracking-[0.16em] uppercase';
+  'btn inline-flex min-h-(--btn-h) items-center justify-start gap-3 font-ui font-medium text-(length:--type-button) leading-none tracking-(--caps-ls) uppercase';
 
 /* The padding of a filled button; an outline gives back its 1px border. */
 const fill = 'px-(--btn-px) py-(--btn-py)';

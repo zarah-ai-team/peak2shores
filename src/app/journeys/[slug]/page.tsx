@@ -33,9 +33,9 @@ import { JyDifference } from '@/components/journeys/JourneyDifference';
 import { JyLink, PAIRED_ID } from '@/components/journeys/JourneyLink';
 import { JyInvite } from '@/components/journeys/JourneyInvite';
 import { JyCredits } from '@/components/journeys/JyCredits';
-import { preloadJourneyFonts } from './fontPreloads';
 import { JyEssentials } from '@/components/journeys/JourneyEssentials';
 import { MoreToDiscover } from '@/components/journeys/MoreToDiscover';
+import { CirclePrompt } from '@/components/journeys/CirclePrompt';
 import { Stays as HotelStays } from '@/components/journeys/Stays';
 import {
   getJourneyBySlug,
@@ -46,8 +46,9 @@ import {
   pageMetadata,
   type Journey,
 } from '@/lib/content';
-import { availability, groupSizeLabel } from '@/lib/availability';
+import { availability, groupSizeLabel, limitedAvailability } from '@/lib/availability';
 import { ratesOf } from '@/lib/data/journeyRates';
+import { preloadJourneyFonts } from '@/lib/fontPreloads';
 import { DIFFERENCE_TAB, differencePoints } from '@/lib/journeyDifference';
 import { fromPriceLabel } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
@@ -111,7 +112,7 @@ export default async function JourneyPage({ params }: Params) {
   const { slug } = await params;
   const journey = await getJourneyBySlug(slug);
   if (!journey) notFound();
-  // The opening words' fonts, fetched first on a journey page (fontPreloads.ts).
+  // The opening words' fonts, fetched first on a journey page (lib/fontPreloads.ts).
   preloadJourneyFonts();
 
   const site = await getSiteSettings();
@@ -158,8 +159,13 @@ export default async function JourneyPage({ params }: Params) {
         return {
           '@type': 'Offer',
           url: `${url}#dates`,
+          // LimitedAvailability once only a few places remain (the client's list of 21 December 2026).
           availability:
-            d.status === 'sold-out' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+            d.status === 'sold-out'
+              ? 'https://schema.org/SoldOut'
+              : d.limited
+                ? 'https://schema.org/LimitedAvailability'
+                : 'https://schema.org/InStock',
           ...(amount ? perPerson(amount) : {}),
           offeredBy: { '@id': `${site.url}/#organization` },
           itemOffered: {
@@ -181,7 +187,9 @@ export default async function JourneyPage({ params }: Params) {
                 ? 'https://schema.org/Discontinued'
                 : status.status === 'sold-out'
                   ? 'https://schema.org/SoldOut'
-                  : 'https://schema.org/InStock',
+                  : status.limited
+                    ? 'https://schema.org/LimitedAvailability'
+                    : 'https://schema.org/InStock',
             ...(journey.departureISO ? { validThrough: journey.departureISO } : {}),
           },
         ]
@@ -317,6 +325,10 @@ export default async function JourneyPage({ params }: Params) {
     status: past ? ('sold-out' as const) : status.status,
   };
   const departures = departureOptions(journey);
+  /* The pop-up's note speaks for every date it offers, so only where the dates
+     still on sale share the journey's status: a Booking Now date is never called
+     confirmed because another one is. */
+  const oneStatus = runs.every((d) => d.status === 'sold-out' || d.status === status.status);
   const pairedBox = flyer?.link && !flyer.extension ? <JyLink link={flyer.link} /> : null;
 
   /* The page in the order of the client's wireframe "Marc's new structure"
@@ -347,8 +359,12 @@ export default async function JourneyPage({ params }: Params) {
         cta: bookable ? availability[status.status].cta : undefined,
         // What the status means (Booking Now: confirmed once 10 guests have
         // booked; Marc's review of 23 November 2026, para 73), at the top of
-        // the pop-up the bar's button opens.
-        statusNote: bookable ? availability[status.status].wording : undefined,
+        // the pop-up the bar's button opens; then Limited Availability's line
+        // where it shows (the client's list of 21 December 2026).
+        statusNote:
+          bookable && oneStatus
+            ? `${availability[status.status].wording}${status.limited ? ` ${limitedAvailability.wording}` : ''}`
+            : undefined,
         // Its add-ons, ticked in any of its forms and sent with it.
         addOns: flyer?.addOns?.length ? flyer.addOns : undefined,
       }}
@@ -428,12 +444,15 @@ export default async function JourneyPage({ params }: Params) {
       {!flyer && <Stays journey={journey} />}
       {detail && detail.quotes.length > 0 && <Guests detail={detail} />}
       <JyDates journey={journey} />
-      <JyEssentials />
+      <JyEssentials journey={{ slug: journey.slug, title: journey.title }} />
       {/* The credits of the places whose own photographs the page shows
           outside the hotel pop-ups: one small line, never on a photograph
           (the client's rule of 13 December 2026). Nothing without entries. */}
       <JyCredits credits={journey.photoCredits} />
       <MoreToDiscover current={journey} />
+      {/* The Circle's sign-up pop-up, once, after most of the page (the
+          client's list of 21 December 2026, B7). */}
+      <CirclePrompt />
     </JourneyFormsProvider>
   );
 }

@@ -49,6 +49,19 @@
     rgb(8 20 28 / 0.32) 100%
   );
 }
+/* `shade: 'deep'`: a busy photograph (Monaco's white yachts) reaches up behind
+   the words, so the dark goes on to their last line. */
+.xp-hero.wy-hero.wk-hero-top.wk-hero-deep .shade {
+  background: linear-gradient(
+    180deg,
+    rgb(8 20 28 / 0.72) 0%,
+    rgb(8 20 28 / 0.64) 26%,
+    rgb(8 20 28 / 0.4) 36%,
+    rgb(8 20 28 / 0) 54%,
+    rgb(8 20 28 / 0) 76%,
+    rgb(8 20 28 / 0.32) 100%
+  );
+}
 /* On a phone the photograph fills the opening's height, so its subject
    stands as far down as it does in the photograph (the lion's face from 37%
    of the height, about 245px on a phone browser with its bars showing): the
@@ -477,8 +490,14 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(1.25rem, 2vw, 2.25rem);
 }
-.wk-g-three {
+.wk-g-three,
+.wk-g-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* A collection of several rows: more room between them than between the
+   cards of a row, so each caption belongs to the photograph over it. */
+.wk-g-grid {
+  row-gap: clamp(2.25rem, 3.4vw, 3.75rem);
 }
 .wk-g-four {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -627,6 +646,11 @@
 .wk-shots {
   display: block;
 }
+/* A finger's sideways stroke turns the photograph, not the browser's page;
+   up and down, and a pinch, stay the page's. */
+.wk-shots[data-swipe] .wk-pic {
+  touch-action: pan-y pinch-zoom;
+}
 .wk-shots .wk-pic img {
   opacity: 0;
 }
@@ -744,15 +768,35 @@
 .wk-card .s + .f {
   margin-top: 0.25rem;
 }
+
 .wk-t-navy .wk-card .s {
   color: #fff;
 }
 .wk-t-navy .wk-feat .f {
   color: #3a434a;
 }
+/* The button and, where there is one, under it a link to the same event on
+   another page. */
 .wk-feat .wk-go {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
   margin-top: auto;
   padding-top: 0.75rem;
+}
+/* Two cards side by side, one of them with such a link: both keep the link's
+   room under the button, so the buttons stay on one line. */
+@media (min-width: 700px) {
+  .wk-f2:has(.wk-go .tlink) .wk-go {
+    position: relative;
+    padding-bottom: 2.25rem;
+  }
+  .wk-f2 .wk-go .tlink {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
 }
 /* A long label ("Discover Monaco Grand Prix Voyages") in a narrow card: two
    even lines, centred in the pill. */
@@ -775,6 +819,25 @@
 }
 .wk-f1 .wk-feat .wk-go {
   margin-top: 0;
+}
+/* Several, one under another: every second one has its photograph on the
+   right, the words before it. */
+@media (min-width: 900px) {
+  .wk-f1 > li:nth-child(even) .wk-feat {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .wk-f1 > li:nth-child(even) .wk-pic {
+    order: 1;
+  }
+}
+/* The card is white on any ground: its link is ink, not a navy section's white. */
+.hc .wk-feat .wk-go .tlink {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .hc .wk-feat .wk-go .tlink:hover {
+    color: var(--brand);
+  }
 }
 
 /* -- journeys: "Our Signature Journeys" on the dark ground --------------- */
@@ -1035,12 +1098,19 @@
   }
 }
 @media (max-width: 900px) {
-  /* The other ways: their heading starts at the margin, as the cards do
-     (the first template set it against the far edge on these screens).
+  /* The other ways and the small group's journeys: their heading starts at
+     the margin, as the cards do (the first template set it against the far
+     edge on these screens).
      `.wy` in front: way.css says otherwise with the same two classes, and
      which of the two sheets comes later is the bundler's choice. */
-  .wy .wy-more .xp-head {
+  .wy .wy-more .xp-head,
+  .wy .wy-journeys .xp-head {
     align-items: flex-start;
+  }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .wk-g-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 899px) {
@@ -1154,16 +1224,23 @@
   .wk-j1 .wk-jcard {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* One journey under another: wider photographs keep the list short. */
-  .wk-jlist .wk-jcard .wk-pic {
-    aspect-ratio: 16 / 9;
+  /* One card under another: the photograph is the card's first half, 4:3 in
+     every list, so it is seen before the words are read. */
+  .wk-jlist .wk-jcard .wk-pic,
+  .wk-feat-list .wk-feat .wk-pic,
+  .wk-gal-list.wk-s-landscape .wk-pic {
+    aspect-ratio: 4 / 3;
   }
   .wk-j1 .wk-jcard {
     gap: clamp(0.875rem, 1.1vw, 1.125rem);
   }
-  /* Three become a rail, one card and the edge of the next. */
+  /* Three, four or more become a rail, one card and the edge of the next. */
   .wk-g-three,
-  .wk-gal-list.wk-g-three.wk-scrolls {
+  .wk-g-four,
+  .wk-g-grid,
+  .wk-gal-list.wk-g-three.wk-scrolls,
+  .wk-gal-list.wk-g-four.wk-scrolls,
+  .wk-gal-list.wk-g-grid.wk-scrolls {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 76vw;
@@ -1177,15 +1254,60 @@
     scroll-padding-inline: var(--gut);
     scrollbar-width: none;
   }
-  .wk-g-three::-webkit-scrollbar {
+  .wk-g-three::-webkit-scrollbar,
+  .wk-g-four::-webkit-scrollbar,
+  .wk-g-grid::-webkit-scrollbar {
     display: none;
   }
-  .wk-g-three > li {
+  .wk-g-three > li,
+  .wk-g-four > li,
+  .wk-g-grid > li {
     scroll-snap-align: start;
+  }
+  /* Four squares have no words to read: they stand all in sight, as the
+     journey pages' photographs do (jy-top.css), one across the page, two side
+     by side, one across. */
+  .wk-gal-list.wk-g-four.wk-s-square {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: 0.625rem;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .wk-g-four.wk-s-square > li:is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+  }
+  .wk-g-four.wk-s-square > li:is(:first-child, :last-child) .wk-pic {
+    aspect-ratio: 4 / 3;
   }
   .wk-g-rail,
   .wk-gal-list.wk-g-rail.wk-scrolls {
     grid-auto-columns: 76vw;
+  }
+  /* In a rail the dots belong to their card, not to the row: they start with
+     the words under them (a dot is drawn in the middle of its button). */
+  .wk-g-rail .wk-dots {
+    justify-content: flex-start;
+    margin-left: -0.75rem;
+  }
+  /* Pairs, one under another: a photograph stands nearer to its own words
+     than to the card before it. The room kept for dots a card does not have
+     levels two side by side; here it is only a gap. */
+  .wk-g-two {
+    row-gap: 3rem;
+  }
+  .wk-gal-list.wk-g-two:has(.wk-shots) .wk-card > .wk-pic {
+    margin-bottom: 0;
+  }
+  .wk-gal-list.wk-g-two:has(.wk-shots) .wk-card > .wk-pic + figcaption {
+    margin-top: 0.875rem;
+  }
+  /* A second paragraph reads as one. */
+  .wk-card .f + .f {
+    margin-top: 0.375rem;
   }
   /* The other ways, on every way's page: a rail as well (WayMore, with the
      rail's two buttons), one card and much of the next, rather than five
@@ -1211,6 +1333,13 @@
   }
   .wy .wy-mlist > li {
     scroll-snap-align: start;
+  }
+}
+@media (max-width: 359.98px) {
+  /* The narrowest phones: a long label keeps to two lines in its pill. */
+  .hc .wk-feat .btn {
+    padding-inline: 1rem;
+    letter-spacing: 0.1em;
   }
 }
 @media (max-width: 400px) {
@@ -1240,6 +1369,11 @@
   .wy-hero .eb a {
     padding-block: 13px;
     margin-block: -13px;
+  }
+}
+@media (max-width: 640px) and (pointer: coarse) {
+  .wk-g-rail .wk-dots {
+    margin-left: calc((0.5rem - 44px) / 2);
   }
 }
 

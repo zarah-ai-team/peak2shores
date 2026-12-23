@@ -364,11 +364,20 @@
   transition: color 0.4s var(--ease);
 }
 /* On a touch screen the phone number and the email, on lines next to each
-   other, are each a 44px target that cannot overlap the other. */
+   other, are each a 44px target that cannot overlap the other: the first
+   grows upward, the second downward, and their margins give the room back,
+   so the lines of the sentence stay evenly spaced. */
 @media (pointer: coarse) {
   .xp-ask p a {
     display: inline-block;
-    padding-block: 0.625rem;
+  }
+  .xp-ask p a:first-of-type {
+    padding-top: 1.0625rem;
+    margin-top: -1.0625rem;
+  }
+  .xp-ask p a:last-of-type {
+    padding-bottom: 1.0625rem;
+    margin-bottom: -1.0625rem;
   }
 }
 @media (hover: hover) {
@@ -464,6 +473,24 @@
   .wy-flip .wy-n2 .wy-ph:nth-child(2) {
     grid-column: 1 / -1;
     aspect-ratio: 16 / 10;
+  }
+  /* No line of a list, and no journey's name, ends on a word of its own. */
+  .wy-points li,
+  .wy-jcard .t,
+  .wy-mcard .t {
+    text-wrap: balance;
+  }
+  /* A photograph shown whole is square: so is its frame, and it fills it. */
+  .wy .wy-photos .wy-ph.wy-whole:nth-child(n) {
+    aspect-ratio: 1;
+  }
+  /* One gap between photographs, whichever list they are in; the words above
+     them keep their distance. */
+  .wy-mid {
+    gap: 0.75rem;
+  }
+  .wy-mid .wy-copy {
+    margin-bottom: 1.25rem;
   }
   .wy-jlist {
     grid-template-columns: minmax(0, 1fr);

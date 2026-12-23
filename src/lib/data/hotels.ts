@@ -21,7 +21,9 @@
  * its credit (the client's line for the hotel where she gave one, else as the
  * hotel gives it) and a public page of the hotel (its media page or its
  * website, never a library's private share link), and each is listed on
- * /credits.
+ * /credits. The credit is the record of who supplied the photograph: the
+ * pop-up prints one line for a hotel's own photographs, "Photos © [Hotel
+ * name]", the same for every hotel (the client's list of 21 Dec 2026, A10).
  *
  * Marc's review of 23 Nov 2026: on Swiss Elegance, Hotel Schweizerhof Luzern
  * replaces the Mandarin Oriental Palace in Lucerne, The Omnia replaces the
@@ -47,6 +49,7 @@
  * adriaticluxuryhotels.com). Where a hotel's site shows its town only in agency
  * photographs, Nearby shows a licensed photograph of the town instead
  * (`place: true`, with its own credit; Wikimedia Commons or the site's library).
+ * The pop-up prints that credit only when it names someone.
  *
  * Each hotel is its own file, src/lib/data/hotels/<id>.ts, gathered below in
  * their order; the types and the `shots` helper are in hotelTypes.ts,

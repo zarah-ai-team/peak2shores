@@ -10,24 +10,24 @@ import type { FrameStep } from './sizes';
 /**
  * The photograph's frame on screen (kit.css), by the number of cards: one
  * across seven twelfths of the page, 3:2; two side by side, 16:9; three,
- * 4:3 (two to a row from 719px down); on a phone one under another, 16:9.
+ * 4:3 (two to a row from 719px down); on a phone one under another, 4:3.
  */
 const FRAMES: Record<1 | 2 | 3, FrameStep[]> = {
   1: [
     ['(min-width: 1100px)', '730px', 3 / 2],
     ['(min-width: 641px)', '53vw', 3 / 2],
-    [null, '100vw', 16 / 9],
+    [null, '100vw', 4 / 3],
   ],
   2: [
     ['(min-width: 1100px)', '640px', 16 / 9],
     ['(min-width: 641px)', '50vw', 16 / 9],
-    [null, '100vw', 16 / 9],
+    [null, '100vw', 4 / 3],
   ],
   3: [
     ['(min-width: 1100px)', '430px', 4 / 3],
     ['(min-width: 720px)', '33vw', 4 / 3],
     ['(min-width: 641px)', '50vw', 4 / 3],
-    [null, '100vw', 16 / 9],
+    [null, '100vw', 4 / 3],
   ],
 };
 
@@ -40,6 +40,11 @@ type JourneyCard = {
   line?: string;
   photo?: WayPhoto;
   go: WayLink;
+  /**
+   * A journey in the making: what its "Register Your Interest" asks the
+   * request pop-up about (the client's list of 21 December 2026, B1).
+   */
+  interest?: { topic: string; destination?: string };
 };
 
 /** Words a visitor never sees on a card: a rate or a date still to be announced. */
@@ -63,8 +68,9 @@ export async function WayJourneys({ section, n }: { section: WayJourneysSection;
     const journey = catalog.find((j) => j.slug === slug);
     if (!journey) return null;
     const card = toCollectionCard(journey);
-    // The status in its own words ("Booking Now", "Guaranteed", "Sold Out"),
-    // then the length and the departure once it is set.
+    // The status in its own words ("Booking Now", "Guaranteed", "Guaranteed |
+    // Limited Availability", "Sold Out"), then the length and the departure
+    // once it is set.
     const facts = [card.status.split(' · ')[0], ...card.facts].filter((f) => f && !unset(f));
     return {
       key: journey.slug,
@@ -99,6 +105,7 @@ export async function WayJourneys({ section, n }: { section: WayJourneysSection;
       line: entry.line ?? known?.line,
       photo: entry.photo ?? known?.photo,
       go: entry.button ?? SIGNATURE_JOURNEYS.soonButton,
+      interest: { topic: title, destination: place },
     });
   }
 
@@ -115,7 +122,16 @@ export async function WayJourneys({ section, n }: { section: WayJourneysSection;
         <ul className={`wk-jlist wk-j${Math.min(cards.length, 3)}`}>
           {cards.map((card, i) => (
             <li key={card.key} className="wk-r" style={turn(i + 2)}>
-              <article className="wk-jcard" aria-labelledby={`${id}-${card.key}`}>
+              {/* `data-request-*`: a journey in the making opens the
+                  request pop-up as "Register your interest" in it
+                  (components/request/RequestHost). */}
+              <article
+                className="wk-jcard"
+                aria-labelledby={`${id}-${card.key}`}
+                data-request-interest={card.interest ? '' : undefined}
+                data-request-topic={card.interest?.topic}
+                data-request-destination={card.interest?.destination}
+              >
                 {card.photo && (
                   <WayPicture
                     photo={card.photo}

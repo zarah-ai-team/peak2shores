@@ -24,6 +24,7 @@ import {
 import { horizon, type HorizonJourney } from '@/lib/data/copy';
 import { journeyRank } from '@/lib/data/flipbook';
 import { destinationGroupOf, destinationRank } from '@/lib/destinationGroups';
+import { preloadNameFont } from '@/lib/fontPreloads';
 import { toCollectionCard } from '@/lib/journeyCards';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { getMedia, type MediaKey } from '@/lib/media';
@@ -62,6 +63,8 @@ export const revalidate = 3600;
  * Southern Africa), and its place among those to come is given up then.
  */
 export default async function DestinationsPage() {
+  // The first country's name shows in its own letters from the start.
+  preloadNameFont();
   const [places, journeys] = await Promise.all([getDestinations(), getJourneys()]);
   const open = openPlaces(places).map((place) => storyPlace(place, journeys));
   const live = new Set(journeys.map((journey) => journey.slug));
@@ -103,7 +106,12 @@ export default async function DestinationsPage() {
           by the band's height, about 52rem across: its file is chosen for
           four-fifths of that, as the countries' photographs are (two-thirds
           of it again on a screen of three device pixels to the CSS pixel). */}
-      <section className="hc-circle dz-close" aria-labelledby="dz-close-title" data-fab-away>
+      <section
+        className="hc-circle dz-close"
+        aria-labelledby="dz-close-title"
+        data-fab-away
+        data-ends-dark
+      >
         <div className="bg" aria-hidden>
           {closing.src && (
             <Image
@@ -365,13 +373,13 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
  * quarter of the row on a laptop (380px once the row reaches its 100rem
  * measure), half a tablet's, about three-quarters of a phone's, where the
  * row is swiped sideways. Upright: 3:4 on a laptop, 4:5 below; on a phone a
- * card can grow taller for its words, so it counts as 3:4 there too.
+ * square above the words.
  */
 const SOON_FRAME: FrameStep[] = [
   ['(min-width: 1700px)', '380px', 3 / 4],
   ['(min-width: 1100px)', '22.4vw', 3 / 4],
   ['(min-width: 641px)', '46vw', 4 / 5],
-  [null, '73vw', 3 / 4],
+  [null, '76vw', 1],
 ];
 
 /** A destination still to come, from the Journey Book: its name, its journey's name and line, and its photograph. */

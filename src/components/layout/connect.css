@@ -38,6 +38,20 @@
      cards included, would not respond to hover or click. */
   pointer-events: none;
 }
+/* Behind the open panel, over the page: a finger's tap outside the panel
+   closes it and does nothing more. With a mouse the page stays in reach. */
+.hc-fab .fab-veil {
+  display: none;
+}
+@media (hover: none) {
+  .hc-fab .fab-veil {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    pointer-events: auto;
+  }
+}
 /* A compact pill: always in reach, never the loudest thing on the screen. */
 .hc-fab .fab-btn {
   pointer-events: auto;
@@ -125,7 +139,7 @@
     transform 0.6s var(--ease);
 }
 .hc-fab .panel .lab {
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   letter-spacing: 0.24em;
   color: var(--lake);
 }
@@ -187,6 +201,17 @@
    pill sat over text and buttons all the way down a page). Its words stay as
    its name for a screen reader, and the panel opens above it as before. */
 @media (max-width: 600px), (max-height: 500px) {
+  /* Unseen until it knows its place on the page and can be pressed. */
+  .hc-fab.wait {
+    opacity: 0;
+    transform: translateY(1rem);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease),
+      visibility 0s linear 0.4s;
+  }
   .hc-fab .fab-btn {
     justify-content: center;
     width: 44px;

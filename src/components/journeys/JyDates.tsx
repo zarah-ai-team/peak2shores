@@ -5,6 +5,7 @@ import {
   availability,
   departureAvailability,
   isUpcoming,
+  limitedAvailability,
   OTHER_JOURNEYS_HREF,
   STATUSES,
 } from '@/lib/availability';
@@ -119,7 +120,7 @@ const upcoming = (rates: JourneyRates) =>
 /**
  * The departures the table lists, for the journey page's structured data:
  * each with its dates, in words too ("October 16 – 23, 2027"), its price per
- * person where Marc has set one, and its status.
+ * person where Marc has set one, and its status (with Limited Availability).
  */
 export function departureRuns(j: Journey) {
   return upcoming(ratesFor(j)).map((d) => ({
@@ -127,13 +128,13 @@ export function departureRuns(j: Journey) {
     end: d.end,
     dates: datesOf(d),
     price: d.price,
-    status: departureAvailability(d).status,
+    ...departureAvailability(d),
   }));
 }
 
 /* The table's rows: each departure still to come, in date order, with its
    price in words ("USD 14,950", or "On request" until Marc supplies it)
-   and its status from its confirmed guests. */
+   and its status from its confirmed guests (with Limited Availability). */
 function rateRows(rates: JourneyRates): RateRow[] {
   return upcoming(rates).map((d) => ({
     id: `${d.start}/${d.end}`,
@@ -143,7 +144,7 @@ function rateRows(rates: JourneyRates): RateRow[] {
     year: d.start.slice(0, 4),
     price: priceOrRequest(d.price),
     withExtension: d.withExtension ? usd(d.withExtension) : undefined,
-    status: departureAvailability(d).status,
+    ...departureAvailability(d),
     notes: d.notes ?? [],
   }));
 }
@@ -151,10 +152,19 @@ function rateRows(rates: JourneyRates): RateRow[] {
 /**
  * What the three statuses mean, under the table, in Marc's words (his review
  * of 9 December 2026), with a way on to the full explanation on the Journeys
- * page. A journey with no published date keeps the way on alone, under its
- * inquiry line (`statuses={false}`), as every journey page has it.
+ * page; and, once a date in the table shows it, Limited Availability (the
+ * client's list of 21 December 2026), so the legend explains only what the
+ * page shows beyond the three. A journey with no published date keeps the
+ * way on alone, under its inquiry line (`statuses={false}`), as every
+ * journey page has it.
  */
-function StatusKey({ statuses = true }: { statuses?: boolean }) {
+function StatusKey({
+  statuses = true,
+  limited = false,
+}: {
+  statuses?: boolean;
+  limited?: boolean;
+}) {
   return (
     <div className="dp-key">
       {statuses && (
@@ -165,6 +175,14 @@ function StatusKey({ statuses = true }: { statuses?: boolean }) {
               <span>{availability[s].meaning}</span>
             </li>
           ))}
+          {limited && (
+            /* Under Guaranteed while the three stand side by side (from
+               701px, journey-rates.css), as it belongs to Guaranteed. */
+            <li className="min-[701px]:col-start-2">
+              <AvailabilityTag status="guaranteed" limited />
+              <span>{limitedAvailability.wording}</span>
+            </li>
+          )}
         </ul>
       )}
       <Link className="tlink" href="/journeys#availability">
@@ -259,7 +277,7 @@ export function JyDates({ journey }: { journey: Journey }) {
         {rows.length > 0 ? (
           <>
             <JourneyRatesTable rows={rows} extensionLabel={withX && `With ${withX}`} />
-            <StatusKey />
+            <StatusKey limited={rows.some((r) => r.limited)} />
           </>
         ) : past ? (
           <div className="dp-done">

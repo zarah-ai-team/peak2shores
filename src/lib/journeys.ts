@@ -71,20 +71,6 @@ export function journeyAvailabilityOf(
   return availabilityOf(statusDepartures(journey.slug, journey.departures));
 }
 
-/** The short label shown before a journey's place name, if it needs one. */
-export function journeyLabel(journey: Pick<Journey, 'status'> & { isNew?: boolean }) {
-  switch (journey.status) {
-    case 'sold-out':
-      return 'Sold out';
-    case 'waitlist':
-      return 'Waitlist';
-    case 'past':
-      return 'Departed';
-    default:
-      return journey.isNew ? 'New' : null;
-  }
-}
-
 /**
  * What an index card or row needs — and nothing a detail page needs. The
  * journeys list is a client component (it filters), so this is the shape that

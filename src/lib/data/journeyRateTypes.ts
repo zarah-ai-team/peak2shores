@@ -44,7 +44,7 @@ export type RateDeparture = {
   /** The day the journey ends, 'YYYY-MM-DD'. */
   end: string;
   /**
-   * Per person in US dollars, double or twin occupancy: '$14,950' (also read:
+   * Per person in US dollars, double occupancy: '$14,950' (also read:
    * '14,950', '14950', 'USD 14,950'). The page writes it "USD 14,950". Leave
    * it out until Marc supplies the price: the cell then reads "On request".
    */
@@ -57,9 +57,16 @@ export type RateDeparture = {
   withExtension?: string;
   /**
    * The guests confirmed on it, which set its status: 0-9 Booking Now, 10-17
-   * Guaranteed, 18 Sold Out. Left out: none yet. Never shown to a visitor.
+   * Guaranteed (14-17 also Limited Availability), 18 Sold Out. Left out: none
+   * yet. Never shown to a visitor.
    */
   confirmed?: number;
+  /**
+   * Set by hand to show (true) or hide (false) Limited Availability on a
+   * guaranteed departure, whatever its count. Left out: it follows the count
+   * (LIMITED_FROM in lib/availability.ts).
+   */
+  limited?: boolean;
   /** Notes for this departure alone: where it begins and ends, a different hotel, a festival. */
   notes?: string[];
 };
@@ -122,9 +129,10 @@ export const SINGLE_SUPPLEMENT_NOTE = 'Single supplement available upon request.
  * The sentence under "Dates and prices" where a journey gives none of its
  * own: the client's standard introduction (S5 of the copy document of 5
  * December 2026), word for word, its last sentence on single occupancy
- * replaced by SINGLE_SUPPLEMENT_NOTE (Marc's ruling of 7 December).
+ * replaced by SINGLE_SUPPLEMENT_NOTE (Marc's ruling of 7 December), and
+ * "double occupancy" as the client's list of 21 December 2026 says it.
  */
-export const RATES_INTRO = `Each departure welcomes a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests. Prices are per person in US dollars, based on double or twin occupancy. ${SINGLE_SUPPLEMENT_NOTE}`;
+export const RATES_INTRO = `Each departure welcomes a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests. Prices are per person in US dollars, based on double occupancy. ${SINGLE_SUPPLEMENT_NOTE}`;
 
 /**
  * In place of the table while a journey has no published date: one line that
@@ -147,18 +155,17 @@ export const INFORMATION_HEADINGS = {
 
 /**
  * The standard statements of Pricing & Journey Details, the same on every
- * journey. The client's copy document words them a little differently from
- * journey to journey; the price basis and the group size here are the
- * sentences of its one standard text for those two facts (S5, the Dates &
- * Prices introduction), so a page says each the same way in both places,
- * and the single supplement is Marc's sentence. When a departure is
- * guaranteed has no standard text in the document: it stays Marc's line of
- * the Sicily review (4 December 2026), held in lib/availability.ts.
+ * journey: the price basis, the group and when a departure is guaranteed in
+ * the client's wording of 21 December 2026 ("use one wording on every
+ * journey"), and the single supplement in Marc's sentence. The price basis
+ * and the group read as in the Dates & Prices introduction (RATES_INTRO), so
+ * a page says each the same way in both places; the guarantee is held in
+ * lib/availability.ts, where the booking explanations read it too.
  */
 export const PRICING = {
   basis: {
     icon: 'tag',
-    text: 'Prices are per person in US dollars, based on double or twin occupancy.',
+    text: 'Prices are per person in US dollars, based on double occupancy.',
   },
   single: { icon: 'single', text: SINGLE_SUPPLEMENT_NOTE },
   group: {

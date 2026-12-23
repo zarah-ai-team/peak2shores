@@ -92,12 +92,13 @@ scroll-jacking and no pinned horizontal scroll.
 - `<Rail>`: native `overflow-x` with scroll-snap. The prev/next buttons scroll by one item.
 - `<ScrollProgress>`: a 1px rule across the top. It is sea-glass over a photograph and
   the hairline step on paper. It is driven by the scroll event.
-- `<Preloader>`: PEAKS → 2 → SHORES.
-  - It resolves on the window's `load` event, with a floor of 600ms and a cap of 1400ms.
-  - It plays once per 24h.
-  - On exit, the ivory cover lifts away.
-  - The inline boot script in `layout.tsx` sets `data-preload` before first paint and
-    clears it after 2.4s if the bundle never arrives.
+- `<HomeIntro>`: the opening on the home page. The logo is drawn by its own parts (the two
+  peaks, the two waves, the name), then glides to its place in the header.
+  - It is CSS alone (`home-intro.css`), over in about 2.7s, and waits for nothing: the page
+    beneath it loads all along.
+  - The inline script in `layout.tsx` (`src/lib/intro.ts`) sets `data-preload` before the
+    first paint: on the home page only, once in 30 days, never under reduced motion.
+  - A tap, a scroll or a key ends it at once.
 - `<PageTransition>`: the incoming page fades and rises 12px over 600ms. The **first**
   page of a session is deliberately not animated.
 
@@ -173,7 +174,7 @@ from the approved canvas. **Nothing factual has been invented.** The canvas
 carried a placeholder phone number; it is `null` in `src/lib/site.ts` and every
 phone link on the site appears when a real one is set.
 
-- Only *Amalfi, Slowly* has a full write-up. The others carry their summary data
+- Only _Amalfi, Slowly_ has a full write-up. The others carry their summary data
   and either a working day-by-day or an explicit "in preparation" state.
 - The journal entries are flagged `draft: true` until a piece is written.
 - Index pages receive `JourneySummary` objects, not whole journeys — the
@@ -181,27 +182,41 @@ phone link on the site appears when a real one is set.
 
 ## Forms and the API
 
-`POST /api/subscribe` and `POST /api/enquiry` share the guards in `src/lib/api.ts`:
-same-origin only, JSON only, a 16KB body cap, field-length caps, an allow-list
-for the enquiry's party/journey/guest fields, a honeypot, and an in-memory
-per-IP rate limit (5 per minute). The limiter is right for a single
-`next start` instance; on a multi-instance or serverless host put a platform
-limiter in front. Logs record that a submission arrived, never who sent it.
+`POST /api/enquiry` takes requests (the request pop-up and the form on `/plan`).
+`POST /api/subscribe` takes The Circle, journey flyers and "Notify me". Both use
+the guards in `src/lib/api.ts`: same-origin only, JSON only, a 16KB body cap,
+field-length caps and an in-memory limit of 5 requests a minute per IP address
+and route. Both check a honeypot and refuse a form without its Privacy Policy
+tick. What a button was about (the journey, its departure and add-ons, the
+experience, the destination) is kept only when it is one of the site's own
+(`src/lib/requestInput.ts`). Logs record that a submission arrived, never who
+sent it.
+
+On Vercel, where the site runs, that limit is counted per server instance, so it
+only slows a burst. For a firm one, add the Vercel Firewall rule in
+`docs/integrations/requests-setup.md`, step 7 (10 form posts in 10 minutes per
+IP address).
 
 Delivery lives in `src/lib/delivery.ts`. Each route hands its checked payload to
-`deliver()`, which posts it as JSON to the webhook named in an environment
-variable: `ENQUIRY_WEBHOOK_URL` for inquiries, `SUBSCRIBE_WEBHOOK_URL` for
-Circle sign-ups (`FORMS_WEBHOOK_SECRET`, optional, signs each request).
-`.env.example` lists them. While a variable is unset nothing is stored
-anywhere: the route answers `delivered: false`, and the form says so and offers
-the email address instead.
+`deliver()`, which posts one flat JSON object (`FormPayload`) to a webhook:
 
-A Circle sign-up carries its record of consent: the line shown under the field
-and the page the form stood on. The list itself, the confirmation and welcome
-emails and the unsubscribe link belong to the mailing provider behind the
-webhook, which must run double opt-in, because the form tells a new subscriber
-to confirm from their inbox. Choosing and connecting that provider is the one
-thing left to do; see `docs/redesign/ARCHITECTURE.md` §6.
+- `ENQUIRY_WEBHOOK_URL`: requests.
+- `SUBSCRIBE_WEBHOOK_URL`: The Circle, flyers and "Notify me". It may be the
+  same URL.
+- `WEBHOOK_SECRET`: the shared secret the webhook checks. Its older name,
+  `FORMS_WEBHOOK_SECRET`, is still read.
+
+The webhook the site is built for is a Google Apps Script web app run by
+welcome@peaks2shores.com: it adds a row to a Google Sheet, emails the guest and
+tells welcome@. `docs/integrations/requests-setup.md` sets it up step by step and
+lists every field; `.env.example` lists the variables. While a URL is unset
+nothing is stored anywhere: the route answers `delivered: false`, and the form
+says so and offers email instead.
+
+A Circle sign-up carries its record of consent: the sentence beside the tick
+box, the page the form stood on and the time. There is nothing to confirm. The
+webhook adds the address to the Sheet's Circle tab and emails a plain welcome
+note, and a guest who wants to leave replies to it.
 
 ## Security headers
 
@@ -227,17 +242,17 @@ canonical URLs, Open Graph and the sitemap all read from it.
 
 ## Pages
 
-| Route              | Notes                                                        |
-| ------------------ | ------------------------------------------------------------ |
-| `/`                | The full canvas homepage, sections 01–09                     |
-| `/journeys`        | Filterable index (destination / when / who / what inspires)   |
-| `/journeys/[slug]` | Statically generated per journey                              |
-| `/destinations`    | Includes the Peaks → Shores signature section                 |
-| `/experiences`     | Taste · Connect · Discover · Adventure; the ways to travel   |
-| `/our-story`       | Marc, and the four pillars                                    |
-| `/journal`         | Editorial index, entries marked in preparation                |
-| `/plan`            | Private travel, this year's departures, the enquiry form      |
-| `/credits`         | Photography attribution, generated from the manifest          |
+| Route              | Notes                                                       |
+| ------------------ | ----------------------------------------------------------- |
+| `/`                | The full canvas homepage, sections 01–09                    |
+| `/journeys`        | Filterable index (destination / when / who / what inspires) |
+| `/journeys/[slug]` | Statically generated per journey                            |
+| `/destinations`    | Includes the Peaks → Shores signature section               |
+| `/experiences`     | Taste · Connect · Discover · Adventure; the ways to travel  |
+| `/our-story`       | Marc, and the four pillars                                  |
+| `/journal`         | Editorial index, entries marked in preparation              |
+| `/plan`            | Private travel, this year's departures, the enquiry form    |
+| `/credits`         | Photography attribution, generated from the manifest        |
 
 Plus `not-found`, `error`, `sitemap.xml`, `robots.txt`, icons and share images.
 

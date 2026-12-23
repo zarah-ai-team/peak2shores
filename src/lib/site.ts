@@ -1,6 +1,15 @@
 import { groupSizeLabel, MAX_GUESTS } from './availability';
 import { PRIVATE_TRAVEL_HREF } from './links';
 
+/**
+ * A WhatsApp number as wa.me takes it: digits only, with the country code
+ * ("+1 786 253 5050" → "17862535050"), or null when unset or not a number.
+ */
+function whatsappNumber(value: string | undefined): string | null {
+  const digits = value?.replace(/\D/g, '') ?? '';
+  return digits.length >= 8 && digits.length <= 15 ? digits : null;
+}
+
 export const site = {
   name: 'Peaks2Shores',
   tagline: 'Luxury travel, personally curated.',
@@ -26,10 +35,13 @@ export const site = {
   phoneHref: '+17862535050' as string | null,
   /**
    * WhatsApp, as the international number with digits only (e.g.
-   * '17862535050'). Unset until Marc confirms which number takes WhatsApp;
-   * when set, a one-tap WhatsApp link appears beside the phone number.
+   * '17862535050'), from NEXT_PUBLIC_WHATSAPP_NUMBER (.env.example). Unset
+   * until Marc confirms which number takes WhatsApp; when set, a one-tap
+   * WhatsApp link appears beside the phone number, and the request pop-up
+   * offers "Prefer to chat? Message us on WhatsApp" (the client's list of 21
+   * December 2026, B2).
    */
-  whatsapp: null as string | null,
+  whatsapp: whatsappNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
   /**
    * A scheduling link for "Book a call" (Calendly, Cal.com, Google
    * appointment page…). Unset until Marc chooses one; until then the button
@@ -68,13 +80,15 @@ export const site = {
 /**
  * The WhatsApp link, or null while no number is set. It opens the chat with a
  * first message already naming Peaks2Shores, so both sides know who the
- * conversation is with. (What the visitor sees as the chat's name comes from
- * the WhatsApp Business profile on Marc's number — set it to "Peaks2Shores"
+ * conversation is with; the request pop-up gives its own, naming the journey
+ * and the date. (What the visitor sees as the chat's name comes from the
+ * WhatsApp Business profile on Marc's number — set it to "Peaks2Shores"
  * with the logo as its photo.)
  */
-export function whatsappHref(): string | null {
+export function whatsappHref(
+  text = `Hello ${site.name}, I’d like to talk about a journey.`,
+): string | null {
   if (!site.whatsapp) return null;
-  const text = `Hello ${site.name}, I’d like to talk about a journey.`;
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 

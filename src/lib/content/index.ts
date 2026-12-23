@@ -45,6 +45,7 @@ import type {
   Navigation,
   PageContentMap,
   PageKey,
+  SignatureExperience,
   SiteMenu,
   SiteSettings,
 } from './types';
@@ -92,6 +93,9 @@ function slugify(value: string) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
+
+/** The anchor of a signature experience on its journey's page (JySignature). */
+export const signatureId = (title: string) => `signature-${slugify(title)}`;
 
 /* -- Journeys ------------------------------------------------------------ */
 
@@ -191,6 +195,36 @@ export async function getExperiences(): Promise<Experience[]> {
 
 export async function getExperienceBySlug(slug: string): Promise<Experience | null> {
   return (await source.experiences()).find((e) => e.slug === slug) ?? null;
+}
+
+/**
+ * The signature experiences of every journey a visitor may see and still
+ * join, each under its pillar, in Marc's order of the journeys. Read from the
+ * journeys' own records: a title Marc changes on a journey changes on the
+ * Experiences page too, with the link to it, and a journey that is not
+ * released yet lends none.
+ */
+export async function getSignatureExperiences(
+  opts?: ContentQueryOptions,
+): Promise<SignatureExperience[]> {
+  return (await getJourneys(opts))
+    .filter((journey) => journey.status !== 'past')
+    .sort((a, b) => journeyRank(a.slug) - journeyRank(b.slug))
+    .flatMap((journey) =>
+      (journey.flyer?.signature?.items ?? []).flatMap(({ pillar, title, media: key }) => {
+        const { src, pos } = getMedia(key);
+        if (!pillar || !src) return [];
+        return [
+          {
+            pillar,
+            title,
+            href: `/journeys/${journey.slug}#${signatureId(title)}`,
+            photo: { src, ...(pos ? { pos } : {}) },
+            journey: { slug: journey.slug, name: shortName(journey.title) },
+          },
+        ];
+      }),
+    );
 }
 
 /* -- Journal ------------------------------------------------------------- */
@@ -329,7 +363,7 @@ export async function getSiteMenu(opts?: ContentQueryOptions): Promise<SiteMenu>
       title: way.title,
       href: way.href,
       shared: ways.filter((other) => other.href === way.href).length > 1,
-      photo: way.img ? { src: way.img, ...(way.pos ? { pos: way.pos } : {}) } : null,
+      photo: way.img ? { src: way.img, pos: way.menuPos ?? way.pos } : null,
     })),
   };
 }

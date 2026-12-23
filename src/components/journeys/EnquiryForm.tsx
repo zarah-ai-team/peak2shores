@@ -3,9 +3,10 @@
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Tied } from '@/components/ui/Tied';
 import { failureMessage, postForm, privacyConsent } from '@/lib/forms';
 import { track } from '@/lib/analytics';
-import { readFirstTouch } from '@/lib/attribution';
+import { formAttribution } from '@/lib/attribution';
 import { availability } from '@/lib/availability';
 import { site } from '@/lib/site';
 import { RateIcon, type RateIconName } from './RateIcon';
@@ -49,6 +50,8 @@ export type EnquiryFormProps = {
    */
   initialPath?: Path;
   initialJourney?: string;
+  /** A departure's dates in words, when the address named one. */
+  initialWhen?: string;
 };
 
 const consentName = `${privacyConsent.before} ${privacyConsent.policy.label}`;
@@ -82,6 +85,7 @@ export function EnquiryForm({
   portrait,
   initialPath = 'departure',
   initialJourney,
+  initialWhen,
 }: EnquiryFormProps) {
   const id = useId();
   const [path, setPath] = useState<Path>(initialPath);
@@ -95,7 +99,10 @@ export function EnquiryForm({
   const [where, setWhere] = useState<string[]>([]);
   const [party, setParty] = useState<string>('Couple');
   const [guests, setGuests] = useState(2);
-  const [filled, setFilled] = useState({ name: false, email: false, when: false });
+  const [filled, setFilled] = useState({ name: false, email: false, when: !!initialWhen });
+  /** The fields a send found empty or wrong: each says so under it until it is right. */
+  const [wrong, setWrong] = useState({ name: false, email: false });
+  const whenRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>('idle');
   const [errorText, setErrorText] = useState('');
   const [summary, setSummary] = useState('');
@@ -136,12 +143,43 @@ export function EnquiryForm({
   const toggleWhere = (w: string) =>
     setWhere((c) => (c.includes(w) ? c.filter((x) => x !== w) : [...c, w]));
 
+  /** The dates filled in for one journey are not another's; dates the guest typed stay. */
+  function chooseJourney(slug: string) {
+    if (slug !== journey && initialWhen && whenRef.current?.value === initialWhen) {
+      whenRef.current.value = '';
+      setFilled((f) => ({ ...f, when: false }));
+    }
+    setJourney(slug);
+  }
+
   function onInput(event: React.FormEvent<HTMLFormElement>) {
     const f = event.currentTarget.elements;
     const val = (n: string) => ((f.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
     const next = { name: !!val('name'), email: !!val('email'), when: !!val('travelWindow') };
     if (next.name !== filled.name || next.email !== filled.email || next.when !== filled.when)
       setFilled(next);
+    const field = event.target as HTMLInputElement;
+    if ((field.name === 'name' || field.name === 'email') && field.validity.valid)
+      setWrong((w) => (w[field.name as keyof typeof w] ? { ...w, [field.name]: false } : w));
+  }
+
+  /** Said under the field, not in the browser's own bubble, which is gone in a
+      few seconds and stood under the header; the first one is brought into
+      view and takes the focus. */
+  function onFieldInvalid(event: React.FormEvent<HTMLInputElement>) {
+    event.preventDefault();
+    const field = event.currentTarget;
+    setWrong((w) => ({ ...w, [field.name]: true }));
+    if (field.form?.querySelector('input:invalid, select:invalid, textarea:invalid') === field) {
+      field.closest('.pe-f')?.scrollIntoView({ block: 'nearest' });
+      field.focus({ preventScroll: true });
+    }
+  }
+
+  /** Traveling alone is one guest, any other party two at least. */
+  function chooseParty(value: string) {
+    setParty(value);
+    setGuests((g) => (value === 'Solo' ? 1 : Math.max(2, g)));
   }
 
   function onConsentInvalid(event: React.FormEvent<HTMLInputElement>) {
@@ -188,7 +226,7 @@ export function EnquiryForm({
         party,
         journey: title,
         consent: ticked,
-        source: readFirstTouch(),
+        ...formAttribution(),
         website: data.get('website'),
       });
       if (res.ok) {
@@ -248,7 +286,8 @@ export function EnquiryForm({
 
   function reset() {
     setStatus('idle');
-    setFilled({ name: false, email: false, when: false });
+    setFilled({ name: false, email: false, when: !!initialWhen });
+    setWrong({ name: false, email: false });
     setConsent(false);
     setConsentTried(false);
   }
@@ -403,22 +442,40 @@ export function EnquiryForm({
                 </noscript>
 
                 <Group n="01" t="About you" />
-                <Text id={`${id}-n`} icon="single" label="Name">
+                <Text
+                  id={`${id}-n`}
+                  icon="single"
+                  label="Name"
+                  error={wrong.name ? 'Please enter your name.' : undefined}
+                >
                   <input
                     id={`${id}-n`}
                     name="name"
                     required
+                    onInvalid={onFieldInvalid}
+                    aria-invalid={wrong.name || undefined}
+                    aria-describedby={wrong.name ? `${id}-n-error` : undefined}
                     maxLength={200}
                     autoComplete="name"
                     placeholder="Your name"
                   />
                 </Text>
-                <Text id={`${id}-e`} icon="mail" label="Email">
+                <Text
+                  id={`${id}-e`}
+                  icon="mail"
+                  label="Email"
+                  error={
+                    wrong.email ? 'Please enter an email address like name@example.com.' : undefined
+                  }
+                >
                   <input
                     id={`${id}-e`}
                     name="email"
                     type="email"
                     required
+                    onInvalid={onFieldInvalid}
+                    aria-invalid={wrong.email || undefined}
+                    aria-describedby={wrong.email ? `${id}-e-error` : undefined}
                     maxLength={254}
                     pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
                     title="An address like name@example.com"
@@ -439,7 +496,9 @@ export function EnquiryForm({
                 <Text id={`${id}-w`} icon="calendar" label="When would you like to travel">
                   <input
                     id={`${id}-w`}
+                    ref={whenRef}
                     name="travelWindow"
+                    defaultValue={initialWhen}
                     maxLength={120}
                     placeholder="September 2027, or flexible"
                   />
@@ -455,7 +514,7 @@ export function EnquiryForm({
                         type="button"
                         aria-pressed={party === o}
                         className={party === o ? 'on' : ''}
-                        onClick={() => setParty(o)}
+                        onClick={() => chooseParty(o)}
                       >
                         {o}
                       </button>
@@ -500,13 +559,19 @@ export function EnquiryForm({
                             name="journey"
                             value={j.slug}
                             checked={journey === j.slug}
-                            onChange={() => setJourney(j.slug)}
+                            onChange={() => chooseJourney(j.slug)}
                           />
                           {j.img && (
-                            <Image src={j.img} alt="" width={128} height={128} sizes="64px" />
+                            <Image
+                              src={j.img}
+                              alt=""
+                              width={128}
+                              height={128}
+                              sizes="(max-width: 640px) 150px, 64px"
+                            />
                           )}
                           <span className="pe-jt">
-                            {j.title}
+                            <Tied>{j.title}</Tied>
                             <small>{j.line}</small>
                           </span>
                           <span className="pe-jk" aria-hidden>
@@ -553,9 +618,9 @@ export function EnquiryForm({
                 )}
 
                 <Group n="04" t="A little more" />
-                <Text id={`${id}-h`} icon="chat" label="How did you hear about us">
+                <Text id={`${id}-heard`} icon="chat" label="How did you hear about us">
                   <input
-                    id={`${id}-h`}
+                    id={`${id}-heard`}
                     name="heardFrom"
                     maxLength={120}
                     placeholder="Instagram, a friend, Google…"
@@ -690,6 +755,7 @@ function Text({
   label,
   optional,
   full,
+  error,
   children,
 }: {
   id: string;
@@ -697,6 +763,8 @@ function Text({
   label: string;
   optional?: boolean;
   full?: boolean;
+  /** What to put right, said under the field, and at once to a screen reader. */
+  error?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -709,6 +777,11 @@ function Text({
         <RateIcon name={icon} className="pe-fi" />
         {children}
       </div>
+      {error && (
+        <p id={`${id}-error`} role="alert" className="pe-err">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

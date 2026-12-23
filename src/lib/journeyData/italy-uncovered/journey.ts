@@ -1,5 +1,7 @@
 import { groupSizeLabel, MAX_GUESTS } from '@/lib/availability';
 import { experience, type Journey } from '@/lib/journeyTypes';
+// The one tagline, typed once: the card's and the hero's.
+import { book } from './card';
 
 /*
  * Italy Uncovered, as Marc sets it out in his review of 9 December 2026
@@ -8,8 +10,9 @@ import { experience, type Journey } from '@/lib/journeyTypes';
  * highlights, the four signature experiences, the three chapters and their
  * days, the stays and The Peaks2Shores Difference. A journey in its own
  * right that can also follow Swiss Elegance (paragraph 1107), so the hero
- * carries no line about the extension (paragraph 1115) and no subtitle
- * (paragraph 1117); the overview's label keeps the lead (paragraph 1146).
+ * carries no line about the extension (paragraph 1115) and not the route as
+ * a subtitle (paragraph 1117); its line is the tagline Marc approved on
+ * 8 December 2026. The overview's label keeps the lead (paragraph 1146).
  */
 export const journey: Journey = {
   slug: 'italy-uncovered',
@@ -160,6 +163,9 @@ export const journey: Journey = {
   },
   flyer: {
     included: experience,
+    // Under the title in the hero: the card's tagline (`book.tagline` in
+    // card.ts), so the two cannot differ (the client's list of 21 December 2026).
+    tagline: book.tagline,
     /* The hero's timeline as Marc recommends it (paragraphs 1134-1139), in
        his order: the three places the journey sleeps in, their nights worked
        out from the stays (his "3 Nights", "2 Nights", "3 Nights"), and his

@@ -11,9 +11,17 @@
  */
 let until = 0;
 
+/**
+ * The page is about to be moved, not scrolled: the header keeps its state.
+ * For a move made elsewhere (the pillars' stage on the Experiences page).
+ */
+export function holdHeader() {
+  until = performance.now() + 250;
+}
+
 export function keepPlace(by: number) {
   if (Math.abs(by) < 1) return;
-  until = performance.now() + 250;
+  holdHeader();
   window.scrollBy({ top: by, behavior: 'instant' });
 }
 

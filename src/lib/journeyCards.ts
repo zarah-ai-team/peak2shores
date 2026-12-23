@@ -57,7 +57,8 @@ export type CollectionCardData = {
   combine?: { before: string; title: string; href: string; after?: string };
   /**
    * Where it stands for booking, in Marc's words: the best of its departures
-   * ("Booking Now", "Guaranteed", "Sold Out").
+   * ("Booking Now", "Guaranteed", "Guaranteed | Limited Availability", "Sold
+   * Out").
    */
   status: string;
   /** The same as data, for a label drawn by its status. */

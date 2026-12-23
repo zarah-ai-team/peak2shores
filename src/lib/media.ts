@@ -44,8 +44,9 @@ export type MediaSlot = {
   pos?: string;
   /**
    * A journey hero's crop on a phone held upright, where the hero shows only about a quarter of
-   * a wide photograph's width (a screen at least half as tall again as it is wide), as a CSS
-   * `object-position`. Optional: without it the hero keeps `pos` there too. Read by the hero only.
+   * a wide photograph's width (a screen at least half as tall again as it is wide), and the crop
+   * of the small square pictures of a journey's overview on a phone, as a CSS `object-position`.
+   * Optional: without it both keep `pos` there too. Read by those two only.
    */
   posNarrow?: string;
   /** Intrinsic size, for images that are not laid out with `fill`. */
@@ -1855,7 +1856,7 @@ export const media = {
     tone: '#4c687b',
     src: '/images/drive/croatia-istria-truffle-hunter.jpg',
     alt: 'A truffle hunter bends down to greet his dog in a sunlit wood',
-    pos: '45% 33%',
+    pos: '62% 33%', // The whole man in the upright crops (the client's list of 21 Dec 2026).
   },
   'dr-croatia-rovinj-old-town-harbour': {
     label: 'Drive · croatia rovinj old town harbour',
@@ -2721,6 +2722,7 @@ export const media = {
     src: '/images/drive/switzerland-montreux-chillon-castle.jpg',
     alt: 'Chillon Castle on the shore of Lake Geneva near Montreux, a Swiss flag flying from a boat in the foreground',
     pos: '40% 45%',
+    posNarrow: '88% 50%',
   },
   'dr-switzerland-lauterbrunnen-valley-staubbach-falls': {
     label: 'Drive · switzerland lauterbrunnen valley staubbach falls',
@@ -2869,6 +2871,153 @@ export const media = {
     tone: '#576a7e',
     src: '/images/drive/china-shanghai-yuyuan-bazaar-dusk.jpg',
     alt: 'The lit pavilions of the Yuyuan bazaar in Shanghai’s Old Town at dusk, people crossing the square',
+  },
+  'dr-monaco-grand-prix-quayside-race': {
+    label: 'Drive · monaco grand prix quayside race',
+    brief: 'Client Drive, 22 Dec 2026 (a part of Explora Monaco 1).',
+    tone: '#55687b',
+    src: '/images/drive/monaco-grand-prix-quayside-race.jpg',
+    alt: 'Race cars passing yachts moored along the quay in Monaco, the grandstand full in front',
+  },
+  'dr-england-wimbledon-court-spectators': {
+    label: 'Drive · england wimbledon court spectators',
+    brief: 'Unsplash Dp6BUuxupJw (Barney Goodman), 22 Dec 2026.',
+    tone: '#596c80',
+    src: '/images/drive/england-wimbledon-court-spectators.jpg',
+    alt: 'Spectators watching a match on a grass court at Wimbledon in evening sun',
+  },
+  'dr-france-paris-roland-garros-match': {
+    label: 'Drive · france paris roland garros match',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#384450',
+    src: '/images/drive/france-paris-roland-garros-match.jpg',
+    alt: 'A player striking a forehand on the clay of Roland-Garros, Paris',
+  },
+  'dr-brazil-rio-carnival-parade': {
+    label: 'Drive · brazil rio carnival parade',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 2425059297).',
+    tone: '#404e5c',
+    src: '/images/drive/brazil-rio-carnival-parade.jpg',
+    alt: 'A samba school float and dancers parading at night during the Rio Carnival',
+  },
+  'dr-spain-pamplona-san-fermin-friends': {
+    label: 'Drive · spain pamplona san fermin friends',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 449873836).',
+    tone: '#55687b',
+    src: '/images/drive/spain-pamplona-san-fermin-friends.jpg',
+    alt: 'Friends in white with red scarves before the city hall of Pamplona during San Fermín',
+  },
+  'dr-switzerland-gstaad-cattle-descent': {
+    label: 'Drive · switzerland gstaad cattle descent',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#5b6f83',
+    src: '/images/drive/switzerland-gstaad-cattle-descent.jpg',
+    alt: 'Cows with flower headdresses and large bells walking through Gstaad on their descent from the Alpine pastures',
+  },
+  'dr-italy-teatro-del-silenzio-concert': {
+    label: 'Drive · italy teatro del silenzio concert',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#323d48',
+    src: '/images/drive/italy-teatro-del-silenzio-concert.jpg',
+    alt: 'The audience before the lit stage of an open-air concert at Teatro del Silenzio, Tuscany, at night',
+  },
+  'dr-italy-teatro-del-silenzio-stage': {
+    label: 'Drive · italy teatro del silenzio stage',
+    brief: 'Client Drive, 22 Dec 2026: a part of the photograph above.',
+    tone: '#323d48',
+    src: '/images/drive/italy-teatro-del-silenzio-stage.jpg',
+    alt: 'The orchestra and singers on the lit stage of Teatro del Silenzio, Tuscany, at night',
+  },
+  'dr-switzerland-montreux-lakeside-concert': {
+    label: 'Drive · switzerland montreux lakeside concert',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#323d48',
+    src: '/images/drive/switzerland-montreux-lakeside-concert.jpg',
+    alt: 'A large crowd before a lit lakeside stage in Montreux at dusk, Lake Geneva behind',
+  },
+  'dr-italy-verona-arena-opera-evening': {
+    label: 'Drive · italy verona arena opera evening',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#435160',
+    src: '/images/drive/italy-verona-arena-opera-evening.jpg',
+    alt: 'An evening at the opera in a Roman amphitheater in Verona, the sun setting behind the stage',
+  },
+  'dr-austria-salzburg-festival-evening': {
+    label: 'Drive · austria salzburg festival evening',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#3c4a57',
+    src: '/images/drive/austria-salzburg-festival-evening.jpg',
+    alt: 'A summer evening audience on a square in Salzburg below the lit Hohensalzburg Fortress',
+  },
+  'dr-austria-vienna-new-years-concert': {
+    label: 'Drive · austria vienna new years concert',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#506173',
+    src: '/images/drive/austria-vienna-new-years-concert.jpg',
+    alt: 'The Golden Hall of the Musikverein in Vienna decorated with flowers for the New Year’s Concert',
+  },
+  'dr-austria-bregenz-lake-stage': {
+    label: 'Drive · austria bregenz lake stage',
+    brief: 'Client Drive, 22 Dec 2026.',
+    tone: '#414f5d',
+    src: '/images/drive/austria-bregenz-lake-stage.jpg',
+    alt: 'The lake stage of the Bregenz Festival at sunset, with a giant head and a balloon rising from the water',
+  },
+  'dr-france-riviera-seaside-villa': {
+    label: 'Drive · france riviera seaside villa',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 2727090171).',
+    tone: '#495969',
+    src: '/images/drive/france-riviera-seaside-villa.jpg',
+    alt: 'A villa with a pool and lawn on a headland of the French Riviera, waves breaking below',
+  },
+  'dr-spain-madrid-bernabeu-match': {
+    label: 'Drive · spain madrid bernabeu match',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 2727569149).',
+    tone: '#323d48',
+    src: '/images/drive/spain-madrid-bernabeu-match.jpg',
+    alt: 'A Real Madrid player beside the touchline of the full Santiago Bernabéu stadium in Madrid',
+  },
+  'dr-england-london-emirates-stadium': {
+    label: 'Drive · england london emirates stadium',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 2232018521).',
+    tone: '#526476',
+    src: '/images/drive/england-london-emirates-stadium.jpg',
+    alt: 'The facade of the Emirates Stadium in London under a blue sky',
+  },
+  'dr-germany-munich-champions-league-final': {
+    label: 'Drive · germany munich champions league final',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 2635311273).',
+    tone: '#323d48',
+    src: '/images/drive/germany-munich-champions-league-final.jpg',
+    alt: 'The winning team lifting the trophy in falling confetti after the Champions League final in Munich',
+  },
+  'dr-italy-siena-palio-race': {
+    label: 'Drive · italy siena palio race',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 490377160).',
+    tone: '#677d94',
+    src: '/images/drive/italy-siena-palio-race.jpg',
+    alt: 'Horses and riders racing past the packed Piazza del Campo in the Palio di Siena',
+  },
+  'dr-italy-venice-carnival-costumes': {
+    label: 'Drive · italy venice carnival costumes',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 2615990453).',
+    tone: '#485867',
+    src: '/images/drive/italy-venice-carnival-costumes.jpg',
+    alt: 'Guests in red feathered costumes and masks on St. Mark’s Square during the Venice Carnival',
+  },
+  'dr-spain-seville-april-fair-carriage': {
+    label: 'Drive · spain seville april fair carriage',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 1663263877).',
+    tone: '#697f96',
+    src: '/images/drive/spain-seville-april-fair-carriage.jpg',
+    alt: 'A horse-drawn carriage and women in flamenco dresses at the April Fair in Seville',
+  },
+  'dr-germany-oktoberfest-tent-friends': {
+    label: 'Drive · germany oktoberfest tent friends',
+    brief: 'Client Drive, 22 Dec 2026 (Shutterstock 2602136147).',
+    tone: '#687e95',
+    src: '/images/drive/germany-oktoberfest-tent-friends.jpg',
+    alt: 'Friends in traditional Bavarian dress sharing beer and a pretzel in an Oktoberfest tent in Munich',
   },
 } as const satisfies Record<string, MediaSlot>;
 

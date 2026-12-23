@@ -349,7 +349,7 @@ export const journey: Journey = {
     difference: {
       // An intro line on every journey (the client's list of 12 December
       // 2026). This one is the copy document's suggestion for Sicily, which
-      // Marc has still to confirm word for word.
+      // Marc approved on 8 December 2026 (the client's list of 21 December 2026).
       intro: 'A more personal, thoughtfully paced and immersive way to experience Sicily.',
       items: [
         {

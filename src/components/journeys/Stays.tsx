@@ -75,9 +75,10 @@ const whereLine = (place: string, length: string) =>
 /**
  * The gallery's photographs' sizes. The frame is 3:2, so a wider photograph
  * is drawn wider than the frame to cover it: 44rem leaves room for one up to
- * 16:9.
+ * 16:9, and so does 90vh on a phone held sideways, where the frame is small.
  */
-const GALLERY_SIZES = '(min-width: 640px) 44rem, 100vw';
+const GALLERY_SIZES =
+  '(orientation: landscape) and (max-height: 500px) 90vh, (min-width: 640px) 44rem, 100vw';
 
 /** How wide a card's photograph is drawn, by how many cards the grid holds (stays.css). */
 const cardSizes = (count: number) =>
@@ -136,22 +137,37 @@ function cardsOf(journey: Journey): StayCard[] {
 }
 
 /**
- * The credit line at the foot of a pop-up: each credit once. A hotel's line
- * that already names its photographs ("Photo: Kapama", "Photo credit: …",
- * "All photographs are property of …") is the client's wording and is printed
- * exactly as given. A copyright line reads "Photos © …" and a bare name
- * "Photos: Cape Grace" ("Photo" for a single photograph). A town's
- * photograph carries its own whole credit.
+ * The credit line at the foot of a pop-up, one format for every hotel (the
+ * client's list of 21 December 2026, A10): "Photos © [Hotel name]" for the
+ * hotel's own photographs, always "Photos", however many the tab shows. The
+ * name is the credit name of the client's Hotel Gallery Tracker where the
+ * record has one (`creditName`), else the hotel's name as the pop-up's title
+ * shows it. The photographs' own `credit` strings stay in the data as the
+ * record of who supplied them, and on /credits. A town's photograph
+ * (`place`) keeps its own whole credit after it, each once, when that credit
+ * names someone: a Creative Commons licence asks for its author ("Photo of
+ * Palermo: Bengt Nyman, Wikimedia Commons, CC BY 2.0"). A free stock photo's
+ * line is only a caption ("Photo of Capri"): free stock is never credited
+ * (Ishika, 13 December 2026), so it is not printed, and a tab that shows
+ * nothing else has no credit line at all (an empty string).
  */
-function creditLine(photos: HotelPhoto[]) {
-  const own = [...new Set(photos.filter((p) => !p.place).map((p) => p.credit))];
-  const town = [...new Set(photos.filter((p) => p.place).map((p) => p.credit))];
-  const line = (credit: string) => {
-    if (/^photo|\bphotograph/i.test(credit)) return credit;
-    const n = photos.filter((p) => !p.place && p.credit === credit).length;
-    return `${n === 1 ? 'Photo' : 'Photos'}${credit.startsWith('©') ? '' : ':'} ${credit}`;
-  };
-  return [...own.map(line), ...town].join(' · ');
+function creditLine(photos: HotelPhoto[], hotel: HotelRecord) {
+  const own = photos.some((p) => !p.place) ? [`Photos © ${hotel.creditName ?? hotel.name}`] : [];
+  const town = [
+    ...new Set(photos.filter((p) => p.place && namesSomeone(p.credit)).map((p) => p.credit)),
+  ];
+  return [...own, ...town].join(' · ');
+}
+
+/**
+ * Whether a town photograph's `credit` is a credit, not just a caption: a
+ * bare "Photo of <place>" (no colon, comma or © after it) names no one. Read
+ * from the shape of the line rather than from a licence's name, so a credit
+ * that names its author under any licence is still printed.
+ */
+function namesSomeone(credit: string) {
+  const line = credit.trim();
+  return line !== '' && !/^Photo of [^:©,]*$/i.test(line);
 }
 
 /**
@@ -324,11 +340,15 @@ function HotelPopup({
   const id = useId();
   const current = tabs.find((t) => t.id === tab);
   const photos = current ? hotelTabPhotos(hotel, current.id) : [];
+  const credit = creditLine(photos, hotel);
+  /** The photograph the pop-up opened with has come, and the one after it. */
+  const [ready, setReady] = useState(false);
 
-  /* The other tabs' first photographs are fetched quietly once the pop-up
-     opens, so choosing a tab shows its photograph at once (the gallery holds
-     only the chosen tab's). `preload` places each one only once. */
-  for (const t of tabs) {
+  /* The other tabs' first photographs are fetched quietly once the one on
+     show and the next have come, so a swipe is answered first and choosing a
+     tab shows its photograph at once (the gallery holds only the chosen
+     tab's). `preload` places each one only once. */
+  for (const t of ready ? tabs : []) {
     const first = t.id === tab ? undefined : hotelTabPhotos(hotel, t.id)[0];
     if (!first) continue;
     const { props } = getImageProps({ src: first.src, alt: '', fill: true, sizes: GALLERY_SIZES });
@@ -380,6 +400,7 @@ function HotelPopup({
           photos={photos}
           index={index}
           go={go}
+          onShown={() => setReady(true)}
           label={`Photographs of ${hotel.name}: ${hotelTabLabels[current.id]}`}
         />
       )}
@@ -430,7 +451,7 @@ function HotelPopup({
         </>
       )}
 
-      {(hotel.url || photos.length > 0) && (
+      {(hotel.url || credit) && (
         <div className="hpop-foot">
           {hotel.url && (
             <a className="hpop-site" href={hotel.url} target="_blank" rel="noopener noreferrer">
@@ -438,9 +459,10 @@ function HotelPopup({
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
-          {/* The credits of the chosen tab's photographs: a town's photographer
-              under Nearby only, not under the rooms. */}
-          {photos.length > 0 && <p className="hpop-credit">{creditLine(photos)}</p>}
+          {/* The chosen tab's credit line: "Photos © [Hotel name]", and a
+              town's credit only under the tab that shows the town. None
+              under a tab of free stock photos alone. */}
+          {credit && <p className="hpop-credit">{credit}</p>}
         </div>
       )}
     </div>
@@ -454,24 +476,34 @@ function HotelPopup({
  * cover much of the photograph's middle, where a thumb starts a swipe); a
  * press on a button that does not travel stays a press on it. The count below
  * is read out as the photograph changes. It holds the chosen tab's
- * photographs only.
+ * photographs only, and fetches the one on show and the next: a tab can hold
+ * a dozen.
  */
 function Gallery({
   id,
   photos,
   index,
   go,
+  onShown,
   label,
 }: {
   id: string;
   photos: HotelPhoto[];
   index: number;
   go: (i: number) => void;
+  /** The photograph after the one on show has come. */
+  onShown: () => void;
   /** "Photographs of Hotel Schweizerhof Luzern: The Rooms" */
   label: string;
 }) {
   const gallery = useRef<HTMLDivElement>(null);
   const many = photos.length > 1;
+  const next = (index + 1) % photos.length;
+  /** The photographs fetched so far; one seen before stays in place. */
+  const [fetched, setFetched] = useState<ReadonlySet<number>>(() => new Set([index, next]));
+  useEffect(() => {
+    setFetched((was) => (was.has(index) && was.has(next) ? was : new Set([...was, index, next])));
+  }, [index, next]);
   useSwipe(
     gallery,
     (dir) => {
@@ -507,15 +539,18 @@ function Gallery({
             aria-label={`${i + 1} of ${photos.length}`}
             aria-hidden={i !== index}
           >
-            <Image
-              className="hpop-img"
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes={GALLERY_SIZES}
-              draggable={false}
-              style={photo.pos ? { objectPosition: photo.pos } : undefined}
-            />
+            {(i === index || fetched.has(i)) && (
+              <Image
+                className="hpop-img"
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes={GALLERY_SIZES}
+                draggable={false}
+                onLoad={i === next ? onShown : undefined}
+                style={photo.pos ? { objectPosition: photo.pos } : undefined}
+              />
+            )}
           </div>
         ))}
       </div>

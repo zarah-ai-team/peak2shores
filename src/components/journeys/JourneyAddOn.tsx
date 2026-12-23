@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { Arrow } from '@/components/ui/Button';
+import { SlideRow } from '@/components/ui/SlideRow';
 import { STAY_CTA } from '@/lib/data/homeHotels';
 import { hotelByName, hotelCardPhoto, hotels } from '@/lib/data/hotels';
 import type { JourneyFlyer } from '@/lib/journeys';
@@ -115,14 +116,8 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
       </header>
 
       {photos.length > 0 && (
-        // On a phone the row scrolls sideways: a named region that takes
-        // focus, so the keyboard can move it (as the signature experiences).
-        <div
-          className="jao-rail"
-          role="region"
-          aria-label={`${addOn.tab}, in pictures`}
-          tabIndex={0}
-        >
+        // On a phone the row slides sideways, as the signature experiences do.
+        <SlideRow className="jao-rail" label={`${addOn.tab}, in pictures`}>
           <ul className="jao-ph" data-n={Math.min(photos.length, 4)}>
             {photos.slice(0, 4).map((p) => (
               <li key={p.label} style={{ background: p.m.tone }}>
@@ -137,7 +132,7 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
               </li>
             ))}
           </ul>
-        </div>
+        </SlideRow>
       )}
 
       <div className="jao-body">

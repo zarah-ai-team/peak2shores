@@ -34,7 +34,17 @@ export type HotelPhoto = {
    * page and the pop-up's gallery both crop to it. Left out: the middle.
    */
   pos?: string;
-  /** The credit as the hotel (or the library) gives it. */
+  /**
+   * Who supplied the photograph, as the hotel (or the library) gives it: the
+   * record; /credits lists the same supplier, from public/images/credits.json.
+   * The pop-up does not print it for the hotel's own photographs: they share
+   * one line, "Photos © [Hotel name]" (`HotelRecord.creditName`, else its
+   * `name`; the client's list of 21 December 2026, A10). It prints a town's
+   * (`place`) only when it names someone ("Photo of Palermo: Bengt Nyman,
+   * Wikimedia Commons, CC BY 2.0"). A stock picture's says what it shows and
+   * no more ("Photo of Capri"), so it is not printed. See creditLine and
+   * namesSomeone in Stays.tsx.
+   */
   credit: string;
   /** The page the photograph was taken from. */
   source: string;
@@ -50,6 +60,13 @@ export type HotelRecord = {
   id: string;
   /** The name as the journey lists it. */
   name: string;
+  /**
+   * The name the pop-up's credit line gives, "Photos © [creditName]": the
+   * "Credit line" column of the client's Hotel Gallery Tracker where it
+   * differs from `name` (the client's list of 21 December 2026, A10). Left
+   * out: `name`.
+   */
+  creditName?: string;
   /** The stay it belongs to, as the journey lists it ("Lucerne"). */
   place: string;
   country: string;

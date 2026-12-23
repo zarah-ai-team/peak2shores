@@ -183,6 +183,7 @@
 }
 .jy.hero .facts .dw {
   display: inline-block;
+  max-width: 100%;
   text-wrap: balance;
 }
 /* On a laptop the six facts share one row, each column as wide as its fact
@@ -406,10 +407,15 @@
    one below. Two share the width; one alone spans it. The frames with no
    ratio of their own take their height from the collage.
 
-   In one column (800px and below) the pictures keep the even grid they had:
-   four make two by two (four across from 618px: a tablet held upright, a
-   phone held sideways); three or six stand three across; two side by side;
-   one alone is 3:2, and 2:1 from 618px. */
+   In one column (800px and below) the pictures keep the even grid they had
+   from 618px (a tablet held upright, a phone held sideways): four across,
+   three or six three across, two side by side, one alone at 2:1.
+
+   On a phone (the client's note of December 2026: beautiful photographs, too
+   little of them seen) they are a collage of its own: a large one across the
+   page, two side by side under it, and of four or six another across the page
+   (six end with two more). About one screen of photographs, all of them in
+   view without a swipe. */
 .jy.intro .ov-pics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -427,6 +433,7 @@
 }
 .jy.intro .ov-pics img {
   object-fit: cover;
+  object-position: var(--pos, center);
 }
 .jy.intro .ov-pics[data-n='1'] {
   grid-template-columns: minmax(0, 1fr);
@@ -440,6 +447,33 @@
 }
 .jy.intro .ov-pics[data-n='3'] li {
   aspect-ratio: 4 / 5;
+}
+@media (max-width: 617.98px) {
+  .jy.intro .ov-pics[data-n] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .jy.intro .ov-pics[data-n] li {
+    aspect-ratio: 1;
+  }
+  .jy.intro .ov-pics[data-n] img {
+    object-position: var(--pos-narrow, var(--pos, center));
+  }
+  .jy.intro .ov-pics:is([data-n='2'], [data-n='3']) li {
+    aspect-ratio: 4 / 5;
+  }
+  .jy.intro .ov-pics:not([data-n='2']) li:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+  .jy.intro .ov-pics:is([data-n='4'], [data-n='6']) li:nth-child(4) {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+  .jy.intro .ov-pics:not([data-n='2']) li:first-child img,
+  .jy.intro .ov-pics:is([data-n='4'], [data-n='6']) li:nth-child(4) img {
+    object-position: var(--pos, center);
+  }
 }
 @media (min-width: 618px) and (max-width: 800px) {
   .jy.intro .ov-pics[data-n='4'] {

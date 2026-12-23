@@ -376,7 +376,7 @@
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--pe-rule);
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -396,7 +396,7 @@
 /* On a touch screen the number never falls under 11px. */
 @media (pointer: coarse) {
   .pe-grp span {
-    font-size: 0.6875rem;
+    font-size: var(--type-label);
   }
 }
 .pe-f {
@@ -404,6 +404,9 @@
   margin: 1.5rem 0 0;
   padding: 0;
   border: 0;
+  /* A field brought into view (EnquiryForm) comes with its label and a
+     little air under the header. */
+  scroll-margin-block: 1rem;
 }
 .pe-f > label,
 .pe-f > legend {
@@ -419,7 +422,7 @@
   border-radius: 999px;
   background: rgb(14 47 66 / 0.06);
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   letter-spacing: 0.06em;
   vertical-align: 0.15em;
   color: var(--pe-muted);
@@ -445,6 +448,9 @@
 }
 .pe-in:focus-within::after {
   transform: scaleX(1);
+}
+.pe-in:has([aria-invalid='true']) {
+  border-color: var(--color-error);
 }
 .pe-fi {
   width: 1.125rem;
@@ -479,7 +485,7 @@
 }
 .pe-in input::placeholder,
 .pe-in textarea::placeholder {
-  color: #7c8892;
+  color: #5d6870;
 }
 /* Traveling as. */
 .pe-seg {
@@ -694,12 +700,6 @@
 .pe-info b {
   font-weight: 600;
   color: var(--pe-ink);
-}
-/* A longer note on a narrow phone: the icon at the top of the words. */
-@media (max-width: 400px) {
-  .pe-info {
-    align-items: flex-start;
-  }
 }
 
 /* The tick box, the promises and the send button. */
@@ -918,6 +918,24 @@
   .pe-side {
     max-width: 36rem;
   }
+  /* The four parties in one row, sharing its air evenly: "Solo" fell alone
+     onto a second. Only where a reader has made the words much larger do they
+     take two. */
+  .pe-seg {
+    display: flex;
+  }
+  .pe-seg button {
+    flex: 1 1 auto;
+    min-width: 2.75rem;
+    padding: 0 0.375rem;
+  }
+}
+@media (max-width: 349.98px) {
+  .pe-seg button {
+    min-width: 0;
+    padding: 0 0.125rem;
+    font-size: 0.8125rem;
+  }
 }
 @media (max-width: 640px) {
   .pe-form {
@@ -925,6 +943,41 @@
   }
   .pe-card {
     border-radius: 1.5rem;
+  }
+  /* The hint in the notes shows whole. */
+  .pe-in textarea {
+    min-height: 6.5rem;
+  }
+  /* A journey's photograph runs the height of its card, from edge to edge,
+     and its route stands under its name as plain words, not in the grey tag
+     of "optional". */
+  .pe-jc {
+    min-height: 5.25rem;
+    padding: 0.625rem 2.75rem 0.625rem min(6.25rem, 88px + 0.75rem);
+  }
+  .pe-jc img {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(5.5rem, 88px);
+    height: 100%;
+    border-radius: 1rem 0 0 1rem;
+  }
+  .pe-f .pe-jc small {
+    margin-left: 0;
+    padding: 0;
+    background: none;
+    font-size: 0.8125rem;
+    letter-spacing: normal;
+    vertical-align: baseline;
+  }
+  /* A longer note: the words run on under the icon. */
+  .pe-info {
+    display: block;
+    padding: 0.875rem 1rem;
+  }
+  .pe-ii {
+    float: left;
+    margin: 0 0.75rem 0.25rem 0;
   }
   .pe-count {
     display: none;
@@ -938,6 +991,9 @@
   }
   .pe-path button {
     min-height: 4.25rem;
+  }
+  .pe-path small {
+    text-wrap: balance;
   }
   .pe-pi {
     width: 3rem;
@@ -954,6 +1010,39 @@
   }
 }
 
+/* The narrowest phones: every hint keeps its last word. */
+@media (max-width: 360px) {
+  .pe-in {
+    gap: 0.5rem;
+  }
+  .pe-in input,
+  .pe-in textarea {
+    font-size: 1rem;
+  }
+  .pe-jc {
+    padding-left: min(5.75rem, 80px + 0.75rem);
+  }
+  .pe-jc img {
+    width: min(5rem, 80px);
+  }
+}
+/* Much larger words (an em here is the reader's own text size): the tick
+   stands on the photograph, so a journey's name keeps its words whole. */
+@media (max-width: 19.99em) {
+  .pe-jc {
+    padding-right: 0.5rem;
+  }
+  .pe-jk {
+    top: 0.5rem;
+    right: auto;
+    left: 0.5rem;
+    background: rgb(255 255 255 / 0.92);
+    transform: none;
+  }
+  .pe-jt {
+    overflow-wrap: break-word;
+  }
+}
 /* On the narrowest phones "Let's talk." keeps its last letters on screen. */
 @media (max-width: 380px) {
   .pe-giant {

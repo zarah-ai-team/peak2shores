@@ -23,7 +23,14 @@ const WIDTHS: Record<
   four: [
     ['(min-width: 1100px)', '320px'],
     ['(min-width: 700px)', '25vw'],
-    [null, '50vw'],
+    ['(min-width: 641px)', '50vw'],
+    [null, '80vw'],
+  ],
+  grid: [
+    ['(min-width: 1100px)', '430px'],
+    ['(min-width: 900px)', '33vw'],
+    ['(min-width: 641px)', '50vw'],
+    [null, '80vw'],
   ],
   // clamp(15rem, 23vw, 21.5rem): 240px up to 1043px wide, then 23vw, at most 344px.
   rail: [
@@ -36,30 +43,47 @@ const WIDTHS: Record<
 
 /** The frames' shapes, width over height. */
 const SHAPES = { upright: 4 / 5, landscape: 3 / 2, square: 1 };
+/** On a phone a landscape frame stands a little taller (kit.css). */
+const PHONE_SHAPES = { ...SHAPES, landscape: 4 / 3 };
+/** Four squares on a phone: one across the page, two side by side, one across (kit.css). */
+const PHONE_FOUR: readonly FrameStep[] = [
+  [null, '92vw', 4 / 3],
+  [null, '45vw', 1],
+  [null, '45vw', 1],
+  [null, '92vw', 4 / 3],
+];
 
 /**
  * Photographs side by side in frames of one shape, each with or without a
  * caption (a small caps line, a title, a subtitle, a paragraph or two, a
- * link): two to a row, a row of three or four, or a rail that scrolls sideways. Under them,
- * where the section has them, a closing line and one button. No frame
+ * link): two to a row, a row of three or four, a grid of three to a row, or a
+ * rail that scrolls sideways. On a phone every row but the pairs is swiped
+ * sideways, one card and the edge of the next; only four squares, which have
+ * no words, stand all in sight, as the journey pages' photographs do. Under
+ * them, where the section has them, a closing line and one button. No frame
  * overlaps another and no words stand on a photograph.
  */
 export function WayGallery({ section, n }: { section: WayGallerySection; n: number }) {
   const id = headingId(n);
   const { layout } = section;
-  const shape = section.shape ?? (layout === 'two' ? 'landscape' : 'upright');
-  const frame = frameOf(SHAPES[shape], WIDTHS[layout]);
+  const shape = section.shape ?? (layout === 'two' || layout === 'grid' ? 'landscape' : 'upright');
+  // Always a sideways row (`rail`), or one on a phone alone (kit.css).
+  const scrolls = layout !== 'two';
+  const widths = WIDTHS[layout];
+  const wide = frameOf(SHAPES[shape], widths.slice(0, -1));
+  const frame = [...wide, ...frameOf(PHONE_SHAPES[shape], widths.slice(-1))];
+  const squares = layout === 'four' && shape === 'square';
   const listClass = `wk-gal-list wk-g-${layout} wk-s-${shape}`;
   const cards = section.items.map((item, i) => (
     <li key={item.photo.src} className="wk-r" style={turn(i + 2)}>
-      <Card item={item} frame={frame} inRail={layout === 'rail' || layout === 'three'} />
+      <Card item={item} frame={squares ? [...wide, PHONE_FOUR[i % 4]] : frame} inRail={scrolls} />
     </li>
   ));
 
   return (
     <WaySectionFrame kind="gal" tone={section.tone} id={section.id} labelledBy={id}>
       <WayHead id={id} label={section.label} title={section.title} body={section.body} />
-      {layout === 'rail' || layout === 'three' ? (
+      {scrolls ? (
         <WayRail className={listClass} label={section.title}>
           {cards}
         </WayRail>
@@ -67,7 +91,9 @@ export function WayGallery({ section, n }: { section: WayGallerySection; n: numb
         <ul className={listClass}>{cards}</ul>
       )}
       {(section.closing || section.button) && (
-        <div className="wk-foot">
+        // `data-request-topic`: its button opens the request pop-up with what
+        // the section is about (components/request/RequestHost).
+        <div className="wk-foot" data-request-topic={section.topic}>
           {section.closing && <p className="wk-closing wk-r">{section.closing}</p>}
           {section.button && (
             // `data-fab-clear`: "Connect with our team" steps aside for it.

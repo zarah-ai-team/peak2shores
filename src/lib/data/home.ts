@@ -17,6 +17,8 @@ export type HomeVisual = {
   video?: string;
   /** Where a tight crop centres on the still and its film (CSS object-position). */
   pos?: string;
+  /** The same on a phone, where its narrower crop needs another (HotelFlips). */
+  posNarrow?: string;
 };
 
 const still = (key: Parameters<typeof getMedia>[0]): Pick<HomeVisual, 'img' | 'alt'> => {
@@ -151,6 +153,8 @@ export const ways: (HomeVisual & {
   lead?: boolean;
   /** Where the upright tile crops the landscape frame (CSS object-position). */
   pos?: string;
+  /** Where the site menu's small 4:3 picture crops an upright one. */
+  menuPos?: string;
   /**
    * A landscape photograph. An upright tile or screen covers it by its
    * height, so it is drawn about one and a half times the box's height wide,
@@ -166,6 +170,8 @@ export const ways: (HomeVisual & {
     // Safari use the design reference's photographs (29 Oct).
     img: '/images/home/way-group-lucerne-tower.jpg',
     alt: 'The Water Tower and Chapel Bridge on the clear Reuss, Lucerne',
+    // The tower with its roof.
+    menuPos: '50% 22%',
     lead: true,
   },
   {
@@ -199,6 +205,8 @@ export const ways: (HomeVisual & {
     href: '/experiences/sports-events',
     img: '/images/home/way-sports-monaco.jpg',
     alt: 'A race car rounding the Monaco circuit beneath terraces of white umbrellas',
+    // The whole car, not the fence behind it.
+    menuPos: '50% 92%',
   },
   {
     title: 'Private Villas',
@@ -293,10 +301,11 @@ export const founderStory = {
      (home-fixes.css); on a wider screen they run on as one. No-break spaces
      after each "A", so neither leaves its first word at the end of a line. */
   headline: ['A\u00a0lifetime of travel.', 'A\u00a0passion for extraordinary journeys.'],
-  /** Two short paragraphs; the Our Story page carries the rest. */
+  /** One paragraph, Marc's approved line on the name (peaksShores.between). His
+      full story is on Our Story only, so the two pages no longer repeat each
+      other word for word (the client's list of 21 December 2026). */
   body: [
-    'Born and raised in Switzerland and based in Miami for more than 25 years, Peaks2Shores founder Marc Haeni has built an international career spanning three decades in travel and hospitality, including leadership roles with some of the world’s leading travel and cruise brands.',
-    'His passion for extraordinary destinations, combined with decades of trusted industry relationships, forms the foundation of Peaks2Shores — bringing together vetted and carefully selected local experts and exceptional hospitality partners to create thoughtfully curated luxury journeys.',
+    'Inspired by a journey from the Swiss Alps to the shores of Miami, and a lifelong passion for the extraordinary places in between.',
   ],
   /** Marc in Solothurn, his hometown: the photograph he sent on 9 Nov, a still
       in place of the Kenya film (30 Oct). The whole frame, 3:4. */

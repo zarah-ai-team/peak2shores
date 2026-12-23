@@ -3,6 +3,10 @@ import { shots, type HotelRecord } from '../hotelTypes';
 export const hotel: HotelRecord = {
   id: 'cape-grace-cape-town',
   name: 'Cape Grace, A Fairmont Managed Hotel',
+  // The pop-up's credit line, "Photos © Cape Grace" (the client's list of 21
+  // December 2026, A10): the hotel's own name, without the title's descriptor,
+  // as Ishika's credit line and the hotel's media centre give it.
+  creditName: 'Cape Grace',
   place: 'Cape Town',
   country: 'South Africa',
   url: 'https://www.capegrace.com/',

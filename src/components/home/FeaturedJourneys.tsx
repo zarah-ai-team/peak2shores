@@ -168,8 +168,10 @@ export function FeaturedJourneys({ journeys }: { journeys: JourneySummary[] }) {
         ...(j.priceFrom ? [fromPriceLabel(j)] : []),
       ],
       // The slide's one status (the owner's request of 26 Nov), the best of
-      // its departures, in exactly Marc's three words (his review of 9 Dec
-      // 2026): "Booking Now", "Guaranteed" or "Sold Out".
+      // its departures, in Marc's words (his review of 9 Dec 2026): "Booking
+      // Now", "Guaranteed" or "Sold Out"; or "Guaranteed | Limited
+      // Availability" when only a few places remain (the client's list of 21
+      // Dec 2026).
       status: availabilityText(j.availability),
       photo: slidePhoto(j),
     };

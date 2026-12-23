@@ -1,12 +1,12 @@
 // Writes src/components/experiences/kit/ratios.ts: the width-over-height of every picture file the kit's
-// frames, the journey add-on and the journeys' Signature Experiences show (the ways' data, the homepage's
-// `ways` cards, the journeys in the making (`horizon`), the journey cards, the add-on and Signature
-// photographs by media key), read with sharp, EXIF orientation applied as the browser and the image
-// optimizer apply it.
+// frames, the journey add-on, the journeys' Signature Experiences and their overviews show (the ways'
+// data, the homepage's `ways` cards, the journeys in the making (`horizon`), the journey cards, the
+// add-on, Signature and overview photographs by media key), read with sharp, EXIF orientation applied as
+// the browser and the image optimizer apply it.
 //
 // Run it whenever a photograph changes on an experience page, a homepage way card, a journey card, the
-// add-on or a Signature Experience (a missing photograph counts as 3:2, so its picture may be fetched too
-// small or too large):
+// add-on, a Signature Experience or a journey's overview (a missing photograph counts as 3:2, so its
+// picture may be fetched too small or too large):
 //   node scripts/image-ratios.mjs           rewrites the table
 //   node scripts/image-ratios.mjs --check   says whether the table is up to date
 import fs from 'node:fs';
@@ -36,9 +36,11 @@ for (const f of fs.readdirSync(path.join(repo, 'src/lib/data/ways')))
   grab(read('src/lib/data/ways/' + f));
 grab(block(read('src/lib/data/home.ts'), 'ways'));
 grab(block(read('src/lib/data/copy.ts'), 'horizon'));
-// The four pillars' collage on /experiences: each lead, second photograph and film still.
+// The four pillars on /experiences: the large photograph of each (their experiences' are the journeys', below).
 // (`experiences:` so as not to take `experiencesIntro`, which comes first.)
 grab(block(read('src/lib/data/copy.ts'), 'experiences:'));
+// The photographs of that page's own: beside its introduction and behind its last words.
+grab(read('src/app/experiences/page.tsx'));
 const media =
   read('src/lib/media.ts') +
   (fs.existsSync(path.join(repo, 'src/lib/media.generated.ts'))
@@ -64,6 +66,12 @@ const keysAt = (t, from, marker) => {
   }
   return [...t.slice(start, i).matchAll(/media:\s*'([^']+)'/g)].map((m) => m[1]);
 };
+/** The media keys of a plain list, `introPhotos: ['a', 'b']`; a constant in it is left out. */
+const listAt = (t, marker) => {
+  const a = t.indexOf(marker);
+  if (a < 0) return [];
+  return [...t.slice(a, t.indexOf(']', a)).matchAll(/'([^']+)'/g)].map((m) => m[1]);
+};
 const unresolved = [];
 for (const j of fs.readdirSync(path.join(repo, 'src/lib/journeyData'))) {
   const card = path.join('src/lib/journeyData', j, 'card.ts');
@@ -71,10 +79,12 @@ for (const j of fs.readdirSync(path.join(repo, 'src/lib/journeyData'))) {
   const jp = path.join(repo, 'src/lib/journeyData', j, 'journey.ts');
   if (!fs.existsSync(jp)) continue;
   const t = fs.readFileSync(jp, 'utf8');
-  // The add-on's photographs and the Signature Experiences' (journeys/JourneySignature.tsx).
+  // The add-on's photographs, the Signature Experiences' (journeys/JourneySignature.tsx) and the
+  // overview's (journeys/JyIntro.tsx).
   for (const key of [
     ...keysAt(t, t.indexOf('addOn: {'), 'photos: ['),
     ...keysAt(t, t.indexOf('signature: {'), 'items: ['),
+    ...listAt(t, 'introPhotos: ['),
   ]) {
     const s = srcOfKey(key);
     if (s) srcs.add(s);
@@ -95,15 +105,15 @@ for (const s of [...srcs].sort()) {
   rows.push([s, Math.round((w / h) * 1000) / 1000]);
 }
 const head = `/**
- * The shape of each photograph file that the kit's frames, the journey add-on,
- * the journeys' Signature Experiences and the pillars' collage show: its width over its height,
+ * The shape of each photograph file that the kit's frames, the journey add-on, the journeys'
+ * Signature Experiences and overviews, and the Experiences page show: its width over its height,
  * read from the file (turned as its camera tag says, as the browser and the
  * image optimizer turn it). \`sizes.ts\` reads it to ask for a file as wide as
  * the photograph is drawn.
  *
  * A photograph missing here counts as 3:2. When a way's page, a homepage way
- * card, a journey card, a journey to come, the add-on, a Signature Experience
- * or a pillar on /experiences takes a new photograph, run \`node scripts/image-ratios.mjs\` (it rewrites this file;
+ * card, a journey card, a journey to come, the add-on, a Signature Experience, a journey's overview
+ * or the Experiences page takes a new photograph, run \`node scripts/image-ratios.mjs\` (it rewrites this file;
  * \`--check\` only compares), or add its line by hand: the file's width
  * divided by its height, to three decimals.
  */

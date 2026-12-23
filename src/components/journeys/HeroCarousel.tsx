@@ -7,6 +7,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -25,6 +26,7 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { AvailabilityTag } from '@/components/ui/AvailabilityTag';
 import type { DepartureAvailability } from '@/lib/availability';
+import { useKeptState } from '@/lib/keptState';
 import { ShownSlugs } from './shownSlugs';
 
 type LonLat = [number, number];
@@ -70,6 +72,18 @@ function Photo({ photo }: { photo: CardPhoto }) {
         />
       )}
     </div>
+  );
+}
+
+/** The globe's caption: the journey's name, and its route in a part of its own
+ * (left out on a phone, journeys-index.css). */
+function Caption({ label }: { label: string }) {
+  const at = label.indexOf(' · ');
+  return (
+    <span>
+      {at < 0 ? label : label.slice(0, at)}
+      {at >= 0 && <span className="way">{label.slice(at)}</span>}
+    </span>
   );
 }
 
@@ -202,11 +216,12 @@ export function HeroCarousel({
   );
   /* The chosen card, with the set of journeys it was chosen in: the moment
      the filters leave a new set, its first card is the chosen one, so the
-     choice never points past the new set. */
+     choice never points past the new set. It is kept for a visitor who opens
+     a journey and comes Back. */
   const ids = list.map((x) => x.slug).join(' ');
-  const [pick, setPick] = useState({ ids, k: 0 });
+  const [pick, setPick] = useKeptState('journeys-globe', { ids, k: 0 });
   const active = pick.ids === ids ? pick.k : 0;
-  const setActive = useCallback((k: number) => setPick({ ids, k }), [ids]);
+  const setActive = useCallback((k: number) => setPick({ ids, k }), [ids, setPick]);
   const [ready, setReady] = useState(false);
   const track = useRef<HTMLUListElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -216,6 +231,15 @@ export function HeroCarousel({
   /* True while the rail is being scrolled by the arrows or the dots. */
   const led = useRef(false);
   const rest = useRef(0);
+
+  /* Come Back to, the rail starts at the card it was left at. */
+  const start = useRef(active);
+  useLayoutEffect(() => {
+    const box = track.current;
+    const card = box?.children[start.current] as HTMLElement | undefined;
+    if (!box || !card || !start.current) return;
+    box.scrollLeft = card.offsetLeft - (parseFloat(getComputedStyle(box).paddingLeft) || 0);
+  }, []);
 
   const n = list.length + 1; // + "Stay tuned"
   const soon = active === list.length;
@@ -251,8 +275,8 @@ export function HeroCarousel({
     let last = 0;
 
     type Box = [number, number, number, number];
-    /* The caption over the map, where it shows (1024px and wider; below, it
-       is for screen readers only), as a box in the canvas's own pixels with
+    /* The caption over the map, where it shows (on the narrowest phones and
+       on a tablet it is for screen readers only), as a box in the canvas's own pixels with
        a little air: no name the canvas draws goes under it. */
     const pill = el.parentElement?.querySelector<HTMLElement>('.jxh-pill');
     const keepOut = (): Box | null => {
@@ -436,7 +460,7 @@ export function HeroCarousel({
       const caption = keepOut();
       const dots = spots.map(({ xy }): Box => [xy[0] - 9, xy[1] - 13, xy[0] + 9, xy[1] + 13]);
       const fs = w < 700 ? (beside.matches ? 17 : 15) : 19;
-      const nfs = w < 700 ? (beside.matches ? 10.5 : 9.5) : 11;
+      const nfs = w < 700 ? 10.5 : 11;
       const nameFont = `400 ${fs}px ${serif}`;
       const nightsFont = `600 ${nfs}px ${sans}`;
       const nightsOf = (s: (typeof spots)[number]['s']) =>
@@ -775,7 +799,10 @@ export function HeroCarousel({
 
     goTo.current = (next) => {
       journey = next;
-      target = journey ? frame(journey.route, w, h) : { ...EARTH, lon: view.lon + 8 };
+      // On a narrow phone, where the words under it take two lines ("More
+      // journeys are taking shape."), the earth is drawn smaller, clear of them.
+      const k = w < 345 ? 0.7 : EARTH.k;
+      target = journey ? frame(journey.route, w, h) : { ...EARTH, k, lon: view.lon + 8 };
       spin = !journey && !still;
       progress = 0;
       if (still) {
@@ -864,11 +891,14 @@ export function HeroCarousel({
      once while it shows, or, when the filters changed from the Cards view,
      as the Map view opens again. Hidden, the rail reads 0, and on showing
      the browser gives it back the offset it had, where the swipe would
-     choose another card. */
+     choose another card. The set the view opens with keeps the place it was
+     left at (above). */
+  const railOf = useRef(ids);
   useEffect(() => {
     setPick((p) => (p.ids === ids ? p : { ids, k: 0 }));
     const box = track.current;
-    if (!box) return;
+    if (!box || railOf.current === ids) return;
+    railOf.current = ids;
     const home = () => {
       if (box.scrollLeft > 1) box.scrollTo({ left: 0 });
     };
@@ -883,7 +913,7 @@ export function HeroCarousel({
     });
     shows.observe(box);
     return () => shows.disconnect();
-  }, [ids]);
+  }, [ids, setPick]);
 
   /* On a touch screen there is no pointer to rest on a card and a tap opens
      the journey, so the globe follows the rail: once a swipe settles, the
@@ -1008,7 +1038,7 @@ export function HeroCarousel({
         <canvas ref={canvas} className="jxh-canvas" role="img" aria-label={label} />
         <span className="jxh-pill" aria-live="polite">
           <i aria-hidden />
-          {j ? j.label : 'More journeys are taking shape'}
+          {j ? <Caption label={j.label} /> : 'More journeys are taking shape'}
         </span>
         {j && (
           <p className="sr-only">
@@ -1084,7 +1114,11 @@ export function HeroCarousel({
                   the cards' rows still line up across the rail. */}
               <div>
                 <p className="top">{x.country}</p>
-                <AvailabilityTag className="jxh-st" status={x.availability.status} />
+                <AvailabilityTag
+                  className="jxh-st"
+                  status={x.availability.status}
+                  limited={x.availability.limited}
+                />
               </div>
               <h3 id={`jxh-c-${x.slug}`}>{x.title}</h3>
               <p className="facts">

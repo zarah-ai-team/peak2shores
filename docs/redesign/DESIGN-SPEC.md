@@ -54,7 +54,8 @@ in §2.1, §2.2 and §2.6 is kept as the record of the earlier system; the value
   tight negative tracking that suited the earlier serif was eased to 40% of its values. A section's
   line sits close under its heading (0.25rem), so the two read as one. The headlines over a
   photograph were brought a step down on 17 Nov: the home page's to 72px on a laptop, a journey's
-  to 63px, Experiences' to 59px; on a phone none is larger than the home page's.
+  to 63px, and Experiences' matches a journey's since 22 Dec; on a phone none is larger than the home
+  page's.
 - **Colour.** The established navy: **#0e2f42** (`--color-navy`, the pages' `--deep`) for dark
   grounds and **#0a2232** (`--color-navy-deep`) for the footer; the lake blue **#0b5c85**
   (`--color-acqua-text`, the pages' `--lake`) for titles and links on paper. A brighter #0062a1 was
@@ -66,18 +67,35 @@ in §2.1, §2.2 and §2.6 is kept as the record of the earlier system; the value
   tints.
 - **Surfaces and buttons.** No frosted glass (`backdrop-filter`) and no decorative outlines. Buttons
   are as on the live site: the pages' own buttons (the home page, a journey, the Journeys page) are
-  pills (`--pill-h`, `--pill-px`, `--pill-fs`: 37.8px with a 9.9px label on a laptop, 42px with an
-  11px label on a phone, 44px to a finger), their label medium at 0.16em; the shared `Button` and
+  pills (`--pill-h`, `--pill-px`, `--pill-fs`: 37.8px with a 9.9px label on a laptop, 42px with a
+  12px label on a phone, 44px to a finger), their label medium at 0.16em (0.12em on a phone); the
+  shared `Button` and
   the header's "Plan your journey" are plain rectangles, and the pinned "Request details" a pill. On
   paper a button is ink and turns blue under the pointer; on a photograph the first is a blue or
   white pill and the second an outline pill; on the navy the first is the blue pill. Tags, chips and
   tab groups are pills; icon-only controls are round.
 - **Settled against the client's notes (17 Nov).** The How We Travel photographs are square (Marc,
   9 Nov: see more of the desert tea; 4:3 was tried the same day and cut the pour, the fire and the
-  musicians). On a phone the journeys' three promises are one row that swipes, not a stack. The
+  musicians). On a phone the journeys' three promises were one row that swipes; since 23 Dec they
+  stand one under another in a compact list, all three in view (the owner's mobile brief). The
   Circle is a band at least 1080px tall over its photograph from 701px up; on a phone the whole
   photograph comes first and the invitation beneath it on the dark ground. The footer's last line
   carries "Powered by" and the Zarah AI logo at 32px, not a row of its own (Marc: a compact footer).
+- **Phones (the owner's mobile brief, 23 Dec).** A phone is `(max-width: 599.98px)` or a screen held
+  sideways that is at most 500px tall; an upright iPad mini is 744px wide and keeps the tablet layout.
+  - *Photographs first.* A journey card's photograph runs from edge to edge and fades into the navy.
+    The card measures its words and gives the photograph the rest of one screen; the days and the
+    button share a row. A tap anywhere on the card opens the journey, a swipe anywhere turns its
+    photographs. A group of four photographs is a collage (one large, two, one wide), never four
+    equal thumbnails, and an open stay's photograph is as wide as the screen.
+  - *The home film's controls* are thin lines and a pause sign at the foot left, with no box behind
+    them; each answers to 44px.
+  - *Reading a stay.* The map rides above the itinerary (19 Nov) and gives way while a stay is open.
+  - *Finding a journey.* The filters are one row that slides; Map view brings the globe into view.
+  - *Lettering.* No label is under 12px, and every page holds at 150% text: nothing cut, nothing
+    wider than the screen.
+  - *The contact button* appears once it knows its place, and steps aside for the footer, the Circle
+    and any row marked `data-fab-clear`.
 
 ### 2.1 Colour tokens (`@theme` in `globals.css`)
 
@@ -259,9 +277,9 @@ Eases unchanged (`editorial`, `exit`, `reveal`). `maskInnerVariants` duration 1.
 | Lists | `RevealGroup` stagger 0.06 (max 6 items animated; rest appear with the 6th) |
 | Images | `Frame` curtain 1.2s + settle 1.04→1 1.6s. Parallax only on: home hero, P2S frames, one panorama per page; max ±40px |
 | Image hover (linked) | `frame-zoom` scale 1.035 over 1.0s; caption rule draws (acqua) 400ms |
-| Dark grounds | `Ground` develop 0.9s |
+| Dark grounds | `Ground` develop 0.9s; not the footer's after a page that ends dark: the last part of such a page carries `data-ends-dark` (globals.css), or a white strip would stand between the two |
 | Page transition | Incoming page: opacity 0→1 + y 12px→0, 0.6s editorial; outgoing not animated. First page of session not animated (keep) |
-| Preloader | Keep PEAKS → 2 → SHORES; floor 600ms, cap 1400ms, once per 24h; brass rule draws 0.8s; exit = ivory cover lifts (scaleY to 0 from bottom) 0.7s `reveal` ease |
+| Opening (home only) | The logo draws itself on the night ground: peaks, waves, name; then it glides to its place in the header as the hero appears. CSS only, about 2.7s, once in 30 days, ended at once by a tap, a scroll or a key; never under reduced motion (`HomeIntro`, `src/lib/intro.ts`) |
 | Header | existing transitions at 0.45s |
 | Scroll progress | 1px `acqua-deep` on light / `acqua` over hero (keep scroll-event driven) |
 | Rails (`Rail`) | native `overflow-x:auto` + `scroll-snap-type:x mandatory`; buttons scroll by one item with `behavior:'smooth'` (auto under reduced motion) |
@@ -399,12 +417,26 @@ Photo hero (`tr-3`, existing headline) → "The map" statement (`.h2` existing, 
 (headline + 4 frames in an even 4-col strip, forest) → `DarkCta`.
 
 ### 5.4 `/experiences`
-`PageTitle variant="stacked"` (title cols 1–10, standfirst below cols 1–5). **Signature: five
-chapters**, alternating composition per index: (0) Frame 4/5 left 7 cols + text right; (1)
-text left 5 cols + Frame 3/4 right 5 cols offset down 120px; (2) panorama 21/9 full-bleed with
-text below in cols 3–9; (3) as (0) mirrored; (4) as (1) mirrored. Each: `kicker` "0n —
-Experience", `.h2` title (one word, large), body as `.lead`. Anchors `#taste` etc. kept.
-`DarkCta` charcoal (existing copy).
+Rich and still businesslike (the owner's two notes of 22 Dec 2026: "minimal looking … professional
+with corporate feel", then, of the all-white page with one layout four times that followed, "now
+looks boring, please make it professional and better". The owner kept this one on 23 Dec. It
+replaces the five chapters planned here first, the prints of 11 Dec and the pale panels of 18 Dec).
+
+The opening is a journey's: the film across the screen, the words at its foot on the left, in title
+case. Then, on paper, Marc's introduction in the first of three columns and two upright photographs
+in the others. Then **the four pillars** (`PillarStage`, the `xs-` rules of `art.css`): a
+photograph over two thirds of the screen, out to its edge; the name with its symbol and Marc's line
+beside it; beneath them three signature experiences, each leading to that very experience on its
+journey (`#signature-<title>`). On a laptop (`STAGE_LIVE`, `components/experiences/stage.ts`) the
+four share one navy stage that stays in place while the scroll moves through them; the names stand
+as a list and are tabs, and Space or Page Down takes them one at a time. Everywhere else (touch, a
+low or narrow window, reduced motion, no script, paper) they follow one another on navy, paper, pale
+and navy. Then the ways to travel in one sliding row on the pale ground, and the way on over the
+coast at Ravello, edge to edge, its words lower left. One line of photograph credits, in the
+footer's column. On an upright phone or tablet the opening film is its upright cut (`upright` of
+`Cinema`), so that it is as sharp there as elsewhere. Every part starts on one of the same three
+lines. No panels, badges, small films, numbers or dashes, and nothing that lifts or zooms. Anchors
+`#taste` etc. kept.
 
 ### 5.5 `/our-story`
 Photo hero split: Frame `tr-1` cols 1–7 full-height; ivory text cols 8–12 (existing `.h2`
@@ -442,7 +474,7 @@ with Tick. Body: 2 columns desktop — sticky TOC cols 1–3 (`kicker-sm` links)
 ### 5.10 404 / error
 404: ivory, `.h1` existing copy cols 1–9, `rule` links to Journeys and Home, small Frame
 `tr-2` 3/4 at cols 10–12 (desktop only). Error: `charcoal` ground, `.h2` existing copy, `light`
-"Try again" button + `rule` home. No preloader interplay.
+"Try again" button + `rule` home.
 
 ---
 

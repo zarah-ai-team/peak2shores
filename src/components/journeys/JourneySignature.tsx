@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { PillarSymbol, pillarName } from '@/components/ui/PillarSymbol';
+import { SlideRow } from '@/components/ui/SlideRow';
+import { Tied } from '@/components/ui/Tied';
+import { signatureId } from '@/lib/content';
 import type { JourneyFlyer } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import './signature.css';
@@ -79,9 +82,8 @@ export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer
         <h2 id="sig-h">Signature Experiences</h2>
         {signature.intro && <p className="sig-intro">{signature.intro}</p>}
       </div>
-      {/* On a phone the row scrolls sideways: a named region that takes focus,
-          so the keyboard can move it in every browser (as ui/Rail). */}
-      <div className="sig-rail" role="region" aria-label="Signature Experiences" tabIndex={0}>
+      {/* On a phone the row slides sideways. */}
+      <SlideRow className="sig-rail" label="Signature Experiences">
         <ol className="sig-row">
           {items.map((x, i) => {
             if (!x.m.src && dev)
@@ -90,6 +92,9 @@ export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer
               );
             return (
               <li key={x.title} className="sig-card">
+                {/* Where a link to this experience comes to rest (the
+                    Experiences page), a little above its photograph. */}
+                <span id={signatureId(x.title)} className="sig-mark" aria-hidden />
                 <span className="ph" style={{ background: x.m.tone }}>
                   {x.m.src ? (
                     <Image
@@ -114,13 +119,15 @@ export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer
                     </span>
                   )}
                 </span>
-                <h3>{x.title}</h3>
+                <h3>
+                  <Tied>{x.title}</Tied>
+                </h3>
                 <p>{x.text}</p>
               </li>
             );
           })}
         </ol>
-      </div>
+      </SlideRow>
     </section>
   );
 }

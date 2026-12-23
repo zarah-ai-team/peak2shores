@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Arrow } from '@/components/ui/Button';
+import { Tied } from '@/components/ui/Tied';
 import { useSwipe } from '@/components/ui/useDrag';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 
@@ -19,9 +20,10 @@ export type JourneySlide = {
   /** Dates and rate, once Marc sets them, as a quiet line under the tagline. */
   facts: string[];
   /**
-   * Where it stands for booking, in words ("Now booking", "Guaranteed",
-   * "Sold Out"), for a journey with a page: shown once, over its name and on
-   * its card. A journey still to come says "Coming soon" instead.
+   * Where it stands for booking, in words ("Booking Now", "Guaranteed",
+   * "Guaranteed | Limited Availability", "Sold Out"), for a journey with a
+   * page: shown once, over its name and on its card. A journey still to come
+   * says "Coming soon" instead.
    */
   status?: string;
   /** In the flipbook, not yet released: register interest instead of reserve. */
@@ -52,11 +54,11 @@ const statusOf = (s: JourneySlide) => (s.soon ? VIEW_NAMES.soon : s.status);
 
 /** A title with its place words picked out in blue. */
 function marked(text: string, places: string[]) {
-  if (!places.length) return text;
+  if (!places.length) return <Tied>{text}</Tied>;
   const words = places.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   return text
     .split(new RegExp(`\\b(${words.join('|')})\\b`))
-    .map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+    .map((part, i) => (i % 2 ? <em key={i}>{part}</em> : <Tied key={i}>{part}</Tied>));
 }
 
 /** Whether an image has arrived (a broken one has a natural width of 0). */
@@ -325,12 +327,11 @@ export function JourneySlider({
       src={src}
       alt={alt}
       fill
-      // On an upright phone the photograph stands at 4:3 above the words
-      // (23 Nov), cropped by its height: the widest (Swiss Elegance, nearly
-      // 2:1) is drawn about 1.3 times the screen's width, so 135vw keeps
-      // every one sharp to the screen's own pixel (the owner's choice of
-      // 19 Nov was 0.7 of one) with a file about half the size that the
-      // words-over-the-picture layout needed (190vw). On a tablet the 3:2
+      // On an upright phone the photograph stands square above the words
+      // (journeys-home.css), cropped by its height: 135vw is a 3:2
+      // photograph to the screen's own pixel, and the widest (Swiss Elegance,
+      // nearly 2:1) at three quarters of one, above the 0.7 the owner chose
+      // on 19 Nov, with no heavier a file than before. On a tablet the 3:2
       // photograph is drawn up to 1.2 times the screen's width.
       sizes="(max-width: 600px) 135vw, (max-width: 900px) 125vw, 92vw"
       quality={85}
@@ -475,11 +476,21 @@ export function JourneySlider({
               {/* `data-fab-clear` on every slide's buttons: the floating
                   "Connect" button steps aside rather than cover them (Marc's
                   review of 9 December 2026). */}
+              {/* A journey still to come: "Register your interest" opens the
+                  site's request pop-up titled so, about this journey
+                  (RequestHost reads `data-request-interest` and its topic),
+                  as on the Experiences pages; a link to /plan before the
+                  script runs. */}
               {s.soon ? (
-                <div className="acts" data-fab-clear>
+                <div
+                  className="acts"
+                  data-fab-clear
+                  data-request-interest
+                  data-request-topic={s.title}
+                >
                   <Link
                     className="btn btn-accent"
-                    href="/plan#contact"
+                    href={PRIVATE_TRAVEL_HREF}
                     aria-label={`Register your interest in ${s.title}`}
                   >
                     Register your interest <Arrow />

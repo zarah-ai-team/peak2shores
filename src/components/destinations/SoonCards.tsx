@@ -1,10 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { NOTIFY_WORDS } from '@/components/request/bus';
+import { NotifyLink } from '@/components/request/NotifyLink';
 
-/** The Circle's sign-up on the homepage, where "Hear first" leads. */
+/** The Circle's sign-up on the homepage: where "Notify me" leads without its pop-up. */
 const CIRCLE_HREF = '/#circle';
 
 /** A destination still to come, as its card shows it. */
@@ -27,8 +28,9 @@ export type SoonCard = {
  * "More to come" on the Destinations page as cards (the user's note of 10
  * December 2026: the open destinations keep their scroll story, the ones to
  * come become cards, with movement). Each card is a photograph with "Coming
- * soon" on it, the place's name, its journey and line, and "Hear first", to
- * The Circle's sign-up; the whole card answers the pointer.
+ * soon" on it, the place's name, its journey and line, and "Notify me", a
+ * small pop-up that asks for an email alone (the client's list of 21
+ * December 2026, B5); the whole card answers the pointer.
  *
  * Moving (destinations.css draws every state): once the script has run and
  * found the cards below the fold they wait (`data-anim="wait"`), then pop up
@@ -88,13 +90,14 @@ export function SoonCards({ places }: { places: SoonCard[] }) {
               <h3 id={`${place.slug}-soon`}>{place.place}</h3>
               <p className="jt">{place.title}</p>
               <p className="ln">{place.line}</p>
-              <Link
+              <NotifyLink
                 className="go"
                 href={CIRCLE_HREF}
-                aria-label={`Hear first about ${place.place}: join The Circle`}
+                label={`${NOTIFY_WORDS.destination} about ${place.place}`}
+                notify={{ destination: place.place, topic: place.title }}
               >
-                Hear first <span aria-hidden>→</span>
-              </Link>
+                {NOTIFY_WORDS.destination} <span aria-hidden>→</span>
+              </NotifyLink>
             </div>
           </article>
         </li>

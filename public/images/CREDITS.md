@@ -193,11 +193,11 @@ data in `src/lib/data/hotels/<hotel>.ts`) show each hotel's own photographs,
 from its media library or its official website (or its group's official image
 server), resized to at most 2560px wide and saved under
 `public/images/hotels/<hotel>/` (one card photograph under
-`public/images/drive/`). Each is credited as the hotel gives it, in the
-pop-up and on `/credits`. `credits.json` links each to a public page of the
-hotel (its media page or its website, never a library's private share link)
-and records the download URL only where the file sits on the hotel's own
-public website.
+`public/images/drive/`). `/credits` and the table below credit each as the
+hotel gives it; the pop-up prints one line for them all, "Photos © [Hotel
+name]". `credits.json` links each to a public page of the hotel (its media
+page or its website, never a library's private share link) and records the
+download URL only where the file sits on the hotel's own public website.
 
 **Before launch:** the photographs taken from a hotel's website came without
 stated terms of use. Confirm with each of those hotels, or its press office,
@@ -488,6 +488,7 @@ on a photograph, and no credit may suggest a sponsorship or an endorsement.
 | `venue-dubrovnik-cable-car-01` | drive/croatia-dubrovnik-cable-car-old-town-lokrum.jpg | [dubrovnikcablecar.com](https://www.dubrovnikcablecar.com/press-corner/) | Dubrovnik Cable Car |
 | `venue-gold-restaurant-01` | drive/south-africa-cape-town-gold-restaurant-guests-drumming.jpg | [goldrestaurant.co.za](https://www.goldrestaurant.co.za/) | GOLD Restaurant |
 | `venue-jungfrau-railways-01` | drive/switzerland-lauterbrunnen-valley-staubbach-falls.jpg | [dam.jungfrau.ch](https://dam.jungfrau.ch/en) | © Jungfrau Railways |
+| `venue-jungfrau-railways-02` | drive/switzerland-jungfraujoch-sphinx-observatory.jpg | [dam.jungfrau.ch](https://dam.jungfrau.ch/en) | © Jungfrau Railways |
 | `venue-mirage-catamaran-01` | drive/south-africa-cape-town-mirage-catamaran-aerial.jpg | [miragecatamaran.com](https://www.miragecatamaran.com/mirage-gallery/) | Mirage Catamaran |
 | `venue-pagani-01` | drive/italy-pagani-museum-hall.jpg | [pagani.com](https://www.pagani.com/pagani-museo-e-atelier/) | Pagani Automobili |
 | `venue-panorama-dubrovnik-01` | drive/croatia-dubrovnik-panorama-terrace-parasols.jpg | [nautikarestaurants.com](https://nautikarestaurants.com/panorama-restaurant-bar) | Nautika d.o.o, Panorama Restaurant & Bar, Dubrovnik |

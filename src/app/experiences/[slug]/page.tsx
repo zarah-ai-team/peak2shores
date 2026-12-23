@@ -48,7 +48,11 @@ export default async function WayPage({ params }: Params) {
   if (!way) notFound();
 
   return (
-    <div className="hc xp wy">
+    // `data-request-way`: a button to the private travel form on this page
+    // opens the request pop-up with this way to travel already named (the
+    // client's list of 21 December 2026, B1; components/request/RequestHost).
+    // The Private Travel page is the private journey itself.
+    <div className="hc xp wy" data-request-way={way.slug === 'private' ? undefined : way.title}>
       <WayHero way={way} />
       {isKitPage(way) ? <WaySections way={way} /> : <WayLegacy way={way} />}
     </div>

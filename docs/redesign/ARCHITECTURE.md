@@ -92,7 +92,11 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const journey = await getJourneyBySlug((await params).slug);
   if (!journey) return {};
-  return pageMetadata({ title: journey.title, description: journey.lead, path: `/journeys/${journey.slug}` });
+  return pageMetadata({
+    title: journey.title,
+    description: journey.lead,
+    path: `/journeys/${journey.slug}`,
+  });
 }
 
 export default async function JourneyPage({ params }: Params) {
@@ -151,26 +155,26 @@ summaries) and the pure `rankRelated(all, slug, n)`.
 All in `src/lib/content/index.ts`. `opts?: ContentQueryOptions` is
 `{ includeDrafts?: boolean; now?: Date }`.
 
-| Function | Returns | Notes |
-| --- | --- | --- |
-| `getJourneys(opts?)` | `Promise<Journey[]>` | Full objects. Server use only. |
-| `getJourneyBySlug(slug, opts?)` | `Promise<Journey \| null>` | null for unknown or unreleased → `notFound()` |
-| `getJourneySlugs()` | `Promise<string[]>` | For `generateStaticParams`. Live only. |
-| `getJourneySummaries(opts?)` | `Promise<JourneySummary[]>` | Client-safe. |
-| `getFeaturedJourneys(opts?)` | `Promise<JourneySummary[]>` | `featured: true` |
-| `getRelatedJourneys(slug, limit = 3, opts?)` | `Promise<JourneySummary[]>` | Shared country > shared inspirations > season; excludes self and `past` |
-| `getEnquirableJourneyTitles()` | `Promise<string[]>` | Options for `<EnquiryForm journeyOptions>` |
-| `getDestinations(opts?)` | `Promise<Destination[]>` | Derived per country from live journeys |
-| `getDestinationBySlug(slug, opts?)` | `Promise<Destination \| null>` | slug e.g. `south-africa` (no route yet) |
-| `getExperiences()` | `Promise<Experience[]>` | |
-| `getExperienceBySlug(slug)` | `Promise<Experience \| null>` | |
-| `getPublishedArticles(opts?)` | `Promise<JournalArticle[]>` | `!draft` and released |
-| `getArticleBySlug(slug, opts?)` | `Promise<JournalArticle \| null>` | Drafts → null (no address) |
-| `getForthcomingArticles()` | `Promise<ForthcomingArticle[]>` | Drafts as teasers, body stripped |
-| `getJournalCategories()` | `Promise<readonly JournalCategory[]>` | |
-| `getSiteSettings()` | `Promise<SiteSettings>` | `typeof site` |
-| `getNavigation()` | `Promise<Navigation>` | `{ primary, cta, footer, legal }` |
-| `getPageContent(page)` | `Promise<PageContentMap[K]>` | `page`: `'home' \| 'our-story' \| 'destinations' \| 'experiences' \| 'journal'` |
+| Function                                     | Returns                               | Notes                                                                           |
+| -------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------- |
+| `getJourneys(opts?)`                         | `Promise<Journey[]>`                  | Full objects. Server use only.                                                  |
+| `getJourneyBySlug(slug, opts?)`              | `Promise<Journey \| null>`            | null for unknown or unreleased → `notFound()`                                   |
+| `getJourneySlugs()`                          | `Promise<string[]>`                   | For `generateStaticParams`. Live only.                                          |
+| `getJourneySummaries(opts?)`                 | `Promise<JourneySummary[]>`           | Client-safe.                                                                    |
+| `getFeaturedJourneys(opts?)`                 | `Promise<JourneySummary[]>`           | `featured: true`                                                                |
+| `getRelatedJourneys(slug, limit = 3, opts?)` | `Promise<JourneySummary[]>`           | Shared country > shared inspirations > season; excludes self and `past`         |
+| `getEnquirableJourneyTitles()`               | `Promise<string[]>`                   | Options for `<EnquiryForm journeyOptions>`                                      |
+| `getDestinations(opts?)`                     | `Promise<Destination[]>`              | Derived per country from live journeys                                          |
+| `getDestinationBySlug(slug, opts?)`          | `Promise<Destination \| null>`        | slug e.g. `south-africa` (no route yet)                                         |
+| `getExperiences()`                           | `Promise<Experience[]>`               |                                                                                 |
+| `getExperienceBySlug(slug)`                  | `Promise<Experience \| null>`         |                                                                                 |
+| `getPublishedArticles(opts?)`                | `Promise<JournalArticle[]>`           | `!draft` and released                                                           |
+| `getArticleBySlug(slug, opts?)`              | `Promise<JournalArticle \| null>`     | Drafts → null (no address)                                                      |
+| `getForthcomingArticles()`                   | `Promise<ForthcomingArticle[]>`       | Drafts as teasers, body stripped                                                |
+| `getJournalCategories()`                     | `Promise<readonly JournalCategory[]>` |                                                                                 |
+| `getSiteSettings()`                          | `Promise<SiteSettings>`               | `typeof site`                                                                   |
+| `getNavigation()`                            | `Promise<Navigation>`                 | `{ primary, cta, footer, legal }`                                               |
+| `getPageContent(page)`                       | `Promise<PageContentMap[K]>`          | `page`: `'home' \| 'our-story' \| 'destinations' \| 'experiences' \| 'journal'` |
 
 Re-exported for a single import path: `getMedia`, `isNew`, `journeyLabel`,
 `toSummary`, `pageMetadata`, `jsonLd`.
@@ -291,9 +295,11 @@ src/lib/site.ts                  site settings + primary/cta/footer nav (unchang
 
 `POST /api/enquiry` and `POST /api/subscribe` keep every guard from
 `src/lib/api.ts`: same-origin (Sec-Fetch-Site, else Origin vs Host), JSON
-only (415), 16KB cap (413 — now measured in bytes), field caps, allow-lists
-(party, guests ≤ 18, journey title ∈ `getEnquirableJourneyTitles()`), honeypot
-(`website`), 5/min/IP rate limit (429).
+only (415), 16KB cap (413 — now measured in bytes), field caps, honeypot
+(`website`), 5/min/IP rate limit per route (429). What a button was about (the
+journey, its departure and add-ons, the experience, the destination) is checked
+against the site's own content in `src/lib/requestInput.ts`; guests ≤ 18; the
+Privacy Policy tick (`consent: true`) is required (422).
 
 **The real limitation (before this change):** submissions were validated and
 then only `console.info`'d without personal data — i.e. **discarded**. The
@@ -301,69 +307,66 @@ form then told the visitor "Thank you. Marc will be in touch within two days."
 
 **Now:** both routes call `deliver()` in `src/lib/delivery.ts`:
 
-| Situation | Response | Meaning |
-| --- | --- | --- |
-| Webhook env var set, provider 2xx | `200 { ok: true, delivered: true }` | Forwarded |
-| Env var not set | `200 { ok: true, delivered: false }` + server `console.warn` | Received, **not kept anywhere** |
-| Env var set, provider error/timeout (8s) | `502 { error }` | Form shows its "email us" fallback |
-| Honeypot filled | `200 { ok: true, delivered: <configured?> }` | Indistinguishable from success |
+| Situation                                                             | Response                                                     | Meaning                                                              |
+| --------------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Webhook env var set, webhook accepts                                  | `200 { ok: true, delivered: true, confirmation }`            | Forwarded; `confirmation` when the webhook says it emailed the guest |
+| Env var not set                                                       | `200 { ok: true, delivered: false }` + server `console.warn` | Received, **not kept anywhere**                                      |
+| Env var set, webhook error, `ok: false`, HTML answer or timeout (25s) | `502 { error }`                                              | Form shows its "email us" fallback                                   |
+| Honeypot filled                                                       | `200 { ok: true, delivered: <configured?> }`                 | Reads as a success                                                   |
 
-Env vars (server only, set in Netlify UI, scope Functions):
+Env vars (server only, set in the host's project settings):
 
-| Var | Purpose |
-| --- | --- |
-| `ENQUIRY_WEBHOOK_URL` | https endpoint receiving `{ type: 'enquiry', submittedAt, data }` |
-| `SUBSCRIBE_WEBHOOK_URL` | https endpoint receiving `{ type: 'subscription', submittedAt, data }` |
-| `FORMS_WEBHOOK_SECRET` | optional; adds `X-Peaks2Shores-Signature: sha256=<HMAC-SHA256(body)>` |
+| Var                     | Purpose                                                                                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ENQUIRY_WEBHOOK_URL`   | https endpoint for requests: the request pop-up and the /plan form                                                                                                                                           |
+| `SUBSCRIBE_WEBHOOK_URL` | https endpoint for The Circle, flyers and "Notify me"; may be the same URL                                                                                                                                   |
+| `WEBHOOK_SECRET`        | shared secret: sent as the `X-Peaks2Shores-Secret` header and as `secret` in the body, and signs `X-Peaks2Shores-Signature: sha256=<HMAC-SHA256(body)>`. The older name `FORMS_WEBHOOK_SECRET` is still read |
 
 `.env.example` at the repo root lists the three.
 
-A subscription's `data` is `{ email, source, page, consent }`: `source` is the
-first-touch record (`src/lib/attribution.ts`), `page` the path of the page
-whose form was used, and `consent` the line shown under the field with the
-policy it names (`{ statement, policy }`, from `circleConsent` in
-`src/lib/forms.ts`). With `submittedAt` that is the list's record of consent;
-map the fields onto the provider's contact fields.
+**The payload** is one flat JSON object, the same for every form (`FormPayload`
+in `delivery.ts`). `kind` (`request`, `circle`, `flyer` or `notify`) and `form`
+say which form it was; then come the guest's fields, what the button was about,
+`page`, `source`, `utm`, `firstSource`, `consent` and `sentAt`. `consent` is the
+sentence the visitor agreed to, so with `page` and `sentAt` it is the record of
+consent. Every field: `docs/integrations/requests-setup.md`, "What the website
+sends".
 
-**The Circle's mailing provider (not chosen yet).** The form's confirmation
-reads "Welcome to The Circle. Please check your inbox to confirm your
-subscription.", so the list behind `SUBSCRIBE_WEBHOOK_URL` must run double
-opt-in. The confirmation and welcome emails, the sender's domain records (SPF,
-DKIM, DMARC) and the unsubscribe link in every email are set up in the
-provider; the site needs no unsubscribe page of its own.
+**The webhook** the site is built for is a Google Apps Script web app run by
+welcome@peaks2shores.com (`docs/integrations/requests-setup.md`): it adds a row
+to a Google Sheet, emails the guest and tells welcome@. Any other endpoint that
+takes a JSON POST (Zapier, Make, n8n) works the same way.
 
-The webhook can be Zapier/Make/n8n, a CRM's inbound endpoint, or a small
-function in front of an email/mailing API. To call a provider's API directly,
-add a `DeliveryProvider` in `delivery.ts` (fetch only, no SDK) and select it in
-`providerFor()`.
+**The Circle** has nothing to confirm: a sign-up gets a plain welcome note, and
+a guest who wants to leave replies to it.
 
-**Launch blocker:** set `ENQUIRY_WEBHOOK_URL` (and `SUBSCRIBE_WEBHOOK_URL`)
-in production. Until then every enquiry is lost.
+**Launch blocker:** set `ENQUIRY_WEBHOOK_URL` and `SUBSCRIBE_WEBHOOK_URL` in
+production. Until then nothing is stored: the forms say so and offer email
+instead.
 
-**Client-side issues (components are not owned here):**
+**Client side:**
 
-- `EnquiryForm.tsx` / `NewsletterForm.tsx` treat any 2xx as sent and ignore
-  `delivered`. While `delivered === false` the success copy ("Marc will be in
-  touch within two days") is not true. Either wire delivery before launch, or
-  have the forms read `delivered` and show a neutral line plus the email
-  address when it is false.
+- The forms read `delivered` and never claim a send that did not happen. They
+  say the guest was emailed only when `confirmation` is true.
 - `failureMessage()` (src/lib/forms.ts) shows the server's `error` text only
   for 422/429, so a 502 shows the form's generic "try again, or email" line —
   acceptable.
-- `NewsletterForm` sends no honeypot field; the route accepts one (`website`)
-  if the form adds it.
-- Secrets: the only `NEXT_PUBLIC_` variable is `NEXT_PUBLIC_GTM_ID` (public by
-  design). Delivery env vars are read only in route handlers; `delivery.ts`
-  imports `node:crypto`, so an accidental client import fails the build loudly.
+- Secrets: the `NEXT_PUBLIC_` variables (analytics IDs, the WhatsApp number) are
+  public by design. Delivery env vars are read only by the route handlers,
+  through `delivery.ts`; it imports `node:crypto`, so an accidental client import
+  fails the build loudly.
 
 ### Netlify notes
+
+The site runs on Vercel, where the hard limit is the Firewall rule in
+`docs/integrations/requests-setup.md`, step 7. On Netlify:
 
 - Route handlers run as Netlify Functions. The rate limiter's `Map` is per
   warm instance (cold starts reset it; concurrent instances don't share) — a
   best-effort brake. For a hard limit add a Netlify rate-limit rule on
   `/api/*`, or back `tooManyRequests` with a shared store.
-- Client IP now prefers `x-nf-client-connection-ip` (set by Netlify, not
-  forgeable), then `x-forwarded-for`, then `x-real-ip`.
+- Client IP is `x-nf-client-connection-ip` (set by Netlify, not forgeable). It
+  is read on Netlify only; elsewhere it is `x-real-ip`, then `x-forwarded-for`.
 - `robots.ts` and the `X-Robots-Tag` header read `CONTEXT` at **build** time;
   Netlify sets it per deploy context, so previews are closed.
 - ISR (`revalidate = 3600`) is supported by the Netlify Next adapter.
@@ -372,14 +375,14 @@ in production. Until then every enquiry is lost.
 
 ## 7. Unresolved integrations
 
-1. Form delivery target (CRM / inbox / mailing provider with double opt-in) —
-   the webhook URLs above.
+1. Form delivery: the webhook URLs above, set up with
+   `docs/integrations/requests-setup.md`.
 2. CMS choice; adapter not written (`src/lib/content/sources/<cms>.ts`).
 3. Preview/draft mode route for editors (`includeDrafts`), with secret + noindex.
 4. On-demand revalidation webhook (`revalidateTag`) once a CMS exists.
 5. `/journal/[slug]` and per-destination routes (then extend the sitemap and
    point the `/switzerland`, `/mexico`, `/miami` redirects at them).
-6. Shared rate-limit store or Netlify rule.
+6. Shared rate-limit store or a platform rule (Vercel Firewall, see §6).
 7. Production origin confirmation in `site.url`.
 8. Footer still hard-codes its legal links (copy in `src/lib/data/navigation.ts`);
    Header/SiteMenu/Footer should take `getNavigation()` data via props.

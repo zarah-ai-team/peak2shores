@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { homeHotels as hotels, staysNote } from '@/lib/data/homeHotels';
 import { Chevron, HomeMedia } from './HomeMedia';
@@ -90,7 +90,10 @@ export function HotelFlips() {
               }}
             >
               <span className="fin">
-                <span className="face">
+                <span
+                  className="face"
+                  style={h.posNarrow ? ({ '--pos-n': h.posNarrow } as CSSProperties) : undefined}
+                >
                   {/* A landscape photograph covering an upright card is drawn
                       about one and a half times the card's height wide (690 to
                       810px). `sizes` states that width, not the card's: told

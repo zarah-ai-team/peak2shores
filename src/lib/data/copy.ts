@@ -331,8 +331,8 @@ export const peaksToShores = {
 /**
  * The Experiences page's opening and introduction, in Marc's words (point
  * 45 of his reply, Ishika's change list of 28 Nov 2026). Marc wrote the
- * headline in capitals; the page sets it so (art.css), in an opening made
- * like the ways' openings since 11 Dec 2026 (hero.css).
+ * headline in capitals; the page sets it in title case, in an opening made
+ * like a journey's (art.css; the user's choice of 22 Dec 2026).
  */
 export const experiencesIntro = {
   headline: 'The Art of Experiencing the World',
@@ -344,17 +344,18 @@ export const experiencesIntro = {
 export type ExperiencePhoto = {
   src: string;
   alt: string;
-  /** "Stellenbosch, South Africa": the caption beside it. */
+  /** "Stellenbosch, South Africa": the caption at its foot. */
   place?: string;
   /** Where its frame crops it (CSS object-position). */
   pos?: string;
+  /** Closer in on that point, in a laptop's wide frame. */
+  zoom?: number;
 };
 
 /**
  * One of the four pillars of every journey (Marc's point 45, 28 Nov 2026),
- * each with its symbol (components/ui/PillarSymbol, by `slug`), Marc's line
- * and its imagery: a leading photograph from the journeys themselves, a short
- * film (a light 4:5 cut, muted and looping) and one more photograph.
+ * each with its symbol (components/ui/PillarSymbol, by `slug`), Marc's line,
+ * one large photograph and three signature experiences from the journeys.
  */
 export type Experience = {
   /** The pillar: 'taste', 'connect', 'discover' or 'adventure'. Also its anchor. */
@@ -362,10 +363,15 @@ export type Experience = {
   title: string;
   /** Marc's line. */
   body: string;
-  lead: ExperiencePhoto;
-  /** The film and the still it opens on (the same 4:5 crop of the frame). */
-  film: { src: string; still: string; alt: string };
   photo: ExperiencePhoto;
+  /**
+   * Its three signature experiences, by their journey; `title`, a part of the
+   * title, where a journey has two under the same pillar. Their words and
+   * photographs are the journeys' own (content/index, getSignatureExperiences),
+   * so what Marc changes there changes here. The place of a journey that has
+   * left or been withdrawn goes to the pillar's next one.
+   */
+  signature: { journey: string; title?: string }[];
 };
 
 /**
@@ -374,93 +380,80 @@ export type Experience = {
  * for: Taste, vineyard dining and wine tastings; Connect, guests with local
  * artisans and winemakers; Discover, Egyptian temples, Italian villages and
  * landmarks; Adventure, safaris, the Alps, Mediterranean sailing and
- * Victoria Falls. The leading photographs are Marc's own from the journeys
- * (Drive), but for the temple at Karnak.
+ * Victoria Falls. The large photographs are from Marc's Drive, but for the
+ * cellar of the Parmigiano Reggiano Consortium, which the page credits at its
+ * foot.
+ *
+ * Between them the twelve experiences show every journey. They are chosen by
+ * their photographs too: real places and people wherever a journey has them.
  */
 export const experiences: Experience[] = [
   {
     slug: 'taste',
     title: 'Taste',
     body: 'Savor the soul of each destination through extraordinary flavors, exceptional wines and authentic culinary traditions.',
-    lead: {
-      src: '/images/drive/south-africa-winelands-barrel-cellar.jpg',
-      alt: 'Oak barrels lining a Stellenbosch wine cellar',
-      place: 'Stellenbosch, South Africa',
-      pos: '50% 60%',
-    },
-    film: {
-      src: '/video/experiences/taste.mp4',
-      still: '/images/home/way-group.jpg',
-      alt: 'Friends raising their glasses over a long table laid for lunch',
-    },
     photo: {
-      src: '/images/drive/switzerland-lucerne-mandarin-oriental-terrace.jpg',
-      alt: 'A terrace table above Lake Lucerne at dusk, Mount Pilatus beyond',
-      place: 'Lucerne, Switzerland',
+      src: '/images/drive/italy-parmigiano-reggiano-wheel-tapping.jpg',
+      alt: 'An expert tapping a wheel of Parmigiano Reggiano with a small hammer in an aging warehouse, shelves of wheels on both sides',
+      place: 'Emilia-Romagna, Italy',
+      pos: '36% 10%',
     },
+    signature: [
+      { journey: 'swiss-elegance' },
+      { journey: 'china-reimagined' },
+      { journey: 'soul-of-sicily' },
+    ],
   },
   {
     slug: 'connect',
     title: 'Connect',
     body: 'Share meaningful moments with remarkable people whose stories, passions and traditions bring each destination to life.',
-    lead: {
-      src: '/images/drive/south-africa-guests-african-feast.jpg',
-      alt: 'Guests in colorful shirts sharing a long dinner table at an African feast',
-      place: 'Cape Town, South Africa',
-      pos: '45% 50%',
-    },
-    film: {
-      src: '/video/experiences/connect.mp4',
-      still: '/images/home/xp-meet.jpg',
-      alt: 'A musician playing a street piano beside the Chapel Bridge in Lucerne',
-    },
     photo: {
-      src: '/images/drive/switzerland-alpine-cheesemaker.jpg',
-      alt: 'An alpine cheesemaker in his white apron beside the copper cauldron of his dairy',
-      place: 'Switzerland',
-      pos: '50% 35%',
+      src: '/images/drive/croatia-istria-truffle-hunter.jpg',
+      alt: 'A truffle hunter bends down to greet a dog in a sunlit wood',
+      // No `place`: the page shows him without naming one.
+      pos: '40% 34%',
     },
+    signature: [
+      { journey: 'italy-uncovered' },
+      { journey: 'china-reimagined' },
+      { journey: 'soul-of-sicily' },
+    ],
   },
   {
     slug: 'discover',
     title: 'Discover',
     body: 'Immerse yourself in fascinating cultures, extraordinary heritage, architectural treasures and hidden gems.',
-    lead: {
+    photo: {
       src: '/images/home/jr-horizon-karnak-temple.jpg',
       alt: 'A traveler in a flowing white dress among the carved columns of the temple at Karnak',
       place: 'Karnak, Egypt',
-      pos: '55% 50%',
+      pos: '59% 80%',
     },
-    film: {
-      src: '/video/experiences/discover.mp4',
-      still: '/images/home/reel-capri.jpg',
-      alt: 'Capri’s harbor and the white houses of the island climbing the hill above it, from the air',
-    },
-    photo: {
-      src: '/images/drive/italy-monreale-cloister.jpg',
-      alt: 'The arcaded cloister of Monreale Cathedral, its paired columns inlaid with mosaic, the bell tower above the palms',
-      place: 'Monreale, Sicily',
-    },
+    signature: [
+      { journey: 'soul-of-sicily' },
+      { journey: 'swiss-elegance' },
+      { journey: 'adriatic-collection' },
+    ],
   },
   {
     slug: 'adventure',
     title: 'Adventure',
     body: 'Embrace extraordinary moments in nature, from breathtaking alpine landscapes and secluded coastlines to unforgettable wildlife encounters.',
-    lead: {
-      src: '/images/drive/zimbabwe-victoria-falls-gorge.jpg',
-      alt: 'Spray rising from Victoria Falls beyond the green forest of the gorge',
-      place: 'Victoria Falls, Zimbabwe',
-    },
-    film: {
-      src: '/video/experiences/adventure.mp4',
-      still: '/images/home/reel-safari-giraffes.jpg',
-      alt: 'Giraffes on golden grassland in the afternoon sun',
-    },
     photo: {
-      src: '/images/drive/croatia-hvar-sailing.jpg',
-      alt: 'A yacht at anchor over turquoise water off Hvar',
-      place: 'Hvar, Croatia',
+      src: '/images/drive/zimbabwe-victoria-falls-aerial.jpg',
+      alt: 'Victoria Falls from the air: the Zambezi, dotted with green islands, pouring into the gorge in a wall of spray',
+      // From the air both banks are in it, Zambia's and Zimbabwe's.
+      place: 'Victoria Falls',
+      pos: '0% 60%',
+      // Leaves out a dirt road at the right, which reads as an arrow.
+      zoom: 1.2,
     },
+    signature: [
+      { journey: 'rhythm-of-southern-africa', title: 'Kruger' },
+      { journey: 'swiss-elegance', title: 'Top of Europe' },
+      { journey: 'dolce-vita-southern-italy' },
+    ],
   },
 ];
 

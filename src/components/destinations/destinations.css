@@ -62,7 +62,8 @@ html:has(.dz-story) {
   scroll-behavior: auto;
 }
 /* A country's details open: the page holds still under them (SmoothScroll
-   stops as well), and the wheel moves the row of photographs instead. */
+   stops as well), and the wheel moves the row of photographs instead. Not
+   under a finger: a stroke up or down closes them and goes on (PlaceStory). */
 html[data-dz-open] {
   overflow: hidden;
   overflow: clip;
@@ -852,7 +853,7 @@ html[data-dz-open] {
   border-radius: 999px;
   background: rgb(10 34 50 / 0.55);
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -879,9 +880,9 @@ html[data-dz-open] {
 .dz-sc .jt {
   margin: 0.75rem 0 0;
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   line-height: 1.5;
   text-transform: uppercase;
   color: var(--sky);
@@ -901,7 +902,7 @@ html[data-dz-open] {
   gap: 0.375rem;
   margin-top: 1.125rem;
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1030,7 +1031,7 @@ html[data-dz-open] {
   .dz-soon {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 78%;
+    grid-auto-columns: 82%;
     gap: 0.875rem;
     overflow-x: auto;
     /* Not a vertical scroller while the cards rise into place. */
@@ -1055,8 +1056,42 @@ html[data-dz-open] {
   .dz-soon > li {
     scroll-snap-align: start;
   }
+  /* The photograph stands whole above the words, as on the journey cards: a
+     square that goes over into the card's deep blue where the place's name
+     begins. Laid over the photograph, the words of a card this narrow hid two
+     thirds of it. */
   .dz-sc {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: auto;
+    justify-content: flex-start;
+    padding-top: 0;
+    background: rgb(10 34 50);
+  }
+  .dz-sc .pic {
+    position: relative;
+    inset: auto;
+    flex: none;
+    display: block;
+    aspect-ratio: 1;
+    margin-bottom: -3.5rem;
+    border-radius: 1rem 1rem 0 0;
+  }
+  .dz-sc .shade {
+    bottom: auto;
+    aspect-ratio: 1;
+    border-radius: 1rem 1rem 0 0;
+    background:
+      linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%),
+      linear-gradient(0deg, rgb(10 34 50) 2%, rgb(10 34 50 / 0.8) 16%, rgb(10 34 50 / 0) 46%);
+  }
+}
+
+/* Held sideways, a phone keeps the words over the photograph: a deeper shade
+   behind the route's small line. */
+@media (min-width: 640.02px) and (orientation: landscape) and (max-height: 500px) {
+  .dz-sc .shade {
+    background:
+      linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%),
+      linear-gradient(0deg, rgb(10 34 50 / 0.92) 0%, rgb(10 34 50 / 0.8) 40%, rgb(10 34 50 / 0) 74%);
   }
 }
 
@@ -1120,12 +1155,15 @@ html[data-dz-open] {
   }
 }
 @media (max-width: 600px) {
-  /* On a phone the journeys are the cards at the end of the row; the words
-     keep to the country's name and its line. The name takes the width, and
-     the progress line, which it would cross, is left out. */
+  /* On a phone the journeys are the first cards of the row; the words keep to
+     the country's name and its line. The name takes the width, and the
+     progress line, which it would cross, is left out. */
   .dz-js,
   .dz-rail {
     display: none;
+  }
+  .dz .dz-close .in > p {
+    text-wrap: balance;
   }
   .dz-story {
     --dz-room: calc(100vw - 2 * var(--dz-side));
@@ -1135,6 +1173,68 @@ html[data-dz-open] {
   }
   .dz-tl {
     font-size: 1.1875rem;
+  }
+  .dz-next h2 {
+    font-size: 2.125rem;
+  }
+}
+/* A phone held upright. The words start at the top, level with Close, and the
+   row has the rest of the screen: one card across it and the edge of the
+   next, coming to rest at the margin, the journeys before the stays, since
+   they are what leads on. The cards are as tall as the one with the most
+   words, and in the others the photograph takes what is left. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .dz-story {
+    --dz-cw: min(80vw, 21rem);
+  }
+  .dz-detail {
+    align-content: start;
+    padding-top: calc(clamp(1rem, 3.5vh, 2.25rem) + 0.375rem);
+  }
+  .dz-scroll {
+    margin-left: calc(-1 * var(--dz-side));
+    scroll-padding-inline: var(--dz-side);
+  }
+  .dz-row {
+    padding-left: var(--dz-side);
+  }
+  .dz-card {
+    scroll-snap-align: start;
+  }
+  .dz-card-j {
+    order: -1;
+  }
+  .dz-card > figure,
+  .dz-card-a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .dz-card-img {
+    flex: 1 0 calc(var(--dz-cw) * 2 / 3);
+    aspect-ratio: auto;
+  }
+}
+/* From 360px the cards leave a little more of the next one in sight, and the
+   progress line under Italy's, the tallest, its place on the screen. */
+@media (min-width: 360px) and (max-width: 600px) and (orientation: portrait) {
+  .dz-story {
+    --dz-cw: min(76vw, 21rem);
+  }
+}
+/* Under a finger only: a mouse's wheel moves the row a step at a time
+   (PlaceStory), and a row that comes to rest by itself would take it back. */
+@media (max-width: 600px) and (orientation: portrait) and (hover: none) {
+  .dz-scroll {
+    scroll-snap-type: x mandatory;
+  }
+}
+/* In the pinned story the row glides in as the details open. It comes to rest
+   on its cards only once it stands (PlaceStory marks the country `full`):
+   snapping while it moved, it now and then opened on a card further along. */
+@media (max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) and (min-height: 500.02px) {
+  .dz-place:not([data-open='full']) .dz-scroll {
+    scroll-snap-type: none;
   }
 }
 /* A short screen held sideways that keeps the pinned story (a small tablet,
@@ -1151,11 +1251,14 @@ html[data-dz-open] {
    the bottom edge. Since Italy gained The Soul of Sicily (27 Nov 2026) its row
    fills the stage, and the country's line ran under Close: on this screen the
    heading stands alone above the row, beside Close. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 600px) and (max-height: 640px) and (orientation: portrait) {
+@media (prefers-reduced-motion: no-preference) and (max-width: 600px) and (min-height: 500.02px) and (max-height: 640px) and (orientation: portrait) {
   .dz-detail {
-    row-gap: 0.75rem;
-    padding-top: 0.75rem;
+    row-gap: 1.125rem;
+    padding-top: 1.125rem;
     padding-bottom: 0.75rem;
+  }
+  .hc .dz-shut {
+    top: 0.75rem;
   }
   .dz-tl {
     display: none;
@@ -1169,19 +1272,20 @@ html[data-dz-open] {
   }
 }
 
-/* -- In the flow: reduced motion, and a phone held sideways -------------- */
+/* -- In the flow: reduced motion, and a very short screen ---------------- */
 /* Nothing pinned and nothing moving: each country is its photograph with its
    name (the land still in front of it), then its details, in the flow, its
    row of photographs a rail that swipes. For readers who ask for less motion,
-   and on a phone held sideways, whose screen is too short for a country's
-   details to stand in the stage (PlaceStory reads the same query). */
+   and on a phone held sideways or a very small one, whose screen is too short
+   for a country's details to stand in the stage (PlaceStory reads the same
+   query). */
 @media (prefers-reduced-motion: reduce) {
   .dz-j-title,
   .dz-arrow {
     transition: none;
   }
 }
-@media (prefers-reduced-motion: reduce), (orientation: landscape) and (max-height: 500px) {
+@media (prefers-reduced-motion: reduce), (max-height: 500px) {
   .dz-ui,
   .dz-mark,
   .dz-bar,

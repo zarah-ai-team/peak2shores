@@ -5,112 +5,125 @@
  * have no NEXT_PUBLIC_ prefix, so Next never inlines them into a browser
  * bundle; keep it that way.
  *
- * The seam is deliberately small and needs no SDK: each form posts its
- * payload as JSON to a webhook (Zapier, Make, n8n, a CRM's inbound-webhook
- * endpoint, or a mailing provider's API behind one of those). When the env var
- * for a form is not set, nothing is sent and the result says so —
- * `delivered: false` — so the route can stay truthful about what happened.
+ * Every form posts to the site's own routes, which hand one flat JSON payload
+ * (`FormPayload`) to a webhook (the client's list of 21 December 2026, B4):
  *
- *   ENQUIRY_WEBHOOK_URL    https endpoint that receives inquiries and booking
- *                          requests (the /plan form and a journey page's
- *                          three pop-ups; `data.form` says which)
- *   SUBSCRIBE_WEBHOOK_URL  https endpoint that receives circle sign-ups
- *   FORMS_WEBHOOK_SECRET   optional; when set, each request carries
- *                          `X-Peaks2Shores-Signature: sha256=<hex HMAC of the body>`
+ *   ENQUIRY_WEBHOOK_URL    requests: the request pop-up and the /plan form
+ *   SUBSCRIBE_WEBHOOK_URL  The Circle, journey flyers and "Notify me"
+ *   WEBHOOK_SECRET         a shared secret the webhook checks (the older name
+ *                          FORMS_WEBHOOK_SECRET is still read)
  *
- * `.env.example` at the repo root lists the three.
+ * The two URLs may be the same. The webhook the site is built for is a
+ * Google Apps Script web app deployed from welcome@peaks2shores.com
+ * (docs/integrations/requests-setup.md): it adds a row to its tab of one
+ * Google Sheet, emails the guest from welcome@ and tells welcome@. Any other
+ * endpoint that takes a JSON POST (Zapier, Make, n8n) works the same way.
  *
- * To use a provider's own API instead (e.g. a transactional email service, or
- * a mailing list with double opt-in), add a `DeliveryProvider` below that calls
- * it with `fetch` and pick it in `providerFor()`. Nothing else changes.
+ * The secret travels as the `X-Peaks2Shores-Secret` header and, because an
+ * Apps Script web app cannot read request headers, as `secret` in the body.
+ * `X-Peaks2Shores-Signature` carries an HMAC-SHA256 of the body for
+ * receivers that check one.
+ *
+ * When the URL for a form is not set, nothing is sent and the result says so
+ * (`delivered: false`), so the route stays truthful about what happened.
+ * `.env.example` at the repo root lists the variables.
  */
 import { createHmac } from 'node:crypto';
-import type { RoomOption } from './forms';
+
+/** Which list a submission belongs to: one tab of the Sheet each. */
+export type FormKind = 'request' | 'circle' | 'flyer' | 'notify';
+
+/** The five UTM fields of the visit a form was sent from. */
+export type Utm = {
+  source?: string;
+  medium?: string;
+  campaign?: string;
+  content?: string;
+  term?: string;
+};
 
 /**
- * Which form sent a request: the inquiry form on /plan, or one of the three
- * pop-ups on a journey's page (the inquiry, "Book this journey" and
- * "Book as a private journey").
+ * What every form sends on, whichever kind: the contract with the webhook
+ * (docs/integrations/requests-apps-script.gs reads exactly these names).
+ * Fields a form does not have are left out.
  */
-export type EnquiryFormId = 'plan' | 'journey-enquiry' | 'group-booking' | 'private-booking';
-
-export type EnquiryPayload = {
-  form: EnquiryFormId;
+export type FormPayload = {
+  kind: FormKind;
   /**
-   * A line that names the request, ready for the subject of the team's email:
-   * "Group booking request: Swiss Elegance", "Inquiry: Swiss Elegance".
+   * The form on the site: 'request' (the pop-up), 'plan' (the /plan form),
+   * 'circle', 'flyer', 'notify-departure' or 'notify-destination'.
    */
-  subject: string;
-  name: string;
+  form: string;
+  name?: string;
   email: string;
-  /** In international form ("+41 79 123 45 67") from the journey forms; as typed from /plan. */
+  /** In international form ("+41 79 123 45 67"). */
   phone?: string;
-  party?: string;
   guests?: number;
-  /** A live journey's title, or undefined for a private-journey inquiry from /plan. */
+  message?: string;
+  /** A journey of the catalog, by its title and its address on the site. */
   journey?: string;
-  /** The journey's address on the site ('swiss-elegance'), from the journey forms. */
   journeySlug?: string;
-  /** A booking request's type: the journey's group departure, or the same journey as a private one. */
-  journeyType?: 'group' | 'private';
-  /** The departure chosen from the journey's dates, as its page showed it. */
-  departure?: string;
-  /** When the traveler would like to go, in their words ("June 2027, or flexible"). */
-  travelWindow?: string;
-  room?: RoomOption;
+  /** A departure's dates ("June 7 – 19, 2027"), or a featured voyage's ("June 2027"). */
+  date?: string;
+  /** A destination still to come ("Kenya & Tanzania"). */
+  destination?: string;
+  /** The way to travel whose page the request came from ("Safari"). */
+  way?: string;
+  /** What else the button was about: a featured voyage, a journey in the making. */
+  topic?: string;
   /**
-   * The journey's add-ons the traveler ticked (its `flyer.addOns`: the Rome
-   * extension), by id, and the same by name for the team's email.
+   * The journey's add-ons asked about, by name, in the journey's order and
+   * joined with commas (`addOnOf` in lib/requestInput). A name can hold a
+   * comma itself, so this is for reading, not for splitting.
    */
-  addOns?: string[];
-  addOnLabels?: string[];
-  heardFrom?: string;
-  notes: string;
-  /**
-   * The page the form was sent from: its path, and its full address at the
-   * address the visitor was on (the site answers at more than one).
-   */
-  page?: string;
+  addOn?: string;
+  /** Flyer only: the guest also asked to join The Circle. */
+  joinCircle?: boolean;
+  /** Flyer only: the flyer's address, once the journey has one. */
+  flyerUrl?: string;
+  /** The page the form was sent from: its path, and its full address. */
+  page: string;
   pageUrl?: string;
-  /**
-   * The tick box's sentence the visitor agreed to, and the policy it names.
-   * With the envelope's `submittedAt` this is the request's record of consent.
-   */
-  consent?: { statement: string; policy: string };
-  source: Partial<Record<string, string>>;
+  /** Where this visit came from, as the team reads it: "Instagram (story)", "Direct". */
+  source: string;
+  utm?: Utm;
+  /** Where the very first visit came from, and when (YYYY-MM-DD). */
+  firstSource?: string;
+  firstSeen?: string;
+  /** The sentence the visitor agreed to with the tick box: the record of consent. */
+  consent: string;
+  /** When the site sent it on, as an ISO timestamp. */
+  sentAt: string;
 };
 
-export type SubscriptionPayload = {
-  email: string;
-  source: Partial<Record<string, string>>;
-  /** The page whose form was used: `/` for the homepage band, `/journal`, or
-      the page whose footer carried the form. */
-  page?: string;
-  /**
-   * The consent line that stood under the field, in the words the visitor
-   * read, and the policy it names. With the envelope's `submittedAt` this is
-   * the list's record of consent. Every sign-up carries it: /api/subscribe
-   * refuses one sent without the tick.
-   */
-  consent: { statement: string; policy: string };
-};
-
-export type DeliveryKind = 'enquiry' | 'subscription';
+/** Which webhook a submission goes to. */
+export type DeliveryRoute = 'enquiry' | 'subscription';
 
 export type DeliveryResult =
-  /** Handed to the provider, which accepted it. */
-  | { delivered: true; provider: string }
-  /** No provider configured for this form: nothing was sent anywhere. */
+  /**
+   * Handed to the webhook, which accepted it; `guestEmailed` when it says it
+   * sent the guest the automatic reply.
+   */
+  | { delivered: true; provider: string; guestEmailed: boolean }
+  /** No webhook configured for this form: nothing was sent anywhere. */
   | { delivered: false; reason: 'not-configured' }
-  /** A provider is configured but refused or could not be reached. */
+  /** A webhook is configured but refused or could not be reached. */
   | { delivered: false; reason: 'failed'; provider: string };
 
-export interface DeliveryProvider {
-  readonly name: string;
-  send(kind: DeliveryKind, payload: EnquiryPayload | SubscriptionPayload): Promise<void>;
-}
+/**
+ * How long the site waits for the webhook. The Apps Script can be slow on a
+ * cold start or behind a queue for the Sheet (it waits up to 10 seconds for
+ * it, then writes the row and sends two emails). Giving up sooner would tell
+ * the guest it failed while the script goes on to record it and email them,
+ * and a second try would make a duplicate. The routes' `maxDuration` (30
+ * seconds) leaves room for it.
+ */
+const TIMEOUT_MS = 25_000;
 
-const TIMEOUT_MS = 8_000;
+const ENV_NAME: Record<DeliveryRoute, string> = {
+  enquiry: 'ENQUIRY_WEBHOOK_URL',
+  subscription: 'SUBSCRIBE_WEBHOOK_URL',
+};
 
 /** An https URL (or http on localhost, for testing), else null. */
 function endpoint(value: string | undefined): URL | null {
@@ -124,74 +137,84 @@ function endpoint(value: string | undefined): URL | null {
   }
 }
 
-function webhookProvider(url: URL): DeliveryProvider {
-  return {
-    name: 'webhook',
-    async send(kind, payload) {
-      const body = JSON.stringify({
-        type: kind,
-        submittedAt: new Date().toISOString(),
-        data: payload,
-      });
-      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      const secret = process.env.FORMS_WEBHOOK_SECRET;
-      if (secret) {
-        headers['X-Peaks2Shores-Signature'] =
-          `sha256=${createHmac('sha256', secret).update(body).digest('hex')}`;
-      }
-      const res = await fetch(url, {
-        method: 'POST',
-        headers,
-        body,
-        cache: 'no-store',
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
-      if (!res.ok) throw new Error(`webhook responded ${res.status}`);
-    },
-  };
+function endpointFor(route: DeliveryRoute): URL | null {
+  return endpoint(process.env[ENV_NAME[route]]);
 }
 
-function providerFor(kind: DeliveryKind): DeliveryProvider | null {
-  const url = endpoint(
-    kind === 'enquiry' ? process.env.ENQUIRY_WEBHOOK_URL : process.env.SUBSCRIBE_WEBHOOK_URL,
-  );
-  return url ? webhookProvider(url) : null;
+/** The shared secret; `FORMS_WEBHOOK_SECRET` was its name before 21 December 2026. */
+function secret() {
+  return process.env.WEBHOOK_SECRET || process.env.FORMS_WEBHOOK_SECRET || '';
 }
 
-/** Whether submissions of this kind currently go anywhere. */
-export function isDeliveryConfigured(kind: DeliveryKind) {
-  return providerFor(kind) !== null;
+/**
+ * Posts the payload and reads the answer. An Apps Script web app answers a
+ * POST with a redirect to its result, which fetch follows; when the script
+ * fails, or the deployment is not open to "Anyone", it answers with an HTML
+ * page and status 200, so an HTML answer counts as a failure, as does a JSON
+ * answer with `ok: false`.
+ */
+async function post(url: URL, payload: FormPayload): Promise<{ guestEmailed: boolean }> {
+  const key = secret();
+  const body = JSON.stringify(key ? { ...payload, secret: key } : payload);
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (key) {
+    headers['X-Peaks2Shores-Secret'] = key;
+    headers['X-Peaks2Shores-Signature'] =
+      `sha256=${createHmac('sha256', key).update(body).digest('hex')}`;
+  }
+  const res = await fetch(url, {
+    method: 'POST',
+    headers,
+    body,
+    cache: 'no-store',
+    redirect: 'follow',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`webhook responded ${res.status}`);
+  const type = res.headers.get('content-type') ?? '';
+  if (type.includes('text/html')) throw new Error('webhook answered with a page, not a result');
+  let answer: unknown = null;
+  if (type.includes('json')) answer = await res.json().catch(() => null);
+  if (answer && typeof answer === 'object' && 'ok' in answer && answer.ok === false) {
+    const why = 'error' in answer && typeof answer.error === 'string' ? answer.error : 'refused';
+    throw new Error(`webhook refused: ${why.slice(0, 80)}`);
+  }
+  const guestEmailed =
+    !!answer &&
+    typeof answer === 'object' &&
+    'guestEmailed' in answer &&
+    answer.guestEmailed === true;
+  return { guestEmailed };
+}
+
+/** Whether submissions to this webhook currently go anywhere. */
+export function isDeliveryConfigured(route: DeliveryRoute) {
+  return endpointFor(route) !== null;
 }
 
 /**
  * Send a submission on. Never throws; never logs personal data — only the
- * kind, the provider and the outcome.
+ * route, the kind and the outcome.
  */
-export async function deliver(kind: 'enquiry', payload: EnquiryPayload): Promise<DeliveryResult>;
-export async function deliver(
-  kind: 'subscription',
-  payload: SubscriptionPayload,
-): Promise<DeliveryResult>;
-export async function deliver(
-  kind: DeliveryKind,
-  payload: EnquiryPayload | SubscriptionPayload,
-): Promise<DeliveryResult> {
-  const provider = providerFor(kind);
-  if (!provider) {
+export async function deliver(route: DeliveryRoute, payload: FormPayload): Promise<DeliveryResult> {
+  const url = endpointFor(route);
+  if (!url) {
     console.warn(
-      `[peaks2shores] ${kind} NOT delivered: no provider configured ` +
-        `(set ${kind === 'enquiry' ? 'ENQUIRY_WEBHOOK_URL' : 'SUBSCRIBE_WEBHOOK_URL'})`,
+      `[peaks2shores] ${payload.kind} NOT delivered: no webhook configured (set ${ENV_NAME[route]})`,
     );
     return { delivered: false, reason: 'not-configured' };
   }
+  if (!secret()) {
+    console.warn('[peaks2shores] WEBHOOK_SECRET is not set: the webhook may refuse the request');
+  }
   try {
-    await provider.send(kind, payload);
-    return { delivered: true, provider: provider.name };
+    const { guestEmailed } = await post(url, payload);
+    return { delivered: true, provider: 'webhook', guestEmailed };
   } catch (error) {
-    console.error(`[peaks2shores] ${kind} delivery failed`, {
-      provider: provider.name,
+    console.error(`[peaks2shores] ${payload.kind} delivery failed`, {
+      route,
       error: error instanceof Error ? error.message : 'unknown',
     });
-    return { delivered: false, reason: 'failed', provider: provider.name };
+    return { delivered: false, reason: 'failed', provider: 'webhook' };
   }
 }

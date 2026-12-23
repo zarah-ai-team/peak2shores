@@ -5,7 +5,7 @@ import { useDragScroll } from '@/components/ui/useDrag';
 
 /**
  * A row of cards that scrolls sideways wherever it is wider than its place:
- * always for a rail of five or more, on a phone for a row of three. It moves
+ * always for a rail of five or more, on a phone for a row of three or four. It moves
  * by a finger, by a mouse's drag, by the arrow keys once it has the focus,
  * and by its two buttons, which show only while there is somewhere to go.
  * A card the Tab key reaches comes wholly into view. Nothing moves by itself.

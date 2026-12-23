@@ -21,8 +21,10 @@ export const revalidate = 3600;
  * The Instagram profile link, on our own site instead of Linktree — so the
  * visit, and where it came from, stays with us.
  *
- * Use this as the bio link, tagged so inquiries are credited to Instagram:
- *   https://peaks2shores.com/links?utm_source=instagram&utm_medium=social&utm_campaign=bio
+ * As the bio link it carries the tags of docs/integrations/instagram-links.md
+ * (`utm_medium=bio`, the season as `utm_campaign`), so inquiries are credited to
+ * Instagram; copy the whole link from there:
+ *   /links?utm_source=instagram&utm_medium=bio&utm_campaign=winter-2026
  *
  * Kept out of search: it duplicates pages that rank on their own.
  */
@@ -50,7 +52,7 @@ export default async function LinksPage() {
     })),
     { href: '/plan', title: 'Plan your journey', meta: ['Inquire, or design a private trip'] },
     { href: '/journeys', title: 'All journeys', meta: ['Small groups, personally curated'] },
-    { href: '/journal', title: 'The journal', meta: ['Places, hotels and tables'] },
+    { href: '/journal', title: 'The journal', meta: ['Marc’s travel books and letters'] },
     { href: '/our-story', title: 'Our story', meta: [site.founder.name] },
   ];
 
@@ -78,15 +80,16 @@ export default async function LinksPage() {
         {lead && (
           <Link href={`/journeys/${lead.slug}`} className="group mb-block block">
             {/* A landscape photograph in an upright frame is drawn about 1.9
-                times the frame's width, and `sizes` asks for that. On a phone
-                held sideways the upright frame would fill two screens, so
+                times the frame's width, and `sizes` asks for that; a phone
+                with three dots to a pixel takes the file for two, a third of
+                the weight and as sharp to the eye. On a phone held sideways the upright frame would fill two screens, so
                 there it is cropped 2:1 and drawn at the frame's width. */}
             <Frame
               media={lead.promoMedia ?? lead.cardMedia}
               ratio="4/5"
               hover
               priority
-              sizes="(orientation: landscape) and (max-height: 500px) 520px, (min-width: 560px) 975px, 170vw"
+              sizes="(orientation: landscape) and (max-height: 500px) 520px, (min-width: 560px) 975px, (min-resolution: 2.5dppx) 100vw, 170vw"
               className="mb-5 [@media(orientation:landscape)_and_(max-height:500px)]:!aspect-[2/1]"
             />
             {/* The journey's countries as its page's hero sets them out, a
@@ -114,7 +117,7 @@ export default async function LinksPage() {
               const tag = journeyBookingTag(lead.status, lead.availability);
               return (
                 <span className="mt-3 flex">
-                  <StatusTag status={tag.status} />
+                  <StatusTag status={tag.status} limited={tag.limited} />
                 </span>
               );
             })()}
@@ -140,7 +143,7 @@ export default async function LinksPage() {
                       stands in the same place on every row. */}
                   {'tag' in link && (
                     <span className="mt-2 flex">
-                      <StatusTag status={link.tag.status} />
+                      <StatusTag status={link.tag.status} limited={link.tag.limited} />
                     </span>
                   )}
                 </span>

@@ -11,7 +11,6 @@ import { fromPriceLine } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import { site, whatsappHref } from '@/lib/site';
-import { WayFeatures } from './WayFeatures';
 import { WayMore } from './WayMore';
 
 /** Words a visitor never sees on a card: a rate or a date still to be announced. */
@@ -24,10 +23,9 @@ const unset = (text?: string) => !text || /to be announced/i.test(text);
  * themselves on the small group page, the journeys in the making on a page
  * that has them, the other ways, and a call to begin.
  *
- * Two things differ from that template. The other ways are the kit's own
+ * One thing differs from that template: the other ways are the kit's own
  * section (WayMore: the new label and headline, the homepage's cards), the
- * same on every way's page. And a page can show featured items under its
- * parts once its data lists some (`featured`).
+ * same on every way's page.
  */
 export async function WayLegacy({ way }: { way: WayLegacyPage }) {
   const journeys = way.slug === 'small-group' ? await getJourneys() : [];
@@ -95,9 +93,6 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
           </WayReveal>
         );
       })}
-
-      {/* 03b — Featured items, once the page's data lists some. */}
-      {way.featured && <WayFeatures section={way.featured} n="featured" />}
 
       {/* 04 — The journeys themselves (small group only). */}
       {journeys.length > 0 && (
@@ -188,7 +183,9 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
                       )}
                     </span>
                     {/* Its status in Marc's own words, the best of its
-                        departures: "Booking Now", "Guaranteed", "Sold Out". */}
+                        departures: "Booking Now", "Guaranteed", "Sold Out", or
+                        "Guaranteed | Limited Availability" when only a few
+                        places remain (the client's list of 21 December 2026). */}
                     <span className="k">
                       {availabilityText(journeyAvailabilityOf(journey))} · {journey.days} days
                     </span>

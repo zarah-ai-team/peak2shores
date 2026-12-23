@@ -1,0 +1,38 @@
+/*
+ * The request and "Notify me" pop-ups (src/components/request), on top of the
+ * journey forms' look (journeys/forms/journey-forms.css, scoped to `.jf`).
+ * Every rule here is scoped `.jf.rq`, so it wins by specificity whatever
+ * order the stylesheets load in: production CSS order can change with
+ * navigation.
+ */
+
+/* Short fields only (the client's list of 21 December 2026, B1): the
+   message starts at three lines. */
+.jf.rq textarea.jf-control {
+  min-height: 5.75rem;
+}
+
+/* "Prefer to chat? Message us on WhatsApp" (B2): a quiet line under the
+   form, on the pale blue of the panel's top line, the glyph in the deeper
+   brand blue. */
+.jf.rq .rq-chat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -0.25rem 0 0;
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.875rem;
+  background: var(--color-panel);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--jf-body);
+}
+.jf.rq .rq-chat svg {
+  flex: none;
+  color: var(--color-brand-deep);
+}
+@media (forced-colors: active) {
+  .jf.rq .rq-chat {
+    border: 1px solid CanvasText;
+  }
+}

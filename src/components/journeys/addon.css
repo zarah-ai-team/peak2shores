@@ -100,7 +100,7 @@
   border-radius: 999px;
   background: rgb(8 20 28 / 0.6);
   color: #fff;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -159,7 +159,7 @@
 }
 .jao-hotel .k {
   margin: 0;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -192,7 +192,7 @@
   background: none;
   color: var(--color-acqua-text);
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -245,11 +245,16 @@
 }
 .jao-facts dt {
   padding-top: 0.3125rem;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
+}
+@media (max-width: 600px) {
+  .jao-facts dt {
+    letter-spacing: 0.12em;
+  }
 }
 .jao-facts dd {
   margin: 0;
@@ -324,12 +329,16 @@
   }
   .jao-ph,
   .jao-ph[data-n] {
+    /* As wide as its pictures, so the last one too comes to rest at the
+       margin; and none taller than two thirds of a phone held sideways. */
+    width: max-content;
     height: auto;
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 82%;
+    grid-auto-columns: min(calc((100vw - 2 * var(--gut)) * 0.82), 88svh);
   }
   .jao-ph[data-n='1'] {
+    width: auto;
     grid-auto-columns: 100%;
   }
   .jao-ph li {
@@ -340,5 +349,13 @@
 @media (max-width: 600px) {
   .jao-aside {
     display: flex;
+  }
+}
+/* A phone from 360 to 420px wide: the button's words a little closer set, so
+   "Speak With Our Journey Specialists" keeps to one line. */
+@media (min-width: 22.5rem) and (max-width: 26.25rem) {
+  .jy .jao-cta .btn {
+    padding-inline: 1.1875rem;
+    letter-spacing: 0.08em;
   }
 }

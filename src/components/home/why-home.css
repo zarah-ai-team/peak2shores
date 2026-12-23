@@ -326,10 +326,22 @@
   font-family: var(--sans);
   font-size: var(--pill-fs);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.5s var(--ease);
+}
+@media (max-width: 600px) {
+  .hc-hw .hw-cta {
+    padding-block: 0.625rem;
+    line-height: 1.35;
+  }
+}
+/* The narrowest phones: the words on one line, without the arrow. */
+@media (max-width: 359.98px) {
+  .hc-hw .hw-cta svg {
+    display: none;
+  }
 }
 @media (hover: hover) {
   .hc-hw .hw-cta:hover {
@@ -811,6 +823,22 @@
   }
   .hc-rh .rw {
     min-height: 44px;
+  }
+}
+/* A narrower page: the row leaves the cards' whole shadow its room, under the
+   arrows below it, or the shadow ended in a straight line across the screen. */
+@media (max-width: 1100px) {
+  .hc-hw .hw-rail {
+    padding-bottom: 4.75rem;
+    margin-bottom: -2.75rem;
+  }
+  .hc-hw .hw-ctl {
+    position: relative;
+  }
+}
+@media (max-width: 359.98px) {
+  .hc-hw .hw-ctl .hw-prog {
+    width: 5rem;
   }
 }
 @media (max-width: 700px) {

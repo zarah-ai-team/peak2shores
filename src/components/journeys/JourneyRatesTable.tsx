@@ -1,11 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { Fragment, useId, useState } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { AvailabilityTag } from '@/components/ui/AvailabilityTag';
-import { availability, OTHER_JOURNEYS_HREF, type DepartureStatus } from '@/lib/availability';
+import {
+  availability,
+  limitedAvailability,
+  OTHER_JOURNEYS_HREF,
+  type DepartureStatus,
+} from '@/lib/availability';
+import { keepPlace } from '@/lib/keepPlace';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
-import { OpenJourneyForm } from './forms/JourneyForms';
+import { NOTIFY_WORDS } from '@/components/request/bus';
+import { NotifyDeparture, OpenJourneyForm } from './forms/JourneyForms';
 
 /** A departure as the table shows it, already in words. */
 export type RateRow = {
@@ -24,6 +31,8 @@ export type RateRow = {
   withExtension?: string;
   /** Where it stands: Booking Now, Guaranteed or Sold Out. */
   status: DepartureStatus;
+  /** With Guaranteed: only a few places remain (Limited Availability). */
+  limited?: boolean;
   notes: string[];
 };
 
@@ -51,8 +60,9 @@ const count = (n: number) => `${n} ${n === 1 ? 'departure' : 'departures'}`;
  * the price with the extension where there is one,
  * the departure's notes, and its status in Marc's words with the next step it
  * offers: "Request your place" while booking now and "Secure your place"
- * once guaranteed, each opening the booking form on that departure; once
- * sold out, "Explore other journeys" and "Discover private travel".
+ * once guaranteed, each opening the request pop-up on that departure; once
+ * sold out, "Tell me if a place opens" (an email alone), "Explore other
+ * journeys" and "Discover private travel".
  *
  * One structure however many departures a journey has: a single departure is
  * the same table with one row. Above it, a filter by year, which appears by
@@ -72,6 +82,16 @@ export function JourneyRatesTable({
   const [pick, setPick] = useState(ALL);
   const [open, setOpen] = useState<string | null>(null);
   const shown = pick === ALL ? rows : rows.filter((r) => r.year === pick);
+
+  /* One departure is open at a time: opening a later one folds the one above
+     it away, which would carry the pressed button up and off the screen. It
+     stays where it was pressed. */
+  const pressed = useRef<{ button: HTMLElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const was = pressed.current;
+    pressed.current = null;
+    if (was) keepPlace(was.button.getBoundingClientRect().top - was.top);
+  }, [open]);
 
   return (
     <div className="rtw">
@@ -121,6 +141,8 @@ export function JourneyRatesTable({
             const isOpen = open === r.id;
             const panel = `${id}-${r.id.replace(/\W/g, '')}`;
             const words = availability[r.status];
+            // Limited Availability's line, where it shows (the client's list of 21 December 2026).
+            const few = r.limited && r.status === 'guaranteed' ? limitedAvailability.wording : '';
             return (
               <Fragment key={r.id}>
                 <tr
@@ -140,7 +162,7 @@ export function JourneyRatesTable({
                     {r.price}
                   </td>
                   <td className="rt-av" data-k={COLUMNS.availability}>
-                    <AvailabilityTag status={r.status} />
+                    <AvailabilityTag status={r.status} limited={r.limited} />
                   </td>
                   {/* `data-fab-clear`: the floating "Connect with our team" steps
                       aside rather than sit over a row's Details button. */}
@@ -150,7 +172,10 @@ export function JourneyRatesTable({
                       aria-expanded={isOpen}
                       aria-controls={panel}
                       aria-label={`${isOpen ? 'Hide' : 'Show'} details of the ${r.dates} departure`}
-                      onClick={() => setOpen(isOpen ? null : r.id)}
+                      onClick={({ currentTarget: button }) => {
+                        pressed.current = { button, top: button.getBoundingClientRect().top };
+                        setOpen(isOpen ? null : r.id);
+                      }}
                     >
                       <span aria-hidden>{isOpen ? 'Close' : 'Details'}</span>
                       <svg viewBox="0 0 24 24" aria-hidden>
@@ -164,7 +189,7 @@ export function JourneyRatesTable({
                     <div className="rt-xc">
                       <dl className="rt-facts">
                         <div>
-                          <dt>Per person, double or twin occupancy</dt>
+                          <dt>Per person, double occupancy</dt>
                           <dd>{r.price}</dd>
                         </div>
                         {extensionLabel && r.withExtension && (
@@ -186,13 +211,23 @@ export function JourneyRatesTable({
                       )}
                       {/* The departure's status, what it means and the next step. */}
                       <div className="rt-st">
-                        <AvailabilityTag status={r.status} />
+                        <AvailabilityTag status={r.status} limited={r.limited} />
                         <p className="rt-stm">{words.meaning}</p>
-                        <p className="rt-stw">{words.detail}</p>
+                        <p className="rt-stw">{few ? `${few} ${words.detail}` : words.detail}</p>
                         <div className="rt-cta">
                           {r.status === 'sold-out' ? (
                             <>
-                              <Link className="btn btn-ink" href={OTHER_JOURNEYS_HREF}>
+                              {/* First, "Tell me if a place opens": an email
+                                  alone (the client's list of 21 December
+                                  2026, B5); then the other journeys. */}
+                              <NotifyDeparture
+                                departure={r.id}
+                                dates={r.dates}
+                                className="btn btn-ink"
+                              >
+                                {NOTIFY_WORDS.departure}
+                              </NotifyDeparture>
+                              <Link className="btn btn-line" href={OTHER_JOURNEYS_HREF}>
                                 {words.cta}
                               </Link>
                               {words.altCta && (
@@ -208,7 +243,7 @@ export function JourneyRatesTable({
                               kind="group"
                               departure={r.id}
                               dialogTitle={words.cta}
-                              dialogNote={words.meaning}
+                              dialogNote={few ? `${words.meaning} ${few}` : words.meaning}
                               className="btn btn-ink"
                             >
                               {words.cta}

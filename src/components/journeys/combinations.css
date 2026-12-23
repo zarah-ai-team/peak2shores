@@ -136,9 +136,9 @@
 .jco-len .s {
   flex-basis: 100%;
   margin-top: 0.75rem;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--sky);
@@ -182,9 +182,9 @@
   padding-bottom: 0.3125rem;
   border-bottom: 1px solid rgb(255 255 255 / 0.45);
   color: #fff;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   line-height: 1.5;
   text-transform: uppercase;
   text-decoration: none;
@@ -230,9 +230,9 @@
   align-items: center;
   gap: 0.625rem;
   margin: 1.125rem 0 0;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   line-height: 1.5;
   text-transform: uppercase;
   color: var(--sky);

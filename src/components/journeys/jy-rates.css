@@ -60,7 +60,7 @@
 }
 .jy.dp .dp-ask-y .lab {
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   letter-spacing: 0.2em;
 }
 .jy .dp-ask-y b {
@@ -142,7 +142,7 @@
   margin: 0;
   padding-bottom: 0.75rem;
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.2em;
   line-height: 1.5;
@@ -170,7 +170,7 @@
   margin: 0;
   padding: 1.75rem 0 0.75rem;
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.2em;
   line-height: 1.5;
@@ -180,5 +180,11 @@
 @media (max-width: 899.98px) {
   .jy .dpi-gr {
     columns: 1;
+  }
+}
+@media (max-width: 600px) {
+  .jy .dpi-gr h4,
+  .jy .dpi-c .dpi-sub {
+    letter-spacing: 0.12em;
   }
 }

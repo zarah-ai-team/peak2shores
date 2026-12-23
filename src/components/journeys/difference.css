@@ -90,7 +90,7 @@
   color: var(--lake);
 }
 .jdf-txt .no span {
-  color: #8a949c;
+  color: var(--muted);
 }
 .jdf-txt h3 {
   margin: 0.625rem 0 0.625rem;

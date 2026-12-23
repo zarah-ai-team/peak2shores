@@ -11,8 +11,11 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { Arrow } from '@/components/ui/Button';
+import { Tied } from '@/components/ui/Tied';
 import { useSwipe } from '@/components/ui/useDrag';
+import { availability, limitedAvailability } from '@/lib/availability';
 import type { CardRouteLine, CollectionCardData } from '@/lib/journeyCards';
+import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 // The three blues stay defined on every page that shows a journey card
 // (the dates and rates read the azure), though the card itself is navy now.
 import './card-tones.css';
@@ -107,8 +110,6 @@ const onServer = () => false;
 /** The photographs' sizes: the grid's columns (three from 1101px, two from 761px, one below). */
 const SIZES = '(min-width: 1101px) 33vw, (min-width: 761px) 50vw';
 
-/** The smallest a card's photograph is made to fit the screen, in rem (collection-card.css). */
-const PHOTO_MIN = 9;
 /**
  * The height, in rem, under which a photograph is thought too slight for the
  * words below it (Marc's review of December 2026: the words must not take
@@ -117,111 +118,170 @@ const PHOTO_MIN = 9;
 const PHOTO_EASE = 13;
 /**
  * How the words give way where a card would not fit its screen, a step at a
- * time (`data-tight` on the list, collection-card.css): 1, the description
- * is held to three lines; 2, the line about combining journeys goes; 3, the
- * description goes; 4, the tagline goes. The name, the itinerary, the days
- * and the button always stay.
+ * time (`data-tight` on the list, or on the card's own place in it:
+ * collection-card.css): 1, the description is held to three lines (a phone
+ * held upright never has it); 2, the line about combining journeys goes; 3,
+ * the description goes; 4, the tagline goes. The name, the itinerary, the
+ * days and the button always stay.
  */
 const TIGHTEST = 4;
 
+/** How a list, or one card's own place in it, was fitted. */
+type Fit = { words: string | null; tight: string | null };
+
+const pxOf = (el: Element, name: string) =>
+  parseFloat(window.getComputedStyle(el).getPropertyValue(name));
+
+const cardsOf = (list: HTMLElement) => [...list.querySelectorAll<HTMLElement>('.pc')];
+
+/** A phone, held upright or sideways. */
+const PHONE = '(max-width: 600px), (orientation: landscape) and (max-height: 500px)';
+
 /**
- * Each card fits within one screen (the owner's decision of 25 November
- * 2026), the room its page gives it (`--pc-room`, a registered length:
- * collection-card.css). The words are measured, and the photograph gives way
- * to them. The cards of one row share a height, so the tallest words of the
- * list (a card's height less its photograph's) are set on the list itself as
- * `--pc-words`, and every photograph of the list keeps the same height, each
- * name starting in line with the next. Where that would leave the photograph
- * too slight (PHOTO_EASE), or even the smallest photograph would leave a card
- * taller than the room (a small phone), or a card set out side by side is
- * taller than the room (a small phone held sideways), the list is marked
- * `data-tight` and the words give way a step at a time (TIGHTEST).
+ * What is fitted together: the whole list where its cards stand side by side,
+ * and each card by itself where a phone shows them one above another, so a
+ * photograph gives way to its own words alone and not to the wordiest card's.
  */
-function fitWords(list: HTMLElement) {
-  // Not on show (the Map view): nothing to fit, and nothing is undone, so the
-  // cards keep their fit for when they come back.
-  if (!list.clientWidth) return;
-  const room = parseFloat(window.getComputedStyle(list).getPropertyValue('--pc-room'));
-  if (!(room > 0)) return;
-  // Already fitted to these journeys, this width, this room and these type
-  // faces: the observers' round that follows the fit's own change of size
-  // (and each card's observer in the same frame) changes nothing, and nothing
-  // is undone to measure again, so a page the browser has put back keeps its
-  // place.
-  const fit = fitKey(list, room);
-  if (list.dataset.fit === fit) return;
-  const cards = [...list.querySelectorAll<HTMLElement>('.pc')];
+function groupsOf(list: HTMLElement) {
+  const cards = cardsOf(list);
+  const [first, ...rest] = cards.map((card) => Math.round(card.getBoundingClientRect().left));
+  const column =
+    window.matchMedia(PHONE).matches && rest.length > 0 && rest.every((left) => left === first);
+  return column
+    ? cards.map((card) => ({ at: card.parentElement ?? card, cards: [card] }))
+    : [{ at: list, cards }];
+}
+
+function setFit(at: HTMLElement, { words, tight }: Fit) {
+  if (tight) at.dataset.tight = tight;
+  else at.removeAttribute('data-tight');
+  if (words) at.style.setProperty('--pc-words', words);
+  else at.style.removeProperty('--pc-words');
+}
+
+/** No fit, neither on the list nor on a card's own place in it. */
+function unfit(list: HTMLElement) {
+  for (const at of [list, ...list.querySelectorAll<HTMLElement>(':scope > li')])
+    setFit(at, { words: null, tight: null });
+}
+
+/** Fits cards that share a height to the room (fitWords); none where none is on show. */
+function fitGroup(at: HTMLElement, cards: HTMLElement[], room: number, rem: number): Fit | null {
   // Measured with every line in, and the photographs held to the room alone.
-  list.removeAttribute('data-tight');
-  list.style.setProperty('--pc-words', '0px');
+  setFit(at, { words: '0px', tight: null });
   const measure = () => {
     let words = 0;
     let tallest = 0;
+    let least = 0;
     let side = false;
     for (const card of cards) {
       const photo = card.querySelector<HTMLElement>('.pcm');
       if (!photo || !card.offsetHeight) continue;
       tallest = Math.max(tallest, card.offsetHeight);
       // Side by side, the photograph is as tall as the card.
-      if (photo.offsetHeight < card.offsetHeight)
+      if (photo.offsetHeight < card.offsetHeight) {
         words = Math.max(words, card.offsetHeight - photo.offsetHeight);
-      else side = true;
+        least = Math.max(least, pxOf(photo, '--pc-least') || 0);
+      } else side = true;
     }
-    return { words, tallest, side };
+    return { words, tallest, least, side };
   };
   let m = measure();
-  // No card on show after all: fitted afresh the next time.
-  if (!m.tallest) {
-    delete list.dataset.fit;
-    return;
-  }
-  const rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
-  /** Whether the cards keep within the room with a photograph of at least `photo` rem. */
-  const fits = (photo: number) => (m.side ? m.tallest <= room : room - m.words >= photo * rem);
-  if (!fits(PHOTO_EASE)) {
+  if (!m.tallest) return null;
+  /** Whether the cards keep within the room with a photograph of at least `photo` pixels. */
+  const fits = (photo: number) =>
+    m.side ? m.tallest <= room : room - m.words >= Math.max(photo, m.least);
+  if (!fits(PHOTO_EASE * rem)) {
     for (let step = 1; step <= TIGHTEST; step++) {
-      list.dataset.tight = String(step);
+      at.dataset.tight = String(step);
       m = measure();
-      if (fits(PHOTO_MIN)) break;
+      if (fits(0)) break;
     }
   }
-  const words = m.side ? null : `${m.words}px`;
-  if (words) list.style.setProperty('--pc-words', words);
-  list.dataset.fit = fit;
-  kept.set(listKey(list), { fit, words, tight: list.dataset.tight ?? null });
+  const fit = { words: m.side ? null : `${m.words}px`, tight: at.dataset.tight ?? null };
+  setFit(at, fit);
+  return fit;
 }
 
-/** A list of cards by its kind and its journeys, in order. */
-const listKey = (list: HTMLElement) =>
-  `${list.className}|${[...list.querySelectorAll('.pc')]
-    .map((card) => card.getAttribute('aria-labelledby'))
-    .join(',')}`;
+/**
+ * Each card fits within one screen (the owner's decision of 25 November
+ * 2026), the room its page gives it (`--pc-room`, a registered length:
+ * collection-card.css). The words are measured, and the photograph gives way
+ * to them, down to the least its card allows (`--pc-least`, there too). The
+ * cards of one row share a height, so the tallest words of the list (a card's
+ * height less its photograph's) are set on the list itself as `--pc-words`,
+ * and every photograph of the list keeps the same height, each name starting
+ * in line with the next; a phone's, one above another, are each fitted alone
+ * (groupsOf). Where that would leave the photograph too slight (PHOTO_EASE),
+ * or even the smallest photograph would leave a card taller than the room (a
+ * small phone), or a card set out side by side is taller than the room (a
+ * small phone held sideways), the cards are marked `data-tight` and the words
+ * give way a step at a time (TIGHTEST).
+ */
+function fitWords(list: HTMLElement) {
+  // Not on show (the Map view): nothing to fit, and nothing is undone, so the
+  // cards keep their fit for when they come back.
+  if (!list.clientWidth) return;
+  const room = pxOf(list, '--pc-room');
+  if (!(room > 0)) return;
+  // Already fitted to these journeys, this width, this room and these type
+  // faces: the observers' round that follows the fit's own change of size
+  // (and each card's observer in the same frame) changes nothing, and nothing
+  // is undone to measure again, so a page the browser has put back keeps its
+  // place.
+  const fit = fitKey(list, cardsOf(list), room);
+  if (list.dataset.fit === fit) return;
+  const rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+  // A turned phone may set out in a row the cards it had in a column.
+  unfit(list);
+  let fitted = false;
+  for (const { at, cards } of groupsOf(list)) {
+    const own = fitGroup(at, cards, room, rem);
+    if (!own) continue;
+    kept.set(fitKey(list, cards, room), own);
+    fitted = true;
+  }
+  // No card on show after all: fitted afresh the next time.
+  if (fitted) list.dataset.fit = fit;
+  else delete list.dataset.fit;
+}
 
 /**
- * The state a list's fit was made for: its journeys (a filter changes them,
- * and with them the tallest words), its width, its room, its type faces.
+ * What a fit was made for: the kind of list, the journeys fitted together (a
+ * filter changes a row's, and with them the tallest words), the list's width,
+ * its room, its type faces.
  */
-const fitKey = (list: HTMLElement, room: number) =>
-  `${listKey(list)}|${list.clientWidth}|${room}|${document.fonts?.status ?? ''}`;
+const fitKey = (list: HTMLElement, cards: HTMLElement[], room: number) =>
+  [
+    list.className,
+    cards.map((card) => card.getAttribute('aria-labelledby')).join(),
+    list.clientWidth,
+    room,
+    document.fonts?.status ?? '',
+  ].join('|');
 
 /**
- * The last fit of each list, kept for the visit: the same list drawn again
- * (Back to the page) on the same screen takes it as it is drawn, before the
- * browser puts the page back where the reader left it, so the page is the
- * height it was and they land where they were.
+ * Each fit, kept for the visit: the same cards drawn again (Back to the page,
+ * its filter as it was left; a filter cleared) on the same screen take theirs
+ * as they are drawn, before the browser puts the page back where the reader
+ * left it, so the page is the height it was and they land where they were.
  */
-const kept = new Map<string, { fit: string; words: string | null; tight: string | null }>();
+const kept = new Map<string, Fit>();
 
 function refit(list: HTMLElement) {
-  if (list.dataset.fit || !list.clientWidth) return;
-  const room = parseFloat(window.getComputedStyle(list).getPropertyValue('--pc-room'));
-  if (!(room > 0)) return;
-  const last = kept.get(listKey(list));
-  if (!last || last.fit !== fitKey(list, room)) return;
-  if (last.tight) list.dataset.tight = last.tight;
-  else list.removeAttribute('data-tight');
-  if (last.words) list.style.setProperty('--pc-words', last.words);
-  list.dataset.fit = last.fit;
+  if (!kept.size || !list.clientWidth) return;
+  const room = pxOf(list, '--pc-room');
+  if (!(room > 0) || list.dataset.fit === fitKey(list, cardsOf(list), room)) return;
+  const groups = groupsOf(list).map(({ at, cards }) => ({
+    at,
+    fit: kept.get(fitKey(list, cards, room)),
+  }));
+  const whole = groups.every(({ fit }) => fit);
+  // The fit of the cards that stood there before goes with them: a filter's
+  // one card is fitted as a list, the cards of a column each alone.
+  if (whole) unfit(list);
+  for (const { at, fit } of groups) if (fit) setFit(at, fit);
+  if (whole) list.dataset.fit = fitKey(list, cardsOf(list), room);
 }
 
 /** A layout effect in the browser, nothing on the server. */
@@ -256,6 +316,10 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
  * words (Ishika's notes of 24 November 2026: 12 of 15 were empty); the ones
  * not on show are hidden from a screen reader, which hears the one shown.
  *
+ * To a finger the whole card is the button: a tap on the photograph, the name
+ * or the itinerary opens the journey too (the button's own cover,
+ * collection-card.css); the dots and the partner journey's link stand above it.
+ *
  * The button is marked `data-fab-clear`: the floating "Connect with our
  * team" steps aside while a card's button is in the strip of the screen
  * where it sits, so it never covers one (ConnectButton).
@@ -272,6 +336,9 @@ export function CollectionCard({
 }) {
   /** The photograph shown. */
   const [shot, setShot] = useState(0);
+  /** Whether it came by a swipe back: it then wipes in from the left, with the finger. */
+  const [back, setBack] = useState(false);
+  const backward = useRef(false);
   /** The photograph asked for (the dots show it at once); shown once loaded. */
   const [want, setWant] = useState(0);
   const wanted = useRef(0);
@@ -282,10 +349,14 @@ export function CollectionCard({
     setWarm((w) => (ks.every((k) => w.has(k)) ? w : new Set([...w, ...ks])));
   const touch = useSyncExternalStore(onTouchChange, isTouch, onServer);
   const self = useRef<HTMLElement>(null);
-  const frame = useRef<HTMLDivElement>(null);
-  const noFrame = useRef<HTMLDivElement>(null);
-  const href = c.soon ? '/plan#contact' : `/journeys/${c.slug}`;
+  const nowhere = useRef<HTMLElement>(null);
+  // A journey still to come: "Register your interest" opens the site's request
+  // pop-up about it (RequestHost, from `data-request-interest` on the card),
+  // as on the Experiences pages; a link to /plan before the script runs.
+  const href = c.soon ? PRIVATE_TRAVEL_HREF : `/journeys/${c.slug}`;
   const imgs = compact ? c.imgs.slice(0, 1) : c.imgs;
+  // "Guaranteed | Limited Availability" (the client's list of 21 December 2026).
+  const limited = !c.soon && c.availability.status === 'guaranteed' && !!c.availability.limited;
   // One label on every card, The Collection's and More to discover's alike.
   const cta = c.soon ? 'Register your interest' : CTA;
   // The Collection shows two cards to a row on a phone held sideways
@@ -297,28 +368,45 @@ export function CollectionCard({
     ? `${SIZES}, (orientation: landscape) and (max-height: 500px) 50vw, 100vw`
     : `${SIZES}, (min-width: 540px) and (orientation: landscape) 50vw, 100vw`;
 
-  const pick = (i: number) => {
+  const turnTo = (i: number) => {
+    setShot(i);
+    setBack(backward.current);
+  };
+  const pick = (i: number, dir: 1 | -1 = 1) => {
     wanted.current = i;
+    backward.current = dir < 0;
     setWant(i);
-    if (loaded.current.has(i)) setShot(i);
+    if (loaded.current.has(i)) turnTo(i);
     else heat(i);
   };
   const arrived = (i: number) => {
     loaded.current.add(i);
-    if (wanted.current === i) setShot(i);
+    if (wanted.current === i) turnTo(i);
+    // Once a reader has turned one photograph the next is fetched while they
+    // look at it, so a swipe is answered at once.
+    if (i > 0 && i + 1 < imgs.length) heat(i + 1);
   };
-  /* A sideways swipe across the photograph on a touch screen, where the card
-     has more than one: leftward for the next, rightward for the one before. */
+  /* A sideways swipe on a touch screen, where the card has more than one
+     photograph: leftward for the next, rightward for the one before. It is
+     heard anywhere on the card: the labels, the dots and the words stand over
+     so much of a phone's photograph that a swipe on it alone was often lost. */
   const swipes = touch && imgs.length > 1;
-  useSwipe(swipes ? frame : noFrame, (dir) =>
-    pick((wanted.current + dir + imgs.length) % imgs.length),
+  useSwipe(
+    swipes ? self : nowhere,
+    (dir) => pick((wanted.current + dir + imgs.length) % imgs.length, dir),
+    { fromControls: true },
   );
 
-  // A list drawn again (Back to the page) takes the fit it had at once, as it
-  // is drawn (refit, above).
+  // A card drawn again (Back to the page, a filter cleared) takes the fit it
+  // had at once, as it is drawn (refit, above). One taken out by a filter
+  // takes its fit with it, so the list is no longer the one that was fitted.
   useBrowserLayoutEffect(() => {
     const list = self.current?.closest('ul');
-    if (list) refit(list);
+    if (!list) return;
+    refit(list);
+    return () => {
+      delete list.dataset.fit;
+    };
   }, []);
 
   // The card fits within one screen: its list is measured again whenever a
@@ -349,10 +437,12 @@ export function CollectionCard({
       ref={self}
       className={`pc${c.soon ? ' soon' : ''}${compact ? ' compact' : ''}`}
       aria-labelledby={`pc-${c.slug}`}
+      data-request-interest={c.soon ? '' : undefined}
+      data-request-topic={c.soon ? c.title : undefined}
     >
       <div
         className="pcm"
-        ref={swipes ? frame : undefined}
+        data-back={back || undefined}
         // A photograph that cannot load is shown as it is, rather than keep
         // the reader waiting on the last one. (React passes an image's error
         // up to here; given to next/image itself, an onError that changes on
@@ -389,13 +479,27 @@ export function CollectionCard({
       <div className="pctop">
         {!compact && <span>{c.region}</span>}
         {/* The dot drawn by the status, as on the journey pages
-            (AvailabilityTag): ringed once guaranteed, muted once sold out. */}
+            (AvailabilityTag): ringed once guaranteed, muted once sold out.
+            Limited Availability is its own part, after a drawn bar, so a
+            narrow card can set it on a line of its own (collection-card.css);
+            `b`, not `span`, so it does not take the labels' pill. */}
         <span
           className={`st${c.soon ? ' soon' : ''}`}
           data-status={c.soon ? undefined : c.availability.status}
+          data-limited={limited || undefined}
         >
           <i aria-hidden />
-          {c.status}
+          {limited ? (
+            <>
+              {availability.guaranteed.label}
+              <b className="st-lim">
+                <b className="sr-only">, </b>
+                {limitedAvailability.label}
+              </b>
+            </>
+          ) : (
+            c.status
+          )}
         </span>
       </div>
       <div className="pcb">
@@ -417,7 +521,9 @@ export function CollectionCard({
             ))}
           </div>
         )}
-        <h3 id={`pc-${c.slug}`}>{c.title}</h3>
+        <h3 id={`pc-${c.slug}`}>
+          <Tied>{c.title}</Tied>
+        </h3>
         {/* The subtitle, on the compact card too (Marc's review of 9
             December 2026, paragraph 2725: the cards under a journey's page
             carry the "finalized titles, subtitles, itinerary summaries"). */}

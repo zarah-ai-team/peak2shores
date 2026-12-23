@@ -1,3 +1,5 @@
+import { flyerLinks } from '@/lib/flyerLinks';
+import { FlyerForm } from './FlyerForm';
 import { RateIcon, type RateIconName } from './RateIcon';
 import './card-tones.css';
 import './journey-editorial.css';
@@ -45,12 +47,15 @@ const topics: { t: string; d: string; icon: RateIconName }[] = [
 /**
  * Essential information, after Dates and prices: the topics of the journey's
  * guide as a ruled grid, the house table's lines (an ink rule above and
- * below, hairlines between), and beneath it a band that says where the PDF
- * will be. Until Marc sends the wording and a PDF for each journey it offers
- * no download (the owner's decisions of 18 November 2026). Scoped to `.jy`;
+ * below, hairlines between), and beneath it the band "Download the journey
+ * flyer", which gives the journey's PDF flyer for an email (FlyerForm), in
+ * place of "The PDF guide – coming soon" (the client's list of 21 December
+ * 2026, B3; its "Coming soon" label went with A4). Until a journey's flyer
+ * is listed in lib/flyerLinks (the list /api/subscribe reads too), the band
+ * takes the email and promises the flyer once it is ready. Scoped to `.jy`;
  * the styles are journey-rates.css's.
  */
-export function JyEssentials() {
+export function JyEssentials({ journey }: { journey: { slug: string; title: string } }) {
   return (
     <section className="jy ess" id="essentials" aria-labelledby="jy-ess-h">
       <header className="dp-h">
@@ -75,17 +80,15 @@ export function JyEssentials() {
         ))}
       </ul>
 
-      <div className="ess-pdf" aria-labelledby="jy-ess-pdf">
+      <div className="ess-pdf" role="group" aria-labelledby="jy-ess-pdf">
         <span className="ess-pdf-i">
           <RateIcon name="document" />
         </span>
-        <div>
-          <p className="lab" id="jy-ess-pdf">
-            The PDF guide
-          </p>
-          <p className="t">The PDF for this journey will be available here soon.</p>
-        </div>
-        <span className="ess-soon">Coming soon</span>
+        <FlyerForm
+          slug={journey.slug}
+          title={journey.title}
+          pdf={flyerLinks[journey.slug] ?? null}
+        />
       </div>
     </section>
   );

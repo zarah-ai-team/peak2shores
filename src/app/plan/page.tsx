@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Arrow } from '@/components/ui/Button';
 import { Faq } from '@/components/ui/Faq';
 import { andList, site } from '@/lib/site';
 import { planFaq } from '@/lib/data/faq';
@@ -9,9 +10,11 @@ import { Section } from '@/components/ui/Section';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { EnquiryForm, type EnquiryJourney } from '@/components/journeys/EnquiryForm';
 import { fromPriceLabel } from '@/lib/journeyPrice';
+import { departureOf } from '@/lib/requestInput';
 import {
   getDestinations,
   getEnquirableJourneyTitles,
+  getJourneyBySlug,
   getJourneySummaries,
   getMedia,
   pageMetadata,
@@ -33,20 +36,33 @@ export const metadata = pageMetadata({
 export default async function PlanPage({
   searchParams,
 }: {
-  searchParams: Promise<{ travel?: string | string[]; journey?: string | string[] }>;
+  searchParams: Promise<{
+    travel?: string | string[];
+    journey?: string | string[];
+    departure?: string | string[];
+  }>;
 }) {
   /* The way the address asks for (every private-travel link is
      /plan?travel=private#contact, a journey's /plan?journey=…#contact), read
      here so the form's first paint already shows it. Reading the address
      renders the page for each visit, which also keeps a journey scheduled
-     with `publishAt` on time. */
-  const { travel, journey } = await searchParams;
+     with `publishAt` on time. A departure's "Request your place" also
+     names its dates (&departure=2027-06-07/2027-06-19): before the page's
+     scripts load, or without them, that link lands here, and the dates
+     arrive already written in "When would you like to travel", in words,
+     but only when they are one of that journey's departures still to come. */
+  const { travel, journey, departure } = await searchParams;
   const one = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
-  const [journeys, titles, destinations] = await Promise.all([
+  const asked = one(journey);
+  const [journeys, titles, destinations, askedJourney] = await Promise.all([
     getJourneySummaries(),
     getEnquirableJourneyTitles(),
     getDestinations(),
+    asked ? getJourneyBySlug(asked) : Promise.resolve(undefined),
   ]);
+  const askedDates = askedJourney
+    ? departureOf(askedJourney, one(departure)?.slice(0, 120))
+    : undefined;
 
   /* The journeys a visitor can join, as the form's photograph cards: every
      one the inquiry API accepts, with its length and route. */
@@ -71,7 +87,8 @@ export default async function PlanPage({
         destinations={destinations.map((d) => d.country)}
         portrait={marc.src ? { src: marc.src, alt: marc.alt ?? 'Marc Haeni' } : undefined}
         initialPath={one(travel) === 'private' ? 'private' : 'departure'}
-        initialJourney={one(journey)}
+        initialJourney={asked}
+        initialWhen={askedDates}
       />
 
       <Section pad="section-sm" aria-labelledby="departures-title">
@@ -143,7 +160,11 @@ const TITLE_TARGET =
  * its page: "Booking Now".
  */
 function Ledger({ journeys }: { journeys: JourneySummary[] }) {
-  const status = (journey: JourneySummary) => <StatusTag status={journey.availability.status} />;
+  // "Guaranteed | Limited Availability" where the journey says so, as on its
+  // card and page (the client's list of 21 December 2026).
+  const status = (journey: JourneySummary) => (
+    <StatusTag status={journey.availability.status} limited={!!journey.availability.limited} />
+  );
 
   return (
     <>
@@ -183,9 +204,15 @@ function Ledger({ journeys }: { journeys: JourneySummary[] }) {
 
       <ul className="m-0 list-none border-t border-ink p-0 md:hidden">
         {journeys.map((journey) => (
-          <li key={journey.slug} className="border-b border-line py-6">
-            <Link href={`/journeys/${journey.slug}`} className={`h5 mb-3 block ${TITLE_TARGET}`}>
+          <li key={journey.slug} className="relative border-b border-line py-6">
+            {/* The whole departure leads to its journey: the title's link
+                covers it. */}
+            <Link
+              href={`/journeys/${journey.slug}`}
+              className="h5 mb-3 flex items-baseline justify-between gap-6 after:absolute after:inset-0"
+            >
               {journey.title}
+              <Arrow className="shrink-0" />
             </Link>
             <dl className="meta m-0 grid grid-cols-2 gap-x-4 gap-y-3 text-body">
               <div className="col-span-2">

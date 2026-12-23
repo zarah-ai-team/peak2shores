@@ -63,10 +63,16 @@ export function coverSizes(src: string, steps: readonly FrameStep[]): string {
 /**
  * The `sizes` of an opening's photograph (`.xp-hero`, hero.css): the
  * opening is the screen's width and the screen's height held between 620px
- * and 1000px (on a phone held sideways, the screen's height). Where the
+ * (528px on an upright phone) and 1000px (on a phone held sideways, the
+ * screen's height). Where the
  * screen is narrower in shape than the photograph (an upright phone or
  * tablet) the photograph is drawn as tall as the opening, so as wide as that
  * height times its shape, two or three times the screen's width on a phone.
+ *
+ * A phone with three dots to a pixel would so ask for the largest file there
+ * is (1.2 to 1.8 MB), and show its opening dark until it had come. Two dots
+ * to a pixel are as sharp to the eye there, under the shade: about a third of
+ * the weight.
  */
 export function heroSizes(src: string): string {
   const shape = fileRatio(src);
@@ -75,6 +81,7 @@ export function heroSizes(src: string): string {
   const at = (height: number) => `${Math.ceil(height * shape)}px`;
   const tall = `${Math.ceil(shape * 100)}vh`;
   return [
+    `(max-width: 640px) and (orientation: portrait) and (min-resolution: 2.5dppx) ${Math.ceil(shape * 67)}vh`,
     `(orientation: landscape) and (max-height: 500px) and (max-aspect-ratio: ${ratio}) ${tall}`,
     '(orientation: landscape) and (max-height: 500px) 100vw',
     `(max-height: 620px) and (max-width: ${at(620)}) ${at(620)}`,

@@ -149,18 +149,17 @@ export const journey: Journey = {
       'Thoughtfully paced, personally curated and enriched by authentic encounters, extraordinary landscapes and exceptional hospitality, The Rhythm of Southern Africa invites us to discover not simply the beauty of Africa, but its remarkable spirit.',
       'Africa is not simply a place you visit. It is a place you feel.',
     ],
-    /* The overview's four pictures, the four of his review (paragraphs
-       558-560; the client's copy document of 5 December 2026, page 10:
-       "Marc's four Drive photos"), placed for the collage's frames (17
-       December 2026): his group at the Cape of Good Hope in the large frame
-       on the left; the young lion (Greater Kruger) and the group with an
-       elephant in Zambia in the two small frames, which suit their small
-       originals; and the coast below Cape Point in the wide, low frame, which
-       a landscape fills (the standing group was cut there). */
+    /* The overview's four pictures (the client's list of 21 December 2026,
+       A8: no group photographs; Cape Town, Kruger wildlife and Victoria Falls,
+       one per chapter, as Marc asked): Cape Town and Lion's Head from Table
+       Mountain in the large frame on the left (Chapter One), the young lion (Chapter
+       Two) and the curtain of Victoria Falls (Chapter Three) in the two small
+       frames, and the coast below Cape Point in the wide, low frame. All
+       Marc's own photographs, so none is credited. */
     introPhotos: [
-      'dr-south-africa-guests-cape-of-good-hope',
+      'sa-table-mountain',
       'dr-south-africa-safari-young-lion-grass',
-      'dr-zambia-elephant-encounter-group',
+      'sa-card',
       'dr-south-africa-cape-point-cliffs',
     ],
     // A note from Marc: the text he chose for this page, word for word

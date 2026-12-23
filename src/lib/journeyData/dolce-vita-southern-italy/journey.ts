@@ -408,8 +408,10 @@ export const journey: Journey = {
        lunch at a masseria (Taste), Lecce's its artisans (Connect), the Amalfi
        Coast's its heritage (Discover), Capri's the sea (Adventure). */
     signature: {
+      // The opening line Marc approved on 8 December 2026, word for word
+      // (the client's list of 21 December 2026).
       intro:
-        'This is not simply a journey through Southern Italy. It is an invitation to live la dolce vita.',
+        'Extraordinary moments that bring us closer to the people, traditions and flavors of Southern Italy.',
       items: [
         {
           title: 'The Authentic Flavors & Traditions of Puglia',
@@ -448,7 +450,7 @@ export const journey: Journey = {
     difference: {
       // An intro line on every journey (Ishika's list of 12 December 2026).
       // This one is the copy document's suggestion for Southern Italy, which
-      // Marc has still to confirm word for word.
+      // Marc approved on 8 December 2026 (the client's list of 21 December 2026).
       intro: 'A more personal, thoughtfully paced and immersive way to experience Southern Italy.',
       items: [
         {

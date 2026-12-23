@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Metadata } from 'next';
 import '@/components/home/home.css';
+import { HomeIntro } from '@/components/home/HomeIntro';
 import { HomeHero } from '@/components/home/HomeHero';
 import { WaysToTravel } from '@/components/home/WaysToTravel';
 import { FeaturedJourneys } from '@/components/home/FeaturedJourneys';
@@ -53,16 +54,19 @@ export default async function HomePage() {
   const journeys = await getJourneySummaries();
 
   return (
-    <div className="hc">
-      <HomeHero reel={heroReel} />
-      <Intro />
-      <WaysToTravel />
-      <FeaturedJourneys journeys={journeys} />
-      <Statement />
-      <HowWeTravel />
-      <FounderStory />
-      <HotelFlips />
-      <CircleBand />
-    </div>
+    <>
+      <HomeIntro />
+      <div className="hc">
+        <HomeHero reel={heroReel} />
+        <Intro />
+        <WaysToTravel />
+        <FeaturedJourneys journeys={journeys} />
+        <Statement />
+        <HowWeTravel />
+        <FounderStory />
+        <HotelFlips />
+        <CircleBand />
+      </div>
+    </>
   );
 }

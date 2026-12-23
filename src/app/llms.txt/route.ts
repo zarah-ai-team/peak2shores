@@ -1,4 +1,10 @@
-import { availability, availabilityText, BOOKING_DEPOSIT, STATUSES } from '@/lib/availability';
+import {
+  availability,
+  availabilityText,
+  BOOKING_DEPOSIT,
+  limitedAvailability,
+  STATUSES,
+} from '@/lib/availability';
 import { getJourneys, getSiteSettings } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
 import { fromPriceLine } from '@/lib/journeyPrice';
@@ -54,6 +60,8 @@ export async function GET() {
       `Based in Miami, with Swiss roots. Founded ${site.founded}. ` +
       `Group journeys are designed for ${site.groupSize}. ` +
       `Each departure shows one of three statuses: ${STATUSES.map((s) => `${availability[s].label} (${inline(availability[s].meaning)})`).join(', ')}. ` +
+      // The client's list of 21 December 2026.
+      `When only a few places remain, a guaranteed departure also shows ${limitedAvailability.label}. ` +
       `Prices are per person in US dollars. A place is secured with a booking deposit of ${BOOKING_DEPOSIT} per person. ` +
       'Inquiring commits the traveler to nothing.',
     '',
@@ -71,7 +79,7 @@ export async function GET() {
     `- [Experiences](${url('/experiences')}): what a day on a journey can hold`,
     `- [Our story](${url('/our-story')}): ${site.founder.name} and the philosophy behind the journeys`,
     `- [Plan your journey](${url('/plan')}): inquire about a journey or a private trip`,
-    `- [Journal](${url('/journal')}): notes on places, hotels and tables`,
+    `- [Journal](${url('/journal')}): Marc’s travel books and letters`,
     '',
     '## Contact',
     '',

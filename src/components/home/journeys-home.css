@@ -527,7 +527,7 @@
   font-size: var(--pill-fs);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   text-transform: uppercase;
   white-space: nowrap;
   text-shadow: 0 1px 0.625rem rgb(8 20 28 / 0.65);
@@ -986,8 +986,9 @@
    fading into the night only at its foot, then the words and the controls.
    The words' room starts the photograph's height down: a padding in percent
    reads the frame's width, as the photograph's aspect ratio does. A phone
-   held sideways keeps the words over the picture (below). */
-@media (max-width: 900px) and (min-height: 501px) {
+   held sideways keeps the words over the picture (below); a small phone held
+   upright whose browser leaves it a short screen does not. */
+@media (max-width: 900px) and (min-height: 501px), (max-width: 900px) and (orientation: portrait) {
   .hc-jr .frame {
     --tabs: 0px;
     --ph: 75%;
@@ -1006,6 +1007,11 @@
   .hc-jr .shade,
   .hc-jr .hzbg.photo::after {
     background: linear-gradient(to top, var(--night) 0%, rgb(11 26 36 / 0) 22%);
+  }
+  /* While a photograph settles, its last row of pixels showed under the fade
+     as a thin bright line. */
+  .hc-jr .shade {
+    box-shadow: 0 2px 0 var(--night);
   }
   .hc-jr .views {
     top: 0;
@@ -1028,6 +1034,54 @@
   .hc-jr .bg,
   .hc-jr .shade {
     aspect-ratio: 3 / 2;
+  }
+}
+/* A phone: the photograph comes first. It stands square under the frame's top
+   and the words at the frame's foot, each slide's bringing the night with them
+   (`::before`), so the photograph runs down to the words however many lines
+   they take, and no slide is left with an empty gap; the longest title still
+   leaves it more than its 4:3. The whole frame is on one phone screen. */
+@media (max-width: 600px) and (min-height: 501px), (max-width: 600px) and (orientation: portrait) {
+  .hc-jr .frame {
+    --ph: 78%;
+  }
+  .hc-jr .bg,
+  .hc-jr .shade {
+    aspect-ratio: 1;
+  }
+  .hc-jr .stage {
+    padding: calc(var(--tabs) + var(--ph)) var(--edge) 0.875rem;
+  }
+  .hc-jr .copy,
+  .hc-jr .copy.finale {
+    position: relative;
+    isolation: isolate;
+    align-self: end;
+    gap: 0.625rem;
+  }
+  .hc-jr .copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4.5rem calc(-1 * var(--edge)) -0.875rem;
+    background: linear-gradient(
+      to top,
+      var(--night) calc(100% - 4.75rem),
+      rgb(11 26 36 / 0.62) calc(100% - 3rem),
+      rgb(11 26 36 / 0)
+    );
+    pointer-events: none;
+  }
+  .hc-jr .copy h3,
+  .hc-jr .finale h3 {
+    font-size: 2.125rem;
+    line-height: 1.06;
+  }
+  .hc-jr .acts {
+    margin-top: 0.5rem !important;
+  }
+  .hc-jr .side {
+    padding-bottom: 0.875rem;
   }
 }
 /* The promises, one under another, a hairline between them: on a tablet the
@@ -1057,38 +1111,41 @@
     max-width: none;
   }
 }
-/* A phone: the three in one row that is swiped and snaps one at a time, the
-   next peeking in, so the slider stays close under the heading (Marc, 29 Oct:
-   a more compact band; one swipeable row, as on 8 Nov). Still no boxes. */
+/* A phone: all three to be read at a glance, one under another, with nothing
+   to swipe (the owner's brief of 23 December 2026: in the swiped row two of
+   the three went unseen). Each is a small icon beside its title and its line
+   across the full width beneath, two lines long, so the three together take
+   little more than one did and the slider stays close (Marc, 29 Oct: a more
+   compact band). Still no boxes; space alone keeps them apart. */
 @media (max-width: 600px) {
   .hc-jr .pts {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 84%;
-    column-gap: 1.5rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding-top: 1.25rem;
-  }
-  .hc-jr .pts::-webkit-scrollbar {
-    display: none;
+    row-gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
   }
   .hc-jr .pts li {
     grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    scroll-snap-align: start;
+    align-items: center;
+    column-gap: 0.75rem;
     padding: 0;
   }
   .hc-jr .pts li + li {
     border-top: 0;
   }
   .hc-jr .pts .ico {
-    grid-row: 1 / span 2;
+    align-self: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+  }
+  .hc-jr .pts .ico svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
   }
   .hc-jr .pts p {
-    margin-top: 0.375rem;
+    grid-column: 1 / -1;
+    margin-top: 0.4375rem;
+    line-height: 1.5;
   }
 }
 @media (max-width: 600px) {

@@ -67,6 +67,9 @@ const TILE_MAX = 230;
 /** The map's canvas: a little taller than wide, as in the design sample. */
 const W = 600;
 const H = 640;
+/** How small a phone may draw it to show a tall route whole (RouteLive), and how much more land that shows at each side. */
+const LEAST = 0.64;
+const SIDE = (W / LEAST - W) / 2;
 
 /** Does a stay ("Stresa & Lake Maggiore") name a stop on the route ("Stresa")? */
 const names = (a: string, b: string) => {
@@ -327,17 +330,29 @@ export function JyItinerary({
   const T = (2 * Math.PI * scale) / 2 ** z;
   const x0 = tx - Math.PI * scale;
   const y0 = ty - Math.PI * scale;
-  const tiles: { key: string; href: string; x: number; y: number }[] = [];
-  for (let j = Math.floor(-y0 / T); j * T + y0 < H; j++) {
-    for (let i = Math.floor(-x0 / T); i * T + x0 < W; i++) {
-      tiles.push({
-        key: `${z}/${j}/${i}`,
-        href: `${TILE_URL}/${z}/${j}/${i}`,
-        x: x0 + i * T,
-        y: y0 + j * T,
-      });
+  /* The columns of tiles that cover the canvas from one line across it to another. */
+  const tiles = (from: number, to: number) => {
+    const all: ReactNode[] = [];
+    for (let j = Math.floor(-y0 / T); j * T + y0 < H; j++) {
+      for (let i = Math.floor((from - x0) / T + 1e-6); i * T + x0 < to; i++) {
+        all.push(
+          <image
+            key={`${z}/${j}/${i}`}
+            href={`${TILE_URL}/${z}/${j}/${i}`}
+            x={x0 + i * T}
+            y={y0 + j * T}
+            width={T + 0.5}
+            height={T + 0.5}
+            preserveAspectRatio="none"
+          />,
+        );
+      }
     }
-  }
+    return all;
+  };
+  /* The canvas's own first and last columns, and the land at each side. */
+  const west = x0 + Math.floor(-x0 / T) * T;
+  const east = x0 + Math.ceil((W - x0) / T) * T;
   const nights = flyer.parts.flatMap((p) => p.stays).reduce((t, s) => t + (s.nights ?? 0), 0);
   const slept = stays.filter((s) => s.stay.nights).length;
   /* The ways the route is traveled, in the key's order: road, rail, boat, air. */
@@ -368,20 +383,12 @@ export function JyItinerary({
       before={before}
       after={after}
       crowded={crowded}
+      sides={[...tiles(-SIDE, west), ...tiles(east, W + SIDE)]}
+      least={LEAST}
     >
       {/* The ground the tiles load over, as .jr-frame's: a calm blue-grey. */}
       <rect x={0} y={0} width={W} height={H} fill="#dde6eb" />
-      {tiles.map((t) => (
-        <image
-          key={t.key}
-          href={t.href}
-          x={t.x}
-          y={t.y}
-          width={T + 0.5}
-          height={T + 0.5}
-          preserveAspectRatio="none"
-        />
-      ))}
+      {tiles(0, W)}
     </RouteLive>
   );
 }

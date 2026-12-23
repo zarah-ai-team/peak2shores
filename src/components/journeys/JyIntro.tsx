@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import type { Journey, JourneyFlyer } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
 import { getMedia, type MediaKey } from '@/lib/media';
@@ -33,23 +35,36 @@ const picsOf = (keys: readonly MediaKey[]) => {
 };
 
 /**
- * A picture's `sizes`, by how many make the group and where it stands in it
- * (jy-top.css). The group runs the page's width, all but the gutters. Up to
- * 800px it is an even grid: one alone spans it, two stand two across, three
- * or six three across, and four two by two (four across from 618px). From
- * 801px it is the collage: one alone spans the page and two share it; of
- * three, four or six the first takes the left half, and the others a quarter
- * each (the fourth of four the half under the two beside it), or a sixth each
- * of six (the fifth a third).
+ * A picture's frame on a phone (up to 617px, jy-top.css), where the group is
+ * a collage of its own: the first across the page at 4:3 and, of four or six,
+ * the fourth at 3:2; the others two side by side, square, or upright where
+ * there are two or three in all.
  */
-const sizesOf = (n: number, i: number) => {
+const phoneFrame = (n: number, i: number): FrameStep => {
+  const across = n !== 2 && (i === 0 || (n > 3 && i === 3));
+  if (across) return ['(max-width: 617px)', '94vw', i === 0 ? 4 / 3 : 3 / 2];
+  return ['(max-width: 617px)', '46vw', n < 4 ? 4 / 5 : 1];
+};
+
+/**
+ * A picture's `sizes`, by how many make the group and where it stands in it
+ * (jy-top.css). The group runs the page's width, all but the gutters. On a
+ * phone it is a collage of its own (phoneFrame). From 618px to 800px it is an
+ * even grid: one alone spans it, two stand two across, three or six three
+ * across, and four four across. From 801px it is the wide collage: one alone
+ * spans the page and two share it; of three, four or six the first takes the
+ * left half, and the others a quarter each (the fourth of four the half under
+ * the two beside it), or a sixth each of six (the fifth a third).
+ */
+const sizesOf = (src: string, n: number, i: number) => {
+  const phone = coverSizes(src, [phoneFrame(n, i)]);
   const grid =
     n === 1
       ? '(max-width: 800px) 94vw'
       : n === 3 || n === 6
         ? '(max-width: 800px) 31vw'
         : n === 4
-          ? '(max-width: 617px) 46vw, (max-width: 800px) 23vw'
+          ? '(max-width: 800px) 23vw'
           : '(max-width: 800px) 46vw';
   const collage =
     n === 1
@@ -63,7 +78,7 @@ const sizesOf = (n: number, i: number) => {
           : n === 4 && i === 3
             ? '47vw'
             : '23vw';
-  return `${grid}, ${collage}`;
+  return `${phone}, ${grid}, ${collage}`;
 };
 
 /**
@@ -213,8 +228,10 @@ export function JyIntro({ journey, flyer }: { journey: Journey; flyer: JourneyFl
                 src={m.src!}
                 alt={m.alt ?? ''}
                 fill
-                sizes={sizesOf(pics.length, i)}
-                style={m.pos ? { objectPosition: m.pos } : undefined}
+                sizes={sizesOf(m.src!, pics.length, i)}
+                // Where its crop centres (jy-top.css), and where it does in a
+                // small square frame on a phone.
+                style={{ '--pos': m.pos, '--pos-narrow': m.posNarrow } as CSSProperties}
               />
             </li>
           ))}

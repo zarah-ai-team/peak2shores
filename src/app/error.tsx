@@ -9,7 +9,7 @@ import { site } from '@/lib/site';
 /**
  * The technical detail goes to the console and the error reporter — never to
  * the visitor, who gets a sentence in the brand's own voice. Charcoal ground;
- * no preloader interplay (the entrance uses the same CSS `.enter` as any page).
+ * the entrance uses the same CSS `.enter` as any page.
  */
 export default function Error({
   error,

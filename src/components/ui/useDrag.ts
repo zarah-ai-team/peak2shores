@@ -109,15 +109,18 @@ export function useDragScroll(ref: RefObject<HTMLElement | null>) {
  * touch is untouched (the element should have `touch-action: pan-y`).
  *
  * A press on a button inside the slider stays a press on that button, unless
- * `fromControls` is set: then a swipe may start on a button too. One that
- * travels past the threshold turns the slide and its click is dropped; a
- * press that does not, a finger's slightly moving tap included, still
- * presses the button.
+ * `fromControls` is set: then a swipe may start on a button too, as a
+ * finger's always may on a link. One that travels past the threshold turns
+ * the slide and its click is dropped; a press that does not, a finger's
+ * slightly moving tap included, still presses the button or follows the link.
+ *
+ * `touchOnly` leaves the mouse alone, where the slider is also a place to
+ * select words or drag a link.
  */
 export function useSwipe(
   ref: RefObject<HTMLElement | null>,
   onSwipe: (dir: 1 | -1) => void,
-  { fromControls = false }: { fromControls?: boolean } = {},
+  { fromControls = false, touchOnly = false }: { fromControls?: boolean; touchOnly?: boolean } = {},
 ) {
   const latest = useRef(onSwipe);
   latest.current = onSwipe;
@@ -125,17 +128,18 @@ export function useSwipe(
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    el.dataset.drag = '';
+    if (!touchOnly) el.dataset.drag = '';
     let id = -1;
     let startX = 0;
     let startY = 0;
     let onControl = false;
 
     const down = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      onControl = (e.target as Element).closest('button') !== null;
-      // A press on a control stays a press on that control.
-      if (onControl && !fromControls) return;
+      const mouse = e.pointerType === 'mouse';
+      if (mouse && (touchOnly || e.button !== 0)) return;
+      const target = e.target as Element;
+      if (!fromControls && target.closest('button')) return;
+      onControl = target.closest(mouse ? 'button' : 'a, button') !== null;
       id = e.pointerId;
       startX = e.clientX;
       startY = e.clientY;
@@ -158,7 +162,7 @@ export function useSwipe(
     el.addEventListener('pointerdown', down);
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', cancel);
-    el.addEventListener('dragstart', noNativeDrag);
+    if (!touchOnly) el.addEventListener('dragstart', noNativeDrag);
     return () => {
       delete el.dataset.drag;
       el.removeEventListener('pointerdown', down);
@@ -166,5 +170,5 @@ export function useSwipe(
       el.removeEventListener('pointercancel', cancel);
       el.removeEventListener('dragstart', noNativeDrag);
     };
-  }, [ref, fromControls]);
+  }, [ref, fromControls, touchOnly]);
 }

@@ -511,9 +511,13 @@ export function JourneyTabs({
       e.preventDefault();
       list.scrollLeft += e.deltaY;
     };
+    // Only for the keyboard: under a finger the focus comes as it goes down,
+    // and a half-hidden tab moved from under it before it was lifted, so the
+    // tap was lost.
     const onFocus = (e: FocusEvent) => {
-      const item = (e.target as HTMLElement).closest('li');
-      item?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const link = e.target as HTMLElement;
+      if (!link.matches(':focus-visible')) return;
+      link.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     };
     list.addEventListener('wheel', onWheel, { passive: false });
     list.addEventListener('focusin', onFocus);
@@ -617,11 +621,13 @@ export function JourneyTabs({
                       sideways, so it clips anything drawn outside its edges.
                       Below md the 11px label has a 12px line: an 11px line
                       centred in the 56px tab lands on a half pixel, and the
-                      labels after the active one were drawn 1px higher. */}
+                      labels after the active one were drawn 1px higher. On a
+                      phone it is 12px, as every label there, its letters a
+                      little closer so the strip shows as many names. */}
                   <a
                     href={`#${tab.id}`}
                     aria-current={on ? 'location' : undefined}
-                    className={`nav-label relative flex min-h-14 items-center px-1.5 transition-colors focus-visible:-outline-offset-2 duration-300 max-md:!text-[0.6875rem] max-md:!leading-[0.75rem] max-md:!tracking-[0.1em] after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-transform after:duration-300 ${
+                    className={`nav-label relative flex min-h-14 items-center px-1.5 transition-colors focus-visible:-outline-offset-2 duration-300 max-md:!text-[0.6875rem] max-md:!leading-[0.75rem] max-md:!tracking-[0.1em] max-[37.5rem]:!text-[0.75rem] max-[37.5rem]:!tracking-[0.06em] after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-transform after:duration-300 ${
                       glance ? 'md:px-2.5 xl:px-3' : 'md:px-3'
                     } ${
                       closer === 2

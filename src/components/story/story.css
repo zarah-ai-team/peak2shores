@@ -2,7 +2,7 @@
    Our story, after the opening — an editorial in the homepage's language
    (home.css supplies the .hc tokens, labels and buttons). Each section its
    own composition: the founder as a print, why it exists over a
-   full-bleed lake, the name as one large line over staggered frames, the
+   full-bleed lake, the name as one large line over a row of four frames, the
    principles beside a photograph that turns with them, and the founder's
    line over a film strip of guests. Photographs at the homepage radius; one
    heading face throughout, Newsreader, never italic.
@@ -71,7 +71,7 @@
   padding: 2.5rem 1rem 0.875rem;
   background: linear-gradient(0deg, rgb(8 20 28 / 0.6), rgb(8 20 28 / 0));
   font-family: var(--sans);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -110,26 +110,6 @@
   font-size: clamp(1rem, 1.05vw, 1.1875rem);
   line-height: 1.7;
   color: #3a434a;
-}
-.st-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin: clamp(2rem, 3vw, 3rem) 0 0;
-  padding-top: clamp(1.25rem, 1.8vw, 1.75rem);
-  border-top: 1px solid rgb(20 29 36 / 0.16);
-}
-.st-facts dt {
-  font-family: var(--serif);
-  font-size: clamp(1.375rem, 1.65vw, 1.9375rem);
-  line-height: 1.1;
-}
-.st-facts dd {
-  margin: 0.5rem 0 0;
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--muted);
 }
 
 /* -- 03 Why it exists: a full-bleed lake, the story beneath it ---------- */
@@ -223,7 +203,7 @@
   margin-top: clamp(2rem, 3vw, 2.75rem);
 }
 
-/* -- 04 The name: one large line over four staggered frames ------------- */
+/* -- 04 The name: one large line over four frames in a row -------------- */
 /* On white, so the photographs inside the letters carry all the colour. */
 .st-name {
   background: #fff;
@@ -303,19 +283,12 @@
   padding: 0;
   list-style: none;
 }
-/* Stepped, so the four read as moments on a route rather than a row. */
-.st-frame-2 {
-  margin-top: clamp(3rem, 6vw, 7rem);
-}
-.st-frame-3 {
-  margin-top: clamp(1.25rem, 2.5vw, 3rem);
-}
-.st-frame-4 {
-  margin-top: clamp(4rem, 8vw, 9rem);
-}
+/* One straight row: four frames of one size, their tops and their labels on
+   one line, still while the page scrolls (the user's choice of 22 December
+   2026 among three, in place of the stepped, drifting frames). */
 .st-frame figure {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--round);
 }
@@ -353,8 +326,10 @@
 .st-name-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem clamp(2.5rem, 5vw, 6rem);
-  max-width: 76rem;
+  /* The row's own width and gap above: the two paragraphs start under the
+     first and the third photograph. */
+  gap: 1.5rem clamp(0.875rem, 1.6vw, 2rem);
+  max-width: 92rem;
   margin: clamp(4rem, 7vw, 7.5rem) auto 0;
   padding-top: clamp(2rem, 3vw, 3rem);
   border-top: 1px solid rgb(20 29 36 / 0.16);
@@ -365,6 +340,12 @@
   font-size: clamp(1.0625rem, 1.2vw, 1.3125rem);
   line-height: 1.7;
   color: #3a434a;
+}
+
+@media (min-width: 1100px) {
+  .st-name-body p {
+    max-width: 34em;
+  }
 }
 
 /* -- 05 How we travel: the principles beside a turning photograph -------- */
@@ -495,6 +476,10 @@
   margin-top: clamp(3rem, 5vw, 5.5rem);
   overflow: hidden;
 }
+/* The strip is as wide as the screen: its focus ring stands inside it. */
+.st-strip:focus-visible {
+  outline-offset: -4px;
+}
 /* Two copies of the strip side by side, moved left by one copy's length and
    started again: a seamless, slow loop. Each print carries its own space on
    its right, so one copy is exactly half the run. */
@@ -542,7 +527,7 @@
 /* -- Motion (WayReveal: [data-anim='wait'] until in view, then 'in') ------ */
 /* Photographs open upwards and settle from a slight zoom; words rise one
    after another; on a wide screen the photographs drift against the page
-   (--wy-drift). */
+   (--wy-drift), but for the four frames in a row, which stand still. */
 .st-print-a,
 .st-why-pic,
 .st-frame figure {
@@ -659,16 +644,15 @@
 .st-why-pic {
   translate: 0 calc(var(--wy-drift, 0) * -2rem);
 }
-.st-frame-1 figure,
-.st-frame-3 figure {
-  translate: 0 calc(var(--wy-drift, 0) * -1.5rem);
-}
-.st-frame-2 figure,
-.st-frame-4 figure {
-  translate: 0 calc(var(--wy-drift, 0) * 2.25rem);
-}
 
 /* -- Narrower screens ---------------------------------------------------- */
+/* The four frames keep their one row on a tablet; on a phone, two by two. */
+@media (max-width: 767.98px) {
+  .st-frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: clamp(2rem, 6vw, 3rem);
+  }
+}
 @media (max-width: 1099px) {
   .st-founder,
   .st-why-body {
@@ -686,16 +670,6 @@
   }
   .st-why-pic {
     width: min(70%, 24rem);
-  }
-  .st-frames {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .st-frame-2,
-  .st-frame-4 {
-    margin-top: clamp(2.5rem, 8vw, 4rem);
-  }
-  .st-frame-3 {
-    margin-top: 0;
   }
   .st-name-body {
     grid-template-columns: minmax(0, 1fr);
@@ -722,21 +696,20 @@
     margin-bottom: 1.75rem;
   }
 }
+/* On a phone, held either way, the words stand on the lower half of the band,
+   on bright water and a hull: the shade is even behind them (4.5:1 and
+   better), and the land and the sky above keep their light. */
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
+  .st-why-band::after {
+    background: linear-gradient(
+      0deg,
+      rgb(8 20 28 / 0.78) 0%,
+      rgb(8 20 28 / 0.5) 58%,
+      rgb(8 20 28 / 0) 88%
+    );
+  }
+}
 @media (max-width: 640px) {
-  .st-facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-  .st-facts > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .st-facts dd {
-    margin: 0;
-    text-align: right;
-  }
   .st-why-band {
     height: 78svh;
     min-height: 30rem;
@@ -744,8 +717,38 @@
   .st-why-head {
     bottom: clamp(6.5rem, 22vw, 8rem);
   }
+  .st-print figcaption {
+    background: linear-gradient(0deg, rgb(8 20 28 / 0.8), rgb(8 20 28 / 0));
+  }
   .st-why-pic {
+    width: 82%;
     margin-top: -5rem;
+  }
+  /* The headings at the size of the other pages' on a phone, a step above the
+     principles they introduce. */
+  .st-founder-copy h2,
+  .st-why-head h2,
+  .st-how-head h2 {
+    font-size: 2.125rem;
+  }
+  .st-pr-list h3 {
+    font-size: 1.625rem;
+  }
+  /* The name is one word: it keeps to one line, as wide as the page. */
+  .st-name-t {
+    flex-wrap: nowrap;
+    font-size: 12.25vw;
+  }
+  .st-why-body {
+    padding-bottom: 4rem;
+  }
+  .st-name,
+  .st-how {
+    padding-block: 4rem;
+  }
+  .st-pr-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -769,17 +772,30 @@
     transition: none;
   }
   .st-why-bg,
-  .st-why-pic,
-  .st-frame figure {
+  .st-why-pic {
     translate: none;
   }
-  /* The strip stands still and can be swiped; its second copy is left out. */
+}
+/* On a phone, and for readers who ask for less motion, the strip stands still
+   and is swiped, so a photograph can be stopped at and gone back to; its
+   second copy is left out. */
+@media (prefers-reduced-motion: reduce),
+  (max-width: 640px) and (hover: none),
+  (max-height: 500px) and (hover: none) {
   .st-strip {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .st-strip::-webkit-scrollbar {
+    display: none;
   }
   .st-strip-run {
     animation: none;
-    padding-left: var(--gut);
+    padding-inline: var(--gut);
+  }
+  .st-shot:nth-last-child(1 of :not([aria-hidden='true'])) {
+    margin-right: 0;
   }
   .st-shot[aria-hidden='true'] {
     display: none;

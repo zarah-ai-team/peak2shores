@@ -21,9 +21,14 @@
 # → Environment variables, scoped to Functions — never in this file and never
 # with a NEXT_PUBLIC_ prefix. Until they are set, /api/enquiry and
 # /api/subscribe answer { ok: true, delivered: false } and nothing is kept.
-#   ENQUIRY_WEBHOOK_URL    https endpoint for journey enquiries
-#   SUBSCRIBE_WEBHOOK_URL  https endpoint for circle sign-ups (double opt-in)
-#   FORMS_WEBHOOK_SECRET   optional HMAC key → X-Peaks2Shores-Signature header
+#   ENQUIRY_WEBHOOK_URL    https endpoint for requests (the pop-up and /plan)
+#   SUBSCRIBE_WEBHOOK_URL  https endpoint for The Circle, flyers and "Notify me"
+#                          (it may be the same URL)
+#   WEBHOOK_SECRET         shared secret the webhook checks: sent in the
+#                          X-Peaks2Shores-Secret header and in the body, and
+#                          signs X-Peaks2Shores-Signature (the older name
+#                          FORMS_WEBHOOK_SECRET is still read)
+# Setup and every field sent: docs/integrations/requests-setup.md.
 #
 # Rate limiting: the limiter in src/lib/api.ts is in-memory per function
 # instance (best effort). For a hard limit add a rate-limit rule for /api/*

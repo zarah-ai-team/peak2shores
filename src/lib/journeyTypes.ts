@@ -740,3 +740,21 @@ export type CardPhoto = { src: string; alt: string; pos?: string };
  * with a shorter title (`short`) where the full one runs long.
  */
 export type JourneyBook = { title: string; short?: string; tagline: string };
+
+/**
+ * The short label shown before a journey's place name, if it needs one.
+ * Kept here, not in journeys.ts: StatusTag runs in the browser, and importing it
+ * from there would send every journey's rates and confirmed guest counts with it.
+ */
+export function journeyLabel(journey: Pick<Journey, 'status'> & { isNew?: boolean }) {
+  switch (journey.status) {
+    case 'sold-out':
+      return 'Sold out';
+    case 'waitlist':
+      return 'Waitlist';
+    case 'past':
+      return 'Departed';
+    default:
+      return journey.isNew ? 'New' : null;
+  }
+}

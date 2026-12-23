@@ -1,3 +1,4 @@
+import { Tied } from '@/components/ui/Tied';
 import type { WayIntroSection } from '@/lib/data/ways/types';
 import { WayCopy, WayPicture, WaySectionFrame, headingId, turn } from './parts';
 import type { FrameStep } from './sizes';
@@ -26,7 +27,7 @@ export function WayIntro({ section, n }: { section: WayIntroSection; n: number }
         {section.label}
       </p>
       <h2 id={id} className="wk-r" style={turn(1)}>
-        {section.title}
+        <Tied>{section.title}</Tied>
       </h2>
     </>
   );

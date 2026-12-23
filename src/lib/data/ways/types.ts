@@ -6,8 +6,7 @@
  * component (src/components/experiences/kit): the wording, the photographs
  * and the order live in the page's data file, never in the template.
  *
- * Pages written before the kit (small group journeys, sports & events,
- * private villas) keep the first template's shape, `WayLegacyPage`, and are
+ * Pages written before the kit (small group journeys, private villas) keep the first template's shape, `WayLegacyPage`, and are
  * drawn as they were.
  */
 
@@ -53,6 +52,7 @@ export type WayIconName =
   | 'sparkle'
   | 'sun'
   | 'tent'
+  | 'ticket'
   | 'wave';
 
 /**
@@ -77,6 +77,8 @@ export type WayHero = WayPhoto & {
    * the middle of the photograph stays clear. Without it: in the middle.
    */
   place?: 'top';
+  /** With `place: 'top'`: a darker sky, where the photograph is busy behind the words. */
+  shade?: 'deep';
 };
 
 type SectionBase = {
@@ -138,15 +140,23 @@ export type WayGallerySection = SectionBase & {
   body?: string[];
   /**
    * `two`: two to a row (2 x 2 with four). `three`, `four`: one row of three
-   * or four. `rail`: a row that scrolls sideways, for five or more.
+   * or four. `grid`: a collection, three to a row and as many rows as it
+   * takes (3 x 2 with six), two to a row on a tablet, a row that scrolls
+   * sideways on a phone. `rail`: a row that scrolls sideways, for five or more.
    */
-  layout: 'two' | 'three' | 'four' | 'rail';
-  /** The frame of every photograph. Without one: upright, or landscape for `two`. */
+  layout: 'two' | 'three' | 'four' | 'grid' | 'rail';
+  /** The frame of every photograph. Without one: upright, or landscape for `two` and `grid`. */
   shape?: 'upright' | 'landscape' | 'square';
   items: WayGalleryItem[];
   /** A line under the photographs. */
   closing?: string;
   button?: WayLink;
+  /**
+   * What the section's button asks about ("Iconic Sporting Events"): the
+   * request pop-up opens with it, beside the way to travel. Without it, the
+   * way alone.
+   */
+  topic?: string;
 };
 
 /** Words beside photographs. */
@@ -177,14 +187,23 @@ export type WayFeature = {
   body: string[];
   photo: WayPhoto;
   button?: WayLink;
+  /** A link in words under the button: to the same occasion on another way's page. */
+  link?: WayLink;
 };
 
-/** Larger cards, one to three, each a featured item from features.ts. */
+/** Larger cards, each a featured item from features.ts. */
 export type WayFeaturesSection = SectionBase & {
   kind: 'features';
   label: string;
   title: string;
   body?: string[];
+  /**
+   * `cards` (the default): one to three side by side. `rows`: each across
+   * the page, its words beside a large photograph, the photograph's side
+   * alternating; any number of them, so one is added or taken away without
+   * the others changing size.
+   */
+  layout?: 'cards' | 'rows';
   /** The ids of the featured items, in the order shown. */
   items: string[];
 };
@@ -311,11 +330,6 @@ export type WayLegacyPage = WayBase & {
    * to its page.
    */
   booking?: string[];
-  /**
-   * Featured items (features.ts) shown under the parts: the section's label
-   * and heading and the items' ids. Nothing is shown while the list is empty.
-   */
-  featured?: Omit<WayFeaturesSection, 'kind'>;
   /** Where the page's call to action goes. */
   cta: WayLink;
 };

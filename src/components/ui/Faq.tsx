@@ -52,26 +52,36 @@ export function Faq({
           </h2>
           {aside && <div className="mt-block">{aside}</div>}
         </div>
-        <ul className="col-span-4 m-0 list-none border-t border-ink p-0 md:col-span-8 lg:col-span-8">
-          {items.map((item) => (
-            <li key={item.question} className="border-b border-line">
-              <details className="journey-day group/day">
-                <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1.5rem] items-baseline gap-x-4 py-6 lg:py-[clamp(1rem,1.27vw,1.5rem)]">
-                  <h3 className="h5 m-0 transition-colors duration-300 group-hover/day:text-acqua-text">
-                    {item.question}
-                  </h3>
-                  <span
-                    aria-hidden
-                    className="day-toggle relative block size-4 self-center justify-self-end"
-                  />
-                </summary>
-                <p className="prose-body measure pb-8 lg:pb-[clamp(1.25rem,1.695vw,2rem)]">
-                  {item.answer}
-                </p>
-              </details>
-            </li>
-          ))}
-        </ul>
+        <div className="relative col-span-4 md:col-span-8 lg:col-span-8">
+          {/* `data-fab-clear`: on a phone or an upright tablet "Connect with our
+            team" would sit on the questions' plus signs, so it steps aside
+            while they pass (ConnectButton). */}
+          <span
+            className="pointer-events-none absolute inset-0 lg:hidden"
+            data-fab-clear
+            aria-hidden
+          />
+          <ul className="m-0 list-none border-t border-ink p-0">
+            {items.map((item) => (
+              <li key={item.question} className="border-b border-line">
+                <details className="journey-day group/day">
+                  <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1.5rem] items-baseline gap-x-4 py-6 lg:py-[clamp(1rem,1.27vw,1.5rem)]">
+                    <h3 className="h5 m-0 transition-colors duration-300 group-hover/day:text-acqua-text">
+                      {item.question}
+                    </h3>
+                    <span
+                      aria-hidden
+                      className="day-toggle relative block size-4 self-center justify-self-end"
+                    />
+                  </summary>
+                  <p className="prose-body measure pb-8 lg:pb-[clamp(1.25rem,1.695vw,2rem)]">
+                    {item.answer}
+                  </p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

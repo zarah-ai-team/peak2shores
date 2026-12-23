@@ -17,8 +17,8 @@ import { NextResponse } from 'next/server';
  * begins empty, and concurrent instances do not share counts — so "5 per
  * minute" is per instance: a best-effort brake on one bursty client, not a
  * guarantee. For a hard limit add a Vercel Firewall rate-limit rule on /api/*
- * (a Netlify rate-limit rule there), or back `tooManyRequests` with a shared
- * store.
+ * (docs/integrations/requests-setup.md, step 7; a Netlify rate-limit rule
+ * there), or back `tooManyRequests` with a shared store.
  */
 
 /** Largest body either form can legitimately produce, with room to spare. */
@@ -68,7 +68,14 @@ export function tooManyRequests(request: Request, scope: string) {
 /**
  * The request must be a same-origin fetch. Modern browsers send
  * `Sec-Fetch-Site` on every request; when present it is authoritative.
- * Otherwise fall back to comparing Origin with Host.
+ * Otherwise fall back to comparing Origin with Host. A POST with neither is
+ * not one of the site's pages (every browser sends Origin with a POST fetch),
+ * so it is refused: the forms email whatever address they are given, and a
+ * bare script should not be able to make them.
+ *
+ * A script can still send these headers itself, so this keeps other sites
+ * out, not bots: the Vercel Firewall rule (docs/integrations/requests-setup.md,
+ * step 7) and the Apps Script's one reply per address limit a flood.
  */
 export function sameOrigin(request: Request) {
   const fetchSite = request.headers.get('sec-fetch-site');
@@ -76,7 +83,7 @@ export function sameOrigin(request: Request) {
 
   const origin = request.headers.get('origin');
   const host = request.headers.get('host');
-  if (!origin || !host) return true; // non-browser client with no Origin: nothing to forge
+  if (!origin || !host) return false;
   try {
     return new URL(origin).host === host;
   } catch {

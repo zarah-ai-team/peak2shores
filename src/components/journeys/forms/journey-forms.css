@@ -50,9 +50,9 @@
 .jf-about-k {
   flex-basis: 100%;
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   text-transform: uppercase;
   color: var(--color-stone-text);
 }
@@ -65,16 +65,18 @@
 .jf-tag {
   display: inline-flex;
   align-items: center;
+  /* A long one takes two even lines rather than run off a phone's screen. */
+  max-width: 100%;
   padding: 0.25rem 0.625rem;
   border: 1px solid rgb(14 47 66 / 0.28);
-  border-radius: 999px;
+  border-radius: 1rem;
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--color-navy);
-  white-space: nowrap;
 }
 .jf-intro {
   margin: -0.5rem 0 0;
@@ -129,11 +131,18 @@
 .jf-label {
   padding: 0;
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jf-body);
+}
+/* On a phone a group's name stood hard on its options: a legend takes no part
+   in its group's gap. */
+@media (max-width: 640px) {
+  .jf legend.jf-label {
+    margin-bottom: 0.5rem;
+  }
 }
 .jf-opt {
   font-weight: 400;
@@ -531,7 +540,7 @@ textarea.jf-control {
   font-family: var(--font-ui);
   font-size: var(--pill-fs);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   line-height: 1.2;
   text-align: center;
   text-transform: uppercase;
@@ -541,6 +550,12 @@ textarea.jf-control {
     background-color 0.3s var(--ease-editorial),
     border-color 0.3s var(--ease-editorial),
     color 0.3s var(--ease-editorial);
+}
+@media (max-width: 600px) {
+  .jf-btn {
+    padding-block: 0.625rem;
+    line-height: 1.35;
+  }
 }
 /* The blue pill: the brand blue a step deeper, so its white label reads (4.9:1). */
 .jf-btn-blue {

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { FabMark } from '@/components/ui/FabMark';
 import type { WayPage } from '@/lib/data/ways/types';
 import { heroSizes } from './sizes';
 
@@ -21,6 +22,7 @@ export function WayHero({ way }: { way: WayPage }) {
     hero.button && 'wk-hero-btn',
     hero.heading && 'wk-hero-long',
     hero.place === 'top' && 'wk-hero-top',
+    hero.shade === 'deep' && 'wk-hero-deep',
   ];
   return (
     <section data-hero aria-labelledby="wy-title" className={classes.filter(Boolean).join(' ')}>
@@ -44,9 +46,13 @@ export function WayHero({ way }: { way: WayPage }) {
           <Link href="/experiences#ways-title">{hero.label ?? 'Ways to travel'}</Link>
         </p>
         <h1 id="wy-title">{hero.heading ?? way.title}</h1>
-        <p className="intro">{hero.subtitle ?? way.line}</p>
+        <p className="intro relative">
+          <FabMark />
+          {hero.subtitle ?? way.line}
+        </p>
         {hero.button && (
-          <p className="wk-hero-go">
+          <p className="wk-hero-go relative">
+            <FabMark narrowest />
             <Link className="btn btn-light" href={hero.button.href}>
               {hero.button.label}
             </Link>

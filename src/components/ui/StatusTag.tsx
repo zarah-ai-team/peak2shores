@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { DepartureStatus } from '@/lib/availability';
-import { journeyLabel, type JourneyStatus } from '@/lib/journeys';
+import { journeyLabel, type JourneyStatus } from '@/lib/journeyTypes';
 import { AvailabilityTag } from './AvailabilityTag';
 
 export type TagStatus = JourneyStatus | DepartureStatus | 'new' | 'preparation' | 'draft';
@@ -44,22 +44,33 @@ const markFor: Record<Exclude<TagStatus, DepartureStatus>, { light: string; dark
  * A journey's or entry's state: a 6px square and a caps label. Renders
  * nothing when there is no label to show (an open journey without children).
  * A booking status (Booking Now, Guaranteed, Sold Out) is drawn as
- * AvailabilityTag draws it everywhere, in Marc's words.
+ * AvailabilityTag draws it everywhere, in Marc's words, with Limited
+ * Availability beside Guaranteed where `limited` says so.
  */
 export function StatusTag({
   status,
+  limited = false,
   tone = 'light',
   children,
   className = '',
 }: {
   status: TagStatus;
+  /** With Guaranteed: only a few places remain (the client's list of 21 December 2026). */
+  limited?: boolean;
   tone?: 'light' | 'dark';
   /** Overrides the label. */
   children?: ReactNode;
   className?: string;
 }) {
   if (BOOKING.includes(status) && !children) {
-    return <AvailabilityTag status={status as DepartureStatus} tone={tone} className={className} />;
+    return (
+      <AvailabilityTag
+        status={status as DepartureStatus}
+        limited={limited}
+        tone={tone}
+        className={className}
+      />
+    );
   }
   const label = children ?? labelFor(status);
   if (!label) return null;

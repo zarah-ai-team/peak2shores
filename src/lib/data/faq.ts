@@ -1,4 +1,4 @@
-import { availability, BOOKING_DEPOSIT, STATUSES } from '@/lib/availability';
+import { availability, BOOKING_DEPOSIT, limitedAvailability, STATUSES } from '@/lib/availability';
 import { site } from '@/lib/site';
 
 export type FaqItem = { question: string; answer: string };
@@ -92,7 +92,8 @@ export const journeysFaq: FaqItem[] = [
   },
   {
     question: 'What do the different journey availability statuses mean?',
-    answer: `Each departure shows one of three statuses. ${STATUS_MEANINGS} A booking deposit of ${BOOKING_DEPOSIT} per person secures your place. Each journey’s page shows the status of every departure beside its dates.`,
+    // The Limited Availability sentence: the client's list of 21 December 2026.
+    answer: `Each departure shows one of three statuses. ${STATUS_MEANINGS} When only a few places remain, a guaranteed departure also shows ${limitedAvailability.label}. A booking deposit of ${BOOKING_DEPOSIT} per person secures your place. Each journey’s page shows the status of every departure beside its dates.`,
   },
   {
     question: 'What is the pace like?',

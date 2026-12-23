@@ -19,6 +19,7 @@ const STRIP = 104;
 export function ConnectButton() {
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
+  const [placed, setPlaced] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
@@ -76,15 +77,29 @@ export function ConnectButton() {
         collect();
       });
     });
-    changes.observe(document.body, { childList: true, subtree: true });
+    // The attribute too: a card already on screen can gain it (a phone turned upright).
+    changes.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-fab-clear'],
+    });
     window.addEventListener('resize', watch);
+    // By the second frame both observers have reported: the button knows its
+    // place and answers a tap. On a phone it shows only from then on
+    // (connect.css): it used to stand there for a moment and step aside.
+    let settle = window.requestAnimationFrame(() => {
+      settle = window.requestAnimationFrame(() => setPlaced(true));
+    });
     return () => {
       whole.disconnect();
       strip?.disconnect();
       changes.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(settle);
       window.removeEventListener('resize', watch);
       setAway(false);
+      setPlaced(false);
     };
   }, [pathname]);
 
@@ -94,16 +109,30 @@ export function ConnectButton() {
     const onDown = (e: PointerEvent) => {
       if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
     };
+    // A finger that moves the page on has done with the panel.
+    const from = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - from) > 16) setOpen(false);
+    };
+    const touch = window.matchMedia('(hover: none)').matches;
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onDown);
+    if (touch) window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('scroll', onScroll);
     };
   }, [open]);
 
   return (
-    <div ref={box} className={`hc hc-fab ${open ? 'open' : ''} ${away ? 'away' : ''}`}>
+    <div
+      ref={box}
+      className={`hc hc-fab ${open ? 'open' : ''} ${away ? 'away' : ''} ${placed ? '' : 'wait'}`}
+    >
+      {/* On a touch screen the tap that closes the panel stops here, not on
+          the link beneath it (connect.css). */}
+      {open && <div className="fab-veil" onClick={() => setOpen(false)} />}
       {/* On a short screen the panel scrolls (connect.css); a wheel scrolls
           it too, not the page behind it. */}
       <div className="panel" id="expert-panel" aria-hidden={!open} data-lenis-prevent>

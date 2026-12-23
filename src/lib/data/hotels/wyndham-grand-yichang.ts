@@ -43,9 +43,10 @@ export const hotel: HotelRecord = {
      libraries ("Please use only the photos above for now"; "Liberty China is
      gathering the other hotels"), so they wait, with the record that used
      them, outside the site until she confirms them and their credit line
-     (18 December 2026). Its line under the pop-up says what the photograph
-     shows and names no one: it is a stock picture, and the client's rule is
-     that stock is never credited. Only 1200px wide, so a little soft. */
+     (18 December 2026). Its `credit` says what the photograph shows and names
+     no one, so the pop-up prints no credit line: it is a stock picture, and
+     the client's rule is that stock is never credited. Only 1200px wide, so a
+     little soft. */
   photos: [
     {
       src: '/images/drive/china-yangtze-gorge-green-river-boats.jpg',

@@ -74,7 +74,7 @@ export function StoryPrinciples({ items }: { items: StoryPrinciple[] }) {
                 src={item.img}
                 alt={item.alt}
                 fill
-                sizes="(min-width: 641px) 80vw, 100vw"
+                sizes="(min-width: 641px) 80vw, 90vw"
                 className="fill photo-grade"
                 style={item.pos ? { objectPosition: item.pos } : undefined}
               />

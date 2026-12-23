@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
 import type { ReelClip } from '@/lib/data/home';
+import { useSwipe } from '@/components/ui/useDrag';
 import { forScreen, posterOf, shown } from './HomeMedia';
 
 /** A play() the browser declined by policy (a phone saving power, a data
@@ -15,7 +16,8 @@ const declined = (e: unknown) => e instanceof DOMException && e.name === 'NotAll
  * 01 — The opening: a reel of four clips in Marc's order (safari, Switzerland,
  * Positano, Seville), resolved on the server so only files that exist are named.
  * Only the clip on screen plays, from its `start`; when it ends the next
- * fades in. The dashes pick a clip, the button pauses. Under reduced motion
+ * fades in. The dashes pick a clip, as a finger's swipe across the film does,
+ * and the button pauses. Under reduced motion
  * the first clip's still holds until the reader presses play. The reel rests
  * while the hero is scrolled away.
  *
@@ -133,6 +135,17 @@ export function HomeHero({ reel }: { reel: ReelClip[] }) {
     setPicked(false);
     setCurrent((c) => (c + 1) % reel.length);
   };
+
+  // A finger swipes the film to the clip beside it; one the reader has paused
+  // stays paused.
+  useSwipe(
+    section,
+    (dir) => {
+      setPicked(true);
+      setCurrent((c) => (c + dir + reel.length) % reel.length);
+    },
+    { touchOnly: true },
+  );
 
   // A still without a film, or a film the browser would not play, holds for
   // its `hold`, then the reel moves on.

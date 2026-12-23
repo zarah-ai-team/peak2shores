@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { FabMark } from '@/components/ui/FabMark';
 import { getMedia, type MediaKey } from '@/lib/media';
 import './journeys-index.css';
 
@@ -29,13 +30,17 @@ export function JourneysHero() {
     <section className="jxh" data-hero aria-labelledby="jxh-h1">
       <div className="jxh-text">
         <p className="jxh-lab">Journeys</p>
-        <h1 id="jxh-h1">Small Luxury Group Journeys</h1>
+        <h1 id="jxh-h1" className="relative">
+          Small Luxury Group Journeys
+          <FabMark />
+        </h1>
         {/* Each phrase holds together; the line breaks only between them. */}
         <p className="jxh-line">
           <span>Extraordinary destinations.</span> <span>Intimate groups.</span>{' '}
           <span>Thoughtfully curated experiences.</span>
         </p>
-        <p className="jxh-say">
+        <p className="jxh-say relative">
+          <FabMark />
           Intimate journeys shared with a small circle of fellow travelers, bringing together
           exceptional places, meaningful experiences and the joy of discovering the world together.
         </p>

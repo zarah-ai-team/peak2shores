@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { posterOf, shown } from '@/components/home/HomeMedia';
 
 /** The connection asks for less: a data saver, or a 2G link. */
-export function lean() {
+function lean() {
   const c = (
     navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
   ).connection;
@@ -19,40 +19,32 @@ export function lean() {
  * assistive technology — and joins only once the page has loaded. It is
  * fetched when it first comes near the screen, plays only while on screen,
  * and stays transparent until its first frame is ready, so the still never
- * flickers. A phone takes `phone` (a lighter cut) where there is one. Under
- * reduced motion, with a data saver on, or on a 2G link, the still holds.
- *
- * `playing`, where a film has its own control (FilmPrint), is the reader's
- * choice and stands over all of that: `false` holds the still (or the frame
- * the film was paused on), `true` plays the film whenever it is on screen,
- * even where it would not have started on its own. `onRefused` hears when
- * the browser will not let the film play (autoplay blocked), so that the
- * control can say so.
+ * flickers. A phone takes a lighter cut where there is one: `phone`, or
+ * `upright` where the frame is as tall as that cut. Under reduced motion, with
+ * a data saver on, or on a 2G link, the still holds.
  */
 export function Cinema({
   still,
   alt,
   video,
   phone,
+  upright,
   sizes,
   pos,
   priority = false,
-  playing,
-  onRefused,
 }: {
   still: string;
   alt: string;
   video: string;
   /** A lighter cut for a phone (up to 900px wide, or a phone held sideways). */
   phone?: string;
+  /** The same, cut upright to 5:6 around `pos`: a tall frame shows only that
+      part of a wide film, much enlarged. */
+  upright?: string;
   sizes: string;
   /** Where the frame crops the still and the film (CSS object-position). */
   pos?: string;
   priority?: boolean;
-  /** Play or hold the film, as its control asks; left out, the film decides. */
-  playing?: boolean;
-  /** Called when the browser refuses to play the film. */
-  onRefused?: () => void;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false);
@@ -70,30 +62,25 @@ export function Cinema({
     const el = ref.current;
     if (!armed || !el) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    // The control's word, or else the film's own: it plays unless less motion
-    // or a lighter connection is asked for (the connection read once, here).
-    const auto = !(still.matches || lean());
-    const wanted = () => playing ?? (auto && !still.matches);
-    if (!wanted()) {
-      if (el.getAttribute('src')) el.pause();
-      return;
-    }
+    // It plays unless less motion or a lighter connection is asked for.
+    if (still.matches || lean()) return;
     const small = window.matchMedia(
       '(max-width: 900px), (max-height: 500px) and (pointer: coarse)',
     ).matches;
+    const frame = el.getBoundingClientRect();
+    const tall = frame.height >= frame.width * 1.2;
+    const cut = (small && ((tall && upright) || phone)) || video;
     let visible = false;
     const load = () => {
       if (el.getAttribute('src')) return;
       el.preload = 'auto';
-      el.src = phone && small ? phone : video;
+      el.src = cut;
     };
     const sync = () => {
-      if (visible && !document.hidden && wanted()) {
+      if (visible && !document.hidden && !still.matches) {
         load();
-        el.play().catch((error: unknown) => {
-          // Blocked, rather than cut short by a pause or a new source.
-          if (error instanceof DOMException && error.name === 'NotAllowedError') onRefused?.();
-        });
+        // Blocked, or cut short by a pause: the still stays.
+        el.play().catch(() => {});
       } else if (el.getAttribute('src')) el.pause();
     };
     // Fetched a little before it scrolls into view, so its first frame is
@@ -118,7 +105,7 @@ export function Cinema({
       document.removeEventListener('visibilitychange', sync);
       still.removeEventListener('change', sync);
     };
-  }, [armed, phone, video, playing, onRefused]);
+  }, [armed, phone, upright, video]);
 
   const at = pos ? { objectPosition: pos } : undefined;
   return (

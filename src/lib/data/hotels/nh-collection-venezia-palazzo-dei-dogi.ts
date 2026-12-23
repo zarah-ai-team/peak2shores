@@ -20,11 +20,10 @@ export const hotel: HotelRecord = {
   tabs: [
     {
       id: 'hotel',
-      // Marc's description for Italy Uncovered (his review of 9 December
-      // 2026, paragraph 1357). The hotel is shared with The Adriatic
-      // Collection, whose review describes it in other words (paragraph
-      // 1751); one description serves both journeys until he chooses.
-      text: 'Experience the timeless romance of Venice from the elegant surroundings of a historic Venetian palazzo. Its distinctive architecture, tranquil garden and authentic neighborhood setting offer a wonderful retreat from the city’s vibrant streets and waterways.',
+      // Marc's description for The Adriatic Collection (his review of
+      // December 2026, paragraph 1751), on both journeys that stay here
+      // (the client's list of 21 December 2026).
+      text: 'Set within a historic Venetian palazzo in the charming Cannaregio district, this elegant retreat combines centuries of Venetian heritage with refined hospitality and a beautiful private garden, offering a peaceful escape from the city’s more bustling neighborhoods.',
     },
     {
       id: 'rooms',

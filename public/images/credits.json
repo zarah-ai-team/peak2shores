@@ -7431,6 +7431,24 @@
     "fileWidth": 2560,
     "fileHeight": 1095
   },
+  "venue-jungfrau-railways-02": {
+    "slot": "venue-jungfrau-railways-02",
+    "source": "venue",
+    "title": "Jungfrau Railways: The Sphinx Observatory on the Jungfraujoch",
+    "caption": "The Sphinx Observatory on the Jungfraujoch",
+    "description": "The Sphinx Observatory on its rock at the Jungfraujoch, above the glacier, a snowy summit behind it and mist below",
+    "location": "Jungfraujoch, Switzerland",
+    "pageUrl": "https://dam.jungfrau.ch/en",
+    "downloadUrl": "",
+    "author": "© Jungfrau Railways",
+    "licence": "Owner’s own photograph",
+    "width": 2400,
+    "height": 1599,
+    "file": "drive/switzerland-jungfraujoch-sphinx-observatory.jpg",
+    "bytes": 350209,
+    "fileWidth": 2400,
+    "fileHeight": 1599
+  },
   "venue-mirage-catamaran-01": {
     "slot": "venue-mirage-catamaran-01",
     "source": "venue",

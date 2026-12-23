@@ -200,6 +200,9 @@ export const stayHotels: StayHotel[] = [
     // Old Town behind it, then the glass canopy and the first terraces.
     ...still('client-hotel-rovinj'),
     pos: '42% 50%',
+    // A phone's narrower card shows less: further left, so the water and the
+    // Old Town still stand in it.
+    posNarrow: '28% 50%',
     back: '/images/home/hotel-grand-park-rovinj-aerial.jpg',
     backAlt:
       'The Old Town of Rovinj and the bell tower of St. Euphemia from the air, wooded islands in the Adriatic beyond',

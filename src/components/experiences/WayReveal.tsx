@@ -10,7 +10,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
  *   while its words and cards rise in one after another.
  * - Scrolling past: `--wy-drift` runs from -1 as the section enters at the
  *   foot of the screen to 1 as it leaves at the top, for the photographs to
- *   drift against the page (wide screens only).
+ *   drift against the page (wide screens only, and not with `still`).
  *
  * Nothing is hidden until the script has run and found the section still
  * below the fold, so without JavaScript, for a reader who asks for less
@@ -21,13 +21,16 @@ export function WayReveal({
   id,
   labelledBy,
   label,
+  still = false,
   children,
 }: {
   className: string;
-  /** The section's anchor (a pillar of the Experiences page: #taste…). */
+  /** The section's anchor. */
   id?: string;
   labelledBy?: string;
   label?: string;
+  /** Arrives and then stands: for a page whose photographs do not drift. */
+  still?: boolean;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -47,6 +50,7 @@ export function WayReveal({
       { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
     );
     if (el.dataset.anim === 'wait') seen.observe(el);
+    if (still) return () => seen.disconnect();
 
     const wide = window.matchMedia('(min-width: 1100px)');
     let frame = 0;
@@ -74,7 +78,7 @@ export function WayReveal({
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, []);
+  }, [still]);
 
   return (
     <section

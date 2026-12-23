@@ -102,7 +102,17 @@ export function FounderStory() {
     in the footer, so the sign-up is the only action here. */
 export function CircleBand() {
   return (
-    <section className="hc-circle invite" id="circle" aria-labelledby="circle-title" data-fab-away>
+    <section
+      className="hc-circle invite"
+      aria-labelledby="circle-title"
+      data-fab-away
+      data-ends-dark
+    >
+      {/* Where "Join the Circle" lands: the section's top; on a phone, where
+          the photograph stands above the words, the last screen of it, so the
+          email field is in view (home-fixes.css). The menu gives it the focus,
+          so it says whose place it is. */}
+      <span id="circle" className="circle-mark" role="group" aria-labelledby="circle-title" />
       <div className="bg" aria-hidden>
         {/* On a phone the photograph runs the width of the screen; up to
             1351px wide the 1080px band crops it to 1352px wide (2400x1918). */}

@@ -10,8 +10,9 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import { Tied } from '@/components/ui/Tied';
 import type { RouteMode } from '@/lib/journeys';
-import { keepPlace } from '@/lib/keepPlace';
+import { holdHeader, keepPlace } from '@/lib/keepPlace';
 import { HotelName, JourneyDays, type DayView } from './JourneyDays';
 import { stayPhotoSizes } from './stayPhoto';
 import { TravelIcon } from './TravelIcons';
@@ -68,11 +69,16 @@ const SHOW = 'Explore the Itinerary';
  */
 const LONG_LINE = 100;
 
-/** How wide a chapter's photographs are drawn: across the stays' column, or half of it. */
+/**
+ * How wide a chapter's photographs are drawn: across the stays' column, or
+ * half of it. On a phone held upright a photograph is cropped by its height
+ * (4:3 across, 4:5 or square in half: itinerary.css), so the file is as wide
+ * as a 3:2 photograph that fills the frame.
+ */
 const partPhotoSizes = (one: boolean) =>
   one
-    ? '(max-width: 599px) 86vw, (max-width: 1023px) 60vw, 44vw'
-    : '(max-width: 599px) 43vw, (max-width: 1023px) 30vw, 22vw';
+    ? '(max-width: 599px) 100vw, (max-width: 1023px) 60vw, 44vw'
+    : '(max-width: 599px) 80vw, (max-width: 1023px) 30vw, 22vw';
 
 /**
  * A leg of the route: its path, how it is traveled and the markers it leaves
@@ -118,8 +124,13 @@ const DWELL = 4200;
 const OVERVIEW = 3000;
 /** How close the camera comes to a stay. */
 const ZOOM = 1.75;
+/** A phone, held upright or sideways. */
+const PHONE = '(max-width: 599.98px), (orientation: landscape) and (max-height: 500px)';
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+/** A length an element's style works out to, in px; 0 where it has none. */
+const lengthOf = (el: Element, name: string) =>
+  parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
 const overlap = (a: Box, c: Box) =>
   Math.max(0, Math.min(a.r, c.r) - Math.max(a.l, c.l)) *
   Math.max(0, Math.min(a.b, c.b) - Math.max(a.t, c.t));
@@ -161,7 +172,13 @@ const BOAT =
  * side. Under the map, its key: the two kinds of place (overnight, along the
  * way) and the ways the route is traveled.
  *
- * The land is drawn on the server and handed in as `children`.
+ * On a phone held upright the pinned map would leave a slot of the screen to
+ * read the stays through, so it gives way to them (`view`, itinerary.css):
+ * whole while the route is read from above, a low band once the stays pass
+ * under it, and out of the way while an opened stay's days are read. Its box
+ * keeps its height throughout, so nothing under it moves.
+ *
+ * The land is drawn on the server and handed in as `children` (and `sides`).
  */
 export function RouteLive({
   W,
@@ -178,6 +195,8 @@ export function RouteLive({
   before,
   after,
   crowded = false,
+  sides,
+  least,
   children,
 }: {
   W: number;
@@ -209,6 +228,10 @@ export function RouteLive({
    * of each other at every size, as on a small map, not on a phone alone.
    */
   crowded?: boolean;
+  /** The land carried on at both sides of the canvas, for a phone that draws the whole route smaller. */
+  sides: ReactNode;
+  /** How small it may draw it (1: the canvas as it is); `sides` reach as far as this shows. */
+  least: number;
   children: ReactNode;
 }) {
   // The stay the map is on (-1: the whole route), and the one opened in the list.
@@ -221,10 +244,22 @@ export function RouteLive({
   const [near, setNear] = useState(false);
   // Where each place's name sits, once measured against the frame.
   const [names, setNames] = useState<Name[]>([]);
-  // How far the whole route's view is lifted on a phone (canvas units).
-  const [lift, setLift] = useState(0);
+  // How the frame shows the whole route: at the canvas's own size, on a phone
+  // lifted a little or drawn smaller (`s`, and `y` in canvas units).
+  const [overview, setOverview] = useState({ s: 1, y: 0 });
+  // The land at both sides of the canvas, from the first view that shows it.
+  // It stays: a phone turned upright glides back to the canvas's own size.
+  const [beyond, setBeyond] = useState(false);
+  // On a phone held upright: whether the stays have come up behind the map,
+  // and how much of the map's foot its low band leaves out (px; 0 elsewhere).
+  const [reading, setReading] = useState(false);
+  const [fold, setFold] = useState(0);
+  // How much of the canvas lies above what the frame shows, and as much below
+  // it, on the whole map and in its low band (canvas units).
+  const [spare, setSpare] = useState({ whole: 0, low: 0 });
   const frame = useRef<HTMLDivElement>(null);
   const side = useRef<HTMLDivElement>(null);
+  const main = useRef<HTMLDivElement>(null);
   const pins = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   // A chosen stay holds the map a moment, while its body opens and the page settles.
@@ -232,9 +267,10 @@ export function RouteLive({
   /* Opening a stay below the open one closes that one at once (`snap`), and the
      page moves by what it lost, so the stay just chosen stays where it was
      pressed rather than leaping off the top of the screen (a stay with its
-     days is long: The Soul of Sicily). `anchor` is where its button was. */
+     days is long: The Soul of Sicily). `anchor` is where its button was; without a `top`, the stay
+     itself goes to the top of the screen (chosen on the map, `pick`). */
   const [snap, setSnap] = useState(-1);
-  const anchor = useRef<{ k: number; top: number } | null>(null);
+  const anchor = useRef<{ k: number; top?: number } | null>(null);
   const n = steps.length;
 
   /* Each leg's length at most (`reach`); its pieces, in the order they are
@@ -294,11 +330,18 @@ export function RouteLive({
     let last = Number.NaN;
     const read = () => {
       raf = 0;
-      if (performance.now() < holdUntil.current) return;
       const vh = window.innerHeight;
       const el = side.current;
       const mapFoot =
         el && getComputedStyle(el).position === 'sticky' ? el.getBoundingClientRect().bottom : null;
+      // The stays fill the room the low band gives back: only then is it given.
+      const low = el ? lengthOf(el, '--jr-low') : 0;
+      const freed = low > 0 ? (frame.current?.clientHeight ?? 0) - low : 0;
+      const top = main.current?.getBoundingClientRect().top;
+      setReading(mapFoot !== null && freed > 0 && top !== undefined && top <= mapFoot - freed);
+      // A stay just chosen keeps the map while the page settles; the map has
+      // made room for it by then (above), or it would lie over its heading.
+      if (performance.now() < holdUntil.current) return;
       const line = mapFoot !== null ? mapFoot + (vh - mapFoot) * 0.2 : vh * 0.45;
       const items = Array.from(ol.children) as HTMLElement[];
       let k = -1;
@@ -366,26 +409,46 @@ export function RouteLive({
     return () => io.disconnect();
   }, []);
 
-  /* On a phone held upright the map shows a band across the middle of the
-     canvas. For the whole route that band is taken a little lower (7% of the
-     canvas, as far as the canvas reaches), so the route sits higher, clear of
-     the play button and the credit at the frame's foot (the owner's decision
-     of 19 November 2026); never so far that the route's first place north
-     comes within 1rem of the frame's top. In canvas units; nothing where the
-     frame shows the whole canvas. */
+  /* On a phone the map shows a band across the middle of the canvas. For the
+     whole route it is taken a little lower (7% of the canvas at most, as far
+     as the canvas reaches), so the route sits higher, clear of the play
+     button and the credit at the frame's foot (the owner's decision of 19
+     November 2026); never so far that the route's first place north comes
+     within 1rem of the frame's top. A route taller than the band
+     (The Rhythm of Southern Africa, from Cape Town to the Victoria Falls; most
+     on a small phone held sideways) is drawn smaller, so its first place and
+     its last both show. Nothing of this where the frame shows the whole
+     canvas. */
   useEffect(() => {
     const el = frame.current;
     const camEl = pins.current?.parentElement;
     if (!el || !camEl) return;
-    const phone = window.matchMedia('(max-width: 640px)');
-    const north = Math.min(...markers.map((m) => m.y));
+    const phone = window.matchMedia(`(max-width: 640px), ${PHONE}`);
+    const own = markers.filter((m) => !m.arrival).map((m) => m.y);
+    const north = Math.min(...own);
+    const south = Math.max(...own);
     const measure = () => {
       const ch = camEl.offsetHeight;
-      const spare = (ch - el.clientHeight) / 2 - 1;
+      const fh = el.clientHeight;
+      const out = (ch - fh) / 2;
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      const room = (north / H) * ch - spare - 1 - rem;
-      const px = Math.min(spare, room);
-      setLift(phone.matches && px > 0 ? Math.min(0.07 * H, (px / ch) * H) : 0);
+      const tall = ((south - north) / H) * ch;
+      let whole = { s: 1, y: 0 };
+      if (out > 1 && tall > fh - 1.5 * rem) {
+        const s = Math.max(least, (fh - 2.75 * rem) / tall);
+        whole = { s, y: H / 2 - ((north + south) / 2) * s - ((0.25 * rem) / ch) * H };
+      } else if (phone.matches) {
+        const px = Math.min(out - 1, (north / H) * ch - out - rem);
+        if (px > 0) whole = { s: 1, y: -Math.min(0.07 * H, (px / ch) * H) };
+      }
+      setOverview((was) => (was.s === whole.s && was.y === whole.y ? was : whole));
+      if (whole.s < 1) setBeyond(true);
+      const low = lengthOf(el, '--jr-low');
+      const less = low > 0 ? Math.max(0, el.clientHeight - low) : 0;
+      const units = (d: number) => (ch > 0 && d > 1 ? (d / ch) * H : 0);
+      const next = { whole: units(out), low: units(out + less / 2) };
+      setFold(less);
+      setSpare((was) => (was.whole === next.whole && was.low === next.low ? was : next));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -395,7 +458,7 @@ export function RouteLive({
       ro.disconnect();
       phone.removeEventListener('change', measure);
     };
-  }, [H, markers]);
+  }, [H, markers, least]);
 
   // The clock: each stay for DWELL, the whole route for OVERVIEW, round again.
   useEffect(() => {
@@ -419,13 +482,39 @@ export function RouteLive({
     }
     setOpen((o) => (o === k ? -1 : k));
   };
+  const bring = (k: number) => {
+    holdHeader();
+    list.current?.children[k]?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+  /**
+   * A place chosen on the map. On a phone its stay may be many screens from
+   * the one being read, so it is brought to the reader: opened, at the top of
+   * the screen. On a tablet and a laptop the list is chosen from as before.
+   */
+  const pick = (k: number) => {
+    if (!window.matchMedia(PHONE).matches) {
+      choose(k);
+      return;
+    }
+    holdUntil.current = performance.now() + 900;
+    setPlaying(false);
+    setActive(k);
+    if (open === k) {
+      bring(k);
+      return;
+    }
+    anchor.current = { k };
+    if (open >= 0 && open < k) setSnap(open);
+    setOpen(k);
+  };
 
   useLayoutEffect(() => {
     const a = anchor.current;
     if (!a) return;
     anchor.current = null;
     const button = list.current?.children[a.k]?.querySelector('.jr-acc');
-    if (button) keepPlace(button.getBoundingClientRect().top - a.top);
+    if (a.top === undefined) bring(a.k);
+    else if (button) keepPlace(button.getBoundingClientRect().top - a.top);
     // The next stay closed is closed slowly again.
     const t = window.setTimeout(() => setSnap(-1), 50);
     return () => window.clearTimeout(t);
@@ -438,11 +527,21 @@ export function RouteLive({
   const chapters = steps.some((x) => x.part);
   const StayH = chapters ? 'h4' : 'h3';
 
-  // The camera: centred on the place, never past the edge of the map; for the
-  // whole route, lifted on a phone (above).
-  const s = here ? ZOOM : 1;
-  const tx = here ? clamp(W / 2 - here.x * s, W - W * s, 0) : 0;
-  const ty = here ? clamp(H / 2 - here.y * s, H - H * s, 0) : -lift;
+  /* How a phone held upright shows the map (above): whole, a low band while
+     the stays are read, away while an opened stay's days are. Playing, and
+     where the map does not ride above the stays, it is whole. */
+  const view = !reading || playing ? 'whole' : active >= 0 && open === active ? 'away' : 'low';
+  const low = view !== 'whole' && active >= 0;
+  const cut = low ? fold : 0;
+
+  // The camera: centred on the place, never past the edge of the map as the
+  // frame shows it (a phone's frame is a band of the canvas, so a place near
+  // the canvas's top or foot still comes to its middle); for the whole route,
+  // lifted or drawn smaller on a phone (above).
+  const s = here ? ZOOM : overview.s;
+  const past = low ? spare.low : spare.whole;
+  const tx = here ? clamp(W / 2 - here.x * s, W - W * s, 0) : (W - W * s) / 2;
+  const ty = here ? clamp(H / 2 - here.y * s, H - H * s - past, past) : overview.y;
   const cam = {
     transform: `translate(${(tx / W) * 100}%, ${(ty / H) * 100}%) scale(${s})`,
     '--s': s,
@@ -493,21 +592,28 @@ export function RouteLive({
       let boatsAt: { x: number; y: number; hide?: boolean }[] = marks.map(() => ({ x: 0, y: 0 }));
       if (crowded || small.matches || markers.some((m) => m.minor) || marks.length) {
         const fw = el.clientWidth;
-        const fh = el.clientHeight;
+        const fh = el.clientHeight - cut;
         // The camera's box is centred in the frame (on a laptop it is the frame).
         const cw = camEl.offsetWidth;
         const ch = camEl.offsetHeight;
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
         const fr = el.getBoundingClientRect();
-        const over = Array.from(el.querySelectorAll('.jr-pill, .jr-play, .jr-attr'), (c) => {
-          const r = c.getBoundingClientRect();
-          return {
-            l: r.left - fr.left,
-            t: r.top - fr.top,
-            r: r.right - fr.left,
-            b: r.bottom - fr.top,
-          };
-        });
+        // What sits on the map is held to the foot of the part shown: where it
+        // will be once the band has finished moving. (The low band shows the
+        // credit alone.)
+        const still = lengthOf(el, '--jr-cut') - cut;
+        const over = Array.from(
+          el.querySelectorAll(cut > 0 ? '.jr-attr' : '.jr-pill, .jr-play, .jr-attr'),
+          (c) => {
+            const r = c.getBoundingClientRect();
+            return {
+              l: r.left - fr.left,
+              t: r.top - fr.top + still,
+              r: r.right - fr.left,
+              b: r.bottom - fr.top + still,
+            };
+          },
+        );
         const tags = Array.from(layer.querySelectorAll<HTMLElement>('.jr-pin .nm'));
         const at = markers.map((m) => ({
           x: (fw - cw) / 2 + ((m.x * s + tx) / W) * cw,
@@ -668,8 +774,10 @@ export function RouteLive({
           // the frame or lies on a dot or another name keeps its dot and
           // gives up its name, so the overnight places stay clear: the stays
           // below name it (Livingstone beside Victoria Falls, Cape Peninsula
-          // beside Cape Town on a phone).
-          if (!clear(best) && i !== hereAt && markers[i].minor) {
+          // beside Cape Town on a phone). On the smallest maps, once the map
+          // is on a stay, so does any other place ("Greater Kruger" behind
+          // the pill at Victoria Falls on a phone held sideways).
+          if (!clear(best) && i !== hereAt && (markers[i].minor || (hereAt >= 0 && fw < 340))) {
             next[i] = { ...next[i], hide: true };
             continue;
           }
@@ -680,8 +788,10 @@ export function RouteLive({
            dot: Venice's water taxi), after the names: on the side of the
            point away from the nearest place where that is clear, else
            wherever it lies least on the dots and their rings, the names,
-           what sits on the map, the frame's edge, the other boats and the
-           route's lines. A boat whose point or nearest place is off the map
+           what sits on the map, the frame's edge (the more so on a phone's
+           small map, where a sign cut by it reads as a slip, and may step
+           further out), the other boats and the route's lines. A boat whose
+           point or nearest place is off the map
            in this view, or whose place is under the pill, Play or the
            credit, is not shown (Stresa's below the frame at Grindelwald),
            nor one whose point lies within 1.5rem of another boat's
@@ -732,7 +842,7 @@ export function RouteLive({
               ? (3 * Math.PI) / 4
               : Math.atan2(ay - near.y, ax - near.x);
           let best = { x: 0, y: 0, c: Infinity, box: { l: 0, t: 0, r: 0, b: 0 } };
-          [1.375, 1.875, 2.5].forEach((out, o) =>
+          (fw < 400 ? [1.375, 1.875, 2.5, 3] : [1.375, 1.875, 2.5]).forEach((out, o) =>
             [0, 1, -1, 2, -2, 3, -3, 4].forEach((turn, t) => {
               const x = Math.cos(away + (turn * Math.PI) / 4) * out * rem;
               const y = Math.sin(away + (turn * Math.PI) / 4) * out * rem;
@@ -740,7 +850,7 @@ export function RouteLive({
               const c =
                 dots.reduce((sum, d) => sum + overlap(b, d), 0) * 8 +
                 rings.reduce((sum, d) => sum + overlap(b, d), 0) +
-                outside(b) * 4 +
+                outside(b) * (fw < 400 ? 12 : 4) +
                 over.reduce((sum, d) => sum + overlap(b, d), 0) * 4 +
                 named.reduce(
                   (sum, d) => sum + overlap(b, { l: d.l - 2, t: d.t - 2, r: d.r + 2, b: d.b + 2 }),
@@ -777,11 +887,11 @@ export function RouteLive({
       ro.disconnect();
       small.removeEventListener('change', place);
     };
-  }, [markers, marks, lines, steps, W, H, s, tx, ty, hereAt, active, crowded]);
+  }, [markers, marks, lines, steps, W, H, s, tx, ty, hereAt, active, crowded, cut]);
 
   return (
     <section className="jy jr" id="itinerary" aria-labelledby="jr-h">
-      <div className="jr-side" ref={side}>
+      <div className="jr-side" ref={side} data-view={low ? view : undefined}>
         <div className="jr-stick">
           <div
             ref={frame}
@@ -792,6 +902,7 @@ export function RouteLive({
             <div className="jr-cam" style={cam}>
               <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
                 {near ? children : null}
+                {near && beyond ? sides : null}
                 {/* Each leg is drawn in, and out, by one dash along it as long
                     as the leg (`reach`): off, the dash lies wholly before the
                     leg's start, a little further than its round end reaches,
@@ -904,6 +1015,7 @@ export function RouteLive({
                       tabIndex={-1}
                       className={`jr-pin${m.minor ? ' minor' : ''}${m.arrival ? ' arr' : ''}${here === m ? ' here' : ''}${reached.has(i) && !m.arrival ? ' seen' : ''}`}
                       data-side={names[i]?.side ?? m.side}
+                      data-idle={k < 0 ? '' : undefined}
                       data-hide={names[i]?.hide ? '' : undefined}
                       style={
                         {
@@ -913,7 +1025,7 @@ export function RouteLive({
                           '--ny': ny ? `${ny}px` : undefined,
                         } as CSSProperties
                       }
-                      onClick={k >= 0 ? () => choose(k) : undefined}
+                      onClick={k >= 0 ? () => pick(k) : undefined}
                       aria-label={
                         k >= 0 ? `${steps[k].name}, ${steps[k].days}` : (m.label ?? m.name)
                       }
@@ -950,7 +1062,9 @@ export function RouteLive({
               type="button"
               className="jr-play"
               onClick={() => {
-                if (!playing) setOpen(-1);
+                // On a phone the days being read stay open: they may be all
+                // the screen shows.
+                if (!playing && !window.matchMedia(PHONE).matches) setOpen(-1);
                 setPlaying(!playing);
               }}
               aria-label={playing ? 'Pause the route' : 'Play the route'}
@@ -1010,7 +1124,7 @@ export function RouteLive({
         </div>
       </div>
 
-      <div className="jr-main">
+      <div className="jr-main" ref={main}>
         <p className="lab">Stay by stay</p>
         <h2 id="jr-h">Itinerary</h2>
         {/* The stays on one timeline (itinerary.css): a node for each, filled
@@ -1031,7 +1145,11 @@ export function RouteLive({
               {x.part && (
                 <div className="jr-part">
                   <h3>{x.part.title}</h3>
-                  {x.part.sub && <p className="sub">{x.part.sub}</p>}
+                  {x.part.sub && (
+                    <p className="sub">
+                      <Tied>{x.part.sub}</Tied>
+                    </p>
+                  )}
                   {x.part.intro && <p className="pi">{x.part.intro}</p>}
                   {x.part.photos && x.part.photos.length > 0 && (
                     <ul className="jr-pph" data-n={Math.min(x.part.photos.length, 4)}>

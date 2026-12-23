@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { CollectionCardData } from '@/lib/journeyCards';
+import { useKeptState } from '@/lib/keptState';
 import { CollectionCard } from './CollectionCard';
 import { preloadHeroCarousel, useIdleHeroCarousel } from './HeroCarouselLazy';
 import { ShownSlugs } from './shownSlugs';
@@ -25,6 +26,9 @@ const views: [View, string][] = [
   ['cards', 'Cards'],
   ['map', 'Map'],
 ];
+
+/** One column of cards, and the filters in a sliding row (journeys-index.css). */
+const PHONE = '(max-width: 760px)';
 
 /* The journeys open for reservations (booking now or guaranteed, in Marc's
    wording: lib/availability.ts), or still to come. */
@@ -68,7 +72,10 @@ const toggle = (v: string[], x: string) => (v.includes(x) ? v.filter((y) => y !=
  * Availability), each option counting its journeys and greyed when it has
  * none, a Clear link while any filter is on, and the count at the row's end.
  * Every option is read from the journeys themselves, and a filter with
- * nothing to choose is left out. Then the journeys as tall product cards
+ * nothing to choose is left out. On a phone held upright the menus are one row
+ * that slides sideways, with no panel round them, so the first journey's
+ * photograph is on the screen with its heading. Then the journeys as tall
+ * product cards
  * (CollectionCard), in the order they arrive (Marc's own), every one on the
  * same navy (Marc's review of December 2026, in place of the cobalt, blue and
  * azure the cards took in turn). The filters stand above both views and hold
@@ -96,11 +103,12 @@ export function JourneyCollection({
   /** The Map view (the globe and its carousel), built on the server. Without it there is no switch. */
   map?: ReactNode;
 }) {
-  const [f, setF] = useState<Filters>(none);
-  const [view, setView] = useState<View>('cards');
+  /* Both as they were left, for a visitor who opens a journey and comes Back. */
+  const [f, setF] = useKeptState<Filters>('journeys-filters', none);
+  const [view, setView] = useKeptState<View>('journeys-view', 'cards');
   /* The globe is drawn only once the Map view has been opened, then kept, so
      going back and forth does not lose the journey it was turned to. */
-  const [mapOpened, setMapOpened] = useState(false);
+  const [mapOpened, setMapOpened] = useState(view === 'map');
   // The globe's code arrives once the page is idle, ready for a tap on Map.
   useIdleHeroCarousel();
   const tabs = useRef<HTMLDivElement>(null);
@@ -108,6 +116,18 @@ export function JourneyCollection({
   const show = (next: View) => {
     setView(next);
     if (next === 'map') setMapOpened(true);
+  };
+  /* On a phone the globe opens below the filters, partly or wholly under the
+     foot of the screen: once it is drawn, the page moves up just enough to
+     show it whole, with the arrows that turn it. */
+  const bringGlobe = () => {
+    if (!window.matchMedia(PHONE).matches) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.requestAnimationFrame(() =>
+      document
+        .querySelector('#jx-view-map .jxh-map')
+        ?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }),
+    );
   };
   /* A tab list: the arrow keys move between the two views. */
   const onTabKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -223,7 +243,10 @@ export function JourneyCollection({
                   aria-controls={`jx-view-${key}`}
                   tabIndex={view === key ? 0 : -1}
                   className={view === key ? 'on' : undefined}
-                  onClick={() => show(key)}
+                  onClick={() => {
+                    show(key);
+                    if (key === 'map') bringGlobe();
+                  }}
                 >
                   {label}
                 </button>
@@ -242,53 +265,55 @@ export function JourneyCollection({
                 journeys-index.css), where the button would sit on them;
                 elsewhere it is not shown, and the button stays. */}
             <span className="fbar-clear" data-fab-clear aria-hidden />
-            <Menu
-              label="Destination"
-              value={f.dest}
-              options={one('dest', opts.dests)}
-              onPick={(dest) => set({ dest })}
-            />
-            {opts.lens.length > 0 && (
+            <div className="frow">
               <Menu
-                label="Length"
-                value={f.len}
-                options={one('len', opts.lens)}
-                onPick={(len) => set({ len })}
+                label="Destination"
+                value={f.dest}
+                options={one('dest', opts.dests)}
+                onPick={(dest) => set({ dest })}
               />
-            )}
-            {opts.whens.length > 0 && (
+              {opts.lens.length > 0 && (
+                <Menu
+                  label="Length"
+                  value={f.len}
+                  options={one('len', opts.lens)}
+                  onPick={(len) => set({ len })}
+                />
+              )}
+              {opts.whens.length > 0 && (
+                <Menu
+                  label="Month"
+                  value={departures.find(([key]) => key === f.when)?.[1] ?? 'All'}
+                  options={departures.map(([key, label]) => ({
+                    key,
+                    label,
+                    count: count({ when: key }),
+                    on: key === f.when,
+                  }))}
+                  onPick={(when) => set({ when })}
+                />
+              )}
+              {opts.insps.length > 0 && (
+                <Menu
+                  label="What inspires you"
+                  multi
+                  value={chosen(f.insp)}
+                  options={many('insp', opts.insps)}
+                  onPick={(x) => set({ insp: toggle(f.insp, x) })}
+                />
+              )}
               <Menu
-                label="Month"
-                value={departures.find(([key]) => key === f.when)?.[1] ?? 'All'}
-                options={departures.map(([key, label]) => ({
-                  key,
-                  label,
-                  count: count({ when: key }),
-                  on: key === f.when,
+                label="Availability"
+                value={shows.find(([k]) => k === f.show)?.[1] ?? 'All'}
+                options={shows.map(([k, t]) => ({
+                  key: k,
+                  label: t,
+                  count: count({ show: k }),
+                  on: k === f.show,
                 }))}
-                onPick={(when) => set({ when })}
+                onPick={(k) => set({ show: k as Show })}
               />
-            )}
-            {opts.insps.length > 0 && (
-              <Menu
-                label="What inspires you"
-                multi
-                value={chosen(f.insp)}
-                options={many('insp', opts.insps)}
-                onPick={(x) => set({ insp: toggle(f.insp, x) })}
-              />
-            )}
-            <Menu
-              label="Availability"
-              value={shows.find(([k]) => k === f.show)?.[1] ?? 'All'}
-              options={shows.map(([k, t]) => ({
-                key: k,
-                label: t,
-                count: count({ show: k }),
-                on: k === f.show,
-              }))}
-              onPick={(k) => set({ show: k as Show })}
-            />
+            </div>
             {anyOn && (
               <button type="button" className="fclear" onClick={clearAll}>
                 Clear
@@ -378,6 +403,10 @@ function Menu({
      page: it goes back to the menu's own button. */
   useEffect(() => {
     if (!open) return;
+    // In the sliding row of a phone, a menu cut by the screen's edge slides in
+    // whole as it opens.
+    if (window.matchMedia(PHONE).matches)
+      trigger.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     // On a touch screen a list opening past the foot of the screen (a phone
     // held sideways) is brought into view with its button: the page moves up
     // just enough to show the list's last option, and never so far that the

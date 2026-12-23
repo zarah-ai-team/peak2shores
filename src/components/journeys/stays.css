@@ -118,10 +118,15 @@
   line-height: 1.4;
   text-transform: uppercase;
 }
-/* On a phone or a tablet the pill's words keep 11px. */
+/* On a tablet the pill's words keep 11px, on a phone 12px, a little closer. */
 @media (max-width: 1023.98px), (pointer: coarse) {
   .jst-pill {
-    font-size: 0.6875rem;
+    font-size: var(--type-label);
+  }
+}
+@media (max-width: 600px) {
+  .jst-pill {
+    letter-spacing: 0.12em;
   }
 }
 .jst-body {
@@ -172,7 +177,7 @@
   gap: 0.5rem;
   margin: auto 0 0;
   padding-top: 0.875rem;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -248,6 +253,9 @@
   .jst-grid[data-n='6'] .jst-card:nth-child(n) {
     grid-column: auto;
   }
+  .jst-ph {
+    aspect-ratio: 4 / 3;
+  }
 }
 @media (max-width: 600px) {
   .jst-grid:not([data-n='3'], [data-n='6']) {
@@ -265,7 +273,7 @@
 }
 .hpop-where {
   margin: 0 0 1rem;
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.2em;
   line-height: 1.5;
@@ -275,10 +283,10 @@
 
 /* The gallery: one photograph at a time, crossfading. A sideways swipe
    anywhere on it, its arrows included, turns the photograph; an up or down
-   one scrolls the pop-up. */
+   one scrolls the pop-up, and two fingers enlarge it. */
 .hpop-gal {
   position: relative;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .hpop-frame {
   position: relative;
@@ -287,13 +295,38 @@
   border-radius: 0.75rem;
   background: var(--color-stone);
 }
-/* On a short screen (a phone held sideways) a 3:2 photograph would be taller
-   than the pop-up, its arrows at or past its foot: the frame takes a wider
-   cut of it instead, so the whole photograph and its arrows show. */
+/* A phone: the photograph from edge to edge of the pop-up. */
+@media (max-width: 40rem) and (min-height: 500.02px) {
+  .hpop-gal {
+    margin-inline: -1.25rem;
+  }
+  .hpop-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+}
+/* On a short screen a photograph the pop-up's width would be taller than the
+   pop-up, its arrows at or past its foot: the frame takes a wider cut of it
+   instead, so the whole photograph and its arrows show. A phone held
+   sideways has the width to keep the photograph's own shape, and shows the
+   tabs under it begin. */
 @media (max-height: 500px) {
   .hpop-frame {
     aspect-ratio: auto;
     height: min(45svh, 15rem);
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hpop-where {
+    margin-bottom: 0.5rem;
+  }
+  .hpop-gal {
+    width: min(100%, calc(min(50svh, 20rem) * 1.5));
+    margin-inline: auto;
+  }
+  .hpop-frame {
+    aspect-ratio: 3 / 2;
+    height: auto;
   }
 }
 .hpop-slide {
@@ -412,12 +445,18 @@
 .hpop-tabs::-webkit-scrollbar {
   display: none;
 }
-/* On a phone the tabs take two lines, so every tab shows in full. */
+/* On a phone the tabs take two lines, so every tab shows in full. Held
+   sideways, they follow the photograph closely, to be seen under it. */
 @media (max-width: 40rem) {
   .hpop-tabs {
     flex-wrap: wrap;
     row-gap: 0;
     overflow: visible;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hpop-tabs {
+    margin-top: 0.5rem;
   }
 }
 .hpop-tab {
@@ -430,9 +469,9 @@
   background: none;
   color: var(--color-muted);
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: var(--type-label);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
@@ -495,7 +534,7 @@
   color: var(--color-navy);
   font-size: var(--pill-fs);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;

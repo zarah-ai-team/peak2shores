@@ -4,6 +4,7 @@ import '@/components/home/home.css';
 import '@/components/story/story.css';
 import { WayReveal as Reveal } from '@/components/experiences/WayReveal';
 import { PhotoHero } from '@/components/ui/PhotoHero';
+import { SlideRow } from '@/components/ui/SlideRow';
 import { DarkCta } from '@/components/ui/DarkCta';
 import { StoryPrinciples } from '@/components/story/StoryPrinciples';
 import { getPageContent, getSiteSettings, jsonLd, pageMetadata } from '@/lib/content';
@@ -87,15 +88,8 @@ export default async function OurStoryPage() {
                 {paragraph}
               </p>
             ))}
-            {/* The facts of his story, as the paragraph above gives them. */}
-            <dl className="st-facts">
-              {FACTS.map((fact) => (
-                <div key={fact.term}>
-                  <dt>{fact.term}</dt>
-                  <dd>{fact.detail}</dd>
-                </div>
-              ))}
-            </dl>
+            {/* No Switzerland / Miami / Three decades boxes: Marc asked not to repeat
+                them (the client's list of 21 December 2026). */}
           </div>
         </Reveal>
 
@@ -140,7 +134,7 @@ export default async function OurStoryPage() {
         </Reveal>
 
         {/* 04 — The name: one large line, its words filled with photographs, over four
-            staggered frames, then what it means. */}
+            frames in one straight row, then what it means. */}
         <Reveal className="st-name" labelledBy="route-title">
           <h2 id="route-title" className="st-name-t" data-no-settle>
             {/* Each word filled with its own photograph: the Mönch's
@@ -157,7 +151,7 @@ export default async function OurStoryPage() {
                     src={stop.src}
                     alt={stop.alt}
                     fill
-                    sizes="(min-width: 1100px) 22vw, 46vw"
+                    sizes={stop.sizes ?? '(min-width: 768px) 23vw, 46vw'}
                     className="fill photo-grade"
                     style={stop.pos ? { objectPosition: stop.pos } : undefined}
                   />
@@ -202,7 +196,7 @@ export default async function OurStoryPage() {
               <span key={part}>{i < all.length - 1 ? `${part}.` : part}</span>
             ))}
           </p>
-          <div className="st-strip" data-no-settle>
+          <SlideRow className="st-strip" label="On the road, in pictures" data-no-settle>
             <ul className="st-strip-run">
               {[...ROAD, ...ROAD].map((photo, i) => (
                 <li
@@ -221,7 +215,7 @@ export default async function OurStoryPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </SlideRow>
         </Reveal>
       </div>
 
@@ -245,23 +239,20 @@ const MARC = {
   },
 };
 
-/** The founder's facts, as his story (founder.body) states them. */
-const FACTS = [
-  { term: 'Switzerland', detail: 'Born and raised' },
-  { term: 'Miami', detail: 'Home for more than 25 years' },
-  { term: 'Three decades', detail: 'In travel and hospitality' },
-];
-
 /** The four ideas of the name (founder.name.stops), each told by a photograph from the road. */
-const NAME: { src: string; alt: string; pos?: string }[] = [
+const NAME: { src: string; alt: string; pos?: string; sizes?: string }[] = [
   {
     src: '/images/drive/marc-matterhorn-trail.jpg',
     alt: 'Marc Haeni on a mountain trail above Zermatt, the Matterhorn behind him',
   },
   {
-    // Butterfly Valley, Fethiye: Pexels 12193796 (credits.json, story-shores-frame).
-    src: '/images/story/shores-frame.jpg',
-    alt: 'A turquoise cove from above, boats moored off a long beach beneath green cliffs',
+    // Capri, a stop on La Dolce Vita (Marc's own photograph), in place of a stock
+    // cove in Turkey, which is not on our journeys (22 December 2026).
+    src: '/images/drive/italy-capri-marina-grande.jpg',
+    alt: 'Colorful waterfront and boats at Marina Grande on Capri, below limestone cliffs',
+    pos: '40% 50%',
+    // A 3:2 photograph in an upright 4:5 frame is drawn 1.9 times its width.
+    sizes: '(min-width: 768px) 42vw, 87vw',
   },
   {
     // A canal in Venice: Pexels 10768371 (credits.json, story-places-frame).
@@ -284,13 +275,16 @@ const PRINCIPLE_PHOTOS: { img: string; alt: string; pos?: string }[] = [
     pos: '50% 35%',
   },
   {
-    img: '/images/home/hw-seamless-dolomites-hotel.jpg',
-    alt: 'A grand hotel on the shore of a mountain lake beneath the Dolomites',
+    // Curated: a place on our own journeys (Swiss Elegance, Stresa), not Lake
+    // Misurina in the Dolomites (the client's list of 21 December 2026).
+    img: '/images/drive/italy-lake-maggiore-isola-bella-alps.jpg',
+    alt: 'Isola Bella and its terraced gardens on Lake Maggiore, the snow-capped Alps beyond',
+    pos: '56% 50%',
   },
   {
     img: '/images/drive/switzerland-alpine-cheesemaker.jpg',
     alt: 'An alpine cheesemaker in his white apron beside the copper cauldron of his dairy',
-    pos: '50% 35%',
+    pos: '50% 20%',
   },
   {
     img: '/images/drive/switzerland-guests-grindelwald-bench.jpg',
@@ -298,16 +292,20 @@ const PRINCIPLE_PHOTOS: { img: string; alt: string; pos?: string }[] = [
   },
 ];
 
-/** Guests on the road, for the film strip. */
+/**
+ * Guests on the road, for the film strip. Its frames come in turn, upright,
+ * landscape, square (story.css): each photograph stands where its own shape
+ * does, the group in Lucerne in a landscape one, so that nobody is cut off.
+ */
 const ROAD: { src: string; alt: string; pos?: string }[] = [
-  {
-    src: '/images/drive/switzerland-guests-lucerne-chapel-bridge.jpg',
-    alt: 'A group of guests by the Chapel Bridge and Water Tower in Lucerne',
-  },
   {
     src: '/images/drive/switzerland-guests-jungfraujoch.jpg',
     alt: 'Guests in the snow beside the Swiss flag on the Jungfraujoch',
     pos: '50% 60%',
+  },
+  {
+    src: '/images/drive/switzerland-guests-lucerne-chapel-bridge.jpg',
+    alt: 'A group of guests by the Chapel Bridge and Water Tower in Lucerne',
   },
   {
     src: '/images/drive/south-africa-guests-african-feast.jpg',

@@ -172,6 +172,13 @@ const DRAWINGS: Record<WayIconName, string[]> = {
     'M12 12.5 9 20',
     'M12 12.5 15 20',
   ],
+  // An event ticket: notched at each end, the tear line across it.
+  ticket: [
+    'M3 9V7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V9a3 3 0 0 0 0 6v1.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V15a3 3 0 0 0 0-6Z',
+    'M14 6v2',
+    'M14 11v2',
+    'M14 16v2',
+  ],
   // Three waves.
   wave: [
     'M2.5 8.5c2.4 0 2.4-2 4.75-2s2.35 2 4.75 2 2.4-2 4.75-2 2.35 2 4.75 2',

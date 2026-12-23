@@ -476,7 +476,8 @@ export const journey: Journey = {
        12 December 2026); the three shared titles and the closing quote are
        the constants every journey shows. `intro`: an opening line on every
        journey (the same list); its words here are the document's own
-       suggestion for this journey, which Marc has still to confirm. */
+       suggestion for this journey, which Marc approved on 8 December 2026
+       (the client's list of 21 December 2026). */
     difference: {
       intro: 'A more personal, thoughtfully paced and immersive way to experience the Adriatic.',
       items: [

@@ -72,6 +72,12 @@
   text-transform: uppercase;
   color: var(--p2s-blue);
 }
+@media (max-width: 600px) {
+  .wws-place,
+  .wws-lab {
+    font-size: var(--type-label);
+  }
+}
 .wws-text h2 {
   margin: 0 0 1.25rem;
   font-family: var(--font-display);
@@ -121,7 +127,7 @@
   font-size: var(--pill-fs);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--caps-ls);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;

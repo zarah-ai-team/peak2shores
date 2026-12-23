@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 import { AvailabilityTag } from '@/components/ui/AvailabilityTag';
-import { availability } from '@/lib/availability';
+import { Tied } from '@/components/ui/Tied';
+import { availabilityText } from '@/lib/availability';
 import type { Journey } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
 import { scheduledDepartures } from '@/lib/data/journeyRates';
@@ -33,7 +34,9 @@ const tied = (range: string) =>
  * The departure with each date range kept whole while the line allows it, so
  * two departures break at "or": "May 22 – 29 or" over "October 16 – 23, 2027",
  * never after the second range's dash. A range too wide for its column on its
- * own still wraps inside itself, after its dash (`tied`; jy-top.css).
+ * own still wraps inside itself, after its dash (`tied`; jy-top.css). After a
+ * list of dates ("April 11, May 16, September 12") the "or" may leave the last
+ * one, so nothing is cut off where a reader's text is much larger.
  */
 function DepartureWindow({ text }: { text: string }) {
   const ranges = text.split(/\s+or\s+/).map(tied);
@@ -41,7 +44,9 @@ function DepartureWindow({ text }: { text: string }) {
   return ranges.map((range, i) => (
     <Fragment key={i}>
       {i > 0 && ' '}
-      <span className="dw">{i < ranges.length - 1 ? `${range}\u00a0or` : range}</span>
+      <span className="dw">
+        {i < ranges.length - 1 ? `${range}${range.includes('–') ? '\u00a0' : ' '}or` : range}
+      </span>
     </Fragment>
   ));
 }
@@ -192,7 +197,7 @@ export function JyHero({ journey }: { journey: Journey }) {
     },
     past
       ? { k: 'Status', v: 'Departed' }
-      : { k: 'Status', v: availability[status.status].label, live: true },
+      : { k: 'Status', v: availabilityText(status), live: true },
   ];
 
   /* `data-header="solid-on-scroll"`: the site header turns to its solid bar as
@@ -217,7 +222,9 @@ export function JyHero({ journey }: { journey: Journey }) {
           <i aria-hidden>/</i>
           <CountryLine country={journey.country} caps />
         </p>
-        <h1 id="jy-h1">{titleOf(journey)}</h1>
+        <h1 id="jy-h1">
+          <Tied>{titleOf(journey)}</Tied>
+        </h1>
         {/* The journey's tagline, only where Marc gives one: never the route
             in words ("From Bologna to Venice"), which the timeline below
             already shows. */}
@@ -229,7 +236,12 @@ export function JyHero({ journey }: { journey: Journey }) {
             <dt>{f.k}</dt>
             <dd className={f.live ? 'live' : undefined}>
               {f.live ? (
-                <AvailabilityTag status={status.status} tone="dark" className="jy-avl" />
+                <AvailabilityTag
+                  status={status.status}
+                  limited={status.limited}
+                  tone="dark"
+                  className="jy-avl"
+                />
               ) : (
                 f.v
               )}

@@ -1,0 +1,139 @@
+/*
+ * The Circle pop-up of a journey page (CirclePrompt; the client's list of
+ * 21 December 2026, B7). Small and calm: an ivory card edged in a hairline,
+ * bottom left from a tablet up (the floating "Connect with our team" keeps
+ * the bottom right), a sheet at the foot of a phone's screen that stands on
+ * the journey's booking bar while it shows. The house navy and blues, Newsreader
+ * for the line, Instrument Sans for the rest; no blur. Under the site menu
+ * (40) and over the booking bar (30). Every rule is scoped to `.cp`, so it
+ * holds whatever order the stylesheets arrive in.
+ */
+.cp {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 35;
+  box-sizing: border-box;
+  width: min(25rem, calc(100vw - 3rem));
+  /* Never taller than the room between the header and the booking bar, so
+     its close button is always on screen; anything more scrolls inside it. */
+  max-height: calc(100vh - var(--foot, 0px) - var(--nav-h, 4.25rem) - 2.25rem);
+  max-height: calc(100dvh - var(--foot, 0px) - var(--nav-h, 4.25rem) - 2.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-ivory);
+  color: var(--color-body);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(14 47 66 / 0.45);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  animation: cp-rise 0.55s var(--ease-editorial) both;
+  transition: bottom 0.35s var(--ease-editorial);
+}
+.cp[data-over-bar] {
+  bottom: calc(var(--foot, 0px) + 0.75rem);
+}
+/* Focus is moved to the card as it appears, for a screen reader; it is not
+   something the guest chose, so no ring for it. */
+.cp:focus {
+  outline: none;
+}
+.cp .cp-x {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-editorial);
+}
+.cp .cp-x svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+@media (hover: hover) {
+  .cp .cp-x:hover {
+    background: var(--color-panel);
+  }
+}
+.cp .cp-x:focus-visible {
+  outline: 2px solid var(--color-brand-deep);
+  outline-offset: -2px;
+}
+.cp .cp-lab {
+  margin: 0;
+  padding-right: 2.5rem;
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-stone-text);
+}
+.cp .cp-h {
+  margin: 0.625rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--color-ink);
+}
+.cp .cp-t {
+  margin: 0.625rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-body);
+}
+.cp .cp-form {
+  margin-top: 1rem;
+}
+@media (max-width: 600px) {
+  .cp {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 1.375rem 1.25rem calc(1.125rem + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 -0.75rem 2rem -1rem rgb(14 47 66 / 0.35);
+  }
+  .cp[data-over-bar] {
+    bottom: var(--foot, 0px);
+    padding-bottom: 1.125rem;
+  }
+  .cp .cp-h {
+    font-size: 1.375rem;
+  }
+}
+@keyframes cp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .cp {
+    border: 1px solid CanvasText;
+  }
+}

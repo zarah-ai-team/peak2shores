@@ -713,8 +713,10 @@ html[data-nav-open] {
     opacity 260ms var(--ease-exit),
     visibility 0s linear 260ms;
 }
+/* No section stands open beside the names on a phone: each at full white. */
 .menu-drill .menu-chapter {
   min-height: 56px;
+  color: #fff;
 }
 .menu-drill .menu-chapter-label {
   font-size: max(26px, 1.625rem);

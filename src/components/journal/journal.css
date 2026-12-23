@@ -1,0 +1,1876 @@
+/* ==========================================================================
+   The Journal: Marc's travel books (point C9, the client's list of 21
+   December 2026). Marc's approved concept, set in the site's own system:
+   Newsreader and Instrument Sans, the site's navy and blues, its pill
+   buttons and round arrows (`.hc`, home.css), no frosted glass, no sand or
+   brown, no cursor ripple. Kept from the concept: the soft blue sky, the 3D
+   shelf, the books, the tickets and their shadows.
+
+   Every rule is scoped under `.jb` (and `.hc.jb` where it meets a home.css
+   rule), so it wins by specificity whatever order the stylesheets load in.
+   Inside the open book, sizes are in the book's container units (cqw), as in
+   the concept, with floors that keep the words readable.
+   ========================================================================== */
+
+/* -- The page ground: the concept's sky, soft light in its corners --------- */
+.hc.jb {
+  position: relative;
+  overflow-x: clip;
+  color: #141d24;
+  font-family: var(--font-ui);
+  font-variant-numeric: lining-nums;
+  background:
+    radial-gradient(44vw 44vw at 8% 0, rgb(122 204 253 / 0.32), rgb(122 204 253 / 0) 70%),
+    radial-gradient(36vw 36vw at 100% 560px, rgb(9 74 122 / 0.16), rgb(9 74 122 / 0) 70%),
+    radial-gradient(34vw 30vw at 45% 820px, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 70%),
+    linear-gradient(
+      180deg,
+      #e6f4fc 0,
+      #bfe1f4 340px,
+      #8ec6e8 640px,
+      #5fa4d2 900px,
+      #4d93c3 1100px,
+      #4d93c3 100%
+    );
+}
+.hc.jb .jb-lab {
+  color: var(--color-acqua-text);
+}
+/* Over the Letters' blue, where the label's own blue is 3.5:1. */
+.hc.jb .jb-letters .jb-lab {
+  color: var(--color-navy);
+}
+.hc.jb .jb-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--title-weight);
+  font-size: var(--h2);
+  line-height: 1.05;
+  letter-spacing: -0.014em;
+  color: #141d24;
+  text-wrap: balance;
+}
+.jb .jb-img {
+  object-fit: cover;
+}
+/* A backdrop softened in the page, not shipped as a blurred file. */
+.jb .jb-img-blur {
+  filter: blur(18px) saturate(1.05);
+  transform: scale(1.15);
+}
+.jb .jb-fill {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* -- Buttons: the site's pills and round arrows ---------------------------- */
+.hc.jb .btn.btn-ink {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #fff;
+}
+.hc.jb .btn.jb-btn-line {
+  background: transparent;
+  color: var(--color-navy);
+  border: 1px solid rgb(14 47 66 / 0.55);
+}
+@media (hover: hover) {
+  .hc.jb .btn.btn-ink:hover,
+  .hc.jb .btn.jb-btn-line:hover {
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
+    color: #fff;
+  }
+}
+/* The round arrows on the light grounds: an ink edge, the brand blue under
+   the pointer, faint at the end of a row. */
+.hc.jb :is(.jb-shelf, .jb-letters, .jb-book) .circ {
+  border-color: rgb(20 29 36 / 0.45);
+  color: #141d24;
+}
+@media (hover: hover) {
+  .hc.jb :is(.jb-shelf, .jb-letters, .jb-book) .circ:hover {
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
+    color: #fff;
+  }
+}
+.hc.jb :is(.jb-shelf, .jb-letters, .jb-book) .circ:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+.jb .jb-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* -- Title --------------------------------------------------------------- */
+.jb .jb-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(3rem, 5.5vw, 5.5rem) 1.25rem 0.5rem;
+  text-align: center;
+}
+.jb .jb-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 5.2vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #141d24;
+}
+/* The words rise in one after another, once, as the page opens. */
+.jb .jb-w {
+  display: inline-block;
+  animation: jb-word 0.6s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@keyframes jb-word {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* -- The shelf ------------------------------------------------------------- */
+.jb .jb-shelf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 2.5rem 0 6.5rem;
+  overflow: hidden;
+}
+.jb .jb-fan {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  perspective: 1600px;
+  touch-action: pan-y;
+}
+.jb .jb-sbook {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 270px;
+  height: 360px;
+  margin: -180px 0 0 -135px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 4px 12px 12px 4px;
+  background: var(--color-stone);
+  /* Two page edges, then the book's shadow on the sky. */
+  box-shadow:
+    5px 4px 0 rgb(255 255 255 / 0.85),
+    9px 8px 0 rgb(11 92 133 / 0.12),
+    0 30px 50px rgb(11 40 60 / 0.25);
+  transition:
+    transform 0.7s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.7s cubic-bezier(0.32, 0.72, 0, 1),
+    filter 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.jb .jb-sbook:focus-visible {
+  outline: 2px solid var(--color-acqua-text);
+  outline-offset: 3px;
+}
+.jb .jb-sbook-t {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 58px 18px 0;
+  color: var(--color-navy);
+  pointer-events: none;
+}
+.jb .jb-sbook-k {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.jb .jb-sbook-n {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.jb .jb-sbook-n-long {
+  font-size: 24px;
+}
+.jb .jb-shelf-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 0 1.25rem;
+}
+.jb .jb-shelf-now {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 15rem;
+  text-align: center;
+}
+.jb .jb-shelf-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.95vw, 1.875rem);
+  line-height: 1.1;
+}
+.jb .jb-shelf-line {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #10202b;
+}
+.jb .jb-shelf-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: -0.5rem;
+}
+.jb .jb-shelf .jb-hint {
+  color: #10202b;
+}
+
+/* -- The open book --------------------------------------------------------- */
+.jb .jb-book {
+  position: relative;
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem clamp(0.625rem, 4vw, 4rem) 1.75rem;
+  background:
+    radial-gradient(46vw 46vw at 0 0, rgb(122 204 253 / 0.3), rgb(122 204 253 / 0) 70%),
+    radial-gradient(38vw 38vw at 100% 40%, rgb(1 143 201 / 0.12), rgb(1 143 201 / 0) 70%),
+    linear-gradient(180deg, #eaf3f8 0%, var(--color-stone) 55%, #e8f1f6 100%);
+}
+.jb .jb-book-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  width: 100%;
+  max-width: 80rem;
+  text-align: center;
+}
+.jb .jb-book-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--title-weight);
+  font-size: clamp(1.625rem, 2vw, 2.125rem);
+  line-height: 1.1;
+  color: #141d24;
+}
+.jb .jb-book-title:focus {
+  outline: none;
+}
+.jb .jb-book-line {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+/* The book: as wide as the screen's height allows, so the double page and
+   its controls fit in one screen under the header (on a short laptop window
+   too: see "Short windows" below). */
+.jb .jb-bk {
+  container: jb-book / inline-size;
+  position: relative;
+  width: min(100%, 1280px, max(640px, calc((100svh - var(--nav-h) - 12.5rem) * 1.72)));
+  margin-top: auto;
+}
+.jb .jb-stage {
+  position: relative;
+  height: 57cqw;
+  perspective: 2200px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;
+}
+.jb :is(.jb-stage, .jb-ph-stage):focus {
+  outline: none;
+}
+.jb .jb-spw {
+  position: absolute;
+  left: 11cqw;
+  top: 2cqw;
+  width: 78cqw;
+  height: 52cqw;
+  transition:
+    transform 0.8s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.jb .jb-spi {
+  position: absolute;
+  inset: 0;
+}
+.jb .jb-sp {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: var(--color-stone);
+  color: #141d24;
+  box-shadow:
+    0 2cqw 4cqw rgb(11 40 60 / 0.28),
+    0 0.2cqw 0.5cqw rgb(11 40 60 / 0.18);
+}
+/* A page beside the open one, brought forward by a click. */
+.jb .jb-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  padding: 0;
+  border: 0;
+  border-radius: 1cqw;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* The cover: it opens like a door on its left edge. */
+.jb .jb-cover {
+  position: absolute;
+  left: 50%;
+  top: 2.5cqw;
+  z-index: 50;
+  width: 36cqw;
+  aspect-ratio: 3 / 4;
+  margin-left: -18cqw;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 0.6cqw 1.4cqw 1.4cqw 0.6cqw;
+  background: var(--color-stone);
+  transform-origin: left center;
+  box-shadow:
+    0.5cqw 0.4cqw 0 #eef5f9,
+    1cqw 0.8cqw 0 #c3dae8,
+    1.4cqw 1.2cqw 0 #e8f1f6,
+    0 3cqw 5cqw rgb(11 40 60 / 0.3);
+  transition:
+    transform 0.9s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.9s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.jb .jb-cover[data-open] {
+  transform: rotateY(-105deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.jb .jb-cover:focus-visible {
+  outline: 2px solid var(--color-acqua-text);
+  outline-offset: 3px;
+}
+.jb .jb-cover-t {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 4cqw 2.4cqw 0;
+  color: var(--color-navy);
+}
+.jb .jb-cover-k {
+  font-size: clamp(10px, 0.85cqw, 12px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.jb .jb-cover-n {
+  font-family: var(--font-display);
+  font-size: 4.3cqw;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* The controls under the book. */
+.jb .jb-ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: auto;
+}
+.jb .jb-ctl-pages {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.jb .jb-ctl-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 13rem;
+  margin: 0;
+  text-align: center;
+}
+.jb .jb-ctl-name > span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.jb .jb-ctl-count {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+.jb .jb-ctl-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+/* The double page's controls fit in the window with it: a Tab onto one of
+   them must not scroll the page (globals.css keeps 5rem clear at the foot). */
+.jb .jb-book:not(.jb-book-ph) .jb-ctl button {
+  scroll-margin-bottom: -5rem;
+}
+/* Short windows (a 1280×720 or 1366×768 laptop, 590-660px under the
+   browser's bars): the controls stand in one row, in reading order (the page
+   arrows, then the two buttons), and the margins close up, so the double page
+   can be about 100px wider and its words still fit (At the table needs a book
+   about 700px wide). The page's own height budget is 8rem instead of 12.5rem. */
+@media (max-height: 760px) {
+  .jb .jb-book:not(.jb-book-ph) {
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+  }
+  .jb .jb-book:not(.jb-book-ph) .jb-bk {
+    width: min(100%, 1280px, max(640px, calc((100svh - var(--nav-h) - 8rem) * 1.72)));
+  }
+  .jb .jb-book:not(.jb-book-ph) .jb-ctl {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+  }
+}
+
+/* -- Inside a double page -------------------------------------------------- */
+.jb .jb-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.jb .jb-shade-bottom {
+  background: linear-gradient(to top, rgb(10 34 50 / 0.55) 0%, rgb(10 34 50 / 0) 45%);
+}
+.jb .jb-shade-top {
+  background: linear-gradient(to bottom, rgb(10 34 50 / 0.5) 0%, rgb(10 34 50 / 0) 42%);
+}
+.jb .jb-shade-soft {
+  opacity: 0.6;
+}
+.jb .jb-cap {
+  position: absolute;
+  left: 2.4cqw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqw;
+  max-width: 60%;
+  color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
+}
+.jb .jb-cap-bottom {
+  bottom: 2.2cqw;
+}
+.jb .jb-cap-top {
+  top: 2.2cqw;
+}
+.jb .jb-lb {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: clamp(11px, 0.85cqw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.jb .jb-hl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3.6cqw;
+  line-height: 1;
+}
+/* A photograph's credit, bottom right. */
+.jb .jb-cr {
+  position: absolute;
+  right: 1.2cqw;
+  bottom: 0.9cqw;
+  z-index: 7;
+  max-width: 55%;
+  margin: 0;
+  font-size: clamp(10px, 0.7cqw, 11px);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-align: right;
+  color: rgb(255 255 255 / 0.92);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
+}
+.jb .jb-micro {
+  margin: 0.5cqw 0 0;
+  font-size: clamp(9.5px, 0.6cqw, 10px);
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* 3 Marc's postcard: his photograph as a print, then the card, white. */
+.jb .jb-pc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+  width: 34cqw;
+  transform: translate(-50%, -50%);
+}
+.jb .jb-print {
+  padding: 1.1cqw;
+  background: #fff;
+  box-shadow: 0 1.2cqw 2.6cqw rgb(10 34 50 / 0.3);
+}
+.jb .jb-print-in {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.jb .jb-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.8cqw;
+  aspect-ratio: 1.62 / 1;
+  padding: 1.8cqw 2cqw;
+  background: #fff;
+  color: #2b2b2b;
+  box-shadow: 0 1.2cqw 2.6cqw rgb(10 34 50 / 0.3);
+}
+.jb .jb-card-l {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-right: 1.8cqw;
+  border-right: 1px solid rgb(20 29 36 / 0.25);
+}
+.jb .jb-card-h {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.4cqw;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.jb .jb-note {
+  margin: auto 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(13px, 1.35cqw, 18px);
+  line-height: 1.5;
+}
+.jb .jb-sign {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(12px, 1.2cqw, 16px);
+}
+.jb .jb-card-r {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.jb .jb-stamp {
+  align-self: flex-end;
+  width: 5cqw;
+  aspect-ratio: 1;
+  padding: 0.35cqw;
+  border: 1px solid rgb(20 29 36 / 0.35);
+  background: #fff;
+}
+.jb .jb-stamp-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.jb .jb-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  margin-top: auto;
+}
+.jb .jb-lines span {
+  display: block;
+  border-bottom: 1px solid rgb(20 29 36 / 0.35);
+}
+.jb .jb-card-place {
+  margin: 1.2cqw 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(12px, 1cqw, 14px);
+  text-align: center;
+}
+
+/* 4 Our guests: a perforated stamp of a card, tilted, bottom right. */
+.jb .jb-perf {
+  --r: 0.3cqw;
+  --p: 0.45cqw;
+  padding: var(--p);
+  background: #fff;
+  -webkit-mask:
+    radial-gradient(circle var(--r), #0000 97%, #000) calc(var(--p) * -1) calc(var(--p) * -1) /
+      calc(var(--p) * 2) calc(var(--p) * 2) round,
+    linear-gradient(#000 0 0) content-box;
+  -webkit-mask-composite: source-over;
+  mask:
+    radial-gradient(circle var(--r), #0000 97%, #000) calc(var(--p) * -1) calc(var(--p) * -1) /
+      calc(var(--p) * 2) calc(var(--p) * 2) round,
+    linear-gradient(#000 0 0) content-box;
+  mask-composite: add;
+}
+.jb .jb-gs {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  z-index: 3;
+  width: 33%;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(0 1cqw 1.6cqw rgb(10 34 50 / 0.3));
+}
+/* The card is as tall as what is on it: about 3:2 on a large book, taller on
+   a small one, where a fixed 3:2 squeezed the guests' photograph to a strip. */
+.jb .jb-gs-in {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqw;
+  padding: 1cqw 1.3cqw 1.2cqw;
+  color: #2b2b2b;
+}
+.jb .jb-gs-h {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(12px, 0.95cqw, 14px);
+  text-align: center;
+}
+/* The left column, with the place and the photograph, is the wider: the
+   stamp and postmark need less. */
+.jb .jb-gs-cols {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  column-gap: 1.2cqw;
+  min-height: 0;
+}
+.jb .jb-gs-l {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+  min-height: 0;
+  padding-right: 1.2cqw;
+  border-right: 1px solid rgb(20 29 36 / 0.3);
+}
+.jb .jb-gs-l .jb-micro {
+  margin: 0;
+}
+/* A long name ("Las Vegas") takes a second line rather than running into
+   the postmark. */
+.jb .jb-gs-place {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(11px, 1.55cqw, 22px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.jb .jb-gs-photo {
+  position: relative;
+  flex: none;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+.jb .jb-gs-r {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.jb .jb-gs-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4cqw;
+  color: #3b4650;
+}
+.jb .jb-postmark {
+  position: relative;
+  z-index: 2;
+  width: 5.6cqw;
+  margin-right: -1.9cqw;
+}
+.jb .jb-gs-stamp {
+  --r: 0.18cqw;
+  --p: 0.28cqw;
+  width: 4cqw;
+  transform: rotate(3deg);
+}
+.jb .jb-gs-card-plain .jb-gs-stamp {
+  width: 5.5cqw;
+}
+.jb .jb-gs-stamp-in {
+  aspect-ratio: 4 / 5;
+  padding: 0.25cqw;
+  border: 1px solid rgb(20 29 36 / 0.4);
+  background: var(--color-panel);
+}
+.jb .jb-gs-words {
+  margin: auto 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(12px, 1cqw, 14px);
+  line-height: 1.5;
+  text-align: center;
+}
+.jb .jb-gs-by {
+  margin: 0.4cqw 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(11px, 0.8cqw, 12px);
+  text-align: center;
+}
+
+/* 5 Film: on the night ground; an upright film stands in the middle. */
+.jb .jb-sp-film {
+  background: var(--color-navy-deep);
+}
+.jb .jb-film-bd,
+.jb .jb-film-still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.jb .jb-film-v {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.jb .jb-sp .jb-film-portrait {
+  left: 50%;
+  right: auto;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  transform: translateX(-50%);
+}
+.jb .jb-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8cqw;
+  height: 8cqw;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-navy);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1.4cqw 3cqw rgb(8 30 45 / 0.3);
+}
+.jb .jb-play svg {
+  width: 36%;
+  height: 36%;
+  margin-left: 8%;
+}
+@media (hover: hover) {
+  .jb .jb-play:hover {
+    background: var(--color-brand-deep);
+    color: #fff;
+  }
+}
+.jb :is(.jb-sp-film, .jb-ph-film, .jb-circle) :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* 6 At the table: the notebook page on the left, the place card on the right. */
+.jb .jb-sp-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--color-ivory);
+}
+/* Words that outgrow the page scroll within it rather than being cut off
+   (none do today: see the small books below). */
+.jb .jb-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  min-height: 0;
+  padding: 2.6cqw;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  background: linear-gradient(160deg, #fcfeff 0%, #eef5f9 55%, #e2edf3 100%);
+}
+/* The photograph takes the room the words leave. */
+.jb .jb-tb-photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 6cqw;
+  overflow: hidden;
+  border-radius: 0.6cqw;
+}
+/* A small book (a short window): the words keep their 12px floor, so the
+   page closes up around them and the photograph may shrink further. With
+   the short-window layout every table page fits from 640px (India, the
+   longest, with a photograph about 80px tall at 700px). */
+@container jb-book (max-width: 780px) {
+  .jb .jb-paper {
+    gap: 0.9cqw;
+    padding: 2.2cqw;
+  }
+  .jb .jb-tb-photo {
+    min-height: 0;
+  }
+}
+.jb .jb-paper .jb-lb {
+  color: var(--color-acqua-text);
+}
+.jb .jb-tb-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.8cqw;
+  line-height: 1.05;
+}
+.jb .jb-tb-where {
+  margin: 0;
+  font-size: clamp(12px, 0.95cqw, 14px);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+.jb .jb-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.4cqw;
+  row-gap: 0.7cqw;
+  margin: 0;
+  padding-top: 1cqw;
+  border-top: 1px solid rgb(20 29 36 / 0.14);
+  font-size: clamp(12px, 0.95cqw, 14px);
+  line-height: 1.4;
+}
+.jb .jb-rows > div {
+  display: contents;
+}
+.jb .jb-rows dt {
+  padding-top: 0.2em;
+  font-size: clamp(10px, 0.75cqw, 11px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.jb .jb-rows dd {
+  margin: 0;
+}
+.jb .jb-tb-side {
+  position: relative;
+  overflow: hidden;
+}
+.jb .jb-place {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqw;
+  padding: 0.8cqw;
+  border-radius: 1.4cqw;
+  background: #fff;
+  color: #141d24;
+}
+.jb .jb-tb-side .jb-place {
+  position: absolute;
+  left: 50%;
+  top: 3.2cqw;
+  z-index: 2;
+  width: 27cqw;
+  transform: translateX(-50%);
+  box-shadow: 0 0.6cqw 1.8cqw rgb(0 0 0 / 0.22);
+}
+.jb .jb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25cqw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: 0.8cqw;
+}
+.jb .jb-grid li {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.jb .jb-place-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqw;
+  padding: 0.2cqw 0.6cqw 0.4cqw;
+}
+.jb .jb-place-name {
+  margin: 0;
+  font-size: clamp(13px, 1.2cqw, 16px);
+  font-weight: 500;
+}
+.jb .jb-place-kind {
+  margin: 0;
+  font-size: clamp(11px, 0.8cqw, 12px);
+  color: var(--color-muted);
+}
+.jb .jb-place-saved {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  font-size: clamp(11px, 0.8cqw, 12px);
+  color: var(--color-acqua-text);
+}
+.jb .jb-place-saved svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* 7 Fun fact: a note clipped to the photograph. */
+.jb .jb-fact-place {
+  position: absolute;
+  left: 2.2cqw;
+  bottom: 2cqw;
+  z-index: 7;
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.4);
+}
+.jb .jb-fact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1cqw;
+  padding: 3.4cqw 1.5cqw 1.5cqw;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 1.2cqw 2.6cqw rgb(10 34 50 / 0.3);
+}
+.jb .jb-sp .jb-fact {
+  position: absolute;
+  left: 4%;
+  top: 7%;
+  z-index: 7;
+  width: 18cqw;
+  min-height: 20cqw;
+  transform: rotate(-2deg);
+}
+.jb .jb-clip {
+  position: absolute;
+  top: -1.5cqw;
+  left: 2.2cqw;
+  width: 2cqw;
+  color: #5e7a86;
+}
+.jb .jb-fact-h {
+  margin: 0;
+  font-size: clamp(14px, 1.7cqw, 23px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-acqua-text);
+}
+.jb .jb-fact-t {
+  margin: 0;
+  font-size: clamp(11px, 0.92cqw, 13px);
+  letter-spacing: 0.05em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: #141d24;
+}
+.jb .jb-fact-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  min-width: 30px;
+  min-height: 30px;
+  margin-top: auto;
+  border: 1px solid rgb(20 29 36 / 0.5);
+  border-radius: 50%;
+}
+.jb .jb-fact-mark img {
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.35);
+}
+
+/* 8 Moments that stayed: four prints over the softened place. */
+.jb .jb-sp-moments {
+  background: var(--color-navy);
+}
+.jb .jb-mo-bd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.jb .jb-mo-bd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(10 34 50 / 0.22);
+}
+.jb .jb-mo-head {
+  position: absolute;
+  left: 2.6cqw;
+  top: 2.4cqw;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4cqw;
+  color: #fff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.3);
+}
+.jb .jb-mo-head .jb-hl {
+  font-size: 3.2cqw;
+}
+.jb .jb-mo {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jb .jb-sp .jb-mo {
+  position: absolute;
+  left: 3cqw;
+  right: 3cqw;
+  top: 10.5cqw;
+  z-index: 7;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4cqw;
+}
+.jb .jb-mo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqw;
+  min-width: 0;
+  padding: 0.7cqw;
+  border-radius: 1.2cqw;
+  background: #fff;
+  color: #141d24;
+  box-shadow: 0 1.4cqw 3cqw rgb(8 30 45 / 0.25);
+}
+.jb .jb-mo-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0.8cqw;
+}
+.jb .jb-mo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2cqw;
+  min-width: 0;
+  padding: 0 0.3cqw 0.2cqw;
+}
+.jb .jb-mo-date {
+  margin: 0;
+  font-size: clamp(10px, 0.7cqw, 11px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-acqua-text);
+}
+.jb .jb-mo-title {
+  margin: 0;
+  font-size: clamp(12px, 1.05cqw, 15px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.jb .jb-mo-where {
+  margin: 0;
+  font-size: clamp(11px, 0.75cqw, 12px);
+  color: var(--color-muted);
+}
+
+/* 9 Until next time: the mark on the lake-blue ground, and two ways to write. */
+.jb .jb-sp-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  background: var(--color-stone);
+}
+.jb .jb-logo {
+  width: 24cqw;
+  height: auto;
+  filter: drop-shadow(0 0.5cqw 0.7cqw rgb(10 34 50 / 0.14));
+  animation: jb-float 6s ease-in-out infinite;
+}
+@keyframes jb-float {
+  50% {
+    transform: translateY(-0.5cqw);
+  }
+}
+.jb .jb-ico-row {
+  display: flex;
+  gap: 1.8cqw;
+}
+.jb .jb-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgb(14 47 66 / 0.45);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-navy);
+}
+.jb .jb-ico svg {
+  width: 45%;
+  height: 45%;
+}
+@media (hover: hover) {
+  .jb .jb-ico:hover {
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
+    color: #fff;
+  }
+}
+
+/* -- One page to a screen (phones, and screens too short for the spread) --- */
+.jb .jb-book-ph {
+  gap: 1rem;
+  padding: 1.25rem var(--site-gutter) 2.5rem;
+}
+.jb .jb-ph-stage {
+  width: 100%;
+  max-width: 40rem;
+  touch-action: pan-y;
+  /* A turned page comes up near enough to the header for the book's name and
+     its line above it to be wholly under it, not cut in half (BookView). */
+  scroll-margin-top: -0.75rem;
+}
+.jb .jb-ph-cover {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1.25rem;
+  /* The cover's place in front of the pages is the book's own affair: it
+     passes under the header. */
+  isolation: isolate;
+}
+.jb .jb-ph-cover .jb-cover {
+  /* Its title is sized by the cover, which narrows with the window's height. */
+  container-type: inline-size;
+  position: relative;
+  left: auto;
+  top: auto;
+  width: min(74vw, 22rem, calc((100svh - var(--nav-h) - 15rem) * 0.75));
+  min-width: 12rem;
+  margin: 0;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow:
+    4px 3px 0 #eef5f9,
+    8px 6px 0 #c3dae8,
+    11px 9px 0 #e8f1f6,
+    0 22px 40px rgb(11 40 60 / 0.3);
+}
+.jb .jb-ph-cover .jb-cover-t {
+  gap: 0.5rem;
+  padding: 13% 1rem 0;
+}
+.jb .jb-ph-cover .jb-cover-k {
+  font-size: 0.75rem;
+}
+.jb .jb-ph-cover .jb-cover-n {
+  font-size: clamp(1.125rem, 10.4cqi, 2.5rem);
+}
+.jb .jb-ph {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(11 40 60 / 0.16);
+}
+.jb .jb-ph-photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.jb .jb-ph-photo-table {
+  aspect-ratio: 16 / 10;
+}
+.jb .jb-ph-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+.jb .jb-ph-lb {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-acqua-text);
+}
+.jb .jb-ph-hl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: #141d24;
+}
+.jb .jb-ph-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-body);
+}
+.jb .jb-ph-cr {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+/* The postcard, white on white: a hairline instead of the shadow. */
+.jb .jb-ph .jb-print {
+  padding: 0.5rem;
+  box-shadow: 0 8px 20px rgb(10 34 50 / 0.16);
+}
+.jb .jb-ph .jb-card {
+  aspect-ratio: auto;
+  column-gap: 1rem;
+  padding: 1rem;
+  border: 1px solid rgb(20 29 36 / 0.14);
+  box-shadow: none;
+}
+.jb .jb-ph .jb-card-l {
+  padding-right: 1rem;
+}
+.jb .jb-ph .jb-card-h {
+  font-size: 1.5rem;
+}
+/* One page to a screen, the small labels are never under the site's label
+   size (.lab, 12px). */
+.jb .jb-ph .jb-micro {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+}
+.jb .jb-ph .jb-note {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+.jb .jb-ph .jb-sign {
+  font-size: 0.9375rem;
+}
+.jb .jb-ph .jb-stamp {
+  width: 3.5rem;
+  padding: 3px;
+}
+.jb .jb-ph .jb-lines {
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.jb .jb-ph .jb-card-place {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+.jb .jb-ph .jb-gs-card {
+  --r: 3px;
+  --p: 5px;
+  background: var(--color-panel);
+}
+.jb .jb-ph .jb-gs-in {
+  gap: 0.75rem;
+  padding: 1rem;
+}
+.jb .jb-ph .jb-gs-h {
+  font-size: 1rem;
+}
+.jb .jb-ph .jb-gs-cols {
+  column-gap: 1rem;
+}
+.jb .jb-ph .jb-gs-l {
+  gap: 0.4rem;
+  padding-right: 1rem;
+}
+.jb .jb-ph .jb-gs-l .jb-micro {
+  margin: 0;
+}
+.jb .jb-ph .jb-gs-place {
+  font-size: 1.375rem;
+}
+.jb .jb-ph .jb-gs-photo {
+  aspect-ratio: 4 / 5;
+}
+.jb .jb-ph .jb-postmark {
+  width: 4.5rem;
+  margin-right: -1.5rem;
+}
+.jb .jb-ph .jb-gs-stamp {
+  --r: 2px;
+  --p: 3px;
+  width: 3.5rem;
+}
+.jb .jb-ph .jb-gs-stamp-in {
+  padding: 2px;
+}
+.jb .jb-ph .jb-gs-words {
+  font-size: 1rem;
+}
+.jb .jb-ph .jb-gs-by {
+  font-size: 0.9375rem;
+}
+.jb .jb-ph-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-navy-deep);
+}
+.jb .jb-ph-film-portrait {
+  aspect-ratio: auto;
+  height: min(68svh, 34rem);
+}
+/* An upright film is seen whole on a phone. */
+.jb .jb-ph-film-portrait .jb-img,
+.jb .jb-ph-film .jb-film-v {
+  object-fit: contain;
+}
+.jb .jb-ph .jb-rows {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.2rem;
+  padding-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.jb .jb-ph .jb-rows dt {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+.jb .jb-ph .jb-rows > div:first-child dt {
+  margin-top: 0;
+}
+.jb .jb-ph .jb-place {
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid rgb(20 29 36 / 0.12);
+  border-radius: 12px;
+}
+.jb .jb-ph .jb-grid {
+  gap: 3px;
+  border-radius: 8px;
+}
+.jb .jb-ph .jb-place-text {
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem 0.5rem;
+}
+.jb .jb-ph .jb-place-name {
+  font-size: 1rem;
+}
+.jb .jb-ph .jb-place-kind,
+.jb .jb-ph .jb-place-saved {
+  font-size: 0.875rem;
+}
+.jb .jb-ph .jb-fact {
+  margin: 0.75rem 0 0.25rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+  gap: 0.75rem;
+  border: 1px solid rgb(20 29 36 / 0.14);
+  box-shadow: none;
+  transform: rotate(-1deg);
+}
+.jb .jb-ph .jb-clip {
+  top: -0.9rem;
+  left: 1.25rem;
+  width: 1.25rem;
+}
+.jb .jb-ph .jb-fact-h {
+  font-size: 1.125rem;
+}
+/* On a phone the fact reads in sentence case, at the body size. */
+.jb .jb-ph .jb-fact-t {
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.jb .jb-ph .jb-fact-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.jb .jb-ph .jb-mo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.jb .jb-ph .jb-mo-card {
+  gap: 0.5rem;
+  padding: 6px;
+  border: 1px solid rgb(20 29 36 / 0.1);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.jb .jb-ph .jb-mo-photo {
+  border-radius: 6px;
+}
+.jb .jb-ph .jb-mo-text {
+  gap: 0.15rem;
+  padding: 0 0.25rem 0.25rem;
+}
+.jb .jb-ph .jb-mo-date {
+  font-size: 0.75rem;
+}
+.jb .jb-ph .jb-mo-title {
+  font-size: 0.9375rem;
+}
+.jb .jb-ph .jb-mo-where {
+  font-size: 0.875rem;
+}
+.jb .jb-ph-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 3.5rem 1.5rem;
+  background: var(--color-stone);
+}
+.jb .jb-ph-closing .jb-logo {
+  width: min(60vw, 16rem);
+}
+.jb .jb-ph-closing .jb-ico-row {
+  gap: 1rem;
+}
+.jb .jb-ph-closing .jb-ico {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.jb .jb-book-ph .jb-ctl-pages {
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 40rem;
+  justify-content: space-between;
+}
+.jb .jb-book-ph .jb-ctl-name {
+  flex: 1;
+  min-width: 0;
+}
+/* A page turned on a phone slides in. */
+.jb .jb-ph-turn {
+  animation: jb-turn 0.45s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@keyframes jb-turn {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+/* -- Letters --------------------------------------------------------------- */
+.jb .jb-letters {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 6.5rem 1.25rem 15.625rem;
+  background: linear-gradient(
+    180deg,
+    rgb(77 147 195 / 0) 0,
+    rgb(110 175 220 / 0.55) 140px,
+    #a9d5f0 300px,
+    #dceffa 480px,
+    #cfe8f7 70%,
+    #9fcdec 100%
+  );
+}
+.jb .jb-sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.hc.jb .jb-sec-head .jb-h2 {
+  margin-top: 0;
+}
+.jb .jb-lwrap {
+  position: relative;
+  width: 100%;
+  max-width: 77.5rem;
+}
+.jb .jb-ltrack {
+  display: flex;
+  gap: 24px;
+  margin: -12px 0 -40px;
+  /* Half a letter from the middle: a letter is never narrower than 330px. */
+  padding: 24px max(20px, calc(50% - clamp(165px, 23vw, 300px))) 64px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.jb .jb-ltrack::-webkit-scrollbar {
+  display: none;
+}
+.jb .jb-ltrack:focus-visible {
+  outline: 2px solid var(--color-acqua-text);
+  outline-offset: -2px;
+}
+.jb .jb-tkw {
+  flex: 0 0 clamp(330px, 46vw, 600px);
+  scroll-snap-align: center;
+  filter: drop-shadow(0 14px 26px rgb(11 40 60 / 0.18)) drop-shadow(0 2px 3px rgb(11 40 60 / 0.1));
+  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (hover: hover) {
+  .jb .jb-tkw:hover {
+    transform: translateY(-4px) rotate(-0.4deg);
+  }
+}
+/* The ticket: notches at its four corners and either end of the tear line. */
+.jb .jb-tk {
+  --n: 13px;
+  --cut: 84%;
+  position: relative;
+  display: flex;
+  min-height: 220px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--color-acqua-text);
+  -webkit-mask:
+    radial-gradient(circle var(--n) at 0 0, #0000 98%, #000),
+    radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000),
+    radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000),
+    radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000),
+    radial-gradient(circle var(--n) at var(--cut) 0, #0000 98%, #000),
+    radial-gradient(circle var(--n) at var(--cut) 100%, #0000 98%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--n) at 0 0, #0000 98%, #000),
+    radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000),
+    radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000),
+    radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000),
+    radial-gradient(circle var(--n) at var(--cut) 0, #0000 98%, #000),
+    radial-gradient(circle var(--n) at var(--cut) 100%, #0000 98%, #000);
+  mask-composite: intersect;
+}
+.jb .jb-tk-img {
+  position: relative;
+  flex: 0 0 38%;
+  overflow: hidden;
+}
+.jb .jb-tk-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: clamp(14px, 1.8vw, 24px) clamp(14px, 1.8vw, 26px);
+  text-align: left;
+}
+.jb .jb-tk-lbl {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.jb .jb-tk-title {
+  margin: 10px 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.05;
+  color: var(--color-navy);
+  overflow-wrap: break-word;
+}
+.jb .jb-tk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.2;
+}
+.jb .jb-tk-no {
+  white-space: nowrap;
+}
+.jb .jb-tk-stub {
+  position: relative;
+  display: flex;
+  flex: 0 0 16%;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  border-right: 1.5px dashed rgb(11 92 133 / 0.55);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.jb .jb-tk-stub span {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.3vw, 18px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.jb .jb-larrows {
+  /* Above the row, whose padding (room for its shadows) reaches over them. */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+/* -- The Circle, over the film --------------------------------------------- */
+.jb .jb-circle {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -140px;
+  padding: 17.5rem 1.25rem 8.125rem;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 140px,
+    #9fcdec 140px,
+    #9fcdec 100%
+  );
+}
+/* The film rises out of the Letters' blue, under the navy shade. */
+.jb .jb-circle-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 220px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 220px);
+}
+/* The navy is at 0.6 by the time the film is fully in (220px), where the
+   words start: white on the brightest of the film (the hazy lake and peaks)
+   is then about 4.5:1 before its shadow. */
+.jb .jb-circle-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(14 47 66 / 0) 0,
+    rgb(14 47 66 / 0.6) 220px,
+    rgb(14 47 66 / 0.6) 55%,
+    rgb(14 47 66 / 0.7) 100%
+  );
+}
+.jb .jb-circle-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 38rem;
+}
+.hc.jb .jb-circle .jb-lab {
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(8 30 45 / 0.55);
+}
+.hc.jb .jb-circle .jb-h2 {
+  margin-top: 0;
+  color: #fff;
+  text-shadow: 0 2px 18px rgb(8 30 45 / 0.45);
+}
+.jb .jb-circle-form {
+  width: 100%;
+  max-width: 30rem;
+  margin-top: 0.75rem;
+}
+.jb .jb-circle-form [role='alert']:empty {
+  margin: 0;
+}
+.jb .jb-circle-form :is(form + p, [role='status']) {
+  text-shadow:
+    0 0 1.25rem rgb(0 0 0 / 0.45),
+    0 1px 0.25rem rgb(0 0 0 / 0.35);
+}
+.jb .jb-circle-form .prose-link {
+  color: #fff;
+}
+
+/* -- Phones ---------------------------------------------------------------- */
+/* Sideways, the labels are the site's 12px too. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .jb .jb-sbook-k,
+  .jb .jb-tk-lbl {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+}
+@media (max-width: 640px) {
+  .jb .jb-hero {
+    gap: 0.875rem;
+    padding: 2.75rem 1.25rem 0;
+  }
+  /* The concept's fan, two-thirds the size. */
+  .jb .jb-fan {
+    margin: -70px 0;
+    transform: scale(0.68);
+  }
+  /* The covers' line reads at the site's label size (12px) once the fan is
+     scaled down: it would be 6.8px. */
+  .jb .jb-sbook-t {
+    padding-inline: 12px;
+  }
+  .jb .jb-sbook-k {
+    font-size: calc(0.75rem / 0.68);
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  /* Small print on a phone: 14px for the hint and the page count, 12px for
+     the labels (the site's .lab). */
+  .jb .jb-hint,
+  .jb .jb-ctl-count {
+    font-size: 0.875rem;
+  }
+  .jb .jb-shelf {
+    gap: 1.25rem;
+    padding: 1rem 0 4rem;
+  }
+  .jb .jb-shelf-nav {
+    width: 100%;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  .jb .jb-shelf-now {
+    flex: 1;
+    min-width: 0;
+  }
+  .jb .jb-shelf-title {
+    font-size: 1.5rem;
+  }
+  .jb .jb-letters {
+    padding: 4rem 1rem 10.25rem;
+  }
+  /* From edge to edge of the screen, the ticket in front whole and the edge
+     of the next beside it; its shadow has its room under it. */
+  .jb .jb-ltrack {
+    gap: 14px;
+    margin: 0 -1rem -34px;
+    padding: 10px 7vw 56px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .jb .jb-tkw {
+    flex-basis: 86vw;
+  }
+  .jb .jb-tk {
+    --n: 10px;
+    min-height: 190px;
+  }
+  .jb .jb-tk-lbl {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+  .jb .jb-tk-title {
+    font-size: 22px;
+  }
+  .jb .jb-tk-foot {
+    font-size: 15px;
+  }
+  .jb .jb-tk-stub span {
+    font-size: 0.875rem;
+  }
+  /* The film is in full 60px sooner than on a wide screen, and the words
+     start with it. */
+  .jb .jb-circle {
+    padding: 10rem 1rem 5.25rem;
+  }
+  .jb .jb-circle-bg {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 160px);
+  }
+  .jb .jb-circle-bg::after {
+    background: linear-gradient(
+      180deg,
+      rgb(14 47 66 / 0) 0,
+      rgb(14 47 66 / 0.6) 160px,
+      rgb(14 47 66 / 0.6) 55%,
+      rgb(14 47 66 / 0.7) 100%
+    );
+  }
+}
+
+/* -- Reduced motion: nothing moves on its own; a step is a cut. ------------- */
+@media (prefers-reduced-motion: reduce) {
+  .jb .jb-w,
+  .jb .jb-logo,
+  .jb .jb-ph-turn {
+    animation: none;
+  }
+  .jb :is(.jb-sbook, .jb-spw, .jb-cover, .jb-tkw) {
+    transition: none;
+  }
+  .jb .jb-ltrack {
+    scroll-behavior: auto;
+  }
+}

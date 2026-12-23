@@ -29,7 +29,8 @@ export const rates: JourneyRates = {
       confirmed: 0,
       notes: [
         'July 10–15: Cape Town.',
-        'July 15–17: Kapama Private Game Reserve.',
+        // The reserve with its region (the client's list of 21 December 2026).
+        'July 15–17: Kapama Private Game Reserve, Greater Kruger.',
         'July 17–21: Victoria Falls, including Botswana and Zambia.',
         'Arrive in Cape Town; depart from Victoria Falls via Johannesburg.',
       ],

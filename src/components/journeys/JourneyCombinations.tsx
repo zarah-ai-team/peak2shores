@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Tied } from '@/components/ui/Tied';
 import type { JourneyFlyer } from '@/lib/journeys';
 import './combinations.css';
 
@@ -81,7 +82,9 @@ export function JyCombinations({
                     </>
                   )}
                 </p>
-                <h3>{o.title}</h3>
+                <h3>
+                  <Tied>{o.title}</Tied>
+                </h3>
                 <div className="tx">
                   <p>{o.text}</p>
                   {o.href && (

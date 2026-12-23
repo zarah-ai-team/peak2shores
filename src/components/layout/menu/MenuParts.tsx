@@ -282,7 +282,15 @@ export function ChapterContent({
               kicker={journey.country}
               tag={journey.label}
               title={journey.name}
-              line={`${journey.days} days · ${journey.route}${shared || !journey.departure ? '' : ` · ${journey.departure}`}`}
+              line={[
+                `${journey.days} days`,
+                journey.route,
+                // The year stays with its month.
+                !shared && journey.departure?.replace(/ (\d{4})$/, '\u00a0$1'),
+              ]
+                .filter(Boolean)
+                // A dot closes its line, never opens the next.
+                .join('\u00a0· ')}
               photo={journey.photo}
               i={i}
               {...common}

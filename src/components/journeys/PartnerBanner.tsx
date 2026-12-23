@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { Arrow } from '@/components/ui/Button';
+import { SlideRow } from '@/components/ui/SlideRow';
+import { Tied } from '@/components/ui/Tied';
 import type { Journey } from '@/lib/journeys';
 import { flipbook } from '@/lib/data/flipbook';
 import { getMedia, type MediaKey } from '@/lib/media';
@@ -124,12 +126,14 @@ const unbroken = (cell: string) =>
  * there, so a frame of their height in width, as wide as tall, describes
  * them; two or three are given by their column's width, and their shape
  * where it is narrowest (601px wide) and beyond 1000px. Narrower than that,
- * four stand two by two (from 760px down) and two side by side, 4:3 each;
- * three stay side by side, upright 3:4 (from 600px down).
+ * four stand two by two (from 760px down), 4:3 each; on a phone (from 600px
+ * down) the row is swiped sideways, one picture and the edge of the next.
  */
+const SWIPED: FrameStep = ['(max-width: 600px)', '76vw', 4 / 3];
 function rowFrame(n: number): FrameStep[] {
   if (n >= 4) {
     return [
+      SWIPED,
       ['(max-width: 760px)', '47vw', 4 / 3],
       ['(max-width: 1000px)', '240px', 1],
       [null, '24vw', 1],
@@ -137,7 +141,7 @@ function rowFrame(n: number): FrameStep[] {
   }
   const column = Math.ceil(94 / n);
   return [
-    ['(max-width: 600px)', `${column}vw`, n === 3 ? 3 / 4 : 4 / 3],
+    SWIPED,
     ['(max-width: 1000px)', `${column}vw`, (column * 6.01) / 240],
     [null, `${column}vw`, column / 24],
   ];
@@ -254,7 +258,9 @@ export function PartnerBanner({
     <section className="jy ext" id={id} aria-labelledby={`${id}-h`} data-pics={pics}>
       <div className="ext-c">
         <p className="lab">{label}</p>
-        <h2 id={`${id}-h`}>{title}</h2>
+        <h2 id={`${id}-h`}>
+          <Tied>{title}</Tied>
+        </h2>
         {tagline && <p className="sub">{tagline}</p>}
         <div className="xtx">
           {text.map((p) => (
@@ -292,23 +298,26 @@ export function PartnerBanner({
 
       {row ? (
         /* The row (`xpics`), a column for each picture (`data-n`, how many
-           there are), and the button under it. */
+           there are), and the button under it. On a phone the row slides
+           sideways, as the Rome extension's does (JourneyAddOn). */
         <div className="xrow">
-          <ul className="xpics" data-n={photos.length}>
-            {photos.map((p) => (
-              <li key={p.src} style={{ background: p.tone }}>
-                <Image
-                  className="fill"
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  sizes={coverSizes(p.src, frame)}
-                  style={p.pos ? { objectPosition: p.pos } : undefined}
-                />
-                {p.label && <span className="xpill">{p.label}</span>}
-              </li>
-            ))}
-          </ul>
+          <SlideRow className="xrail" label={`${title}, in pictures`}>
+            <ul className="xpics" data-n={photos.length}>
+              {photos.map((p) => (
+                <li key={p.src} style={{ background: p.tone }}>
+                  <Image
+                    className="fill"
+                    src={p.src}
+                    alt={p.alt}
+                    fill
+                    sizes={coverSizes(p.src, frame)}
+                    style={p.pos ? { objectPosition: p.pos } : undefined}
+                  />
+                  {p.label && <span className="xpill">{p.label}</span>}
+                </li>
+              ))}
+            </ul>
+          </SlideRow>
           {button}
         </div>
       ) : (

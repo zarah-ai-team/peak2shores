@@ -569,7 +569,9 @@ export const journey: Journey = {
       row: 'Continue from Milan with Italy Uncovered',
       tag: '+8 nights',
       title: 'Italy Uncovered',
-      sub: 'Emilia-Romagna, Lake Garda & Venice',
+      // Shown only if Italy Uncovered's card tagline cannot be read; the
+      // same line as that tagline (the client's list of 21 December 2026).
+      sub: 'Discovering Italy Through Its Flavors, Craftsmanship & Timeless Beauty',
       text: 'Extend your journey into the culinary heart of Emilia-Romagna, discover Italy’s legendary automotive heritage, embrace the lakeside elegance of Lake Garda and conclude with the timeless romance of Venice.\n\nAvailable as an optional eight-night extension or as a standalone Peaks2Shores journey.',
       route: [
         { place: 'Bologna & Emilia-Romagna', nights: 3 },

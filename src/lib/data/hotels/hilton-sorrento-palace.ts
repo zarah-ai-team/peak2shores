@@ -31,9 +31,10 @@ export const hotel: HotelRecord = {
   ],
   photos: [
     // The hotel’s own photographs, from the library the client sent on 13 December 2026
-    // (Content Library: Italy > Amalfi Coast > Hilton Sorrento Palace), under the credit
-    // line her email gives. The library has no photograph of the surroundings, so Nearby
-    // keeps the photograph of Sorrento below.
+    // (Content Library: Italy > Amalfi Coast > Hilton Sorrento Palace), recorded under the
+    // credit line her email gives; the pop-up prints "Photos © Hilton Sorrento Palace". The
+    // library has no photograph of the surroundings, so Nearby keeps the photograph of
+    // Sorrento below.
     ...shots('Hilton Sorrento Palace', 'https://www.hiltonsorrentopalace.it/en/', [
       {
         src: '/images/hotels/hilton-sorrento-palace/09-hotel-from-the-air.jpg',
@@ -120,9 +121,9 @@ export const hotel: HotelRecord = {
       width: 2560,
       height: 1707,
       tab: 'nearby',
-      // A stock picture: the line says what it shows and names no one, as the
-      // client asks (free stock is never credited; Ishika, 13 December 2026).
-      // Its author stays on /credits.
+      // A stock picture: this says what it shows and names no one, so the
+      // pop-up prints no line for it, as the client asks (free stock is never
+      // credited; Ishika, 13 December 2026). Its author stays on /credits.
       credit: 'Photo of Sorrento',
       source:
         'https://unsplash.com/photos/aerial-view-of-city-buildings-near-body-of-water-during-daytime-a61Cp6eFkPg',

@@ -14,6 +14,7 @@ import {
 } from 'react';
 import { cardTone } from '@/components/journeys/cardTones';
 import { StatusTag } from '@/components/ui/StatusTag';
+import { Tied } from '@/components/ui/Tied';
 import type { StoryPlace, StoryScene } from './story';
 
 /** The Circle's sign-up, on the homepage: where every "hear first" on the site leads. */
@@ -35,7 +36,9 @@ const CIRCLE_HREF = '/#circle';
  *    line and its journeys come in on the left and a row of photographs (the
  *    places the journeys stay, then the journeys) slides in from the right;
  *    the wheel, a swipe or the arrow keys move the row sideways. Close (or
- *    Escape) puts the scene back and lets the page scroll again.
+ *    Escape) puts the scene back and lets the page scroll again. Under a
+ *    finger the page is never held: a stroke up or down closes the details
+ *    and goes on, as does leaving for another country from the site's menu.
  *
  * Layout is CSS (destinations.css): one tall article per country holding a
  * pinned stage, so the next stage scrolls up with the one it replaces. The
@@ -52,8 +55,8 @@ const CIRCLE_HREF = '/#circle';
  *
  * Readers who ask for reduced motion get no pinning and no movement: each
  * country is its photograph with its name, then its details, in the flow. So
- * does a phone held sideways, whose screen is too short for a country's
- * details to stand in the stage (`FLOW`). A turn of the device, which changes
+ * does a phone held sideways, or a very small one, whose screen is too short
+ * for a country's details to stand in the stage (`FLOW`). A turn of the device, which changes
  * every country's length and may change the layout, keeps the reader in the
  * same country, at the same moment in it.
  */
@@ -73,12 +76,17 @@ export function PlaceStory({
   const [current, setCurrent] = useState(0);
   /** Countries up to this one may load their photographs now (the next one ahead of time). */
   const [near, setNear] = useState(-1);
+  /** Not a phone: the cards' photographs come with their country's, ahead of the details. */
+  const [wide, setWide] = useState(false);
+  /** The country whose details were opened last: its cards' photographs all come now. */
+  const [seen, setSeen] = useState(-1);
   const currentRef = useRef(0);
   const story = useRef<Story | null>(null);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
+    setWide(window.matchMedia('(min-width: 600.02px)').matches);
     const run = drive(el, {
       onCurrent: (i) => {
         currentRef.current = i;
@@ -97,6 +105,7 @@ export function PlaceStory({
   const seeDetails = (event: MouseEvent<HTMLButtonElement>) => {
     const place = places[currentRef.current];
     if (!place) return;
+    setSeen(currentRef.current);
     story.current?.open(currentRef.current);
     // From the keyboard, the reader goes on from the details' heading.
     if (event.detail === 0)
@@ -146,7 +155,9 @@ export function PlaceStory({
           key={place.slug}
           place={place}
           eager={index <= near + 1 && near >= 0}
+          cards={index === seen || (wide && index <= near + 1 && near >= 0)}
           first={index === 0}
+          opens={lead && index === 0}
         />
       ))}
 
@@ -161,10 +172,11 @@ export function PlaceStory({
 
 /**
  * Where the story is laid out in the flow, nothing pinned and nothing moving:
- * for readers who ask for less motion, and on a phone held sideways. The same
- * query as destinations.css.
+ * for readers who ask for less motion, and on a screen too short for the
+ * stage, a phone held sideways or a very small one. The same query as
+ * destinations.css.
  */
-const FLOW = '(prefers-reduced-motion: reduce), (orientation: landscape) and (max-height: 500px)';
+const FLOW = '(prefers-reduced-motion: reduce), (max-height: 500px)';
 
 /**
  * The stage photograph's `sizes`. On a screen narrower than the photograph's
@@ -184,6 +196,10 @@ const stageSizes = ({ width, height }: StoryScene) => {
   };
   return `(min-resolution: 2.5dppx) and ${cover(DENSE)}, ${cover(1)}, 100vw`;
 };
+
+/** A card's photograph. On a phone it fills the height its card's words leave
+    it, so a wide photograph is drawn a little wider than the card. */
+const CARD_SIZES = '(max-width: 600px) 90vw, (max-width: 900px) 72vw, 24vw';
 
 /** The flow layout of destinations.css, for a page without JavaScript. */
 const STATIC = [
@@ -206,15 +222,26 @@ const STATIC = [
 const Place = memo(function Place({
   place,
   eager,
+  cards,
   first,
+  opens,
 }: {
   place: StoryPlace;
   eager: boolean;
+  /**
+   * Its cards' photographs may load now. On a phone they wait for its details
+   * to be opened: two dozen closed cards were three quarters of the page's
+   * weight, and held up the photograph the page opens with.
+   */
+  cards: boolean;
   first: boolean;
+  /** Its photograph is the first thing on the page: announced in the page's head. */
+  opens: boolean;
 }) {
   const { scene, soon } = place;
   const titleId = `${place.slug}-title`;
   const loading = eager ? 'eager' : 'lazy';
+  const cardLoading = cards ? 'eager' : 'lazy';
   const sizes = stageSizes(scene);
   const name = nameLines(place.country);
   const vars = {
@@ -266,8 +293,9 @@ const Place = memo(function Place({
               alt=""
               fill
               sizes={sizes}
-              loading={loading}
-              fetchPriority={first ? undefined : 'low'}
+              {...(opens
+                ? { priority: true }
+                : { loading, fetchPriority: first ? undefined : 'low' })}
               onLoad={warm}
               className="dz-img"
             />
@@ -353,7 +381,9 @@ const Place = memo(function Place({
                       <Link href={`/journeys/${journey.slug}`} className="dz-j">
                         <span className="dz-j-main">
                           <span className="dz-j-title">
-                            <span className="dz-j-full">{journey.title}</span>
+                            <span className="dz-j-full">
+                              <Tied>{journey.title}</Tied>
+                            </span>
                             <span className="dz-j-short">{journey.short}</span>
                           </span>
                           {/* Its route, its days and, where Marc has set
@@ -372,7 +402,12 @@ const Place = memo(function Place({
                                 <span key={fact}>{fact}</span>
                               ))}
                           </span>
-                          <StatusTag status={journey.tag.status} tone="dark" className="dz-j-tag" />
+                          <StatusTag
+                            status={journey.tag.status}
+                            limited={journey.tag.limited}
+                            tone="dark"
+                            className="dz-j-tag"
+                          />
                         </span>
                         <Arrow />
                       </Link>
@@ -396,8 +431,8 @@ const Place = memo(function Place({
                             src={stay.photo.src}
                             alt={stay.photo.alt}
                             fill
-                            sizes="(max-width: 900px) 72vw, 24vw"
-                            loading={loading}
+                            sizes={CARD_SIZES}
+                            loading={cardLoading}
                           />
                         </span>
                         <figcaption className="dz-card-cap">
@@ -419,8 +454,8 @@ const Place = memo(function Place({
                               src={journey.photo.src}
                               alt=""
                               fill
-                              sizes="(max-width: 900px) 72vw, 24vw"
-                              loading={loading}
+                              sizes={CARD_SIZES}
+                              loading={cardLoading}
                             />
                           </span>
                         )}
@@ -428,12 +463,18 @@ const Place = memo(function Place({
                           <span className="dz-card-k">
                             Journey <Dot /> {journey.days} days
                           </span>
-                          <span className="dz-card-t">{journey.title}</span>
+                          <span className="dz-card-t">
+                            <Tied>{journey.title}</Tied>
+                          </span>
                           {/* Its route and, where Marc has set them, its dates
                               and its rate: a date or a price still to come is
                               left out, never stood in for. */}
                           <span className="dz-card-f">
-                            {[journey.region, journey.departureWindow, journey.price]
+                            {[
+                              journey.region,
+                              journey.departureWindow && held(journey.departureWindow),
+                              journey.price,
+                            ]
                               .filter(given)
                               .map((fact, i) => (
                                 <Fragment key={fact}>
@@ -447,7 +488,12 @@ const Place = memo(function Place({
                                 </Fragment>
                               ))}
                           </span>
-                          <StatusTag status={journey.tag.status} tone="dark" className="dz-j-tag" />
+                          <StatusTag
+                            status={journey.tag.status}
+                            limited={journey.tag.limited}
+                            tone="dark"
+                            className="dz-j-tag"
+                          />
                           <span className="dz-card-go">
                             Explore the Journey <Arrow />
                           </span>
@@ -561,6 +607,13 @@ function Dot() {
 const given = (fact: string | undefined): fact is string =>
   !!fact && !/\bon request\b|\bto be announced\b/i.test(fact);
 
+/**
+ * Dates that hold together, "July 10 – 21," never parted at the dash (a word
+ * joiner after it, as a browser may break there) or from their month.
+ */
+const held = (when: string) =>
+  when.replace(/ ([–—]) /g, '\u00a0$1\u2060\u00a0').replace(/([A-Za-z]+) (\d)/g, '$1\u00a0$2');
+
 /* -------------------------------------------------------------------------- */
 
 const clamp = (v: number, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
@@ -635,6 +688,7 @@ function drive(
   },
 ): Story | undefined {
   const flow = window.matchMedia(FLOW);
+  const finger = window.matchMedia('(hover: none)');
   const parts: Parts[] = Array.from(story.querySelectorAll<HTMLElement>(':scope > .dz-place')).map(
     (article) => {
       const q = (s: string) => article.querySelector<HTMLElement>(s);
@@ -677,6 +731,8 @@ function drive(
   const amount = parts.map(() => 0);
   /** The country whose details are open (or opening), and the tween under way. */
   let opened: number | null = null;
+  /** Where the page stood when they were opened. */
+  let openedAt = 0;
   let tween: { i: number; from: number; to: number; t0: number; ms: number } | null = null;
   const written = new Map<HTMLElement, Record<string, string>>();
   const set = (el: HTMLElement | null, prop: string, value: string) => {
@@ -849,13 +905,22 @@ function drive(
     let pillOn = 0;
     let now = -1;
 
+    // The reader has left with the details open, for another country (the
+    // site's menu) or by a stroke of the finger: they close behind them.
+    if (opened !== null) {
+      const { pin, release } = geo[opened];
+      if (y < pin - 2 || y > release + 2 || (finger.matches && Math.abs(y - openedAt) > 40))
+        close();
+    }
+
     if (tween) {
       const t = clamp((performance.now() - tween.t0) / tween.ms);
       amount[tween.i] = tween.from + (tween.to - tween.from) * t;
       if (t >= 1) {
         const { i, to } = tween;
         tween = null;
-        if (!to) shut(i);
+        if (to) parts[i].article.setAttribute('data-open', 'full');
+        else shut(i);
       } else schedule();
     }
 
@@ -976,7 +1041,10 @@ function drive(
     rowGoal = 0;
   }
 
+  let held = false;
   const lockPage = (on: boolean) => {
+    if (on === held) return;
+    held = on;
     const html = document.documentElement;
     if (on) html.setAttribute('data-dz-open', '');
     else html.removeAttribute('data-dz-open');
@@ -998,11 +1066,15 @@ function drive(
     if (y < g.pin || y > g.release)
       window.scrollTo({ top: Math.round(g.rest), behavior: 'instant' });
     opened = i;
+    openedAt = window.scrollY;
     parts[i].article.setAttribute('data-open', '');
     reach();
-    requestAnimationFrame(() => {
-      if (opened === i) lockPage(true);
-    });
+    // A wheel moves the row while the page holds still. A finger has the row
+    // for its sideways strokes and the page for the others (render).
+    if (!finger.matches)
+      requestAnimationFrame(() => {
+        if (opened === i) lockPage(true);
+      });
     tweenTo(i, 1);
   };
 
@@ -1010,6 +1082,7 @@ function drive(
     if (opened === null) return;
     const i = opened;
     opened = null;
+    parts[i].article.setAttribute('data-open', '');
     // Focus inside the details goes back to the pill before they leave reach.
     if (parts[i].detail?.contains(document.activeElement)) pill?.focus({ preventScroll: true });
     reach();
@@ -1057,7 +1130,10 @@ function drive(
     const turned = window.innerWidth !== width;
     width = window.innerWidth;
     measure();
-    if (turned && opened === null) restore('pinned');
+    if (turned) {
+      restore('pinned');
+      openedAt = window.scrollY;
+    }
     schedule();
   };
 

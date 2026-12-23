@@ -7,12 +7,12 @@ import type { CardPhoto, JourneyBook } from '@/lib/journeyTypes';
  * through journeyCards.ts), the lead one first.
  */
 
-// The tagline as Marc writes it in his review of December 2026 ("Italy
-// Uncovered – Emilia-Romagna, Lake Garda & Venice"), with his comma in
-// place of the small dot the card had.
+// The tagline Marc approved on 8 December 2026 (the client's list of 21
+// December 2026): the same line on the journey card and, through
+// `flyer.tagline` in journey.ts, under the title in the page's hero.
 export const book: JourneyBook = {
   title: 'Italy Uncovered',
-  tagline: 'Emilia-Romagna, Lake Garda & Venice',
+  tagline: 'Discovering Italy Through Its Flavors, Craftsmanship & Timeless Beauty',
 };
 
 // The route in order. The first photograph was Sirmione's castle on Lake

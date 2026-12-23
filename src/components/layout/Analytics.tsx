@@ -1,46 +1,46 @@
 'use client';
 
-import Script from 'next/script';
 import { useEffect } from 'react';
 import { track } from '@/lib/analytics';
-import { captureFirstTouch } from '@/lib/attribution';
-
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+import { captureFirstTouch, captureVisitTouch } from '@/lib/attribution';
 
 /**
  * Measurement, all invisible.
  *
- * - Records where this visitor first came from (see lib/attribution).
+ * - Records where this visitor first came from, and where this visit came
+ *   from (see lib/attribution), so every request carries its source. This is
+ *   the site's own note, kept whatever the cookie banner's answer, and the
+ *   banner and /cookies say so (`p2s_src`, `p2s:visit`); it goes nowhere but
+ *   with a form the guest sends.
  * - Counts every one-tap phone, WhatsApp and email link anywhere on the site,
  *   so no link has to remember to report itself.
- * - Loads Google Tag Manager when NEXT_PUBLIC_GTM_ID is set. The Consent Mode
- *   defaults are written by the layout before this runs.
+ *
+ * Google Analytics, the Meta pixel and a Tag Manager container are loaded by
+ * components/consent/Trackers, only after the visitor accepts the cookie
+ * banner (the client's list of 21 December 2026, B6). Until then `track()`
+ * sends nothing anywhere.
  */
 export function Analytics() {
   useEffect(() => {
     captureFirstTouch();
+    captureVisitTouch();
 
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.('a[href]');
       if (!link) return;
       const href = link.getAttribute('href') ?? '';
-      if (href.startsWith('tel:')) track('phone_tap', { link_url: href });
-      else if (href.startsWith('mailto:')) track('email_tap', { link_url: href });
+      // Without its query: a ready-written email or WhatsApp message can hold
+      // the guest's name and details, which must never reach a tracker.
+      const linkUrl = href.split('?')[0];
+      if (href.startsWith('tel:')) track('phone_tap', { link_url: linkUrl });
+      else if (href.startsWith('mailto:')) track('email_tap', { link_url: linkUrl });
       else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) {
-        track('whatsapp_tap', { link_url: href });
+        track('whatsapp_tap', { link_url: linkUrl });
       }
     };
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });
   }, []);
 
-  if (!GTM_ID) return null;
-
-  const loader = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(GTM_ID)});`;
-
-  return (
-    <Script id="gtm" strategy="afterInteractive">
-      {loader}
-    </Script>
-  );
+  return null;
 }

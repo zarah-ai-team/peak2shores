@@ -15,6 +15,7 @@ import type {
   Journey,
   JourneyDetail,
   JourneyFlyer,
+  JourneyPillar,
   JourneyStatus,
   JourneySummary,
   Party,
@@ -71,6 +72,28 @@ export type Destination = {
 /* -- Experiences --------------------------------------------------------- */
 
 export type { Experience };
+
+/**
+ * One of a journey's signature experiences, as the Experiences page shows it
+ * under its pillar: the title and photograph of the journey's own page
+ * (`signature.items` of its record), and the journey it belongs to.
+ */
+export type SignatureExperience = {
+  pillar: JourneyPillar;
+  title: string;
+  /** Where it stands on the journey's page. */
+  href: string;
+  photo: {
+    src: string;
+    /** Where a tight crop centers (CSS object-position), when the source sets one. */
+    pos?: string;
+  };
+  journey: {
+    slug: string;
+    /** The short name, as in the menu: 'The Soul of Sicily'. */
+    name: string;
+  };
+};
 
 /* -- Journal ------------------------------------------------------------- */
 

@@ -29,9 +29,13 @@ const cropOf = (pos?: string, narrow?: string) =>
 /* The hero fills the screen's height, so on a screen taller than it is wide
    (a phone, an upright tablet) the landscape photograph is cropped to that
    height and drawn about one and a half times as wide as the screen is tall:
-   ask the optimizer for that much, or it is drawn soft. A phone held sideways
-   is cropped to the hero's least height, two to three times its width. */
-const HERO_SIZES = '(orientation: portrait) 140vh, (max-width: 800px) 230vw, 100vw';
+   ask the optimizer for that much, or it is drawn soft. A phone with three
+   dots to a pixel asks for less (1.2 to 1.5 of the file's pixels to one of the
+   page's): under the words' shade the eye sees no difference, and the file
+   weighs half or less (it was 1 to 1.4 MB). A phone held sideways is cropped to the
+   hero's least height, two to three times its width. */
+const HERO_SIZES =
+  '(orientation: portrait) and (min-resolution: 2.5dppx) 90vh, (orientation: portrait) 140vh, (max-width: 800px) 230vw, 100vw';
 
 /** Is the focus the keyboard's (rather than a press's)? Where the browser
     cannot tell, it counts as the keyboard's, as every focus did before. */

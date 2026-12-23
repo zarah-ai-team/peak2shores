@@ -102,8 +102,13 @@ export const journeyFormLimits = {
 export const roomOptions = ['Double', 'Single'] as const;
 export type RoomOption = (typeof roomOptions)[number];
 
-/** An email address in the shape name@example.com: what the forms and the routes accept. */
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/**
+ * An email address in the shape name@example.com: what the forms and the routes
+ * accept. No brackets, quotes or commas, so nothing but one bare address reaches
+ * the automatic reply's To line. The Apps Script checks the same shape
+ * (`EMAIL` in docs/integrations/requests-apps-script.gs): change both together.
+ */
+export const EMAIL_PATTERN = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]{2,}$/;
 
 /**
  * A phone number in international form: "+", the country code, then the

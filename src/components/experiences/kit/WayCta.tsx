@@ -17,7 +17,7 @@ import { turn } from './parts';
 export function WayCta({ section }: { section: WayCtaSection }) {
   return (
     <WayReveal className="wk-cta" labelledBy="wk-cta-title">
-      <div className="wk-cta-in" data-fab-away data-no-settle data-tone="dark">
+      <div className="wk-cta-in" data-fab-away data-no-settle data-tone="dark" data-ends-dark>
         <p className="lab wk-r" style={turn(0)}>
           {section.label ?? CLOSING.label}
         </p>

@@ -3,14 +3,17 @@ import { Instrument_Sans, Newsreader } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { Preloader } from '@/components/layout/Preloader';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { Analytics } from '@/components/layout/Analytics';
 import { ConnectButton } from '@/components/layout/ConnectButton';
+import { RequestHost } from '@/components/request/RequestHost';
+import { ConsentBanner } from '@/components/consent/ConsentBanner';
+import { Trackers } from '@/components/consent/Trackers';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { consentDefaults } from '@/lib/analytics';
+import { introScript } from '@/lib/intro';
 import { jsonLd } from '@/lib/seo';
 import { site } from '@/lib/site';
 import { getNavigation, getSiteMenu } from '@/lib/content';
@@ -46,20 +49,6 @@ const instrumentSans = Instrument_Sans({
   display: 'swap',
   preload: false,
 });
-
-/**
- * Runs before first paint, ahead of the bundle.
- *
- * - `data-js` tells the stylesheet that JavaScript is present, so effects that
- *   would leave a page unreadable without it (the reveal states, the
- *   dark-ground fade) only exist when they can complete.
- * - `data-preload` holds the page's entrance animations under an ivory cover
- *   for the one visit a day that gets the preloader, so the sequence plays as
- *   the loader lifts rather than underneath it. The Preloader clears it; the
- *   timer here clears it anyway if the bundle is slow, and the Preloader then
- *   stands down rather than covering a page that is already showing.
- */
-const boot = `(function(){var d=document.documentElement;d.setAttribute('data-js','');var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(reduce)return;var seen=false;try{seen=Date.now()-Number(localStorage.getItem('p2s:preloader-at'))<864e5}catch(e){}if(seen)return;d.setAttribute('data-preload','');setTimeout(function(){if(!d.hasAttribute('data-preload'))return;d.removeAttribute('data-preload');try{localStorage.setItem('p2s:preloader-at',String(Date.now()))}catch(e){}},2400)})();`;
 
 /**
  * Development only: keeps attributes the browser writes into the page out of
@@ -152,7 +141,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {process.env.NODE_ENV === 'development' && (
           <script dangerouslySetInnerHTML={{ __html: scrubInjected }} />
         )}
-        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         {/* Consent Mode defaults must exist before Tag Manager loads. */}
         {process.env.NEXT_PUBLIC_GTM_ID && (
           <script dangerouslySetInnerHTML={{ __html: consentDefaults }} />
@@ -167,8 +156,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           Skip to content
         </a>
+        {/* The cookie banner, early in the page so a keyboard reaches it
+            soon after the skip link; it asks before any tracker loads (the
+            client's list of 21 December 2026, B6). */}
+        <ConsentBanner />
         <MotionProvider>
-          <Preloader />
           <Header primary={nav.primary} cta={nav.cta} menu={menu} />
           {/* After the header: its color follows the header's state through a
               sibling selector (.scroll-progress in globals.css). */}
@@ -180,7 +172,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
           <Footer nav={nav} />
           <ConnectButton />
+          {/* The one request pop-up and "Notify me" pop-up of the site (the
+              client's list of 21 December 2026, B1 and B5). */}
+          <RequestHost />
           <Analytics />
+          <Trackers />
         </MotionProvider>
       </body>
     </html>

@@ -77,6 +77,17 @@
     --pc-room: calc(100svh - 9.5rem - 1px);
   }
 }
+/* On a phone held upright the card is wider, for its photograph, with the edge
+   of the next still in view, and it may stand as close to the two bars as a
+   thumb's width allows. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .mtd {
+    --pc-room: calc(100svh - 8.25rem - 1px);
+  }
+  .mtd-row {
+    grid-auto-columns: 88%;
+  }
+}
 /* A phone held sideways: each card is set out side by side, its photograph
    beside its words (collection-card.css), so one card shows with the edge of
    the next and the whole card is on the screen at once. */

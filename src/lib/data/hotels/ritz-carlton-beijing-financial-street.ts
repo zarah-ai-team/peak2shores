@@ -41,10 +41,10 @@ export const hotel: HotelRecord = {
      lobby for the card and "The Hotel"; a guest room; a restaurant; the
      pool; the Financial Street district. A tab shows once a photograph is
      filed under it. The client's Content Library of 13 December 2026 has no
-     folder for this hotel yet, so the stand-in stays. Its line under the
-     pop-up says what the photograph shows and names no one: it is a stock
-     picture Marc sourced, and the client's rule is that stock is never
-     credited (Ishika's email of 13 December 2026). */
+     folder for this hotel yet, so the stand-in stays. Its `credit` says what
+     the photograph shows and names no one, so the pop-up prints no credit
+     line: it is a stock picture Marc sourced, and the client's rule is that
+     stock is never credited (Ishika's email of 13 December 2026). */
   photos: [
     {
       src: '/images/drive/china-beijing-temple-of-heaven.jpg',

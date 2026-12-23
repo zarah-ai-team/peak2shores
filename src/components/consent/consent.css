@@ -1,0 +1,221 @@
+/*
+ * The cookie banner (ConsentBanner) and "Your cookie choice" on /cookies
+ * (ConsentChoice): the client's list of 21 December 2026, B6. The house
+ * navy and blues, Instrument Sans, the site's pill buttons; no blur. Every
+ * rule is scoped to the component's own class, so it holds whatever order the
+ * stylesheets arrive in.
+ */
+
+/* -- The banner ----------------------------------------------------------------
+   A small navy card, bottom left from a tablet up (the floating "Connect with
+   our team" keeps the bottom right), the screen's width on a phone. Under the
+   site menu (40) and its header (50), over the page and a journey page's
+   booking bar (30), above which it stands while the bar shows. */
+.p2s-cb {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 35;
+  box-sizing: border-box;
+  width: min(25rem, calc(100vw - 3rem));
+  padding: 1.25rem 1.375rem 1.375rem;
+  border-radius: 1rem;
+  background: var(--color-navy);
+  color: var(--color-on-dark-body);
+  box-shadow: 0 1.25rem 2.5rem -1.25rem rgb(8 20 28 / 0.55);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  animation: p2s-cb-rise 0.5s var(--ease-editorial) both;
+  transition: bottom 0.35s var(--ease-editorial);
+}
+.p2s-cb[data-over-bar] {
+  bottom: calc(var(--foot, 0px) + 0.75rem);
+}
+.p2s-cb .p2s-cb-h {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-ui);
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.p2s-cb .p2s-cb-t {
+  margin: 0;
+}
+.p2s-cb .p2s-cb-t a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .p2s-cb .p2s-cb-t a:hover {
+    color: var(--color-acqua);
+  }
+}
+.p2s-cb .p2s-cb-b {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+/* Accept and Decline are the same white-edged pill, so neither is the easy
+   one. White under the pointer. */
+.p2s-cb .p2s-cb-btn {
+  flex: 1 1 0;
+  min-height: var(--pill-h);
+  padding: 0 var(--pill-px);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: var(--pill-fs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--caps-ls);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease-editorial),
+    border-color 0.3s var(--ease-editorial),
+    color 0.3s var(--ease-editorial);
+}
+@media (hover: hover) {
+  .p2s-cb .p2s-cb-btn:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-navy);
+  }
+}
+.p2s-cb .p2s-cb-btn:focus-visible,
+.p2s-cb .p2s-cb-t a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .p2s-cb {
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: calc(0.875rem + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 1rem 1.125rem 1.125rem;
+    font-size: 0.8125rem;
+  }
+  .p2s-cb[data-over-bar] {
+    bottom: calc(var(--foot, 0px) + 0.625rem);
+  }
+}
+/* A phone held sideways: the words and the two answers side by side, so the
+   card takes the screen's foot and not three quarters of it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .p2s-cb {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    width: auto;
+    padding: 0.875rem 1.125rem;
+    font-size: 0.8125rem;
+  }
+  .p2s-cb .p2s-cb-b {
+    grid-area: 1 / 2 / span 2;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 0;
+  }
+  .p2s-cb .p2s-cb-btn {
+    flex: none;
+    min-width: 8.5rem;
+  }
+}
+@keyframes p2s-cb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p2s-cb {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .p2s-cb {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* -- "Your cookie choice" on /cookies -------------------------------------------
+   In the legal page's text column, after its sections: a ruled block with
+   the choice in words, then Accept and Decline, the one chosen pressed. */
+.p2s-cc {
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-ui);
+  color: var(--color-body);
+}
+.p2s-cc .p2s-cc-h {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.p2s-cc .p2s-cc-t {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.p2s-cc .p2s-cc-b {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.p2s-cc .p2s-cc-btn {
+  min-height: var(--pill-h);
+  padding: 0 var(--pill-px);
+  border: 1px solid var(--color-navy);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-navy);
+  font-family: var(--font-ui);
+  font-size: var(--pill-fs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--caps-ls);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease-editorial),
+    color 0.3s var(--ease-editorial);
+}
+@media (hover: hover) {
+  .p2s-cc .p2s-cc-btn:hover {
+    background: var(--color-navy);
+    color: #fff;
+  }
+}
+/* The choice that applies: filled navy, as a pill under the pointer. */
+.p2s-cc .p2s-cc-btn[aria-pressed='true'] {
+  background: var(--color-navy);
+  color: #fff;
+  cursor: default;
+}
+.p2s-cc .p2s-cc-btn:focus-visible {
+  outline: 2px solid var(--color-brand-deep);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .p2s-cc .p2s-cc-btn[aria-pressed='true'] {
+    border-width: 3px;
+  }
+}

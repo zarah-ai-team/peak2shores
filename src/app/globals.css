@@ -92,6 +92,35 @@
   --ease-reveal: cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
+/* Newsreader's stand-in while it loads, in italic. next/font fits one to the
+   upright letters only (layout.tsx), 15% too wide for the italic: on a slow
+   line the opening's line took three rows and dropped the headline 27px when
+   the lettering came. The same measures, for the italic's width. */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  size-adjust: 92.1%;
+  ascent-override: 79.8%;
+  descent-override: 28.77%;
+  line-gap-override: 0%;
+}
+
+/* Instrument Sans's stand-in for its condensed cut, in which Destinations sets
+   a country's name as wide as the screen: next/font's own is half as wide
+   again, and on a slow line the name was cut at both ends. Drawn smaller, on
+   the same baseline, it has the name's width. */
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  font-weight: 700;
+  font-stretch: 75%;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 67%;
+  ascent-override: 144.8%;
+  descent-override: 37.3%;
+  line-gap-override: 0%;
+}
+
 /* --------------------------------------------------------------------------
    Base
    -------------------------------------------------------------------------- */
@@ -121,6 +150,11 @@
        page and at every scroll position, so this is the same value; it stays
        a token because every bar pinned beneath the header reads it. */
     --nav-h-compact: var(--nav-h);
+    /* The logo's height in the header, and the header row's side margins: the
+       opening on the home page sets its logo down in the same place
+       (home-intro.css). */
+    --logo-h: 2.25rem;
+    --bar-gut: clamp(1.25rem, 3.39vw, 4rem);
     /* Outer margin and column gap of the site grid (§2.4). */
     --site-gutter: 1.25rem;
     --grid-gap: 1rem;
@@ -141,6 +175,11 @@
     --pill-h: 2.625rem;
     --pill-px: 1.5rem;
     --pill-fs: 0.6875rem;
+    /* How far apart the capitals of a button or a small label stand. */
+    --caps-ls: 0.16em;
+    /* The small capitals inside the sections: a card's status, a stay's days,
+       a table's heads. */
+    --type-label: 0.6875rem;
   }
   @media (min-width: 768px) {
     :root {
@@ -153,6 +192,7 @@
     :root {
       /* 4.75rem on a laptop (68px at its 90% root size), 84px at 1888px. */
       --nav-h: clamp(4.75rem, 4.45vw, 5.25rem);
+      --logo-h: clamp(2.75rem, 2.54vw, 3rem); /* 44px on a laptop, 48px at 1888px */
       --spacing-stack: clamp(1.125rem, 1.27vw, 1.5rem);
       --type-kicker: clamp(0.65625rem, 0.609vw, 0.71875rem);
       --type-kicker-sm: 0.65625rem;
@@ -178,6 +218,54 @@
       --type-kicker: 0.71875rem;
       --type-kicker-sm: 0.6875rem;
       --type-button: 0.71875rem;
+    }
+  }
+  /* A phone, upright or sideways: every label and button at 12px, the size of
+     the pages' own section labels, for reading at arm's length and in daylight;
+     the capitals stand a little closer, so a label takes no more of a narrow
+     screen than it did. */
+  @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+    :root {
+      --type-kicker: 0.75rem;
+      --type-kicker-sm: 0.75rem;
+      --type-label: 0.75rem;
+      --type-button: 0.75rem;
+      --pill-fs: 0.75rem;
+      --caps-ls: 0.12em;
+    }
+  }
+  @media (max-width: 600px) {
+    /* A title's lines share its words, so none ends on a single short one. */
+    :where(h1, h2, h3) {
+      text-wrap: balance;
+    }
+    /* A list's lines are short here: like a paragraph's, the last of them is
+       not a word left over. */
+    :where(li) {
+      text-wrap: pretty;
+    }
+  }
+  /* On a phone, upright or sideways, a title's small words stay with the next
+     one (components/ui/Tied). A block of their own: Safari balances the lines
+     wrongly round words that only may not wrap, and lets one pass its column. */
+  @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+    .tied {
+      display: inline-block;
+      white-space: nowrap;
+    }
+  }
+  /* Much larger words on a phone (an em here is the reader's own text size),
+     or a screen under 320px: what is held on one line elsewhere may take two,
+     and nothing widens the page. The components do the same with this query. */
+  @media (max-width: 19.99em) {
+    .tied {
+      display: inline;
+      white-space: normal;
+    }
+    .btn {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
     }
   }
 
@@ -231,8 +319,10 @@
      are not anchor targets but sit in the pinned bar, inside that room: a Tab
      onto one must not move the page, as the room above would have it (each
      Tab along the bar moved the page up 330px; the independent check of 26
-     Nov 2026). */
-  [data-journey-tabs] :is(a, button) {
+     Nov 2026). The tab's list item counts too: it is what JourneyTabs brings
+     into the strip's view, and without it a finger's press moved the page up
+     125px before the tap was heard, which then met nothing. */
+  [data-journey-tabs] :is(li, a, button) {
     scroll-margin-top: calc(-1 * (var(--nav-h) + 3.5rem + 1px));
   }
 
@@ -444,7 +534,7 @@
     font-weight: 500;
     font-size: var(--type-kicker-sm);
     line-height: 1.2;
-    letter-spacing: 0.16em;
+    letter-spacing: var(--caps-ls);
     text-transform: uppercase;
     color: var(--color-muted);
   }
@@ -612,7 +702,7 @@
     font-weight: 500;
     font-size: var(--type-button);
     line-height: 1;
-    letter-spacing: 0.16em;
+    letter-spacing: var(--caps-ls);
     text-transform: uppercase;
     color: var(--color-ink);
     padding-block: 0.875rem 0.5rem;
@@ -1071,22 +1161,17 @@
    (`.hc --gut`). */
 .site-header-row {
   width: 100%;
-  padding-inline: clamp(1.25rem, 3.39vw, 4rem);
+  padding-inline: var(--bar-gut);
 }
 
 .site-logo {
   position: relative;
   display: block;
-  height: 2.25rem;
+  height: var(--logo-h);
   transform-origin: left center;
   transition:
     transform 0.45s var(--ease-editorial),
     height 0.45s var(--ease-editorial);
-}
-@media (min-width: 1024px) {
-  .site-logo {
-    height: clamp(2.75rem, 2.54vw, 3rem); /* 44px on a laptop, 48px at 1888px */
-  }
 }
 /* One header on every page and at every scroll position: the same bar, logo,
    links and button over a photograph or on paper, at the top or deep in the
@@ -1432,26 +1517,6 @@
   animation-delay: var(--enter-delay, 0s);
 }
 
-/* While the preloader holds the page (an inline script in the layout sets
-   data-preload before first paint), every entrance waits under an ivory
-   cover so the sequence plays the moment the loader lifts — not underneath
-   it. The script also clears the attribute on a timer, so a bundle that never
-   arrives cannot hold the page. */
-html[data-preload] .enter,
-html[data-preload] .enter-down,
-html[data-preload] .line-rise {
-  animation-play-state: paused;
-}
-
-html[data-preload] body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  background: var(--color-ivory);
-  pointer-events: none;
-}
-
 /* --------------------------------------------------------------------------
    The hero photographs.
    -------------------------------------------------------------------------- */
@@ -1508,6 +1573,12 @@ html[data-js] [data-ground]::before {
 }
 html[data-js] [data-ground][data-inview]::before {
   opacity: 0;
+}
+/* A page that ends dark has given the footer its ground already: the cover
+   would only show as a white strip between the two while the footer's first
+   lines come into view. */
+main:has([data-ends-dark], > div > [data-ground]:last-child) + footer[data-ground]::before {
+  content: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -1570,7 +1641,6 @@ html[data-js] [data-ground][data-inview]::before {
     animation: none !important;
   }
 
-  html[data-preload] body::after,
   [data-ground]::before {
     display: none !important;
   }
@@ -1630,6 +1700,7 @@ html[data-js] [data-ground][data-inview]::before {
 }
 /* A slide-at-a-time slider keeps vertical page scrolling on touch, and the
    two-finger pinch that zooms the page everywhere else. */
+.hc-hero,
 .hc-jr .frame {
   touch-action: pan-y pinch-zoom;
 }
@@ -1750,6 +1821,17 @@ html.lenis {
   scroll-behavior: auto;
 }
 @media print {
+  /* Fixed to the screen, these would lie over the text of every sheet: the
+     header and its line, the contact button, a journey's booking bar, the
+     cookie notice and the Circle's card. */
+  .site-header,
+  .scroll-progress,
+  .hc-fab,
+  .jt-ibar,
+  .p2s-cb,
+  .cp {
+    display: none !important;
+  }
   main *,
   [data-rail] * {
     animation: none !important;

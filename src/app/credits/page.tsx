@@ -126,12 +126,14 @@ function CreditTable({
           <tr
             key={row.slot}
             className={`grid gap-1 border-b border-line py-4 sm:table-row sm:py-0 ${
-              license ? 'grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4' : ''
+              license
+                ? 'grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 max-[19.99em]:grid-cols-1'
+                : ''
             }`}
           >
             <td
               className={`prose-body-sm min-w-0 [overflow-wrap:anywhere] sm:py-4 sm:pr-6 sm:align-top ${
-                license ? 'col-span-2' : ''
+                license ? 'col-span-2 max-[19.99em]:col-span-1' : ''
               }`}
             >
               {row.pageUrl ? (

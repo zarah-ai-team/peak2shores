@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { MediaKey } from '@/lib/media';
 import { enterAt, heroTiming } from '@/lib/motion';
+import { FabMark } from '@/components/ui/FabMark';
 import { Frame } from '@/components/ui/Frame';
 import { TextReveal, type RevealLine } from '@/components/motion/TextReveal';
 
@@ -110,7 +111,10 @@ export function PhotoHero({
               {kicker}
             </p>
           )}
-          {heading}
+          <div className="relative">
+            {heading}
+            <FabMark />
+          </div>
           {lead && (
             <div className="lead enter measure-lead" style={enterAt(heroTiming.lead)}>
               {lead}

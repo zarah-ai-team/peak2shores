@@ -81,6 +81,10 @@ export function SmoothScroll() {
     const l = new Lenis({
       lerp: 0.09,
       wheelMultiplier: 0.9,
+      // A swipe that runs more sideways than down is left to the browser: it
+      // moves the row under the pointer. Taken here, one not quite level would
+      // move the page a little and leave the row standing.
+      virtualScroll: ({ deltaX, deltaY }) => Math.abs(deltaX) <= Math.abs(deltaY),
       // In-page links land clear of the header, and of a pinned in-page menu:
       // the root's scroll padding, read at each click. This one instance
       // serves every page of the visit, and the padding differs between them
@@ -142,11 +146,19 @@ export function SmoothScroll() {
   }, [pathname]);
 
   // The menu asks for a section of the page that is already open, once it has
-  // let go of the page: the same glide as any in-page link.
+  // let go of the page: the same glide as any in-page link. The pillars' stage
+  // on the Experiences page asks for a place in its own stretch of the scroll:
+  // a glide too, or at once (`now`) where the page is not seen to move.
   useEffect(() => {
     const onScrollTo = (event: Event) => {
-      const id = (event as CustomEvent<string>).detail;
-      if (id) glideTo(id);
+      const to = (event as CustomEvent<string | { top: number; now: boolean }>).detail;
+      if (typeof to === 'string') {
+        if (to) glideTo(to);
+        return;
+      }
+      goal.current = null;
+      if (lenis.current) lenis.current.scrollTo(to.top, { immediate: to.now });
+      else window.scrollTo({ top: to.top, behavior: 'instant' });
     };
     window.addEventListener('p2s:scroll-to', onScrollTo);
     return () => window.removeEventListener('p2s:scroll-to', onScrollTo);
@@ -166,6 +178,20 @@ export function SmoothScroll() {
     window.addEventListener('popstate', onTraverse);
     return () => window.removeEventListener('popstate', onTraverse);
   }, []);
+
+  // An in-page link (#discover) adds an entry to the history that the router
+  // knows nothing of: Back to it from another page changed the address and
+  // left that page on screen. The entry is given the state of the page it is
+  // on, as the router wrote it for the visit, and Back returns to that page.
+  useEffect(() => {
+    const state: unknown = window.history.state;
+    const give = () => {
+      if (state && window.history.state === null) window.history.replaceState(state, '');
+    };
+    window.addEventListener('hashchange', give);
+    return () => window.removeEventListener('hashchange', give);
+  }, [pathname]);
+
   /** True until the first page of this document has been handled. */
   const firstPage = useRef(true);
 

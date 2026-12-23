@@ -31,8 +31,13 @@ export const hotel: HotelRecord = {
   ],
   /* Marc's picture of the hotel leads, on the card and in the pop-up (his
      review of 9 December 2026: the picture linked under its description;
-     taken to be the hotel's own, so credited to it). Licensed photographs of
-     Capri already on the site follow (credits.json, jy-dolce-*). */
+     taken to be the hotel's own, so its line reads "Photos © Hotel Punta
+     Tragara"). Free stock photographs of Capri already on the site follow
+     (Unsplash; credits.json, jy-dolce-*): their `credit` says what they show
+     and names no one, so the pop-up prints no line for them (free stock is
+     never credited; Ishika, 13 December 2026; brought in line with the
+     client's list of 21 December 2026, A10). Their authors stay on
+     /credits. */
   photos: [
     {
       src: '/images/drive/italy-capri-punta-tragara-aerial.jpg',
@@ -50,7 +55,7 @@ export const hotel: HotelRecord = {
       width: 2560,
       height: 1711,
       tab: 'hotel',
-      credit: 'Photo of Capri: Alessio Maffeis, Unsplash',
+      credit: 'Photo of Capri',
       source:
         'https://unsplash.com/photos/a-rocky-coast-line-with-faraglioni-in-the-background-bcZLfIGvMe8',
       place: true,
@@ -61,7 +66,7 @@ export const hotel: HotelRecord = {
       width: 2560,
       height: 1440,
       tab: 'nearby',
-      credit: 'Photo of Capri: Manou Azadi, Unsplash',
+      credit: 'Photo of Capri',
       source:
         'https://unsplash.com/photos/boats-in-a-harbor-with-a-coastal-town-at-dusk-bfprcSYG85o',
       place: true,

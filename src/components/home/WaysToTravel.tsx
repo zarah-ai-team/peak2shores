@@ -18,11 +18,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * the same size; the signature one is marked by its badge and blue name.
  *
  * A touch screen has no hover, so there the tile that is mostly on screen
- * plays instead, as it is swiped into view, and every line shows.
+ * plays instead, as it is swiped into view, and every line shows. On a phone
+ * the line stands under the photograph, not on it (home.css; the user's
+ * choice of 22 December 2026, for phones only).
  *
  * While the section is on screen the rail moves on by itself, one tile every
  * few seconds, playing the film of the tile it lands on, and starts over at the
  * end. Pointing at the rail pauses it; using the arrows or swiping stops it.
+ * Not on a phone: there the edge of the next tile already says that the row
+ * goes on, each tile's line takes longer to read than the rail waited, and
+ * nothing on its screen could stop it (WCAG 2.2.2).
  *
  * The arrows, and the rail moving by itself, step through all six tiles
  * (ui/useRailStep): on a wide screen the last tiles are all on screen before
@@ -36,6 +41,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * itself.
  */
 const AUTO_MS = 5000;
+
+/** A phone, held upright or sideways: its tiles are the ones of home.css, moved by the finger. */
+const PHONE =
+  '(max-width: 599.98px) and (hover: none), (orientation: landscape) and (max-height: 500px) and (hover: none)';
 
 /** Starts a tile's film, its cut chosen for the screen the first time it plays. */
 const roll = (el: HTMLVideoElement, film?: string) => {
@@ -72,6 +81,7 @@ export function WaysToTravel() {
 
   useEffect(() => {
     if (!auto || paused || !onScreen || reduced) return;
+    if (window.matchMedia(PHONE).matches) return;
     const id = window.setInterval(() => {
       const el = rail.current;
       const end = el && el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;

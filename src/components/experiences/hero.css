@@ -2,9 +2,9 @@
    The opening of the Experiences pages, /experiences and each way to travel
    (/experiences/<slug>): the photograph or the film across the screen, dark
    enough for the header to stand over it (`data-hero`), and in the middle
-   the small label, the name and its line. One stylesheet for both (the
-   user's note of 11 December 2026: the Experiences page's opening made like
-   the ways'), gathered from experiences.css (`.xp-hero`) and way.css
+   the small label, the name and its line (on /experiences at the foot, on
+   the left, since 22 December 2026: art.css). One stylesheet for both,
+   gathered from experiences.css (`.xp-hero`) and way.css
    (`.wy-hero`) in their own order, the second over the first.
 
    Nothing here may hang on the order the stylesheets load in. Next sets
@@ -176,7 +176,8 @@
 }
 /* The opening's words in the middle of the photograph, centred: the
    eyebrow, then the name and its line. Clear of the header above, on every
-   screen. */
+   screen. The ways' own pages only: /experiences sets its words at the foot
+   on the left, as a journey does (art.css). */
 .wy-hero .copy {
   inset: 0;
   display: flex;
@@ -196,8 +197,7 @@
   text-wrap: balance;
 }
 .wy-hero .intro {
-  /* The line under the name, the Experiences page's and every way's:
-     17–21px, a step larger than `.xp-hero .intro` above (15–18px). */
+  /* The line under the name, every way's: 17–21px, a step larger than `.xp-hero .intro` above (15–18px). */
   font-size: clamp(1.0625rem, 1.15vw, 1.3125rem);
   max-width: 52ch;
   margin-inline: auto;
@@ -214,4 +214,82 @@
       rgb(8 20 28 / 0.18) 100%
     ),
     linear-gradient(180deg, rgb(8 20 28 / 0.45) 0%, rgb(8 20 28 / 0) 24%);
+}
+
+/* -- A phone (23 Dec 2026) -------------------------------------------------
+      Held upright, the opening is as tall as the screen down to 528px, so on
+      the smaller phones its button is on the first screen too. The shade is
+      set by the words, not by the photograph: its steps are in rem, from the
+      top (`wk-hero-top`) or from the middle, so every line of the words reads
+      on bright water, sky or white hulls (4.5:1 or better), and the subject
+      under or above them keeps its light. The ways' own pages only (`.wy`). */
+@media (max-width: 640px) and (orientation: portrait) {
+  .xp-hero.wy-hero {
+    min-height: 33rem;
+  }
+  .wy .xp-hero.wy-hero:not(.wk-hero-top) .shade {
+    background: linear-gradient(
+      180deg,
+      rgb(8 20 28 / 0.45) 0%,
+      rgb(8 20 28 / 0.2) calc(50% - 13rem),
+      rgb(8 20 28 / 0.5) calc(50% - 6.5rem),
+      rgb(8 20 28 / 0.6) calc(50% - 2rem),
+      rgb(8 20 28 / 0.6) calc(50% + 9rem),
+      rgb(8 20 28 / 0.2) calc(50% + 15rem)
+    );
+  }
+  .wy .xp-hero.wy-hero.wk-hero-top .shade {
+    background: linear-gradient(
+      180deg,
+      rgb(8 20 28 / 0.68) 0,
+      rgb(8 20 28 / 0.58) 11rem,
+      rgb(8 20 28 / 0.46) 16.5rem,
+      rgb(8 20 28 / 0) 23rem
+    );
+  }
+  .wy .xp-hero.wy-hero.wk-hero-top.wk-hero-deep .shade {
+    background: linear-gradient(
+      180deg,
+      rgb(8 20 28 / 0.72) 0,
+      rgb(8 20 28 / 0.64) 11rem,
+      rgb(8 20 28 / 0.56) 17rem,
+      rgb(8 20 28 / 0) 25rem
+    );
+  }
+}
+/* On the narrowest phones the same words take more lines, so the shade under
+   them starts higher and ends lower. */
+@media (max-width: 359px) and (orientation: portrait) {
+  .wy .xp-hero.wy-hero:not(.wk-hero-top) .shade {
+    background: linear-gradient(
+      180deg,
+      rgb(8 20 28 / 0.45) 0%,
+      rgb(8 20 28 / 0.35) calc(50% - 14rem),
+      rgb(8 20 28 / 0.6) calc(50% - 9.5rem),
+      rgb(8 20 28 / 0.6) calc(50% + 11rem),
+      rgb(8 20 28 / 0.2) calc(50% + 16rem)
+    );
+  }
+  .wy .xp-hero.wy-hero.wk-hero-top:not(.wk-hero-deep) .shade {
+    background: linear-gradient(
+      180deg,
+      rgb(8 20 28 / 0.68) 0,
+      rgb(8 20 28 / 0.58) 13rem,
+      rgb(8 20 28 / 0.5) 18rem,
+      rgb(8 20 28 / 0) 25rem
+    );
+  }
+}
+/* Held sideways, the words reach two thirds of the way down. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .wy .xp-hero.wy-hero .shade,
+  .wy .xp-hero.wy-hero.wk-hero-top .shade,
+  .wy .xp-hero.wy-hero.wk-hero-top.wk-hero-deep .shade {
+    background: linear-gradient(
+      180deg,
+      rgb(8 20 28 / 0.66) 0%,
+      rgb(8 20 28 / 0.66) 72%,
+      rgb(8 20 28 / 0.3) 100%
+    );
+  }
 }

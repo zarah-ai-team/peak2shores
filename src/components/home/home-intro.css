@@ -1,0 +1,343 @@
+/*
+ * The opening on the home page (HomeIntro.tsx). `data-preload` on <html> is
+ * set before the first paint by the script in the layout (lib/intro.ts) and
+ * taken off once the logo is in the header. A visitor who taps, scrolls or
+ * presses a key while it is being drawn makes it `skip`: the logo and the dark
+ * clear at once.
+ *
+ * The whole of it is told here, from the first line to the logo's place in the
+ * header, and everything that moves is moved by `transform` or `opacity`: the
+ * browser's compositor runs it by itself, so it neither stutters nor waits
+ * while a phone is busy with the page's scripts. So a line is drawn not by its
+ * dashes but by a window that travels across it, while the line inside travels
+ * the other way and so stands still.
+ */
+.p2s-intro {
+  display: none;
+}
+html[data-preload] {
+  /* When the logo is drawn and sets off for the header. */
+  --pi-go: 1.65s;
+  /* The night is the page's own ground meanwhile: a busy phone can show that
+     ground for a moment before the first paint. */
+  background: #0b1a24;
+}
+html[data-preload] .p2s-intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  /* The logo is drawn `--k` times the header's (`--logo-h`), so that a plain
+     scale takes it there. `--u` is one unit of its artwork, 2454 by 1017. */
+  --k: 3;
+  --w: calc(var(--k) * var(--logo-h) * 2454 / 1017);
+  --u: calc(var(--w) / 2454);
+  /* The mark is first drawn alone at the centre, larger than in the logo. */
+  --mark: 1.6;
+  --draw: cubic-bezier(0.45, 0.05, 0.3, 1);
+  --set: cubic-bezier(0.6, 0, 0.12, 1);
+  /* The end of it all, which the script waits for. */
+  animation: pi-gone 0s linear calc(var(--pi-go) + 1.02s) both;
+}
+@media (min-width: 768px) and (min-height: 501px) {
+  html[data-preload] .p2s-intro {
+    --k: 4.2;
+  }
+}
+@keyframes pi-gone {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The dark over the page: the hero's own night, so the film comes out of it.
+   There from the first paint, before the page beneath is even read. */
+html[data-preload] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: #0b1a24;
+  pointer-events: none;
+  animation: pi-veil 2.4s linear both;
+}
+@keyframes pi-veil {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  69% {
+    opacity: 0.9;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Until the hero's words have come up a tap does not reach its buttons, not
+   yet to be seen: while the logo is drawn it ends the opening, and does
+   nothing more. */
+html[data-preload] .p2s-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  animation: pi-open 0s linear calc(var(--pi-go) + 0.5s) both;
+}
+@keyframes pi-open {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* -- The logo ------------------------------------------------------------------
+      As large as the screen, the logo at its centre: moved to the header by
+      its centre, to where the header row sets its own (globals.css). */
+.pi-way {
+  position: absolute;
+  inset: 0;
+  animation: pi-home 0.85s var(--set) var(--pi-go) both;
+}
+@keyframes pi-home {
+  to {
+    transform: translate(
+        calc(-50% + var(--bar-gut) + var(--logo-h) * 1227 / 1017),
+        calc(-50% + (var(--nav-h) - 1px) / 2)
+      )
+      scale(calc(1 / var(--k)));
+  }
+}
+.pi-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: calc(1017 * var(--u));
+  margin: calc(-508.5 * var(--u)) 0 0 calc(var(--w) / -2);
+}
+
+/* -- The mark: 716 units square, centred on (418.6, 508) ---------------------- */
+.pi-mark {
+  position: absolute;
+  left: calc((418.6 - 358 * var(--mark)) * var(--u));
+  top: calc((508 - 358 * var(--mark)) * var(--u));
+  width: calc(716 * var(--mark) * var(--u));
+  aspect-ratio: 1;
+  animation: pi-set 0.64s var(--set) 0.8s both;
+}
+@keyframes pi-set {
+  from {
+    transform: translateX(calc(808.4 * var(--u)));
+  }
+  to {
+    transform: scale(calc(1 / var(--mark)));
+  }
+}
+.pi-mark svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 53.2;
+}
+.pi-peak,
+.pi-wave {
+  position: absolute;
+  overflow: hidden;
+}
+/* A peak's window is an eighth wider than the peak, and its last eighth fades,
+   so the line grows with a soft end rather than a cut one. */
+.pi-peak {
+  left: 0;
+  top: 0;
+  width: 64.76%;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+  animation: pi-window 0.66s var(--draw) 0.1s both;
+}
+.pi-peak svg {
+  width: 88%;
+  stroke-linecap: round;
+  animation: pi-still 0.66s var(--draw) 0.1s both;
+}
+.pi-far {
+  left: 33.73%;
+  top: 15.64%;
+  width: 75.39%;
+}
+.pi-far,
+.pi-far svg {
+  animation-delay: 0.23s;
+}
+@keyframes pi-window {
+  from {
+    transform: translateX(-101%);
+  }
+  to {
+    transform: none;
+  }
+}
+/* As far the other way: 101% of the window is 114.77% of the drawing. */
+@keyframes pi-still {
+  from {
+    transform: translateX(114.77%);
+  }
+  to {
+    transform: none;
+  }
+}
+.pi-wave {
+  left: 0;
+  top: 65.57%;
+  width: 100%;
+}
+.pi-low {
+  top: 85.08%;
+}
+.pi-wave svg {
+  width: 150%;
+  animation: pi-flow 1.2s cubic-bezier(0.2, 0.65, 0.2, 1) 0.34s both;
+}
+.pi-low svg {
+  animation-delay: 0.46s;
+}
+@keyframes pi-flow {
+  from {
+    transform: translateX(-101%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* -- The name: units 870 to 2410 across --------------------------------------- */
+.pi-name {
+  position: absolute;
+  left: calc(870 * var(--u));
+  top: 0;
+  width: calc(1540 * var(--u));
+  height: 100%;
+  overflow: hidden;
+  animation: pi-trail 0.64s var(--set) 0.8s both;
+}
+.pi-name > div {
+  position: absolute;
+  inset: 0;
+  animation: pi-stay 0.64s var(--set) 0.8s both;
+}
+@keyframes pi-trail {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pi-stay {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.pi-name span {
+  position: absolute;
+  left: 0;
+  top: calc(var(--y) * var(--u));
+  width: 100%;
+  height: calc(var(--h) * var(--u));
+  overflow: hidden;
+}
+.pi-name i {
+  position: absolute;
+  inset: 0;
+  background: url('/brand/p2s-logo-white.svg') no-repeat;
+  background-position: calc(-870 * var(--u)) calc(var(--y) * -1 * var(--u));
+  background-size: var(--w) auto;
+}
+.pi-peaks {
+  --y: 40;
+  --h: 314;
+}
+.pi-2 {
+  --y: 362;
+  --h: 292;
+}
+.pi-shores {
+  --y: 664;
+  --h: 312;
+}
+.pi-peaks i {
+  animation: pi-rise 0.62s var(--ease-reveal) 1.04s both;
+}
+.pi-shores i {
+  animation: pi-settle 0.62s var(--ease-reveal) 1.08s both;
+}
+@keyframes pi-rise {
+  from {
+    transform: translateY(103%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pi-settle {
+  from {
+    transform: translateY(-103%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* -- The page beneath ----------------------------------------------------------
+      The header and the hero's words arrive as the dark lifts, the words once
+      the logo has passed them on a phone. The header's own logo appears where
+      the drawn one lands, as it lands. */
+html[data-preload] .site-header-row {
+  animation-delay: var(--pi-go);
+}
+html[data-preload] .site-logo {
+  animation: pi-show 0s linear calc(var(--pi-go) + 0.86s) both;
+}
+html[data-preload] .hc-hero :is(.copy > *, .vctl) {
+  animation: enter-up 0.62s var(--ease-editorial) calc(var(--pi-go) + 0.38s) both;
+}
+html[data-preload] .hc-hero .copy > h1 {
+  animation-delay: calc(var(--pi-go) + 0.28s);
+}
+@keyframes pi-show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* -- Ended by the visitor ------------------------------------------------------
+      The dark and the logo clear, the page is there. The tap that did it is
+      kept from the page until the script takes `data-preload` off. */
+html[data-preload='skip'] body::after {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-exit);
+}
+html[data-preload='skip'] .p2s-intro::before {
+  animation: none;
+}
+html[data-preload='skip'] .pi-way {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.25s linear;
+}
+html[data-preload='skip'] .site-header-row {
+  animation-delay: 0s;
+}
+html[data-preload='skip'] .site-logo {
+  animation: none;
+}
+html[data-preload='skip'] :is(.site-header, .hc-hero .copy > *, .hc-hero .vctl) {
+  animation: pi-show 0.4s linear both;
+}

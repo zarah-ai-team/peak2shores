@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { site } from '@/lib/site';
 import { circleConsent, failureMessage, postForm } from '@/lib/forms';
 import { track } from '@/lib/analytics';
-import { readFirstTouch } from '@/lib/attribution';
+import { formAttribution } from '@/lib/attribution';
 
 type Status = 'idle' | 'sending' | 'done' | 'undelivered' | 'error';
 
@@ -36,10 +36,14 @@ export type NewsletterVariant = 'compact' | 'large' | 'dark' | 'invite';
  * time.") on with the address, and the page the form stood on, as the record
  * of consent.
  *
- * Posts to /api/subscribe, which answers `{ ok, delivered }`. `delivered:
- * false` means no mailing provider is wired yet and nothing was stored, so the
- * form says so honestly and offers the email address instead of claiming a
- * sign-up. A hidden `website` field is the honeypot the route checks.
+ * Posts to /api/subscribe, with where this visit came from
+ * (`formAttribution()`), which answers `{ ok, delivered, confirmation }`.
+ * `delivered: false` means no mailing provider is wired yet and nothing was
+ * stored, so the form says so honestly and offers the email address instead
+ * of claiming a sign-up. `confirmation` means the welcome note was emailed;
+ * only then does the thank-you mention it. There is nothing to confirm: the
+ * welcome note is a plain welcome. A hidden `website` field is the honeypot
+ * the route checks.
  *
  * The status line is a persistent live region; on a result, focus moves to it,
  * since the button that had focus is gone.
@@ -67,6 +71,8 @@ export function NewsletterForm({
   /** True once a send was tried without the tick: the box's message then follows it. */
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
+  /** The route said the welcome note went out. */
+  const [emailed, setEmailed] = useState(false);
   const [errorText, setErrorText] = useState('');
   const resultRef = useRef<HTMLParagraphElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
@@ -101,17 +107,21 @@ export function NewsletterForm({
       const res = await postForm('/api/subscribe', {
         email,
         website,
-        source: readFirstTouch(),
         // For the list's record of consent: the page this form stands on, and
         // that the visitor ticked the box.
         page: window.location.pathname,
         consent: ticked,
+        ...formAttribution(),
       });
       if (res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { delivered?: boolean };
+        const data = (await res.json().catch(() => ({}))) as {
+          delivered?: boolean;
+          confirmation?: boolean;
+        };
         if (data.delivered === false) {
           setStatus('undelivered');
         } else {
+          setEmailed(data.confirmation === true);
           setStatus('done');
           track('newsletter_signup');
         }
@@ -132,7 +142,7 @@ export function NewsletterForm({
   if (status === 'done') {
     return (
       <p ref={resultRef} tabIndex={-1} role="status" className={`${resultClass} ${className}`}>
-        Welcome to The Circle. Please check your inbox to confirm your subscription.
+        Welcome to The Circle.{emailed && ' A welcome note is on its way to your inbox.'}
       </p>
     );
   }
@@ -181,7 +191,7 @@ export function NewsletterForm({
   // stays solid: faded over a photograph, as the other forms fade on paper,
   // "Sending" could not be read.
   const submit = pill
-    ? 'min-h-(--pill-h) shrink-0 rounded-full bg-brand-deep px-(--pill-px) text-(length:--pill-fs) font-medium tracking-[0.16em] text-white transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-white aria-disabled:cursor-progress aria-disabled:bg-brand-deep aria-disabled:text-white sm:min-w-[160px]'
+    ? 'min-h-(--pill-h) shrink-0 rounded-full bg-brand-deep px-(--pill-px) text-(length:--pill-fs) font-medium tracking-(--caps-ls) text-white transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-white aria-disabled:cursor-progress aria-disabled:bg-brand-deep aria-disabled:text-white sm:min-w-[160px]'
     : large
       ? 'btn ml-5 shrink-0 bg-ink px-[calc(var(--btn-px)-0.25rem)] py-[calc(var(--btn-py)-2px)] text-ivory hover:bg-brand-deep @max-[26rem]:ml-0 @max-[26rem]:mt-4'
       : 'shrink-0 py-3 pl-5 transition-colors duration-300 hover:text-brand';
@@ -250,6 +260,7 @@ export function NewsletterForm({
           on the form's own width, and only under a finger or below 1024px:
           a laptop keeps its one row. */}
       <form
+        aria-busy={status === 'sending'}
         onSubmit={onSubmit}
         className={
           pill
@@ -293,7 +304,7 @@ export function NewsletterForm({
           className={`font-ui uppercase leading-none ${
             pill
               ? ''
-              : 'min-h-(--btn-h) text-(length:--type-button) font-medium tracking-[0.16em] aria-disabled:opacity-40'
+              : 'min-h-(--btn-h) text-(length:--type-button) font-medium tracking-(--caps-ls) aria-disabled:opacity-40'
           } ${submit}`}
         >
           {status === 'sending' ? 'Sending' : 'Join The Circle'}
