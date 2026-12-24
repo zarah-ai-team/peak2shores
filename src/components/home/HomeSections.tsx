@@ -109,18 +109,21 @@ export function CircleBand() {
       data-ends-dark
     >
       {/* Where "Join the Circle" lands: the section's top; on a phone, where
-          the photograph stands above the words, the last screen of it, so the
-          email field is in view (home-fixes.css). The menu gives it the focus,
-          so it says whose place it is. */}
+          the herd stands above the words, the last screen of it, so the email
+          field is in view (home-fixes.css). The menu gives it the focus, so it
+          says whose place it is. */}
       <span id="circle" className="circle-mark" role="group" aria-labelledby="circle-title" />
       <div className="bg" aria-hidden>
-        {/* On a phone the photograph runs the width of the screen; up to
-            1351px wide the 1080px band crops it to 1352px wide (2400x1918). */}
+        {/* On an upright phone the photograph is drawn 917px wide and the
+            screen shows its middle; 640px keeps the file to 1920px, close to
+            the largest one to the eye and lighter. Sideways it runs the width
+            of the screen. Up to 1351px wide the 1080px band crops it to
+            1352px wide (2400x1918). */}
         <Image
           src={circle.img}
           alt={circle.alt}
           fill
-          sizes="(max-width: 700px) 100vw, (max-width: 1351px) 1352px, 100vw"
+          sizes="(max-width: 700px) and (orientation: portrait) 640px, (max-width: 700px) 100vw, (max-width: 1351px) 1352px, 100vw"
           className="fill"
         />
       </div>

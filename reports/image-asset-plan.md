@@ -272,7 +272,7 @@ One file is not from the Drive: `hotels/nh-collection-taormina/01-infinity-pool-
 | `drive/spain-mallorca-cove-aerial.jpg` | Turquoise cove with anchored boats and a small beach on the coast of Mallorca | Drive, "Mallorca shutterstock_2622488385.jpg" (3865 x 2268); review: PRIVATE TRAVEL, para 487 | Private Travel ("Mallorca, Spain") | — |
 | `drive/switzerland-alpabzug-cattle-descent.jpg` | Farmers fixing a flower headdress to a cow for the Alpine cattle descent | Drive, "Alpabzug shutterstock_4257774281.jpg" (1024 x 814); review: PRIVATE TRAVEL, para 477 | Private Travel ("Access comes from people, not passes.") | Looks AI-generated: that it may be used, and its licence; A larger original (this one is 1024 px wide) |
 | `drive/switzerland-murren-village.jpg` | Mürren village on its cliff-top terrace beneath snow-covered Alpine peaks | Drive, "Muerren shutterstock_2735242947.jpg" (5216 x 3478); review: PRIVATE TRAVEL, para 487 | Private Travel ("Mürren, Switzerland") | — |
-| `drive/switzerland-zermatt-hotel-winter-matterhorn.jpg` | A hotel in Zermatt lit up on a winter evening with the Matterhorn behind | Drive, "Zermatt OMNIA_Outside_Winter.jpg" (4225 x 3500); review: PRIVATE TRAVEL, para 461 | Private Travel ("Alpine Retreats") | — |
+| `drive/switzerland-zermatt-hotel-winter-matterhorn.jpg` | A hotel in Zermatt lit up on a winter evening with the Matterhorn behind | Drive, "Zermatt OMNIA_Outside_Winter.jpg" (4225 x 3500); review: PRIVATE TRAVEL, para 461 | Private Travel ("Alpine Retreats"); Home (The Omnia's card, on a phone) | — |
 
 **The Rhythm of Southern Africa**
 

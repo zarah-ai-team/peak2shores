@@ -18,16 +18,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * the same size; the signature one is marked by its badge and blue name.
  *
  * A touch screen has no hover, so there the tile that is mostly on screen
- * plays instead, as it is swiped into view, and every line shows. On a phone
- * the line stands under the photograph, not on it (home.css; the user's
- * choice of 22 December 2026, for phones only).
+ * plays instead, as it is swiped into view, and every line shows, except on a
+ * phone, where a tile is its photograph, its name and Explore alone (home.css;
+ * the client's phone layout of 24 December 2026).
  *
  * While the section is on screen the rail moves on by itself, one tile every
  * few seconds, playing the film of the tile it lands on, and starts over at the
  * end. Pointing at the rail pauses it; using the arrows or swiping stops it.
  * Not on a phone: there the edge of the next tile already says that the row
- * goes on, each tile's line takes longer to read than the rail waited, and
- * nothing on its screen could stop it (WCAG 2.2.2).
+ * goes on, and nothing on its screen could stop it (WCAG 2.2.2).
  *
  * The arrows, and the rail moving by itself, step through all six tiles
  * (ui/useRailStep): on a wide screen the last tiles are all on screen before

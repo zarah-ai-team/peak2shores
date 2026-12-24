@@ -164,21 +164,23 @@ export function HomeHero({ reel }: { reel: ReelClip[] }) {
       {reel.map((clip, i) => (
         <div
           key={clip.video ?? clip.img}
-          className={`hv fill ${i === current ? 'on' : ''} ${playing ? '' : 'held'} ${clip.flip ? 'flip' : ''}`}
+          className={`hv fill ${i === current ? 'on' : ''} ${playing ? '' : 'held'} ${clip.flip ? 'flip' : ''} ${clip.closeUp ? 'close-up' : ''}`}
           // Each clip's own crop, so its subject stays in frame (home-fixes.css).
           style={
             {
               '--pos': clip.pos ?? 'center',
               '--pos-m': clip.posM ?? clip.pos ?? 'center',
+              '--pos-film': clip.closeUp?.film,
+              '--pos-still': clip.closeUp?.still,
             } as CSSProperties
           }
           aria-hidden
         >
           {/* The clip's still: the frame until its film is ready, and the
               whole clip where the film does not play. On an upright phone or
-              tablet the 16:9 frame covers a tall box, so it is drawn about
-              two and a half times the screen's width. The first is the
-              page's largest paint, so it is fetched ahead of everything. */}
+              tablet the 16:9 frame covers a tall box, so it is drawn two to
+              three times as wide as the screen. The first is the page's
+              largest paint, so it is fetched ahead of everything. */}
           {(i === current || (armed && i === (current + 1) % reel.length) || seen.has(i)) && (
             <Image
               src={clip.img}

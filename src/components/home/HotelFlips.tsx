@@ -11,13 +11,13 @@ import './hotel-flips.css';
  * 08 — Hotels & lodges: tall cards that turn over on hover or tap to show the
  * one detail that earns the place its booking and what lies near it, under
  * Marc's note that the final hotels may vary by departure (his review of
- * 23 Nov 2026). Four since that review (src/lib/data/homeHotels.ts): a row of
- * four from 1140px, 1280px on a touch screen (hotel-flips.css), a rail below
- * that, swiped on a touch screen and moved with the arrows beside the hint on
- * a desktop. The section ends on the hint (and the
- * arrows), with no button: /where-we-stay is reached from the site menu. A
- * bracketed value is still to come from Marc and is set in the lake blue, in
- * the sans face, so it cannot ship unnoticed.
+ * 23 Nov 2026; off the phone since 24 December). Four since that review
+ * (src/lib/data/homeHotels.ts): a row of four from 1140px, 1280px on a touch
+ * screen (hotel-flips.css), a rail below that, swiped on a touch screen and
+ * moved with the arrows beside the hint on a desktop. The section ends on the
+ * hint (and the arrows), with no button: /where-we-stay is reached from the
+ * site menu. A bracketed value is still to come from Marc and is set in the
+ * lake blue, in the sans face, so it cannot ship unnoticed.
  *
  * Where a mouse turns a card by resting on it (CSS), its click does nothing:
  * a click that also toggled the card left it stuck turned, or turning back
@@ -96,14 +96,19 @@ export function HotelFlips() {
                 >
                   {/* A landscape photograph covering an upright card is drawn
                       about one and a half times the card's height wide (690 to
-                      810px). `sizes` states that width, not the card's: told
+                      810px; 540 to 600px on a phone, whose card gives it less
+                      height). `sizes` states that width, not the card's: told
                       the card's width, the browser fetches a file half the
-                      size it needs and stretches it. On a phone it says 640px,
-                      which keeps the file to 1920px. */}
-                  <HomeMedia
-                    visual={h}
-                    sizes="(max-width: 600px) 640px, (max-width: 1699px) 720px, 810px"
-                  />
+                      size it needs and stretches it. On a phone it says 533px,
+                      which keeps the file to 1600px. */}
+                  <span className="pic">
+                    <HomeMedia
+                      visual={h}
+                      sizes="(max-width: 600px) 533px, (max-width: 1699px) 720px, 810px"
+                    />
+                    {/* Out of sight, and so never fetched, on wider screens. */}
+                    {h.phone && <HomeMedia visual={h.phone} sizes="533px" className="fill phone" />}
+                  </span>
                   <span className="fs" />
                   {/* The mark that says the card turns over. */}
                   <span className="turn" aria-hidden>
@@ -116,7 +121,12 @@ export function HotelFlips() {
                     <h3 id={`${id}-name`}>{h.name}</h3>
                   </span>
                 </span>
-                <span className="face back">
+                <span
+                  className="face back"
+                  style={
+                    h.backPosNarrow ? ({ '--pos-n': h.backPosNarrow } as CSSProperties) : undefined
+                  }
+                >
                   {/* A second view of the place, so the turned side is a picture too. */}
                   <span className="bimg" aria-hidden>
                     <Image

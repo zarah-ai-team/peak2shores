@@ -76,10 +76,10 @@ in §2.1, §2.2 and §2.6 is kept as the record of the earlier system; the value
   tab groups are pills; icon-only controls are round.
 - **Settled against the client's notes (17 Nov).** The How We Travel photographs are square (Marc,
   9 Nov: see more of the desert tea; 4:3 was tried the same day and cut the pour, the fire and the
-  musicians). On a phone the journeys' three promises were one row that swipes; since 23 Dec they
-  stand one under another in a compact list, all three in view (the owner's mobile brief). The
-  Circle is a band at least 1080px tall over its photograph from 701px up; on a phone the whole
-  photograph comes first and the invitation beneath it on the dark ground. The footer's last line
+  musicians). On a phone the journeys' three promises were one row that swipes, then (23 Dec) a
+  compact list; since 24 Dec they share one row, each its icon and its title alone. The Circle is a
+  band at least 1080px tall over its photograph from 701px up; on an upright phone the invitation
+  stands over the photograph's foot, which fades into the night ground. The footer's last line
   carries "Powered by" and the Zarah AI logo at 32px, not a row of its own (Marc: a compact footer).
 - **Phones (the owner's mobile brief, 23 Dec).** A phone is `(max-width: 599.98px)` or a screen held
   sideways that is at most 500px tall; an upright iPad mini is 744px wide and keeps the tablet layout.
@@ -88,12 +88,21 @@ in §2.1, §2.2 and §2.6 is kept as the record of the earlier system; the value
     button share a row. A tap anywhere on the card opens the journey, a swipe anywhere turns its
     photographs. A group of four photographs is a collage (one large, two, one wide), never four
     equal thumbnails, and an open stay's photograph is as wide as the screen.
+  - *The home page (the client's phone layout, 24 Dec).* The opening is the screen's height (taller
+    only where larger text needs the room), its words low with both buttons on one row, and the
+    night rises behind the words themselves; a close portrait (`closeUp`) runs on beneath them, a
+    view ends as they begin. Films and shades measure from the words, so the reader's own text size
+    is allowed for: the less room above the words, the smaller the portrait and the shorter the
+    shades. The Art of Travel shows each tile's photograph, name and Explore, without its line. Our
+    Signature Journeys is centred: the heading, the three promises, a smaller button, then the
+    slider. A hotel's place and name stand under its photograph, and the note that hotels may vary
+    is left to the journey pages.
   - *The home film's controls* are thin lines and a pause sign at the foot left, with no box behind
     them; each answers to 44px.
   - *Reading a stay.* The map rides above the itinerary (19 Nov) and gives way while a stay is open.
   - *Finding a journey.* The filters are one row that slides; Map view brings the globe into view.
-  - *Lettering.* No label is under 12px, and every page holds at 150% text: nothing cut, nothing
-    wider than the screen.
+  - *Lettering.* No label is under 12px, but for the opening's two buttons, which share a row (10.5
+    to 12px), and every page holds at 150% text: nothing cut, nothing wider than the screen.
   - *The contact button* appears once it knows its place, and steps aside for the footer, the Circle
     and any row marked `data-fab-clear`.
 

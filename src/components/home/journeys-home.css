@@ -1084,8 +1084,8 @@
     padding-bottom: 0.875rem;
   }
 }
-/* The promises, one under another, a hairline between them: on a tablet the
-   title and its line side by side, on a phone the line under the title. */
+/* The promises, one under another, a hairline between them, on a tablet the
+   title and its line side by side; a phone has its own layout below. */
 @media (max-width: 900px) {
   .hc-jr .pts {
     grid-template-columns: minmax(0, 1fr);
@@ -1111,17 +1111,133 @@
     max-width: none;
   }
 }
-/* A phone: all three to be read at a glance, one under another, with nothing
-   to swipe (the owner's brief of 23 December 2026: in the swiped row two of
-   the three went unseen). Each is a small icon beside its title and its line
-   across the full width beneath, two lines long, so the three together take
-   little more than one did and the slider stays close (Marc, 29 Oct: a more
-   compact band). Still no boxes; space alone keeps them apart. */
-@media (max-width: 600px) {
+/* A small window wider than it is tall: the line under its title, which leaves
+   it too little room beside it in larger text. */
+@media (min-width: 540.02px) and (max-width: 600px) and (orientation: landscape) {
+  .hc-jr .pts li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .hc-jr .pts p {
+    grid-column: 1 / -1;
+    margin-top: 0.4375rem;
+  }
+}
+/* A phone (the client's phone layout of 24 December 2026): the heading in the
+   middle, then the three promises on one row, each its icon and its title
+   alone, then the button, so that the slider follows close. The heading's
+   own box gives way (`contents`) to let the button come after the promises;
+   nothing in them takes the focus, so the keyboard's order is the eye's. A
+   window of up to 540px has it whichever way it is turned (two apps sharing a
+   phone's screen, a page enlarged to 400%). */
+@media (max-width: 600px) and (orientation: portrait), (max-width: 540px) {
+  .hc-jr {
+    --h2: clamp(2.125rem, 10.25vw, 2.75rem);
+    padding-top: 0;
+  }
+  .hc-jr .panel {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4rem;
+  }
+  .hc-jr .head {
+    display: contents;
+  }
+  .hc-jr .head > div {
+    text-align: center;
+  }
+  /* Two lines: its first two sentences, then the third. */
+  .hc-jr .head p.sub-h {
+    max-width: 17.5em;
+    margin: 0.9375rem auto 0;
+    font-size: clamp(1rem, 4.62vw, 1.125rem);
+    line-height: 1.4;
+    text-wrap: wrap;
+  }
+  /* Three equal parts of one row. In larger text, where a title is wider than
+     its part, the last goes to a second row. */
   .hc-jr .pts {
-    row-gap: 1.25rem;
-    margin-bottom: 2rem;
-    padding-top: 1.5rem;
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem 0;
+    margin: 2.3125rem 0 0;
+    padding-top: 2.3125rem;
+    border-top: 0;
+    /* A short rule in the middle, in place of the one across the page. */
+    background: linear-gradient(rgb(20 29 36 / 0.2), rgb(20 29 36 / 0.2)) 50% 0 / 3rem 1px no-repeat;
+  }
+  .hc-jr .pts li {
+    flex: 1 1 33.3%;
+    grid-template-columns: minmax(min-content, 1fr);
+    justify-items: center;
+    row-gap: 0.8125rem;
+    padding: 0;
+    text-align: center;
+  }
+  .hc-jr .pts li + li {
+    border-top: 0;
+  }
+  .hc-jr .pts .ico {
+    margin: 0;
+  }
+  .hc-jr .pts h3 {
+    min-width: min-content;
+    max-width: 7em;
+    font-size: clamp(0.9375rem, 4.36vw, 1.125rem);
+    line-height: 1.125;
+  }
+  .hc-jr .pts p {
+    display: none;
+  }
+  .hc-jr .head .btn {
+    order: 2;
+    align-self: center;
+    min-width: min(15.375rem, 100%);
+    min-height: 3.125rem;
+    margin: 2.5rem 0 4rem;
+    gap: 1rem;
+    letter-spacing: 0.16em;
+    white-space: normal;
+  }
+  .hc-jr .frame {
+    order: 3;
+  }
+}
+/* With the browser's text much enlarged the three titles no longer fit side
+   by side: one under another, each beside its icon; and the button's label is
+   set closer, to keep to one line. */
+@media (max-width: 19.99em) {
+  .hc-jr .pts {
+    display: grid;
+    grid-template-columns: fit-content(100%);
+    justify-content: center;
+  }
+  .hc-jr .pts li {
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: start;
+    column-gap: 0.75rem;
+    text-align: left;
+  }
+  .hc-jr .pts h3 {
+    max-width: none;
+  }
+  .hc-jr .head .btn {
+    gap: 0.625rem;
+    padding-inline: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+}
+/* A phone held sideways: the same three on one row, each title beside its
+   icon, under the heading with its button. In larger text they take as many
+   rows as they need. */
+@media (min-width: 540.02px) and (orientation: landscape) and (max-height: 500px) and (hover: none) {
+  .hc-jr .pts {
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), max-content));
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
   }
   .hc-jr .pts li {
     grid-template-columns: auto minmax(0, 1fr);
@@ -1133,25 +1249,26 @@
     border-top: 0;
   }
   .hc-jr .pts .ico {
+    grid-row: auto;
     align-self: center;
-    width: 2rem;
-    height: 2rem;
     margin: 0;
   }
-  .hc-jr .pts .ico svg {
-    width: 1.1875rem;
-    height: 1.1875rem;
+  .hc-jr .pts h3 {
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
   }
   .hc-jr .pts p {
-    grid-column: 1 / -1;
-    margin-top: 0.4375rem;
-    line-height: 1.5;
+    display: none;
+  }
+}
+/* The three fit side by side from 34em, and each on one line from 40em: until
+   then each takes two, which share its words. */
+@media (min-width: 34em) and (max-width: 39.99em) and (orientation: landscape) and (max-height: 500px) and (hover: none) {
+  .hc-jr .pts h3 {
+    max-width: 7em;
+    text-wrap: balance;
   }
 }
 @media (max-width: 600px) {
-  .hc-jr .head .btn {
-    width: 100%;
-  }
   .hc-jr .round {
     width: 2.75rem;
     height: 2.75rem;

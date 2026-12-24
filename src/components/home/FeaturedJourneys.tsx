@@ -194,7 +194,9 @@ export function FeaturedJourneys({ journeys }: { journeys: JourneySummary[] }) {
           </Link>
         </div>
 
-        {/* The three promises: a fine icon, the title, its line. No boxes (17 Nov). */}
+        {/* The three promises: a fine icon, the title, its line. No boxes (17
+            Nov). On a phone the icon and the title alone, on one row, and the
+            button above comes after them (journeys-home.css, 24 Dec). */}
         <ul className="pts" aria-label="What every journey shares">
           {promises.map((p) => (
             <li key={p.title}>

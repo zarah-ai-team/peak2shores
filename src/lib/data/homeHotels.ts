@@ -72,6 +72,8 @@ export const staysDisclaimer =
 export const STAY_CTA = 'Discover Your Stay';
 
 export type StayHotel = HomeVisual & {
+  /** The front photograph of its card on an upright phone, where it is another. */
+  phone?: Pick<HomeVisual, 'img' | 'alt' | 'pos'>;
   place: string;
   name: string;
   signature: string;
@@ -84,6 +86,8 @@ export type StayHotel = HomeVisual & {
   backAlt?: string;
   /** Where the second view's crop centres (CSS object-position) in the turned card's band. */
   backPos?: string;
+  /** The same on a phone, whose band is lower, where the subject needs it. */
+  backPosNarrow?: string;
   /** One of the homepage's cards, as well as a row on /where-we-stay. */
   home: boolean;
 };
@@ -124,15 +128,24 @@ export const stayHotels: StayHotel[] = [
       'Wander Zermatt’s charming car-free village, ride the mountain railways to spectacular Matterhorn panoramas, or ski and hike among the highest peaks of the Swiss Alps.',
     // The lodge's outdoor whirlpool and the Matterhorn (its own photograph).
     // The guest's head is at 27% of the width and the summit at 56%, so the
-    // card holds both from a phone's 320px up; the village at night, from
-    // above, on the back.
+    // card holds both on a laptop, a tablet and a phone held sideways; the
+    // village at night, from above, on the back.
     img: '/images/hotels/the-omnia-zermatt/02-whirlpool-and-matterhorn.jpg',
     alt: 'A guest in The Omnia’s outdoor whirlpool, looking across Zermatt to the Matterhorn',
     pos: '35% 50%',
+    // On a phone the lodge itself on a winter evening, from Marc's Drive (the
+    // client's phone layout of 24 December 2026).
+    phone: {
+      img: '/images/drive/switzerland-zermatt-hotel-winter-matterhorn.jpg',
+      alt: 'The Omnia lit up on a winter evening, the Matterhorn behind it',
+      pos: '55% 60%',
+    },
     back: '/images/hotels/the-omnia-zermatt/06-zermatt-at-night.jpg',
     backAlt:
       'Zermatt at night under falling snow, its lit church and snowy chalet roofs seen from above',
     backPos: '46% 52%',
+    // The church keeps its spire in a phone's lower band.
+    backPosNarrow: '46% 25%',
   },
   {
     place: 'Stresa | Italy',
@@ -207,6 +220,8 @@ export const stayHotels: StayHotel[] = [
     backAlt:
       'The Old Town of Rovinj and the bell tower of St. Euphemia from the air, wooded islands in the Adriatic beyond',
     backPos: '24% 75%',
+    // And the bell tower its top.
+    backPosNarrow: '24% 68%',
   },
   {
     place: 'Vipingo | Kenya',

@@ -83,12 +83,20 @@
   }
 }
 
+/* A short screen (a phone held sideways, a 600px-tall tablet): the opening is
+   the screen's height and no more. Nothing changes on a screen taller than
+   600px; an upright phone has a rule of its own below. */
+@media (max-height: 600px) {
+  .hc .hc-hero {
+    min-height: 0;
+  }
+}
+
 /* On a phone or an upright tablet the words no longer sit on the film's
    subject: the film fills the top of the screen and fades into the night, and
    the copy sits beneath it, its headline just overlapping the fade (8 Nov).
-   The copy ends 5.25rem up, clear of "Connect with our team"; the film ends
-   about 2.5rem below the copy's top (it is ~20rem tall on a phone, where the
-   buttons stack, and ~16rem on a tablet). */
+   On a tablet the copy ends 5.25rem up, clear of "Connect with our team", and
+   the film about 2.5rem below the copy's top (~16rem tall there). */
 @media (max-width: 900px) and (orientation: portrait) {
   .hc .hc-hero {
     --film-end: calc(100% - 17rem);
@@ -111,40 +119,121 @@
     width: auto;
   }
 }
-@media (max-width: 600px) {
+/* A phone held upright (the client's phone layout of 24 December 2026): the
+   words low on the screen, both buttons on one row. The films and the night
+   measure from the words themselves, so they fit whatever the words' size and
+   however many lines they take, the reader's own text size included. */
+@media (max-width: 600px) and (orientation: portrait) {
   .hc .hc-hero {
-    --film-end: calc(100% - 19rem);
+    /* The screen's height, whatever the browser's bars do, so that the buttons
+       stand clear of the message button; taller only where larger text needs
+       the room, so that the words never reach the logo. The words are its
+       second row; the films and the shade stand in the room above them. */
+    display: grid;
+    grid-template: 1fr auto / minmax(0, 1fr);
+    height: auto;
+    min-height: 100svh;
+    padding: 7rem var(--gut) var(--foot);
+    /* The room under the words, for the film's controls. */
+    --foot: 4.1875rem;
+  }
+  /* 100% is that room, from the top of the screen to the words. A view ends
+     just inside them, where the night is solid: a taller box would crop more
+     of it from the sides. */
+  .hc .hc-hero .hv {
+    grid-row: auto / 2;
+    height: calc(100% + 2rem);
+  }
+  /* A close portrait (`closeUp` in lib/data/home.ts) runs on beneath the
+     words, as large as keeps its mouth above them (that comes down to three
+     quarters of the picture's height as the film goes on) and its nose on the
+     screen. */
+  .hc .hc-hero .hv.close-up {
+    height: max(100% + 2rem, min((100% - 2.25rem) * 4 / 3, 200vw));
+  }
+  /* The still is the film's first frame, and the subject moves in the first
+     half second: each has a crop of its own, and the film fades in once the
+     subject is where the still holds it, with reduced motion too, where a cut
+     would make it jump. */
+  .hc .hc-hero .hv.close-up img {
+    object-position: var(--pos-still);
+  }
+  .hc .hc-hero .hv.close-up video {
+    object-position: var(--pos-film);
+    transition: opacity 0.4s ease 0.3s !important;
+  }
+  /* At the top a shade for the logo and the menu; at the foot the night, which
+     begins above the words and is solid just below their top. Both are shorter
+     on a short screen, so that the subject stays in the light between them. */
+  .hc .hc-hero .shade {
+    --lid: clamp(7.5rem, 100% - 15rem, 11.5rem);
+    grid-row: auto / 2;
+    bottom: -2rem;
+    background:
+      linear-gradient(
+        180deg,
+        rgb(11 26 36 / 0) clamp(100% - 9rem, 17.5rem, 100% - 6.5rem),
+        var(--night) calc(100% - 0.625rem)
+      ),
+      linear-gradient(
+        180deg,
+        rgb(8 20 28 / 0.6) 0,
+        rgb(8 20 28 / 0.5) calc(var(--lid) * 0.35),
+        rgb(8 20 28 / 0) var(--lid)
+      );
+  }
+  .hc .hc-hero .copy.left {
+    grid-row: 2;
+    position: relative;
+    inset: auto;
+  }
+  /* From there the night runs down to the foot of the screen. */
+  .hc .hc-hero .copy.left::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 1.375rem calc(-1 * var(--gut)) calc(-1 * var(--foot));
+    background: var(--night);
+    pointer-events: none;
   }
   .hc .hc-hero .copy.left h1 {
-    font-size: clamp(2.125rem, 9.5vw, 2.5rem);
-    margin-bottom: 1rem;
+    font-size: clamp(2.125rem, 10.25vw, 2.75rem);
+    margin-bottom: 0.75rem;
   }
   /* As wide as 36 of its zeros, but the same before the lettering has come. */
   .hc .hc-hero .copy.left .standfirst {
     max-width: 19.85em;
-    font-size: 1.1875rem;
-    margin-bottom: 1.5rem;
+    font-size: clamp(0.96875rem, 4.44vw, 1.1875rem);
+    margin-bottom: 1.375rem;
+  }
+  /* One row, each as wide as its label asks and the two together as wide as
+     the page. Where larger text leaves no room for both, they wrap, and then
+     a label that is still too long takes a second line. Their padding is
+     small so that they share the row in the stand-in lettering too: were they
+     to wrap until the site's own arrives, the headline would jump. */
+  .hc .hc-hero .ctas {
+    align-self: stretch;
+    gap: 0.5rem;
+  }
+  .hc .hc-hero .ctas .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 0.375rem;
+    font-size: clamp(0.65625rem, 2.9vw, 0.75rem);
+    letter-spacing: 0.05em;
+    text-align: center;
+    /* In view already: a Tab onto one must not scroll the page (globals.css
+       keeps 5rem clear at the foot, and they stand 4.1875rem above it). */
+    scroll-margin-bottom: -1rem;
   }
 }
-/* A short screen (a phone held sideways, a small phone, a 600px-tall tablet):
-   the opening is the screen's height and no more. Nothing changes on a
-   screen taller than 600px. */
-@media (max-height: 600px) {
-  .hc .hc-hero {
-    min-height: 0;
-  }
-}
-/* On the smallest phone the headline stands on the film itself, so the shade
-   begins above it. */
-@media (max-width: 600px) and (max-height: 500px) and (orientation: portrait) {
-  .hc .hc-hero .shade {
-    background: linear-gradient(
-      180deg,
-      rgb(8 20 28 / 0.5) 0,
-      rgb(8 20 28 / 0.42) calc(max(45%, var(--film-end)) - 7.5rem),
-      rgb(8 20 28 / 0.62) calc(max(45%, var(--film-end)) - 4rem),
-      var(--night) max(45%, var(--film-end))
-    );
+/* The narrowest phones have no room for the two side by side: one above the
+   other, at the size of every other button's label. */
+@media (max-width: 355px) and (orientation: portrait) {
+  .hc .hc-hero .ctas .btn {
+    font-size: 0.75rem;
+    letter-spacing: var(--caps-ls);
   }
 }
 /* A phone held sideways: the headline, its line and both buttons fit on the
@@ -174,7 +263,6 @@
     max-width: 40ch;
   }
   .hc .hc-hero .ctas .btn {
-    flex: 0 1 auto;
     min-width: 0;
   }
 }
@@ -302,9 +390,8 @@
     flex-basis: 20rem;
   }
 }
-/* A phone held sideways: the tiles keep to the screen's height (home.css)
-   and so stand a step wider, 368px, which keeps each line's words clear of
-   the number and the badge at the top. */
+/* A phone held sideways: the tiles keep to the screen's height (home.css),
+   and so stand a step wider, 368px. */
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
   .hc .hc-ways .wt,
   .hc .hc-ways .wt.lead {
@@ -339,6 +426,27 @@
 /* The arrows and count lead the bottom row; the line runs on to the right. */
 .hc .hc-ways .wfoot .count {
   margin: 0 0 0 0.5rem;
+}
+/* On an upright phone the section closes up round its row of tiles, and the
+   line beneath the title breaks before the name (the layout of 24 December
+   2026); sideways the line fits on one. */
+@media (max-width: 599.98px) and (orientation: portrait) {
+  .hc .hc-ways {
+    padding-bottom: 2.25rem;
+  }
+  .hc .hc-ways .head {
+    margin-bottom: 2.125rem;
+  }
+  .hc .hc-ways .head p.sub-h {
+    max-width: 17em;
+    margin-top: 0.6875rem;
+    line-height: 1.25;
+    text-wrap: wrap;
+    opacity: 1;
+  }
+  .hc .hc-ways .wfoot {
+    margin-top: 1.4375rem;
+  }
 }
 /* "Not sure which suits you?" beside the heading, the button after it. */
 .hc .hc-ways .head .ctarow {
@@ -713,46 +821,79 @@
   text-decoration-color: currentColor;
 }
 /* Where the links to The Circle land: the top of the band, and on an upright
-   phone, where the photograph comes first, low enough to have the whole
-   invitation, its field and its button on the screen. */
+   phone, where the herd comes first, low enough to have the whole invitation,
+   its field and its button on the screen. */
 .hc-circle .circle-mark {
   position: absolute;
   top: 0;
 }
-/* A phone (Marc, 29 Oct: "the photograph must crop beautifully"): the whole
-   photograph first, at its own proportions and unshaded, then the invitation
-   beneath it on the night ground, as on 13 Nov. The 1080px band over the
-   photograph is for wider screens; on an upright phone it showed only a
-   narrow slice, the herd behind the field. */
+/* A phone held upright (the client's phone layout of 24 December 2026): the
+   invitation stands over the photograph's foot, as on a desktop, and the
+   photograph fades into the night ground beneath it. It is drawn wider than
+   the screen, at its own proportions, with the herd at the water in the
+   middle and whole; the elephant that stands apart is off the screen, as the
+   client drew it, and the waterhole lies behind the name. */
 @media (max-width: 700px) and (orientation: portrait) {
   .hc .hc-circle.invite {
-    min-height: 0;
+    --c-step: 1.5rem;
+    /* Where the photograph ends and where the words begin, from the top. */
+    --photo: 32.5rem;
+    --words: 22.375rem;
     display: block;
-    padding: 0 0 clamp(3.5rem, 14vw, 4.5rem);
+    min-height: 0;
+    padding: var(--words) var(--gut) 4rem;
   }
   .hc .hc-circle.invite .bg {
-    position: relative;
-    inset: auto;
+    inset: auto auto calc(100% - var(--photo)) 50%;
+    /* Smaller on the narrowest screens, or in larger text, so that the herd
+       still fits, but never too short for its place (40.7rem). */
+    width: max(40.7rem, min(57.34rem, 287vw), 135vw);
     aspect-ratio: 2400 / 1918;
-    margin-bottom: clamp(2.5rem, 10vw, 3.25rem);
+    transform: translateX(-62.8%);
   }
-  .hc .hc-circle.invite .bg img {
-    object-position: 50% 50%;
-  }
-  /* On the shortest phones the invitation is as tall as the screen: there its
-     name, 31rem above the section's foot, comes in under the header. */
-  .hc-circle .circle-mark {
-    top: min(100% - 100svh + 1.5rem, 100% - 31rem);
-  }
+  /* A little past the photograph, so that its edge never shows as a line. */
   .hc .hc-circle.invite::after {
-    display: none;
+    inset: 0 0 auto;
+    height: calc(var(--photo) + 0.5rem);
+    background: linear-gradient(
+      180deg,
+      rgb(11 26 36 / 0) 14.75rem,
+      rgb(11 26 36 / 0.42) 20.5rem,
+      rgb(11 26 36 / 0.65) 24.5rem,
+      rgb(11 26 36 / 0.83) 28.5rem,
+      var(--night) var(--photo)
+    );
   }
-  .hc .hc-circle.invite .in {
-    padding-inline: var(--gut);
+  .hc .hc-circle.invite h2 {
+    font-size: clamp(2.25rem, 10.77vw, 2.875rem);
   }
-  .hc .hc-circle.invite .in > :is(h2, p),
-  .hc .hc-circle.invite .form form + p {
-    text-shadow: none;
+  .hc .hc-circle.invite .in > p.sub-h {
+    margin-top: calc(0.6875rem - var(--c-step));
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+  }
+  .hc .hc-circle.invite .in > p:not(.sub-h) {
+    margin-top: -0.3125rem;
+    font-size: 0.9375rem;
+    line-height: 1.667;
+  }
+  .hc .hc-circle.invite .form {
+    --pill-h: 3.125rem;
+    margin-top: 0.1875rem;
+  }
+  .hc .hc-circle.invite .form form {
+    gap: 0.625rem;
+  }
+  /* The foot of the invitation on the screen's own; on the shortest phones,
+     where it is as tall as the screen, its name under the header. */
+  .hc-circle .circle-mark {
+    top: min(100% - 100svh + 1.5rem, var(--words));
+  }
+}
+/* From 480px (more in larger text, as the photograph grows with it) there is
+   room for the elephant that stands apart as well. */
+@media (min-width: 30em) and (max-width: 700px) and (orientation: portrait) {
+  .hc .hc-circle.invite .bg {
+    transform: translateX(-56%);
   }
 }
 /* A phone held sideways: one screen of the photograph with the invitation

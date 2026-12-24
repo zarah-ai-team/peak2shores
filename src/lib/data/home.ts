@@ -50,6 +50,9 @@ export type ReelClip = {
   pos?: string;
   /** Where a portrait screen (a phone, an upright tablet) crops the frame. */
   posM?: string;
+  /** A close portrait: on an upright phone it runs on beneath the words, its
+      film and its still (the first frame) each cropped as given here. */
+  closeUp?: { film: string; still: string };
   /** Mirror the clip, to turn its subject away from the headline. */
   flip?: boolean;
 };
@@ -78,11 +81,14 @@ export const reel: (ReelClip & { fallback?: ReelClip })[] = [
     // under the headline). Not mirrored and with no `start`: the poster is
     // the cut's first frame. His nose travels between 76% and 87% of the
     // width, so a landscape screen narrower than 16:9 trims more from the
-    // left than the right, and an upright one holds ear to nose.
+    // left than the right, and an upright one holds ear to nose: on a phone,
+    // where he is drawn larger, a step further right, and the still further
+    // left, since his head turns right in the first half second.
     video: '/video/home/reel-lion-savanna.mp4',
     img: '/images/home/reel-lion-savanna.jpg',
     pos: '60% 45%',
     posM: '80% 50%',
+    closeUp: { film: '82% 50%', still: '68% 50%' },
     fallback: {
       place: 'On safari',
       alt: 'Two giraffes on golden grassland in the afternoon sun, mountains beyond',

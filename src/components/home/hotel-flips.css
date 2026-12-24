@@ -1,6 +1,7 @@
 /*
  * 08 — Hotels & lodges (HotelFlips.tsx): what Marc's review of 23 Nov 2026
- * changed. The rest of the section is styled in home.css and home-fixes.css.
+ * changed, and a phone's cards (24 Dec 2026). The rest of the section is
+ * styled in home.css and home-fixes.css.
  */
 
 /* Marc's note, under the subheading: the sans of the section's own lines
@@ -54,6 +55,117 @@
     height: clamp(22.5rem, 36vw, 27.5rem);
   }
   .hc .hc-hot .flips[data-count='4'] + .flip-foot .fnav {
+    display: none;
+  }
+}
+
+/* The front's photograph fills the card; a phone's own one, where a hotel has
+   one (`phone` in lib/data/homeHotels.ts), shows on a phone alone. */
+.hc-hot .pic {
+  position: absolute;
+  inset: 0;
+}
+.hc-hot .pic .phone {
+  display: none;
+}
+
+/* A phone held upright (the client's phone layout of 24 December 2026): the
+   photograph stands clear, its place and name under it on the navy, with the
+   edge of the next one beside it. The two sides of a card share one place, so
+   the card is as tall as the longer of them and a note is never cut; the
+   photograph takes any room left over. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .hc .hc-hot {
+    --h2: clamp(2.125rem, 10.25vw, 2.75rem);
+    --card: clamp(min(16.5rem, 82vw), 74.4vw, 22.5rem);
+    --corner: 1.25rem;
+    padding-block: 3.5rem 3rem;
+  }
+  .hc .hc-hot .head.solo {
+    margin-bottom: 1.75rem;
+  }
+  .hc .hc-hot .head.solo p.sub-h {
+    margin-top: 0.625rem;
+    font-size: 1.15rem;
+    line-height: 1.33;
+  }
+  .hc .hc-hot .flips {
+    gap: 0.875rem;
+  }
+  .hc .hc-hot .flip {
+    display: grid;
+    flex-basis: var(--card);
+    height: auto;
+  }
+  .hc .hc-hot .fin {
+    position: relative;
+    display: grid;
+  }
+  .hc .hc-hot .face {
+    position: relative;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--corner);
+  }
+  .hc .hc-hot .face:not(.back) {
+    border-radius: 0;
+    overflow: visible;
+  }
+  .hc .hc-hot .pic {
+    position: relative;
+    flex: 1 0 max(var(--card) * 1.25, 22.5rem);
+    border-radius: var(--corner);
+    overflow: hidden;
+  }
+  .hc .hc-hot .pic:has(.phone) .fill:not(.phone) {
+    display: none;
+  }
+  .hc .hc-hot .pic .phone {
+    display: block;
+  }
+  .hc .hc-hot .face .turn {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  .hc .hc-hot .fs {
+    display: none;
+  }
+  .hc .hc-hot .fb {
+    position: static;
+    padding-top: 0.4375rem;
+    text-shadow: none;
+  }
+  .hc .hc-hot .flip .face .lab {
+    letter-spacing: 0.12em;
+  }
+  .hc .hc-hot .fb .lab {
+    color: var(--sky);
+  }
+  .hc .hc-hot .fb h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+  }
+  .hc .hc-hot .back .bimg {
+    min-height: 3.25rem;
+  }
+  .hc .hc-hot .flip-foot {
+    margin-top: 0.875rem;
+  }
+  .hc .hc-hot .flip-hint {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--color-on-dark-body);
+  }
+  .hc .hc-hot .flip-hint .turn {
+    display: none;
+  }
+}
+/* Marc's note that the hotels may vary by departure is off the phone, upright
+   or sideways: every journey's own page says it (`staysDisclaimer`). */
+@media (max-width: 600px) and (orientation: portrait),
+  (orientation: landscape) and (max-height: 500px) and (hover: none) {
+  .hc .hc-hot .head.solo p.hot-note {
     display: none;
   }
 }
