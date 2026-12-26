@@ -428,32 +428,35 @@ Photo hero (`tr-3`, existing headline) → "The map" statement (`.h2` existing, 
 ### 5.4 `/experiences`
 Rich and still businesslike (the owner's two notes of 22 Dec 2026: "minimal looking … professional
 with corporate feel", then, of the all-white page with one layout four times that followed, "now
-looks boring, please make it professional and better". The owner kept this one on 23 Dec. It
-replaces the five chapters planned here first, the prints of 11 Dec and the pale panels of 18 Dec).
+looks boring, please make it professional and better". The owner kept this one on 23 Dec and on 26
+Dec asked for more color: a colorful opening, larger photographs. It replaces the five chapters
+planned here first, the prints of 11 Dec and the pale panels of 18 Dec).
 
-The opening is a journey's: the film across the screen, the words at its foot on the left, in title
-case. Then, on paper, Marc's introduction in the first of three columns and two upright photographs
-in the others. Then **the four pillars** (`PillarStage`, the `xs-` rules of `art.css`): a
-photograph over two thirds of the screen, out to its edge; the name with its symbol and Marc's line
-beside it; beneath them three signature experiences, each leading to that very experience on its
+The opening is a journey's: a photograph across the screen in full color (Atrani on the Amalfi
+Coast, from the air), the words at its foot on the left, in title case. Then, on paper, Marc's
+introduction in the first of three columns and two upright photographs in the others. Then **the
+four pillars** (`PillarStage`, the `xs-` rules of `art.css`): a large photograph; the name with its
+symbol and Marc's line; three signature experiences, each leading to that very experience on its
 journey (`#signature-<title>`). On a laptop (`STAGE_LIVE`, `components/experiences/stage.ts`) the
-four share one navy stage that stays in place while the scroll moves through them; the names stand
-as a list and are tabs, and Space or Page Down takes them one at a time. Everywhere else (touch, a
-low or narrow window, reduced motion, no script, paper) they follow one another on navy, paper, pale
-and navy. Then the ways to travel in one sliding row on the pale ground, and the way on over the
-coast at Ravello, edge to edge, its words lower left. One line of photograph credits, in the
-footer's column. On an upright phone or tablet the opening film is its upright cut (`upright` of
-`Cinema`), so that it is as sharp there as elsewhere. Every part starts on one of the same three
-lines. No panels, badges, small films, numbers or dashes, and nothing that lifts or zooms. Anchors
-`#taste` etc. kept.
+four share one navy stage that stays in place while the scroll moves through them, the photograph
+over four fifths of it, out to the screen's edge and down behind the words, going over into the
+navy; the names stand as a list and are tabs, and Space or Page Down takes them one at a time.
+Everywhere else (touch, a low or narrow window, reduced motion, no script, paper) they follow one
+another on navy, paper, pale and navy. Then the ways to travel in one sliding row on the pale
+ground, and the way on over the Lauterbrunnen Valley, edge to edge, its words lower left. One line
+of photograph credits, in the footer's column. The words of every part start on one of the same
+three lines. A photograph may come to rest slowly, once, from a little closer in. No panels,
+badges, films, numbers or dashes, and nothing that lifts under the pointer. Anchors `#taste` etc.
+kept.
 
 ### 5.5 `/our-story`
-Photo hero split: Frame `tr-1` cols 1–7 full-height; ivory text cols 8–12 (existing `.h2`
-hero line). → Founder narrative (`founder.body`, `.lead` first paragraph, portrait on stone) →
-"Why it exists" split (existing) → **signature: Peaks → Shores timeline** as a horizontal ruled
-line with the four frames' labels as stops (text only, `kicker` n + `.h5` label; no new facts)
-→ How we travel: four pillars as a 2×2 typographic grid with large serif numerals (no images)
-→ `WhyUs label="Why travel with us"` → `DarkCta`.
+The company's own profile, calm and corporate (the owner's note of 26 Dec 2026; it replaces the
+timeline planned here first and the large lettering that followed), in the type and spacing of the
+experience pages (`story.css`): the opening, a photograph beside a navy panel → the founder, a 4/5
+portrait beside his story, his name no larger than a section's title → why the company exists, over
+Lake Lucerne → what the name means, four equal photographs in one straight row → the four principles
+two by two on navy → the founder's line over the sliding strip of photographs → `DarkCta`. No
+lettering filled with photographs, no row of figures.
 
 ### 5.6 `/journal`
 `PageTitle variant="split"`. Category list as a single ruled line of `kicker` items (not links,

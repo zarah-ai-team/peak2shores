@@ -1,13 +1,19 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import '@/components/home/home.css';
 import '@/components/story/story.css';
 import { WayReveal as Reveal } from '@/components/experiences/WayReveal';
-import { PhotoHero } from '@/components/ui/PhotoHero';
-import { SlideRow } from '@/components/ui/SlideRow';
-import { DarkCta } from '@/components/ui/DarkCta';
+import { turn } from '@/components/experiences/kit/parts';
+import type { FrameStep } from '@/components/experiences/kit/sizes';
+import { StoryPhoto, type FramedPicture, type StoryPicture } from '@/components/story/StoryPhoto';
 import { StoryPrinciples } from '@/components/story/StoryPrinciples';
+import { DarkCta } from '@/components/ui/DarkCta';
+import { FabMark } from '@/components/ui/FabMark';
+import { Frame } from '@/components/ui/Frame';
+import { SlideRow } from '@/components/ui/SlideRow';
 import { getPageContent, getSiteSettings, jsonLd, pageMetadata } from '@/lib/content';
+import { enterAt, heroTiming } from '@/lib/motion';
 
 export const metadata = pageMetadata({
   title: 'Our story',
@@ -18,14 +24,15 @@ export const metadata = pageMetadata({
 });
 
 /**
- * Our story, told as an editorial (the redesign of 23 Nov 2026; the opening
- * is kept as it was): the founder's portrait as a print, his story beside it; why it
- * exists over a full-bleed photograph of Lake Lucerne; the name as one large
- * line over four staggered frames; the four principles beside a photograph
- * that turns with them; the founder's line over a film strip of guests on
- * the road; and the closing invitation. Every word is the approved copy
- * (copy.ts); the photographs are Marc's own and his guests'. The motion is
- * story.css's, set off by the Experiences pages' reveal (WayReveal).
+ * Our story, set as the company's own profile, in the scale and the measure
+ * of the experience pages (the user's note of 26 December 2026): the opening,
+ * a photograph beside a navy panel; the founder, his portrait beside his
+ * story; why the company exists, over Lake Lucerne; what the name means, with
+ * four photographs in a row; the four principles together on navy; the
+ * founder's line over a film strip of guests on the road; and the closing
+ * invitation. Every word is the approved copy (copy.ts); the photographs are
+ * Marc's own, his guests' and places on the journeys. A section arrives once,
+ * its parts fading in as they rise a little (story.css, set off by WayReveal).
  */
 export default async function OurStoryPage() {
   const [{ founder, pillars }, site] = await Promise.all([
@@ -48,152 +55,158 @@ export default async function OurStoryPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(person) }} />
-      <PhotoHero
-        layout="split"
-        height="compact"
-        media="story-hero"
-        titleSize="page-title"
-        kicker={<span>The story behind Peaks2Shores</span>}
-        title={[
-          { text: 'From the peaks' },
-          { text: 'of Switzerland to' },
-          { text: 'the shores of Miami.' },
-        ]}
-      />
 
       <div className="hc st-page">
-        {/* 02 — The founder: his portrait as a print, his story beside it. */}
-        <Reveal className="st-founder" labelledBy="founder-title">
-          <div className="st-founder-pics" data-no-settle>
-            <figure className="st-print st-print-a">
-              <Image
-                src={MARC.eiger.src}
-                alt={MARC.eiger.alt}
-                fill
-                sizes="(min-width: 1100px) 44vw, (min-width: 700px) 640px, 92vw"
-                className="fill photo-grade"
-              />
+        {/* 01 — The opening: the photograph, and the headline on a navy panel beside
+            it. It moves in CSS alone, so it never waits for the page's scripts. */}
+        <section className="st-hero" aria-labelledby="story-title">
+          <Frame media="story-hero" priority sizes={HERO_SIZES} />
+          <div className="st-hero-panel" data-tone="dark" data-no-settle>
+            <div className="st-hero-copy">
+              <p className="lab enter" style={enterAt(heroTiming.kicker)}>
+                The story behind Peaks2Shores
+              </p>
+              <h1 id="story-title" className="enter" style={enterAt(heroTiming.firstLine)}>
+                {founder.headline.map((line, i) => (
+                  <Fragment key={line}>
+                    {i > 0 && ' '}
+                    <span className="st-line">{line}</span>
+                  </Fragment>
+                ))}
+              </h1>
+              <FabMark />
+            </div>
+          </div>
+        </section>
+
+        {/* 02 — The founder: his portrait, his story beside it. No row of facts
+            (Switzerland, Miami, three decades) under it: Marc asked not to repeat
+            them (the client's list of 21 December 2026). */}
+        <Reveal still className="st-sec" labelledBy="founder-title">
+          <div className="st-in st-cols st-founder" data-no-settle>
+            <figure className="st-portrait st-r" style={turn(0)}>
+              <StoryPhoto photo={MARC} frame={PORTRAIT} />
               <figcaption>Grindelwald</figcaption>
             </figure>
-          </div>
-          <div className="st-founder-copy" data-no-settle>
-            <p className="lab">The founder</p>
-            <h2 id="founder-title">{site.founder.name}</h2>
-            <p className="st-role">
-              {site.founder.role}, {site.name}
-            </p>
-            <p className="st-lead">{founder.body[0]}</p>
-            {founder.body.slice(1).map((paragraph) => (
-              <p key={paragraph} className="st-body">
-                {paragraph}
+            <div className="st-founder-copy">
+              <p className="lab st-r" style={turn(0)}>
+                The founder
               </p>
-            ))}
-            {/* No Switzerland / Miami / Three decades boxes: Marc asked not to repeat
-                them (the client's list of 21 December 2026). */}
+              <h2 id="founder-title" className="st-r" style={turn(1)}>
+                {site.founder.name}
+              </h2>
+              <p className="st-role st-r" style={turn(2)}>
+                {site.founder.role}, {site.name}
+              </p>
+              <Told paragraphs={founder.body} from={3} />
+            </div>
           </div>
         </Reveal>
 
-        {/* 03 — Why it exists: the headline over Lake Lucerne, the story below it
-            beside Marc on a river deck, which breaks out of the photograph. */}
-        <Reveal className="st-why" labelledBy="why-exists-title">
-          <div className="st-why-band" data-no-settle>
-            <div className="st-why-bg">
-              <Image
-                src="/images/drive/switzerland-lake-lucerne-balcony-view.jpg"
-                alt="Lake Lucerne from a hotel balcony, the old town and the mountains beyond"
-                fill
-                sizes="100vw"
-                className="fill photo-grade"
-              />
-            </div>
-            <div className="st-why-head">
-              <p className="lab">Why it exists</p>
-              <h2 id="why-exists-title">{founder.why.headline}</h2>
+        {/* 03 — Why it exists: the headline over Lake Lucerne, the reason under it,
+            beside Marc on a river deck. */}
+        <Reveal still className="st-why" labelledBy="why-exists-title">
+          <div className="st-band" data-no-settle data-tone="dark">
+            <Image
+              src="/images/drive/switzerland-lake-lucerne-balcony-view.jpg"
+              alt="Lake Lucerne from a hotel balcony, the old town and the mountains beyond"
+              fill
+              // Upright, the band is about as tall as a phone is wide, and the
+              // 4:3 photograph is drawn a third wider than the screen.
+              sizes="(max-width: 640px) 134vw, 100vw"
+              className="fill photo-grade"
+            />
+            <div className="st-band-copy">
+              <div className="st-in">
+                <p className="lab st-r" style={turn(0)}>
+                  Why it exists
+                </p>
+                <h2 id="why-exists-title" className="st-r" style={turn(1)}>
+                  {sentences(founder.why.headline).map((sentence, i) => (
+                    <Fragment key={sentence}>
+                      {i > 0 && ' '}
+                      <span>{sentence}</span>
+                    </Fragment>
+                  ))}
+                </h2>
+              </div>
             </div>
           </div>
-          <div className="st-why-body" data-no-settle>
-            <figure className="st-why-pic">
-              <Image
-                src="/images/drive/marc-river-cruise-deck.jpg"
-                alt="Marc Haeni on the deck of a river cruise ship, a wooded riverbank behind him"
-                fill
-                sizes="(min-width: 1100px) 26vw, 70vw"
-                className="fill photo-grade"
-                style={{ objectPosition: '50% 30%' }}
-              />
-            </figure>
-            <div className="st-why-text">
-              {founder.why.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+          <div className="st-sec" data-no-settle>
+            <div className="st-in st-cols st-reason">
+              <div className="st-reason-copy">
+                <Told paragraphs={founder.why.body} from={2} />
+                {/* `data-fab-clear`: "Connect with our team" steps aside for it. */}
+                <p className="st-go st-r" style={turn(4)} data-fab-clear>
+                  <Link className="btn btn-ink" href="/journeys">
+                    Explore our journeys
+                  </Link>
+                </p>
+              </div>
+              <figure className="st-deck st-r" style={turn(3)}>
+                <StoryPhoto photo={DECK} frame={DECK_FRAME} />
+              </figure>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* 04 — The name: what it means, then its four ideas, four photographs of one
+            size in one straight row. */}
+        <Reveal still className="st-sec st-on-mist" labelledBy="name-title">
+          <div className="st-in" data-no-settle>
+            <div className="st-cols st-name">
+              <p className="lab st-r" style={turn(0)}>
+                The name
+              </p>
+              <h2 id="name-title" className="st-r" style={turn(1)}>
+                {founder.name.headline}
+              </h2>
+              <div className="st-name-copy">
+                {founder.name.body.map((paragraph, i) => (
+                  <p key={paragraph} className="st-p st-r" style={turn(i + 2)}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <ul className="st-ideas">
+              {founder.name.ideas.map((idea, i) => (
+                <li key={idea} className="st-r" style={turn(2)}>
+                  <figure>
+                    <StoryPhoto photo={IDEAS[i]} frame={IDEA_FRAME} />
+                    <figcaption>{idea}</figcaption>
+                  </figure>
+                </li>
               ))}
-              <Link className="btn btn-ink" href="/journeys">
-                Explore our journeys
-              </Link>
-            </div>
+            </ul>
           </div>
         </Reveal>
 
-        {/* 04 — The name: one large line, its words filled with photographs, over four
-            frames in one straight row, then what it means. */}
-        <Reveal className="st-name" labelledBy="route-title">
-          <h2 id="route-title" className="st-name-t" data-no-settle>
-            {/* Each word filled with its own photograph: the Mönch's
-                snow and rock above the Jungfraujoch for the peaks, Cape
-                Point's sea and cliffs for the shores (story.css). */}
-            <span className="st-mask st-peaks">Peaks.</span> <span className="st-two">2.</span>{' '}
-            <span className="st-mask st-shores">Shores.</span>
-          </h2>
-          <ul className="st-frames" data-no-settle>
-            {NAME.map((stop, i) => (
-              <li key={stop.src} className={`st-frame st-frame-${i + 1}`}>
-                <figure>
-                  <Image
-                    src={stop.src}
-                    alt={stop.alt}
-                    fill
-                    sizes={stop.sizes ?? '(min-width: 768px) 23vw, 46vw'}
-                    className="fill photo-grade"
-                    style={stop.pos ? { objectPosition: stop.pos } : undefined}
-                  />
-                </figure>
-                <span className="st-frame-l">{founder.name.stops[i]?.label}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="st-name-body" data-no-settle>
-            {founder.name.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* 05 — How we travel: the four principles beside a photograph that turns with them. */}
-        <section className="st-how" aria-labelledby="pillars-title">
-          <Reveal className="st-how-head">
-            <p className="lab" data-no-settle>
+        {/* 05 — How we travel: the four principles, two by two on navy. */}
+        <Reveal still className="st-sec st-on-navy" labelledBy="pillars-title">
+          <div className="st-in" data-no-settle data-tone="dark">
+            <p className="lab st-r" style={turn(0)}>
               How we travel
             </p>
-            <h2 id="pillars-title" data-no-settle>
+            <h2 id="pillars-title" className="st-r" style={turn(1)}>
               Four principles behind every journey.
             </h2>
-          </Reveal>
-          <div data-no-settle>
             <StoryPrinciples
-              items={pillars.map((pillar, i) => ({
-                title: pillar.title,
-                lead: pillar.lead,
-                body: pillar.body,
-                ...PRINCIPLE_PHOTOS[i],
+              items={pillars.map(({ title, lead, body }, i) => ({
+                title,
+                lead,
+                body,
+                photo: PRINCIPLES[i],
               }))}
             />
           </div>
-        </section>
+        </Reveal>
 
         {/* 06 — On the road: the founder's line over a film strip of guests. */}
         <Reveal className="st-road" label="On the road with Peaks2Shores">
           <p className="st-road-q" data-no-settle>
-            {founder.quote.split('. ').map((part, i, all) => (
-              <span key={part}>{i < all.length - 1 ? `${part}.` : part}</span>
+            {sentences(founder.quote).map((sentence) => (
+              <span key={sentence}>{sentence}</span>
             ))}
           </p>
           <SlideRow className="st-strip" label="On the road, in pictures" data-no-settle>
@@ -230,65 +243,132 @@ export default async function OurStoryPage() {
   );
 }
 
+/** A line of copy, sentence by sentence. */
+function sentences(text: string): string[] {
+  return text.split(/(?<=\.) /);
+}
+
+/** A story in paragraphs: the first a step larger, as its lead. */
+function Told({ paragraphs, from }: { paragraphs: readonly string[]; from: number }) {
+  return paragraphs.map((paragraph, i) => (
+    <p key={paragraph} className={`${i === 0 ? 'st-lead' : 'st-p'} st-r`} style={turn(from + i)}>
+      {paragraph}
+    </p>
+  ));
+}
+
+/**
+ * The opening's photograph covers its side of the split, three fifths of the
+ * screen, or on an upright phone or tablet the whole width. Where that frame
+ * is narrower in shape than the photograph (7:4), it is drawn by the frame's
+ * height (story.css). A screen of three dots to a pixel takes the file of
+ * two, as sharp to the eye and far lighter.
+ */
+const HERO_SIZES = [
+  '(max-width: 899px) and (orientation: portrait) and (min-resolution: 2.5dppx) 59vh',
+  '(max-width: 899px) and (orientation: portrait) 88vh',
+  '(max-width: 640px) 100vw',
+  '(max-aspect-ratio: 123/100) 91vw',
+  '(min-aspect-ratio: 187/100) 60vw',
+  '112vh',
+].join(', ');
+
 /** Marc's own portrait, for the founder (the second, in Solothurn, left out
  * at the user's note of 11 December 2026). */
-const MARC = {
-  eiger: {
-    src: '/images/marc-eiger.jpg',
-    alt: 'Marc Haeni, founder of Peaks2Shores, in the VIP lounge of the Eiger Express in Grindelwald, a gondola passing the window behind him',
-  },
+const MARC: FramedPicture = {
+  src: '/images/marc-eiger.jpg',
+  shape: 1419 / 1476,
+  alt: 'Marc Haeni, founder of Peaks2Shores, in the VIP lounge of the Eiger Express in Grindelwald, a gondola passing the window behind him',
 };
+/** Its frame on screen (story.css): five of the twelve columns, on a tablet as tall as his
+ * story; the photograph is drawn an eighth larger, so the widths here are too. */
+const PORTRAIT: FrameStep[] = [
+  ['(min-width: 1500px)', '592px', 4 / 5],
+  ['(min-width: 1100px)', '530px', 4 / 5],
+  ['(min-width: 900px)', '43vw', 4 / 5],
+  ['(min-width: 641px)', '46vw', 3 / 5],
+  [null, '101vw', 4 / 5],
+];
 
-/** The four ideas of the name (founder.name.stops), each told by a photograph from the road. */
-const NAME: { src: string; alt: string; pos?: string; sizes?: string }[] = [
+/** Marc on the road, for why the company exists. */
+const DECK: FramedPicture = {
+  src: '/images/drive/marc-river-cruise-deck.jpg',
+  shape: 2511 / 3767,
+  alt: 'Marc Haeni on the deck of a river cruise ship, a wooded riverbank behind him',
+  pos: '50% 16%',
+};
+/** Its frame on screen (story.css): half the page; on a tablet the whole photograph, upright. */
+const DECK_FRAME: FrameStep[] = [
+  ['(min-width: 1100px)', '640px', 4 / 3],
+  ['(min-width: 900px)', '46vw', 4 / 3],
+  ['(min-width: 641px)', '46vw', 2 / 3],
+  [null, '92vw', 5 / 4],
+];
+
+/** The four ideas of the name (founder.name.ideas), each told by a photograph from the road. */
+const IDEAS: FramedPicture[] = [
   {
     src: '/images/drive/marc-matterhorn-trail.jpg',
+    shape: 1086 / 1448,
     alt: 'Marc Haeni on a mountain trail above Zermatt, the Matterhorn behind him',
   },
   {
     // Capri, a stop on La Dolce Vita (Marc's own photograph), in place of a stock
     // cove in Turkey, which is not on our journeys (22 December 2026).
     src: '/images/drive/italy-capri-marina-grande.jpg',
+    shape: 2560 / 1707,
     alt: 'Colorful waterfront and boats at Marina Grande on Capri, below limestone cliffs',
     pos: '40% 50%',
-    // A 3:2 photograph in an upright 4:5 frame is drawn 1.9 times its width.
-    sizes: '(min-width: 768px) 42vw, 87vw',
   },
   {
     // A canal in Venice: Pexels 10768371 (credits.json, story-places-frame).
     src: '/images/story/places-frame.jpg',
+    shape: 1800 / 2700,
     alt: 'Gondolas moored beside a stone bridge on a quiet canal in Venice, shuttered palazzi above',
     pos: '50% 62%',
   },
   {
     src: '/images/home/hw-personal-zambia.jpg',
+    shape: 1400 / 1867,
     alt: 'Marc Haeni with two local experts on safari in Zambia',
     pos: '50% 30%',
   },
 ];
+/** Their frame on screen (story.css): four to a row, on a phone two. */
+const IDEA_FRAME: FrameStep[] = [
+  ['(min-width: 1260px)', '305px', 4 / 5],
+  ['(min-width: 641px)', '22vw', 4 / 5],
+  [null, '45vw', 4 / 5],
+];
 
 /** A photograph for each principle, in the pillars' order. */
-const PRINCIPLE_PHOTOS: { img: string; alt: string; pos?: string }[] = [
+const PRINCIPLES: FramedPicture[] = [
   {
-    img: '/images/drive/marc-bern-overlook.jpg',
+    src: '/images/drive/marc-bern-overlook.jpg',
+    shape: 1355 / 1378,
     alt: 'Marc Haeni at an overlook above the old town of Bern and the river Aare',
-    pos: '50% 35%',
+    pos: '10% 12%',
   },
   {
     // Curated: a place on our own journeys (Swiss Elegance, Stresa), not Lake
     // Misurina in the Dolomites (the client's list of 21 December 2026).
-    img: '/images/drive/italy-lake-maggiore-isola-bella-alps.jpg',
+    src: '/images/drive/italy-lake-maggiore-isola-bella-alps.jpg',
+    shape: 2560 / 1563,
     alt: 'Isola Bella and its terraced gardens on Lake Maggiore, the snow-capped Alps beyond',
     pos: '56% 50%',
   },
   {
-    img: '/images/drive/switzerland-alpine-cheesemaker.jpg',
-    alt: 'An alpine cheesemaker in his white apron beside the copper cauldron of his dairy',
-    pos: '50% 20%',
+    // Connected: a guest and a local artist together, not one person alone (the
+    // user's note of 26 December 2026). Cut from the client's Journey Book.
+    src: '/images/story/connected-jaipur-puppeteer.jpg',
+    shape: 1019 / 1274,
+    alt: 'Marc Haeni learning a puppet dance from a Rajasthani puppeteer on a rooftop in Jaipur, string puppets and a red paisley tent behind them',
   },
   {
-    img: '/images/drive/switzerland-guests-grindelwald-bench.jpg',
+    src: '/images/drive/switzerland-guests-grindelwald-bench.jpg',
+    shape: 3840 / 2880,
     alt: 'Guests resting on a bench facing the peaks above Grindelwald',
+    pos: '58% 50%',
   },
 ];
 
@@ -297,7 +377,7 @@ const PRINCIPLE_PHOTOS: { img: string; alt: string; pos?: string }[] = [
  * landscape, square (story.css): each photograph stands where its own shape
  * does, the group in Lucerne in a landscape one, so that nobody is cut off.
  */
-const ROAD: { src: string; alt: string; pos?: string }[] = [
+const ROAD: StoryPicture[] = [
   {
     src: '/images/drive/switzerland-guests-jungfraujoch.jpg',
     alt: 'Guests in the snow beside the Swiss flag on the Jungfraujoch',

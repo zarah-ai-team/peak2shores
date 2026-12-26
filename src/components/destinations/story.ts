@@ -44,7 +44,11 @@ export type StoryJourney = {
  */
 export type StoryScene = {
   src: string;
-  /** Null for a country without a cut-out: its name then simply rises in front. */
+  /**
+   * The cut-out, which lies over the name, so that the name stands behind the
+   * land. Every country of SCENES has one; null only for a country that the
+   * catalog gains before its own is made: its name then simply rises in front.
+   */
   cutout: string | null;
   width: number;
   height: number;
@@ -57,9 +61,11 @@ export type StoryScene = {
   /** How much of the name's height the foreground covers at that line. */
   sink: number;
   /**
-   * A veil of the night blue over the whole photograph, 0 to 1, for a bright
-   * one that a white name would not hold against (the Journey Book's
-   * photographs of the places still to come). Absent: none.
+   * A veil of the night blue over the photograph, 0 to 1, where a white name
+   * would not hold against a pale sky or a white cloud. The cut-out lies over
+   * the veil, so it carries the same shade along its skyline, or its land
+   * would glow against the darker sky: change one, and the cut-out has to be
+   * made again (`veil` in the script). Absent: none.
    */
   shade?: number;
 };
@@ -87,18 +93,26 @@ export type StoryPlace = {
 
 /*
  * The photographs, chosen from the library for a sky that separates cleanly
- * from the land below it, so the land can stand in front of the name:
+ * from the land below it, so that the land can stand in front of the name. All
+ * five have a cut-out (the user's note of 26 December 2026, after the slide of
+ * Croatia; until then the names of Southern Africa and China stood in front):
  *
- * - Switzerland: the meadow above Gstaad (Marc's own photograph), the
- *   mountain line low across a deep blue sky.
- * - Italy: the Grand Canal from the Accademia bridge, the domes of the Salute
- *   rising into the name.
+ * - Switzerland: the meadow above Gstaad (Marc's own photograph), the name
+ *   behind the mountain line, low across a deep blue sky.
+ * - Italy: the Grand Canal from the Accademia bridge, the lantern of the
+ *   Salute rising in front of the name.
  * - Croatia: Rovinj from the air (the client's photograph): the name stands
  *   out at sea, behind the wooded island's tree line.
- * - Southern Africa: a game drive at sunset (the client's photograph), the
- *   name in the warm sky, in front of the land (no cut-out yet).
+ * - Southern Africa: Cape Town from the air, the name behind the flat top of
+ *   Table Mountain.
  * - China: the Great Wall at sunset (one of the pictures Marc chose for
- *   China), the name in the evening sky over the watchtower (no cut-out yet).
+ *   China), the name behind the far ridge and its towers.
+ *
+ * The land may take the feet of the letters, but every name has to read at a
+ * glance: no letter gives up more than about a quarter of its height, nor what
+ * it is known by (the foot of the L in Italy, the lowest bar of the E in
+ * Southern). The numbers were set by measuring that share for each letter, on
+ * screens from 320 to 1920 pixels wide, so measure again after changing one.
  *
  * `width` and `height` are the photograph's own; `skyline` is read from the
  * skyline the cut-out script prints for it (where its land first rises, across
@@ -108,162 +122,83 @@ export type StoryPlace = {
 export const SCENES: Record<string, StoryScene> = {
   switzerland: {
     src: '/images/drive/switzerland-gstaad-meadow.jpg',
-    cutout: '/images/destinations/switzerland-fg.webp',
+    cutout: '/images/destinations/switzerland-land.webp',
     width: 2880,
     height: 3840,
     x: 0.5,
-    xNarrow: 0.5,
+    // On a phone the peak at the right stands beside the D, not before it.
+    xNarrow: 0.3,
     y: 0.39,
     // The mountain line runs from 0.49 (left) through 0.44 to 0.40 (the
-    // peak on the right); the name is set against the higher, right-hand
-    // part so the peaks cut into it without hiding its end.
-    skyline: 0.425,
-    sink: 0.3,
+    // peak on the right). The name stands on its middle height, so that it
+    // touches the ridge under its middle letters and only the last two, before
+    // the higher peaks, are cut by them.
+    skyline: 0.44,
+    sink: 0,
+    // For the white clouds behind the last letters.
+    shade: 0.12,
   },
   italy: {
     src: '/images/ac-venice.jpg',
-    cutout: '/images/destinations/italy-fg.webp',
+    cutout: '/images/destinations/italy-land.webp',
     width: 3840,
     height: 2560,
     x: 0.5,
-    xNarrow: 0.46,
-    y: 0.42,
-    skyline: 0.4,
-    sink: 0.28,
+    // The dome in the middle of a phone, its lantern between the legs of the A.
+    xNarrow: 0.67,
+    // From near the top of the photograph, for the name's room in the sky: set
+    // lower, the dome hid the foot of the L, and the name read "ITAIY". Now
+    // only the lantern rises in front of it.
+    y: 0.15,
+    skyline: 0.318,
+    sink: 0.1,
+    shade: 0.24,
   },
   croatia: {
     src: '/images/home/hotel-grand-park-rovinj-aerial.jpg',
-    cutout: '/images/destinations/croatia-fg.webp',
+    cutout: '/images/destinations/croatia-land.webp',
     width: 2400,
     height: 1594,
     x: 0.5,
     xNarrow: 0.42,
     y: 0.45,
-    skyline: 0.473,
-    sink: 0.28,
+    skyline: 0.463,
+    sink: 0.27,
+    shade: 0.1,
   },
-  // A game drive at sunset under an acacia (the client's own photograph,
-  // the Journey Book's "Rhythm of Southern Africa"): the name in the warm
-  // sky above the bush. No cut-out yet: the name stands in front.
+  // Cape Town, in place of a game drive at sunset (the user's note of 26
+  // December 2026). The mountain's top is flat and lies under most of
+  // "Southern", so the name is sunk only a little: any deeper, and the E would
+  // be an F. On a phone the mountain stands under "Africa", the lower of its
+  // two lines, with the whole stadium beside it (`xNarrow`).
   'southern-africa': {
-    src: '/images/drive/south-africa-safari-game-drive-sunset.jpg',
-    cutout: null,
-    width: 3021,
-    height: 2748,
+    src: '/images/drive/south-africa-cape-town-aerial-table-mountain.jpg',
+    cutout: '/images/destinations/southern-africa-land.webp',
+    width: 3840,
+    height: 2158,
     x: 0.5,
-    xNarrow: 0.42,
-    y: 0.42,
-    skyline: 0.4,
-    sink: 0,
-    shade: 0.14,
+    xNarrow: 0.37,
+    y: 0.3,
+    skyline: 0.313,
+    sink: 0.07,
+    shade: 0.08,
   },
   // The Great Wall at sunset, from the pictures Marc chose for China (17
-  // December 2026): the name in the evening sky, its foot along the far
-  // ridge, so the watchtower stands whole beneath it. No cut-out yet: the
-  // name stands in front. On a laptop the picture is shown from nearer its
-  // top (`y`), which leaves air between the header and the name on a short
-  // screen; on a phone the watchtower is brought to the middle (`xNarrow`).
-  // The veil holds the white name against the bright sky beside the sun.
+  // December 2026): the name behind the far ridge, the watchtower whole in
+  // front of both. On a laptop the picture is shown from nearer its top (`y`),
+  // which leaves air between the header and the name on a short screen; on a
+  // phone the watchtower is brought to the middle (`xNarrow`). The veil holds
+  // the white name against the bright sky beside the sun.
   china: {
     src: '/images/drive/china-great-wall-watchtower-sunset.jpg',
-    cutout: null,
+    cutout: '/images/destinations/china-land.webp',
     width: 2560,
     height: 1707,
     x: 0.5,
     xNarrow: 0.4,
     y: 0.4,
-    skyline: 0.4,
-    sink: 0,
+    skyline: 0.37,
+    sink: 0.22,
     shade: 0.24,
-  },
-};
-
-/*
- * The places still to come (More to come), each with its photograph in the
- * Journey Book (public/journey-book/img), as their cards had it: the name in
- * front of the photograph, which a veil (`shade`) keeps from outshining it.
- * Southern Italy and Southern Africa are here for as long as their journeys
- * have no page; once they do, they stand among the countries open for booking.
- */
-export const SOON_SCENES: Record<string, StoryScene> = {
-  'southern-italy': {
-    src: '/journey-book/img/positano.jpg',
-    cutout: null,
-    width: 1400,
-    height: 933,
-    x: 0.5,
-    xNarrow: 0.62,
-    y: 0.5,
-    skyline: 0.62,
-    sink: 0,
-    shade: 0.3,
-  },
-  'andalusia-morocco': {
-    src: '/journey-book/img/andalusia.jpg',
-    cutout: null,
-    width: 1600,
-    height: 1346,
-    x: 0.5,
-    xNarrow: 0.4,
-    // The dancer's face below the name, not behind it.
-    y: 0.1,
-    skyline: 0.42,
-    sink: 0,
-    shade: 0.38,
-  },
-  'southern-africa': {
-    src: '/images/drive/south-africa-safari-game-drive-sunset.jpg',
-    cutout: null,
-    width: 3021,
-    height: 2748,
-    x: 0.5,
-    xNarrow: 0.42,
-    y: 0.42,
-    skyline: 0.4,
-    sink: 0,
-    shade: 0.14,
-  },
-  // The photograph this journey's coming-soon card has everywhere else (the
-  // `horizon` entry in src/lib/data/copy.ts): one picture for one journey, as
-  // the client's review of 9 December 2026 asks (para 366). Its horizon is
-  // high (0.39), and the name's two lines stand on it: on a laptop the
-  // picture is shown from nearer its top (`y`), so the horizon lies lower on
-  // the screen and "Coming soon" has room above the name, with the herd still
-  // whole at the foot. (On a phone the picture fills the height: no change.)
-  'kenya-tanzania': {
-    src: '/images/drive/kenya-tsavo-lodge-deck-elephants.jpg',
-    cutout: null,
-    width: 2560,
-    height: 1920,
-    x: 0.5,
-    xNarrow: 0.62,
-    y: 0.2,
-    skyline: 0.39,
-    sink: 0,
-    shade: 0.3,
-  },
-  china: {
-    src: '/journey-book/img/china.jpg',
-    cutout: null,
-    width: 1600,
-    height: 1066,
-    x: 0.5,
-    xNarrow: 0.6,
-    y: 0.5,
-    skyline: 0.6,
-    sink: 0,
-    shade: 0.32,
-  },
-  australia: {
-    src: '/journey-book/img/sydney.jpg',
-    cutout: null,
-    width: 1600,
-    height: 948,
-    x: 0.5,
-    xNarrow: 0.22,
-    y: 0.5,
-    skyline: 0.6,
-    sink: 0,
-    shade: 0.28,
   },
 };

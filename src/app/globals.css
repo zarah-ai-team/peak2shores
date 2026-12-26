@@ -1840,6 +1840,10 @@ html.lenis {
     opacity: 1 !important;
     translate: none !important;
   }
+  /* A dark section's pale cover lifts as it is scrolled to; on paper there is none. */
+  [data-ground]::before {
+    content: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

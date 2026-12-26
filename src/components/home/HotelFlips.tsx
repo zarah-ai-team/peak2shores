@@ -59,7 +59,11 @@ export function HotelFlips() {
       <div className="head solo">
         <h2 id="hotels-title">Hotels &amp; Lodges</h2>
         <p className="sub-h">Exceptional Places to Stay. Extraordinary Experiences to Remember.</p>
-        <p className="hot-note">{staysNote}</p>
+        <p className="hot-note">
+          {staysNote.map((sentence) => (
+            <span key={sentence}>{sentence} </span>
+          ))}
+        </p>
       </div>
 
       <div className="flips" ref={rail} data-rail data-count={hotels.length}>

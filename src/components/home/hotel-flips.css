@@ -6,13 +6,18 @@
 
 /* Marc's note, under the subheading: the sans of the section's own lines
    (home.css, `.hc-hot .head p`), a step smaller and quieter than the serif
-   line above it, at a reading length. */
+   line above it. Each of its two sentences has a line of its own (the user's
+   note of 26 December 2026). */
 .hc .hc-hot .head.solo p.hot-note {
-  max-width: 64ch;
+  max-width: none;
   margin-top: 1rem;
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-on-dark-body);
+}
+.hc .hc-hot .head.solo p.hot-note span {
+  display: block;
+  text-wrap: pretty;
 }
 
 /* Four hotels: a row of four, as five stood across a wide screen, from the
@@ -52,10 +57,36 @@
     scroll-snap-type: none;
   }
   .hc .hc-hot .flips[data-count='4'] .flip {
-    height: clamp(22.5rem, 36vw, 27.5rem);
+    min-height: clamp(22.5rem, 36vw, 27.5rem);
   }
   .hc .hc-hot .flips[data-count='4'] + .flip-foot .fnav {
     display: none;
+  }
+}
+
+/* The turned side, on every screen but a phone's: the band of the second
+   photograph is the same height on every card, a little taller than it was
+   (the user's note of 26 December 2026), so the words under it start on one
+   line along the row. The two sides of a card share one place, as on a phone,
+   and the row is as tall as its longest notes. */
+@media (min-width: 600.02px) and (min-height: 500.02px) {
+  .hc .hc-hot .flip {
+    display: grid;
+    height: auto;
+    min-height: clamp(28.75rem, 28.6vw, 33.75rem);
+  }
+  .hc .hc-hot .fin {
+    position: relative;
+    display: grid;
+  }
+  .hc .hc-hot .face {
+    position: relative;
+    grid-area: 1 / 1;
+  }
+  .hc .hc-hot .back .bimg {
+    flex: none;
+    height: clamp(9.5rem, 11vw, 12rem);
+    max-height: none;
   }
 }
 
@@ -146,8 +177,12 @@
     margin-top: 0;
     font-size: 1.5rem;
   }
+  /* The band is as tall on every card, as on larger screens: no thin strip
+     over the longest notes (26 December 2026). */
   .hc .hc-hot .back .bimg {
-    min-height: 3.25rem;
+    flex: none;
+    height: clamp(8rem, 36vw, 10.625rem);
+    max-height: none;
   }
   .hc .hc-hot .flip-foot {
     margin-top: 0.875rem;

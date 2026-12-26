@@ -1,0 +1,452 @@
+/*
+ * Upcoming Journeys (UpcomingJourneys), on the Journeys page under The
+ * Collection (the user's note of 26 December 2026). Scoped to `.jup`.
+ *
+ * The cards are the journey card (collection-card.css) at first light: its
+ * corners, its type, its photograph fading into the body and its status in
+ * the same corner, but pale sky blue with navy words where a live card is
+ * navy with white ones, and the photograph under a mist of that same blue.
+ * Navy can be booked and pale is still to come, which the eye takes in
+ * before a word is read. They are flat, and smaller than the live cards, so
+ * those keep the first place on the page.
+ */
+.jup {
+  /* The cards' one color, #dbe9f5. The body, the mist and the fade all read
+     it, so each photograph settles into its card without a seam. */
+  --jup-sky: 219 233 245;
+  --jup-lake: var(--color-acqua-text);
+  --jup-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --jup-gut: clamp(1.25rem, 3.39vw, 4rem);
+  --jup-gap: clamp(1.125rem, 1.6vw, 1.75rem);
+  /* A card's width, which its type is sized by: on every screen the longest
+     place, "Australia & New Zealand", keeps to one line, and the last tile's
+     question to two at most. The insets are capped by it as well, here and
+     below, so a reader's double-size letters keep their room and nothing is
+     cut off at the card's edge. */
+  --jup-cols: 4;
+  --jup-w: calc(
+    (100vw - 2 * var(--jup-gut) - (var(--jup-cols) - 1) * var(--jup-gap)) / var(--jup-cols)
+  );
+  --jup-pad: min(clamp(1.25rem, 1.5vw, 1.75rem), calc(var(--jup-w) * 0.085));
+  --jup-place: clamp(1.125rem, calc(var(--jup-w) * 0.077), 1.75rem);
+  --jup-title: clamp(0.875rem, calc(var(--jup-w) * 0.049), 1.0625rem);
+  --jup-question: min(
+    clamp(1.375rem, calc(var(--jup-w) * 0.098), 2.5rem),
+    calc(var(--jup-w) * 0.17)
+  );
+  /* The width of its photograph, which the label on it is capped by. */
+  --jup-pic-w: var(--jup-w);
+  /* The way the photograph fades into the card: down, to the words below. */
+  --jup-to: 180deg;
+  /* The air at the top is for a link to #upcoming, which lands the section
+     flush under the page's menu bar. */
+  padding: clamp(1.5rem, 2.2vw, 2.25rem) var(--jup-gut) clamp(4rem, 6.5vw, 6.5rem);
+  background: var(--color-ivory);
+  color: var(--color-navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -- The head ------------------------------------------------------------- */
+.jup-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+.jup-lab {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--jup-lake);
+}
+.jup-head h2 {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--title-weight);
+  /* A step smaller on the narrowest phones, where it keeps to one line. */
+  font-size: clamp(min(2.125rem, 9.4vw), 2.86vw, 3.375rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  color: var(--jup-lake);
+}
+.jup-say {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #55606a;
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .jup-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+/* -- The cards ------------------------------------------------------------ */
+/* Every card takes five rows of the grid, one for each of its parts, so the
+   places, the lines and the buttons of a row of cards stand level. */
+.jup-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--jup-cols), minmax(0, 1fr));
+  gap: var(--jup-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jup-cards > li {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  /* Never wider than the card, whatever its longest word. */
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: 2rem;
+  /* The last tile's line. An outline and not a border, which would set its
+     button a pixel off the others'; on the cards it is seen in forced colors
+     alone, where their ground is gone. */
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.jup-card {
+  background: rgb(var(--jup-sky));
+}
+/* A hair under full opacity, so the photograph and the mist over it are
+   drawn together and the card's edge trims them once. Trimmed one by one, on
+   a screen at 125 or 150% the photograph's last column stood out as a dark
+   line. */
+.jup-pic {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  opacity: 0.999;
+}
+.jup-pic img {
+  object-fit: cover;
+}
+/* The mist, and what stays when it clears: the foot of the photograph always
+   settles into the card, and a little haze at its top keeps the card's edge
+   and its label on a white sky (Seville's). */
+.jup-pic::before,
+.jup-pic::after {
+  content: '';
+  position: absolute;
+  /* Two pixels past the photograph, whose last line would otherwise show
+     beside or under them wherever the card is not in whole pixels. */
+  inset: 0 -2px -2px;
+  z-index: 1;
+}
+.jup-pic::before {
+  background: rgb(var(--jup-sky) / 0.56);
+  transition: opacity 0.9s var(--jup-ease);
+}
+.jup-pic::after {
+  background:
+    linear-gradient(var(--jup-to), rgb(var(--jup-sky) / 0) 64%, rgb(var(--jup-sky)) 97%),
+    linear-gradient(rgb(var(--jup-sky) / 0.6), rgb(var(--jup-sky) / 0) 32%);
+}
+/* A finger has no hover to clear the mist with, so it lies lighter there. */
+@media (hover: none) {
+  .jup-pic::before {
+    opacity: 0.6;
+  }
+}
+@media (hover: hover) {
+  .jup-card:hover .jup-pic::before {
+    opacity: 0;
+  }
+}
+.jup-card:has(:focus-visible) .jup-pic::before {
+  opacity: 0;
+}
+/* The status, where a live card has "Booking Now": the same label on a light
+   ground, its dot still an empty ring (in whole pixels, or its line is too
+   thin to read as one). On a narrow card it draws into the corner, off the
+   dancer's raised hand and the temple's spire, and a reader's double-size
+   letters stop growing where it would be wider than the photograph. */
+.jup-chip {
+  position: absolute;
+  z-index: 2;
+  top: min(1rem, calc(var(--jup-w) * 0.051));
+  right: min(1rem, calc(var(--jup-w) * 0.051));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin: 0;
+  padding: 0.4375rem min(0.8125rem, calc(var(--jup-pic-w) * 0.042));
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  font-family: var(--font-ui);
+  font-size: min(var(--type-label), calc(var(--jup-pic-w) * 0.08));
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.jup-chip i {
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--color-brand-deep);
+  border-radius: 50%;
+}
+
+/* -- Their words ---------------------------------------------------------- */
+.jup-cards :is(h3, .jup-name, .jup-line, .jup-go) {
+  margin: 0 var(--jup-pad);
+}
+.jup-cards h3 {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--jup-place);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.jup-cards .jup-name {
+  margin-top: 0.4375rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--jup-title);
+  line-height: 1.35;
+  color: var(--jup-lake);
+  text-wrap: balance;
+}
+.jup-cards .jup-line {
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgb(14 47 66 / 0.84);
+  text-wrap: pretty;
+}
+/* A journey that has no name yet: its line follows the place, level with the
+   names beside it. */
+.jup-cards h3 + .jup-line {
+  grid-row: span 2;
+  margin-top: 0.3125rem;
+}
+.jup-cards .jup-go {
+  align-self: end;
+  margin-block: 1.25rem var(--jup-pad);
+}
+.jup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  box-sizing: border-box;
+  min-height: var(--pill-h);
+  padding: 0 min(1.25rem, calc(var(--jup-w) * 0.083));
+  border: 1px solid var(--color-navy);
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.jup-btn.solid {
+  background: var(--color-navy);
+  color: #fff;
+}
+/* The whole card answers, as on the Destinations page: the button's cover
+   lies over the photograph and the words (the card clips it). */
+.jup-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.jup-btn svg {
+  transition: translate 0.5s var(--jup-ease);
+}
+@media (hover: hover) {
+  .jup-btn:hover {
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
+    color: #fff;
+  }
+  .jup-btn:hover svg {
+    translate: 0.25rem 0;
+  }
+}
+
+/* -- The last tile -------------------------------------------------------- */
+/* On paper in an outline: its question large where the others have their
+   photograph, its line and its button level with theirs. */
+.jup-cards > .jup-ask {
+  outline-color: rgb(14 47 66 / 0.26);
+}
+.jup-cards .jup-ask h3 {
+  grid-row: span 2;
+  margin-top: var(--jup-pad);
+  font-size: var(--jup-question);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* It takes whatever its row has left, so the grid closes whole however many
+   places there are: each leaves when its journey joins The Collection. */
+@media (min-width: 1100px) {
+  .jup-ask:nth-child(4n + 1) {
+    grid-column: span 4;
+  }
+  .jup-ask:nth-child(4n + 2) {
+    grid-column: span 3;
+  }
+  .jup-ask:nth-child(4n + 3) {
+    grid-column: span 2;
+  }
+}
+
+/* -- Arriving ------------------------------------------------------------- */
+/* Each card rises as it comes up the screen, a step after the one before it,
+   as the live cards do (globals.css, "Smooth by default", whose keyframes and
+   conditions these are). */
+@supports (animation-timeline: view()) {
+  @media (min-width: 560px) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .jup-cards > li {
+      animation: p2s-settle linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+    .jup-cards > li:nth-child(4n + 2) {
+      animation-range: entry 4% entry 54%;
+    }
+    .jup-cards > li:nth-child(4n + 3) {
+      animation-range: entry 8% entry 58%;
+    }
+    .jup-cards > li:nth-child(4n) {
+      animation-range: entry 12% entry 62%;
+    }
+  }
+}
+
+/* -- A tablet: two across ------------------------------------------------- */
+@media (max-width: 1099.98px) {
+  .jup {
+    --jup-cols: 2;
+  }
+  .jup-pic {
+    aspect-ratio: 3 / 2;
+  }
+}
+@media (min-width: 560px) and (max-width: 1099.98px) and (min-height: 500.02px) {
+  .jup-ask:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
+/* -- A phone: one row, swiped sideways ------------------------------------ */
+@media (max-width: 559.98px),
+  (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) {
+  .jup {
+    --jup-gap: 0.875rem;
+    --jup-w: 78vw;
+  }
+  /* The row runs to the edges of the screen; its first and last cards stop
+     on the page's gutter. */
+  .jup-cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--jup-w);
+    gap: 0 var(--jup-gap);
+    margin-inline: calc(-1 * var(--jup-gut));
+    padding-inline: var(--jup-gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--jup-gut);
+  }
+  .jup-cards > li {
+    scroll-snap-align: start;
+  }
+  /* A finger swipes the row and needs no bar under it. */
+  @media (hover: none) {
+    .jup-cards {
+      scrollbar-width: none;
+    }
+    .jup-cards::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  /* In a narrow or magnified window. A mouse, whose wheel turns the page, has
+     a thin bar to move the row by. And a browser leaves the row where it is
+     when Tab reaches a card with only its edge on show: while a card has the
+     keyboard's focus it is the row's one stop, so the row settles on it; with
+     the pointer on the row every card is a stop again. */
+  @media (hover: hover) {
+    .jup-cards {
+      padding-bottom: 1.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgb(14 47 66 / 0.55) transparent;
+    }
+    .jup-cards:not(:hover):has(:focus-visible) > li:not(:focus-within) {
+      scroll-snap-align: none;
+    }
+  }
+  /* A square, as on the Destinations page's cards there, for more of each
+     photograph; the label moves closer to its corner, off the dancer's raised
+     hand. */
+  .jup-pic {
+    aspect-ratio: 1;
+  }
+  .jup-ask .jup-line {
+    align-self: end;
+  }
+  .jup-chip {
+    top: 0.625rem;
+    right: 0.75rem;
+  }
+}
+/* Held sideways, each card lies down as the live ones do there: its
+   photograph at the left, its words beside it, the whole of it on the screen
+   at once with the edge of the next. */
+@media (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) {
+  .jup {
+    --jup-w: min(clamp(25rem, 60vw, 33rem), calc(100vw - 2 * var(--jup-gut)));
+    --jup-pic-w: calc(var(--jup-w) * 0.42);
+    --jup-place: clamp(1.125rem, calc(var(--jup-w) * 0.046), 1.5rem);
+    --jup-title: 0.875rem;
+    --jup-question: 1.75rem;
+    --jup-to: 90deg;
+  }
+  .jup-cards > li {
+    grid-row: span 4;
+  }
+  .jup-cards > .jup-card {
+    grid-template-columns: 42% minmax(0, 1fr);
+  }
+  .jup-pic {
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+  }
+  .jup-chip {
+    top: 0.5rem;
+    right: calc(58% + 0.75rem);
+  }
+  .jup-cards .jup-card h3 {
+    margin-top: var(--jup-pad);
+  }
+  .jup-card > :is(h3, .jup-name, .jup-line, .jup-go) {
+    grid-column: 2;
+  }
+  .jup-cards > .jup-ask {
+    display: flex;
+    flex-direction: column;
+  }
+  .jup-ask .jup-go {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+}

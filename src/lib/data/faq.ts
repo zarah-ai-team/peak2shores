@@ -1,4 +1,4 @@
-import { availability, BOOKING_DEPOSIT, limitedAvailability, STATUSES } from '@/lib/availability';
+import { availability, limitedAvailability, STATUSES } from '@/lib/availability';
 import { site } from '@/lib/site';
 
 export type FaqItem = { question: string; answer: string };
@@ -19,7 +19,9 @@ const GROUPS =
   'Our journeys are designed for a minimum of 10 and a maximum of 18 guests. Small enough to feel personal, yet large enough to create a wonderful sense of shared discovery and connection.';
 
 /*
- * The FAQ, worded as in the launch brief (28 Oct). Questions whose answer is
+ * The FAQ, worded as in the launch brief (28 Oct), but for the deposit: it
+ * secures a place from "Booking Now" on, as Marc's statuses have said since 9
+ * December (lib/availability.ts). Questions whose answer is
  * still a [placeholder] for Marc are left out until he supplies it, never
  * published half-written:
  *   journeys — "What is included?" (meals and other inclusions per journey),
@@ -56,7 +58,7 @@ export const journeyFaq: FaqItem[] = [
   },
   {
     question: 'How do I request a place?',
-    answer: `Choose Request your place on the journey’s page, or write to ${site.email}. Once the departure is guaranteed, a deposit secures your place; see the Booking Terms for the payment schedule.`,
+    answer: `Choose Request your place on the journey’s page, or write to ${site.email}. A booking deposit secures your place; see the Booking Terms for the payment schedule.`,
   },
 ];
 
@@ -93,7 +95,7 @@ export const journeysFaq: FaqItem[] = [
   {
     question: 'What do the different journey availability statuses mean?',
     // The Limited Availability sentence: the client's list of 21 December 2026.
-    answer: `Each departure shows one of three statuses. ${STATUS_MEANINGS} When only a few places remain, a guaranteed departure also shows ${limitedAvailability.label}. A booking deposit of ${BOOKING_DEPOSIT} per person secures your place. Each journey’s page shows the status of every departure beside its dates.`,
+    answer: `Each departure shows one of three statuses. ${STATUS_MEANINGS} When only a few places remain, a guaranteed departure also shows ${limitedAvailability.label}. Each journey’s page shows the status of every departure beside its dates; the journey itself shows Guaranteed as soon as one of them is guaranteed, and Sold Out only once every one is full.`,
   },
   {
     question: 'What is the pace like?',
@@ -104,11 +106,6 @@ export const journeysFaq: FaqItem[] = [
     question: 'What’s included?',
     answer:
       'Every detail is thoughtfully considered. Depending on the journey, inclusions may feature exceptional accommodations, private transfers, expert local guides, distinctive culinary experiences and carefully curated activities. Full details are outlined on each journey page.',
-  },
-  {
-    question: 'Can I travel Italy Uncovered on its own?',
-    answer:
-      'Yes. Italy Uncovered can be traveled as a journey of its own, or joined right after Swiss Elegance, Italian Lakes & Milanese Flair.',
   },
   {
     question: 'Can you arrange a private or customized journey?',

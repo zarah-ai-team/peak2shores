@@ -222,8 +222,7 @@ export const ways: (HomeVisual & {
     // an earlier version again, "the one with the large pool", which he
     // thought was in Africa: Unsplash, a lodge in the Serengeti, Tanzania (the
     // card's first photograph, 22 Oct, restored from git as a new file). It
-    // replaces Pexels 24807132, the pool at sunset (8 Nov), which stays on
-    // the Private Villas page.
+    // replaces Pexels 24807132, the pool at sunset (8 Nov).
     img: '/images/home/way-villas-serengeti-pool.jpg',
     alt: 'An infinity pool curving along a lodge terrace, wooded hills and the Serengeti beyond, Tanzania',
     pos: '40% 60%',

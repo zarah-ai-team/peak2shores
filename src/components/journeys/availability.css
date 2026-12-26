@@ -1,26 +1,23 @@
 /*
  * Understanding Journey Availability (AvailabilityGuide), on the Journeys
- * page between The Collection and The Peaks2Shores Experience. On the
- * Collection's paper under a hairline: the heading, what sets a status and
- * where it is shown (with the status as it looks there); then the three
- * statuses as three soft blue panels in the order a departure moves through
- * them, each with its meaning, what follows from it and what a traveller can
- * do then. No guest counts and nothing drawn from them (Marc's review of 9
- * December 2026). From 1024px the head sits on the panels' three columns and
- * the panels' rows line up across the three; on a tablet each panel reads in
- * two columns; on a phone, one. House blues and ink only, nothing bright;
- * the panels have no visible border.
+ * page between the journeys and The Peaks2Shores Experience. On the same
+ * paper as they are, under a hairline: the heading and one short text; then
+ * one board, with the three statuses across it in the order a departure
+ * moves through them, joined by a line, three ruled rows under them titled
+ * once at the left, and the booking deposit on navy at its foot, once for
+ * them all (the user's note of 26 December 2026). Below 900px the statuses
+ * stand one under another. No guest counts and nothing drawn from them
+ * (Marc's review of 9 December 2026). House blues and ink only.
  */
 .avg {
   --ink: #141d24;
-  --muted: #5a646d;
+  --muted: #55606a;
   --lake: var(--color-acqua-text);
-  --rule: rgb(20 29 36 / 0.14);
+  --rule: rgb(14 47 66 / 0.16);
   --serif: var(--font-display);
   --sans: var(--font-ui);
   --gut: clamp(1.25rem, 3.39vw, 4rem);
-  --col-gap: clamp(0.75rem, 1.4vw, 1.25rem);
-  --panel-pad: clamp(1.25rem, 2vw, 1.75rem);
+  --pad: min(clamp(1.25rem, 2.2vw, 2rem), 6vw);
   padding: 0 var(--gut) clamp(4rem, 6.5vw, 6.5rem);
   background: var(--color-ivory);
   color: var(--ink);
@@ -28,20 +25,16 @@
 }
 .avg-in {
   padding-top: clamp(2.75rem, 4.4vw, 4rem);
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid rgb(20 29 36 / 0.14);
 }
 
 /* -- The head ------------------------------------------------------------- */
 .avg-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--col-gap);
-  align-items: start;
+  gap: 1rem;
 }
 .avg-lab {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
   margin: 0;
   font-family: var(--sans);
   font-size: 0.75rem;
@@ -51,247 +44,318 @@
   color: var(--lake);
 }
 .avg-head h2 {
-  max-width: 16ch;
   margin: 0.875rem 0 0;
   font-family: var(--serif);
   font-weight: var(--title-weight);
-  font-size: clamp(1.625rem, 2.2vw, 2.375rem);
+  /* The cap keeps "Understanding" whole on a phone with a reader's large letters. */
+  font-size: min(clamp(1.625rem, 2.6vw, 2.625rem), 12.2vw);
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 .avg-intro {
   max-width: 40rem;
-  margin: 1.25rem 0 0;
+  margin: 0;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
-}
-/* A small caps label: "Where you'll see it", "What you can do". */
-.avg-k {
-  display: block;
-  margin: 0;
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-stone-text);
-}
-.avg-where-k {
-  margin: 1.5rem 0 0.875rem;
-}
-.avg-where {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem var(--col-gap);
-  max-width: 40rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.avg-where li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-/* The two samples share one height, their feet on one line, so the words
-   under them start level. */
-.avg-sample {
-  display: flex;
-  align-items: flex-end;
-  min-height: 2.25rem;
-}
-/* The status as a journey card shows it, on its photograph: the dark chip
-   with the water-blue dot (collection-card.css), here on the navy. */
-.avg-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4375rem;
-  padding: 0.4375rem 0.8125rem;
-  border-radius: 999px;
-  background: var(--color-navy);
-  color: #fff;
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.avg-chip i {
-  flex: none;
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 50%;
-  background: var(--color-acqua);
-}
-/* The status as a date shows it (AvailabilityTag), its foot a little above
-   the line so it sits level with the chip's words. */
-.avg-sample > .kicker-sm {
-  padding-bottom: 0.4375rem;
-}
-.avg-wt {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.avg-wt b {
-  display: block;
-  font-weight: 600;
-  color: var(--ink);
-}
-/* No word left alone on a last line. */
-.avg-intro,
-.avg-wt,
-.avg-sec,
-.avg-w {
   text-wrap: pretty;
 }
 
-/* -- The three statuses --------------------------------------------------- */
+/* -- The board ------------------------------------------------------------ */
+.avg-board {
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  /* Invisible on screen; drawn by forced colours, so the board keeps its edge. */
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: var(--color-panel) padding-box;
+  overflow: hidden;
+}
+.avg-rows {
+  display: none;
+}
 .avg-steps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--col-gap);
-  margin: clamp(2rem, 3.5vw, 3rem) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .avg-steps > li {
-  display: flex;
-  flex-direction: column;
-  padding: var(--panel-pad);
-  /* Invisible on screen; drawn by forced colours, so a panel keeps its edge. */
-  border: 1px solid transparent;
-  border-radius: 1rem;
-  background: var(--color-panel);
+  padding: var(--pad);
 }
-/* The status as beside a date (AvailabilityTag), a step larger where it
-   heads its panel, and under it what it means. */
+.avg-steps > li + li {
+  border-top: 1px solid var(--rule);
+}
 .avg-steps h3 {
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
   line-height: 1;
 }
-.avg-steps h3 .kicker-sm {
-  font-size: 0.8125rem;
+/* A status as a journey card shows it on its photograph (collection-card.css),
+   the same for all three: white on navy, its mark the site's own. The caps in
+   vw keep the longest whole in the board with a reader's double-size letters. */
+.avg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: min(0.5rem, 2.5vw);
+  padding: 0.5625rem min(1rem, 4.5vw);
+  border-radius: 999px;
+  background: var(--color-navy);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: min(0.12em, 0.4vw);
+  text-transform: uppercase;
 }
-.avg-sec {
-  margin: 0.75rem 0 0;
+.avg-chip svg {
+  flex: none;
+  color: var(--color-acqua);
+}
+.avg-steps [data-s='sold-out'] .avg-chip svg {
+  color: var(--color-on-dark-muted);
+}
+.avg-steps dl,
+.avg-steps dd {
+  margin: 0;
+}
+/* A row's title: at the left of the board on a laptop, over its own text on
+   a tablet and a phone, where the first two speak for themselves. */
+.avg-rows span,
+.avg-steps dt,
+.avg-deposit h3 {
+  font-family: var(--sans);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-stone-text);
+}
+.avg-means dt,
+.avg-know dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.avg-means dd {
+  margin-top: 1rem;
   font-family: var(--serif);
-  font-size: 1.1875rem;
-  font-style: italic;
+  font-size: 1.25rem;
   line-height: 1.3;
-  color: var(--lake);
+  text-wrap: balance;
 }
-.avg-steps [data-s='sold-out'] .avg-sec {
-  color: var(--muted);
-}
-/* What follows from the status: the deposit and when a departure is
-   guaranteed, or the ways on once it is sold out. */
-.avg-w {
-  margin: 1rem 0 1.25rem;
+.avg-know dd,
+.avg-act dd {
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--muted);
+  text-wrap: pretty;
 }
-/* What the traveller can do, at the foot of the panel: information, not a
-   button, so set in the text's own weight. */
-.avg-do {
-  margin: auto 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.45;
+.avg-know dd {
+  margin-top: 0.625rem;
+}
+.avg-act {
+  margin-top: 1rem;
+}
+.avg-act dd {
+  margin-top: 0.25rem;
+}
+.avg-act b {
+  font-weight: 600;
   color: var(--ink);
 }
-.avg-do .avg-k {
-  margin: 0 0 0.25rem;
+
+/* The deposit: one for every date, whatever its status, so said once. */
+.avg-deposit {
+  padding: var(--pad);
+  background: var(--color-navy);
+  color: #fff;
 }
-.avg-note {
+.avg-deposit h3 {
+  margin: 0;
+  color: var(--color-acqua);
+}
+.avg-deposit p {
+  margin: 0.625rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.avg-deposit b {
   display: block;
-  margin-top: 0.25rem;
-  font-size: 0.875rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
   font-weight: 400;
-  color: var(--muted);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.avg-deposit span {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--color-on-dark-body);
+  text-wrap: pretty;
 }
 
-/* From 1024px: the head on the panels' three columns (the heading over the
-   first, the words over the other two, each "where" over its own), and the
-   three panels side by side, their rows shared, so the status, its meaning,
-   the words and "What you can do" line up across the three. */
-@media (min-width: 1024px) {
-  .avg-head {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* A tablet: each status in two columns, its label and meaning at the left,
+   what to know and do at the right; the deposit the same. */
+@media (min-width: 601px) and (max-width: 899.98px) {
+  .avg-steps > li,
+  .avg-deposit {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: clamp(1.5rem, 4vw, 3rem);
   }
-  .avg-title {
+  .avg-steps > li > h3 {
     grid-column: 1;
-    grid-row: 1 / span 3;
+    grid-row: 1;
+    justify-self: start;
   }
-  .avg-intro,
-  .avg-where-k,
-  .avg-where {
-    grid-column: 2 / span 2;
+  .avg-steps dl {
+    display: contents;
+  }
+  .avg-means {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+  .avg-know {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .avg-know dd,
+  .avg-deposit p {
+    margin-top: 0;
+  }
+  .avg-act {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* From 900px: the board itself. Its first column holds the rows' titles, the
+   other three a status each; the rows are shared, so their rules run across
+   the board and every text starts on its row's line. */
+@media (min-width: 900px) {
+  .avg-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
   }
   .avg-intro {
-    margin-top: 0;
-  }
-  .avg-where {
-    grid-template-columns: subgrid;
     max-width: none;
+    padding-bottom: 0.25rem;
+  }
+  .avg-board {
+    --cell: clamp(1.125rem, 1.5vw, 1.375rem);
+    display: grid;
+    grid-template-columns: clamp(10rem, 15vw, 14rem) repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+  }
+  .avg-rows {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+  .avg-rows span {
+    padding: calc(var(--cell) + 0.1875rem) 1rem var(--cell) var(--pad);
+    border-top: 1px solid var(--rule);
   }
   .avg-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: 2 / -1;
+    grid-row: 1 / span 4;
+    display: grid;
+    grid-template: subgrid / subgrid;
   }
   .avg-steps > li {
+    grid-row: 1 / -1;
     display: grid;
-    grid-row: span 4;
     grid-template-rows: subgrid;
-    row-gap: 0;
+    padding: 0;
   }
-  /* The rules over "What you can do" on one line; a longer answer runs down. */
-  .avg-do {
-    margin-top: 0;
+  .avg-steps > li + li {
+    border-top: 0;
   }
-}
-/* A tablet and a phone held sideways: one panel under another, each in two
-   columns, the status and its meaning at the left, the words and what to do
-   at the right. */
-@media (min-width: 601px) and (max-width: 1023px) {
-  .avg-steps > li {
-    display: grid;
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas:
-      'tag body'
-      'sec body'
-      '. do';
-    column-gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: start;
-  }
+  /* The line from one status to the next, with its arrow. */
   .avg-steps h3 {
-    grid-area: tag;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--pad) + 0.125rem);
   }
-  .avg-sec {
-    grid-area: sec;
+  .avg-steps > li:not(:last-child) h3::after {
+    content: '';
+    order: 1;
+    flex: 1;
+    height: 1px;
+    margin-left: 0.875rem;
+    background: var(--color-stone-text);
   }
-  .avg-w {
-    grid-area: body;
+  .avg-steps > li:not(:last-child) h3::before {
+    content: '';
+    order: 2;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin: 0 1rem 0 -0.4375rem;
+    border: solid var(--color-stone-text);
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+  }
+  .avg-steps dl {
+    grid-row: 2 / -1;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+  .avg-steps dl > div {
+    margin: 0;
+    padding: var(--cell) clamp(1.25rem, 2.4vw, 2.25rem) var(--cell) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .avg-steps dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .avg-steps dd,
+  .avg-know dd,
+  .avg-act dd {
     margin-top: 0;
   }
-  .avg-do {
-    grid-area: do;
+  .avg-means dd {
+    font-size: 1.1875rem;
   }
-}
-/* A phone: "Where you'll see it" one under the other. */
-@media (max-width: 600px) {
-  .avg-where {
-    grid-template-columns: minmax(0, 1fr);
+  .avg-deposit {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding: 0;
+  }
+  .avg-deposit h3 {
+    padding-left: var(--pad);
+    padding-right: 1rem;
+  }
+  .avg-deposit p {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    margin: 0;
+    padding-block: calc(var(--cell) + 0.25rem);
+  }
+  .avg-deposit b {
+    font-size: 1.1875rem;
+    padding-right: clamp(1.25rem, 2.4vw, 2.25rem);
+  }
+  .avg-deposit span {
+    grid-column: 2 / -1;
+    margin: 0;
+    padding-right: var(--pad);
   }
 }

@@ -33,7 +33,11 @@ export default function WhereWeStayPage() {
     <>
       <PageTitle kicker="Where we stay" title="Hotels & Lodges">
         Exceptional Places to Stay. Extraordinary Experiences to Remember.
-        <span className="wws-note">{staysNote}</span>
+        <span className="wws-note">
+          {staysNote.map((sentence) => (
+            <span key={sentence}>{sentence} </span>
+          ))}
+        </span>
       </PageTitle>
 
       <ol className="wws container-site" aria-label="Hotels and lodges">

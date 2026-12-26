@@ -1,7 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useDragScroll } from '@/components/ui/useDrag';
+
+/** From one card's edge to the next one's. */
+const stepOf = (row: HTMLElement) => {
+  const [first, second] = Array.from(row.children) as HTMLElement[];
+  return first && second ? second.offsetLeft - first.offsetLeft : row.clientWidth;
+};
 
 /**
  * A row of cards that scrolls sideways wherever it is wider than its place:
@@ -23,13 +29,22 @@ export function WayRail({
   const list = useRef<HTMLUListElement>(null);
   useDragScroll(list);
   const [at, setAt] = useState({ scrolls: false, prev: false, next: false });
+  /** Where the visitor has moved it to, in cards: at another width it opens there. */
+  const place = useRef(0);
+
+  // Its look as a rail can move the cards: the row is put back to its place.
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (el && at.scrolls) el.scrollTo({ left: place.current * stepOf(el), behavior: 'instant' });
+  }, [at.scrolls]);
 
   useEffect(() => {
     const el = list.current;
     if (!el) return;
+    let scrolls = false;
+    let width = 0;
     const read = () => {
       const max = el.scrollWidth - el.clientWidth;
-      const scrolls = max > 4;
       const prev = scrolls && el.scrollLeft > 4;
       const next = scrolls && el.scrollLeft < max - 4;
       setAt((was) =>
@@ -38,9 +53,29 @@ export function WayRail({
           : { scrolls, prev, next },
       );
     };
-    read();
-    el.addEventListener('scroll', read, { passive: true });
-    const sized = new ResizeObserver(read);
+    // At a width not measured yet, the browser has moved the row, not the visitor.
+    const moved = () => {
+      if (scrolls && el.clientWidth === width) place.current = el.scrollLeft / stepOf(el);
+      read();
+    };
+    // Its look as a rail (`wk-scrolls`) makes the row wider than its place, so
+    // it is measured without: when a window grows or a phone is turned, cards
+    // that fit side by side stand still again, and cards that no longer fit
+    // open at the one the row was left at.
+    const measure = () => {
+      const rail = el.classList.contains('wk-scrolls');
+      el.classList.remove('wk-scrolls');
+      scrolls = el.scrollWidth - el.clientWidth > 4;
+      if (rail) el.classList.add('wk-scrolls');
+      if (scrolls) el.scrollTo({ left: place.current * stepOf(el), behavior: 'instant' });
+      width = el.clientWidth;
+      read();
+    };
+    // The row may have been swiped before this ran: it stays at that card.
+    place.current = el.scrollLeft / stepOf(el);
+    measure();
+    el.addEventListener('scroll', moved, { passive: true });
+    const sized = new ResizeObserver(measure);
     sized.observe(el);
 
     // The browser leaves a card the keyboard reaches where it is if part of
@@ -65,7 +100,7 @@ export function WayRail({
     };
     el.addEventListener('focusin', reveal);
     return () => {
-      el.removeEventListener('scroll', read);
+      el.removeEventListener('scroll', moved);
       el.removeEventListener('focusin', reveal);
       sized.disconnect();
     };

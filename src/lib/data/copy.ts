@@ -381,8 +381,8 @@ export type Experience = {
  * artisans and winemakers; Discover, Egyptian temples, Italian villages and
  * landmarks; Adventure, safaris, the Alps, Mediterranean sailing and
  * Victoria Falls. The large photographs are from Marc's Drive, but for the
- * cellar of the Parmigiano Reggiano Consortium, which the page credits at its
- * foot.
+ * cellar of the Parmigiano Reggiano Consortium and the falls of the Palm River
+ * Hotel, which the page credits at its foot.
  *
  * Between them the twelve experiences show every journey. They are chosen by
  * their photographs too: real places and people wherever a journey has them.
@@ -441,13 +441,13 @@ export const experiences: Experience[] = [
     title: 'Adventure',
     body: 'Embrace extraordinary moments in nature, from breathtaking alpine landscapes and secluded coastlines to unforgettable wildlife encounters.',
     photo: {
-      src: '/images/drive/zimbabwe-victoria-falls-aerial.jpg',
-      alt: 'Victoria Falls from the air: the Zambezi, dotted with green islands, pouring into the gorge in a wall of spray',
-      // From the air both banks are in it, Zambia's and Zimbabwe's.
+      // From the Palm River Hotel's own library, its colors a little stronger
+      // than on the hotel's page (the user's note of 26 December 2026: "a more
+      // colorful picture"), in place of the falls from the air by day.
+      src: '/images/hotels/palm-river-hotel-victoria-falls/20-victoria-falls-golden-light.jpg',
+      alt: 'Victoria Falls across the gorge in low golden sun, a long curtain of water and rising spray above green bush',
       place: 'Victoria Falls',
-      pos: '0% 60%',
-      // Leaves out a dirt road at the right, which reads as an arrow.
-      zoom: 1.2,
+      pos: '40% 60%',
     },
     signature: [
       { journey: 'rhythm-of-southern-africa', title: 'Kruger' },
@@ -459,18 +459,19 @@ export const experiences: Experience[] = [
 
 /* -- Journeys on the horizon ---------------------------------------------- */
 
-/** A journey in the making, as the Journey Book shows it: no page, no dates yet. */
+/** A journey in the making: no page, no dates yet. */
 export type HorizonJourney = {
   slug: string;
   /** The destination, as the Destinations page names it. */
   place: string;
-  /** The journey's name in the Journey Book. */
-  title: string;
-  /** Its line in the Journey Book. */
+  /** The journey's name in the Journey Book; none while the journey has no name yet. */
+  title?: string;
+  /** Its line in the Journey Book, or a short one of our own. */
   line: string;
   /**
-   * Its photograph: the Journey Book's (public/journey-book/img), or one from
-   * Marc's Drive (public/images/drive) where he chose it.
+   * Its photograph: the Journey Book's (public/journey-book/img), one from
+   * Marc's Drive (public/images/drive) where he chose it, or one of the
+   * Journal's (public/images/journal); a drawing where there is none yet.
    */
   photo: { src: string; alt: string; pos?: string };
   /**
@@ -483,11 +484,13 @@ export type HorizonJourney = {
 };
 
 /**
- * The journeys in the making, in the Journey Book's order ("Our curated
- * collection", pages 21-28), each with the Journey Book's own photograph.
- * Shown as coming soon on /destinations, full screen under "More to come"
- * (Ishika's notes of 24 and 28 Nov 2026), each until its journey (`journey`)
- * is in the catalog; the safaris among them on /experiences/safari.
+ * The journeys in the making: first the Journey Book's, in its order ("Our
+ * curated collection", pages 21-28), each with the Journey Book's own
+ * photograph; then Thailand, India, Egypt and Peru (the user's list of 26
+ * December 2026), which have no name yet. One list for every page: "More to
+ * come" on /destinations (Ishika's notes of 24 and 28 Nov 2026), "Upcoming
+ * Journeys" on /journeys, and the safaris among them on /experiences/safari;
+ * each until its journey (`journey`) is in the catalog.
  */
 export const horizon: HorizonJourney[] = [
   {
@@ -553,6 +556,50 @@ export const horizon: HorizonJourney[] = [
       pos: '0% 50%',
     },
   },
+  // The next four are not in the Journey Book (the user's note of 26 December
+  // 2026). Egypt's line is Marc's from the Cruises page (ways/cruises.ts),
+  // shortened.
+  {
+    slug: 'thailand',
+    place: 'Thailand',
+    line: 'Riverside temples, vivid markets and quiet island shores.',
+    photo: {
+      src: '/images/drive/thailand-bangkok-wat-arun-sunset.jpg',
+      alt: 'Wat Arun, the Temple of Dawn, lit in gold beside the Chao Phraya river in Bangkok at sunset',
+      pos: '50% 50%',
+    },
+  },
+  {
+    slug: 'india',
+    place: 'India',
+    line: 'Palaces, living crafts and the colors of Rajasthan.',
+    photo: {
+      src: '/images/journal/india/02-jal-mahal-water-palace.jpg',
+      alt: 'Jal Mahal, the golden water palace in Jaipur, in its lake below green hills at sunset',
+      pos: '20% 50%',
+    },
+  },
+  {
+    slug: 'egypt',
+    place: 'Egypt',
+    line: 'The extraordinary legacy of ancient Egypt, with an elegant voyage along the legendary Nile.',
+    photo: {
+      src: '/images/drive/egypt-aswan-nile-terrace.jpg',
+      alt: 'Sailing boats on the deep blue Nile at Aswan, seen from a terrace among palm trees',
+      pos: '45% 50%',
+    },
+  },
+  {
+    slug: 'peru',
+    place: 'Peru',
+    line: 'Inca citadels, the Sacred Valley and the peaks of the Andes.',
+    photo: {
+      // Drawn for the site: it stands in for Marc's photograph of Machu Picchu.
+      src: '/images/journeys/peru-andes-ridges.jpg',
+      alt: 'Mountain ridges one behind another in soft blue light',
+      pos: '50% 50%',
+    },
+  },
 ];
 
 /* -- Hotels (home) ------------------------------------------------------- */
@@ -590,7 +637,8 @@ export const signatureHotels = [
 /* -- The founder --------------------------------------------------------- */
 
 export const founder = {
-  headline: 'From the peaks of Switzerland to the shores of Miami.',
+  /** Our story's headline, in the lines it is set in where there is room for them. */
+  headline: ['From the peaks', 'of Switzerland to', 'the shores of Miami.'],
   body: [
     'Born and raised in Switzerland and based in Miami for more than 25 years, Peaks2Shores founder Marc Haeni has built an international career spanning three decades in travel and hospitality, including leadership roles with some of the world’s leading travel and cruise brands.',
     'His passion for extraordinary destinations, combined with decades of trusted industry relationships, forms the foundation of Peaks2Shores — bringing together vetted and carefully selected local experts and exceptional hospitality partners to create thoughtfully curated luxury journeys.',
@@ -603,18 +651,14 @@ export const founder = {
       'From iconic destinations to hidden gems, every journey brings together extraordinary places, local expertise, and carefully curated experiences that create lasting memories.',
     ],
   },
-  /** Our story, the name: four ideas rather than a route (Marc, October 2026). */
+  /**
+   * Our story, the name: four ideas rather than a route (Marc, October 2026),
+   * each the caption of a photograph. The headline is taken from the first
+   * sentence under it (the user's note of 26 December 2026).
+   */
   name: {
-    stops: [
-      { label: 'The Peaks', media: 'tr-1' as MediaKey },
-      { label: 'The Shores', media: 'tr-4' as MediaKey },
-      { label: 'The Places', media: 'tr-3' as MediaKey },
-      {
-        label: 'The Connections',
-        img: '/images/home/xp-meet.jpg',
-        alt: 'A musician playing a street piano beside the Chapel Bridge in Lucerne, Switzerland',
-      },
-    ],
+    headline: 'A personal journey and a lifelong passion for travel.',
+    ideas: ['The Peaks', 'The Shores', 'The Places', 'The Connections'],
     body: [
       'The name Peaks2Shores reflects both a personal journey and a lifelong passion for travel. From the Swiss Alps to the shores of Miami, it represents the places that shaped our beginnings — and the extraordinary destinations we’ve come to know and love along the way.',
       'From majestic mountains and alpine lakes to spectacular coastlines and vibrant cultures, Peaks2Shores celebrates the beauty of discovery and the connections that make every journey memorable.',

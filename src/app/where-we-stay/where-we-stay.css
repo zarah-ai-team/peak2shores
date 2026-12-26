@@ -2,13 +2,17 @@
    Editorial, on white: hairlines and brand-blue accents only. */
 
 /* Marc's note that the final hotels may vary by departure (23 Nov 2026),
-   under the line beside the title: a step smaller and quieter. */
+   under the line beside the title: a step smaller and quieter, each of its
+   two sentences beginning a line. */
 .wws-note {
   display: block;
   margin-top: 1rem;
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-muted);
+}
+.wws-note > span {
+  display: block;
 }
 
 .wws {

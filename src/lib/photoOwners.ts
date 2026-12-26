@@ -5,12 +5,15 @@ type Row = { source?: string; file?: string; author?: string };
 
 /**
  * The owner of each photograph that belongs to a place or an experience on a
- * journey (a museum, a restaurant, a consortium; `source: 'venue'` in the
- * manifest), by the address the photograph is served from.
+ * journey (a museum, a restaurant, a consortium: `source: 'venue'` in the
+ * manifest) or to a hotel (`'hotel'`), by the address the photograph is
+ * served from.
  */
 const OWNERS = new Map<string, string>(
   (Object.values(credits) as Row[]).flatMap(({ source, file, author }) =>
-    source === 'venue' && file && author ? [[`/images/${file}`, author] as const] : [],
+    (source === 'venue' || source === 'hotel') && file && author
+      ? [[`/images/${file}`, author] as const]
+      : [],
   ),
 );
 

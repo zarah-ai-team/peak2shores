@@ -31,7 +31,10 @@ const views: [View, string][] = [
 const PHONE = '(max-width: 760px)';
 
 /* The journeys open for reservations (booking now or guaranteed, in Marc's
-   wording: lib/availability.ts), or still to come. */
+   wording: lib/availability.ts), or still to come. Offered while The
+   Collection holds some of each: today's journeys to come have a section of
+   their own under it (UpcomingJourneys), where a "Coming soon" that counts
+   none would tell a visitor there are none. */
 const shows: [Show, string][] = [
   ['all', 'All'],
   ['now', 'Reservations open'],
@@ -149,6 +152,7 @@ export function JourneyCollection({
       whens: [...months].sort(([a], [b]) => a.localeCompare(b)),
       undated: cards.some((c) => c.when.length === 0),
       insps: uniq(cards.flatMap((c) => c.inspire)).sort(),
+      soon: cards.some((c) => c.soon),
     };
   }, [cards]);
 
@@ -302,17 +306,19 @@ export function JourneyCollection({
                   onPick={(x) => set({ insp: toggle(f.insp, x) })}
                 />
               )}
-              <Menu
-                label="Availability"
-                value={shows.find(([k]) => k === f.show)?.[1] ?? 'All'}
-                options={shows.map(([k, t]) => ({
-                  key: k,
-                  label: t,
-                  count: count({ show: k }),
-                  on: k === f.show,
-                }))}
-                onPick={(k) => set({ show: k as Show })}
-              />
+              {opts.soon && (
+                <Menu
+                  label="Availability"
+                  value={shows.find(([k]) => k === f.show)?.[1] ?? 'All'}
+                  options={shows.map(([k, t]) => ({
+                    key: k,
+                    label: t,
+                    count: count({ show: k }),
+                    on: k === f.show,
+                  }))}
+                  onPick={(k) => set({ show: k as Show })}
+                />
+              )}
             </div>
             {anyOn && (
               <button type="button" className="fclear" onClick={clearAll}>

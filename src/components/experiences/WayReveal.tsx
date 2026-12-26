@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { shareInView } from '@/lib/shareInView';
 
 /**
  * A section of a way's page, set in motion (way.css draws every state):
@@ -47,7 +48,7 @@ export function WayReveal({
         el.dataset.anim = 'in';
         seen.disconnect();
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      { threshold: shareInView(el, 0.12), rootMargin: '0px 0px -8% 0px' },
     );
     if (el.dataset.anim === 'wait') seen.observe(el);
     if (still) return () => seen.disconnect();

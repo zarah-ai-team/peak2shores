@@ -375,6 +375,7 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-palm-river-hotel-victoria-falls-17` | hotels/palm-river-hotel-victoria-falls/17-pool-beside-the-zambezi.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/) | Palm River Hotel |
 | `hotel-palm-river-hotel-victoria-falls-18` | hotels/palm-river-hotel-victoria-falls/18-spa-treatment-room.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/) | Palm River Hotel |
 | `hotel-palm-river-hotel-victoria-falls-19` | hotels/palm-river-hotel-victoria-falls/19-victoria-falls.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/) | Palm River Hotel |
+| `hotel-palm-river-hotel-victoria-falls-20` | hotels/palm-river-hotel-victoria-falls/20-victoria-falls-golden-light.jpg | [palmriverhotel.com](https://www.palmriverhotel.com/) | Palm River Hotel |
 | `hotel-patria-palace-lecce-01` | hotels/patria-palace-lecce/01-facade.jpg | [patriapalace.com](https://patriapalace.com/en/hotel-lecce) | Patria Palace |
 | `hotel-patria-palace-lecce-02` | hotels/patria-palace-lecce/02-entrance-hall.jpg | [patriapalace.com](https://patriapalace.com/en/gallery) | Patria Palace |
 | `hotel-patria-palace-lecce-03` | hotels/patria-palace-lecce/03-room-with-frieze.jpg | [patriapalace.com](https://patriapalace.com/en/gallery) | Patria Palace |
@@ -433,6 +434,7 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-the-omnia-zermatt-08` | hotels/the-omnia-zermatt/08-design-double-room.jpg | [the-omnia.com](https://the-omnia.com/en/stay) | The Omnia, Zermatt |
 | `hotel-the-omnia-zermatt-09` | hotels/the-omnia-zermatt/09-lounge.jpg | [the-omnia.com](https://the-omnia.com/en/dine) | The Omnia, Zermatt |
 | `hotel-the-omnia-zermatt-10` | hotels/the-omnia-zermatt/10-matterhorn.jpg | [the-omnia.com](https://the-omnia.com/en) | The Omnia, Zermatt |
+| `hotel-the-omnia-zermatt-11` | hotels/the-omnia-zermatt/11-lodge-by-day.jpg | [the-omnia.com](https://the-omnia.com/en) | The Omnia, Zermatt |
 | `hotel-victoria-isabella-01` | hotels/victoria-isabella/01-ship-on-the-yangtze.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-victoria-isabella-02` | hotels/victoria-isabella/02-atrium-lobby.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-victoria-isabella-03` | hotels/victoria-isabella/03-cabin-with-twin-beds.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |

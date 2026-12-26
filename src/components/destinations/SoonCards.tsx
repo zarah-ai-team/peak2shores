@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { NOTIFY_WORDS } from '@/components/request/bus';
 import { NotifyLink } from '@/components/request/NotifyLink';
+import { shareInView } from '@/lib/shareInView';
 
 /** The Circle's sign-up on the homepage: where "Notify me" leads without its pop-up. */
 const CIRCLE_HREF = '/#circle';
@@ -12,10 +13,12 @@ const CIRCLE_HREF = '/#circle';
 export type SoonCard = {
   slug: string;
   place: string;
-  /** Its journey's name, from the Journey Book. */
-  title: string;
+  /** Its journey's name, once it has one. */
+  title?: string;
   line: string;
   photo: { src: string; alt: string; pos?: string };
+  /** Except on a phone, its photograph stands a step higher, clear of the place's name. */
+  raised?: boolean;
   /**
    * The photograph's `sizes`: the page works it out from the file's shape,
    * as the card is upright and a landscape photograph is drawn wider than it
@@ -58,7 +61,7 @@ export function SoonCards({ places }: { places: SoonCard[] }) {
         list.dataset.anim = 'in';
         seen.disconnect();
       },
-      { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
+      { threshold: shareInView(list, 0.15), rootMargin: '0px 0px -6% 0px' },
     );
     seen.observe(list);
     return () => seen.disconnect();
@@ -70,7 +73,11 @@ export function SoonCards({ places }: { places: SoonCard[] }) {
     <ul ref={ref} className="dz-soon" data-no-settle>
       {places.map((place, i) => (
         <li key={place.slug} id={place.slug} style={{ '--i': i } as CSSProperties}>
-          <article className="dz-sc" aria-labelledby={`${place.slug}-soon`}>
+          <article
+            className="dz-sc"
+            data-raised={place.raised || undefined}
+            aria-labelledby={`${place.slug}-soon`}
+          >
             <span className="pic">
               <Image
                 src={place.photo.src}
@@ -88,7 +95,7 @@ export function SoonCards({ places }: { places: SoonCard[] }) {
             </p>
             <div className="body">
               <h3 id={`${place.slug}-soon`}>{place.place}</h3>
-              <p className="jt">{place.title}</p>
+              {place.title && <p className="jt">{place.title}</p>}
               <p className="ln">{place.line}</p>
               <NotifyLink
                 className="go"

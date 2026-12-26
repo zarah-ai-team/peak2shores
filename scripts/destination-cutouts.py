@@ -6,34 +6,49 @@ again in front of the name as a cut-out of its foreground, the same picture with
 its sky made transparent. So the name sits in the sky and the land, the town or
 the sea cuts into its lower part. This script makes those cut-outs.
 
-    python scripts/destination-cutouts.py                    # all three
+    python scripts/destination-cutouts.py                    # all five
     python scripts/destination-cutouts.py italy              # one
     python scripts/destination-cutouts.py --debug=<folder>   # also writes visual checks there
 
-Writes public/images/destinations/<slug>-fg.webp: RGBA, the same pixel size as
+Writes public/images/destinations/<slug>-land.webp: RGBA, the same pixel size as
 the source photograph, so the page can lay both out with the same next/image
 `fill`, object-fit and object-position and they always align. If a source
 photograph is replaced, run this again (and check the skyline numbers it prints
-against `skyline` in SCENES, src/components/destinations/story.ts).
+against `skyline` in SCENES, src/components/destinations/story.ts). The site
+keeps each resized picture for a month by its address (`minimumCacheTTL`,
+next.config.mjs), so a cut-out that changes needs a new name, here and in
+story.ts, or the one before it goes on being shown.
 
 How a cut-out is made (OpenCV, numpy, Pillow):
   1. GrabCut at a working size, seeded with what is certainly sky (the top of
      the frame) and certainly ground (the foot of the frame) for each photograph,
-     plus a colour prior: pixels close to the sky's own colours are "probably sky".
+     plus a color prior: pixels close to the sky's own colors are "probably sky".
      It starts from a fixed random state, so a photograph is always cut the
      same way, alone or with the others.
+     Where haze, cloud or the sea has the colors of the land beside it (the
+     hills beyond the Great Wall, the horizon off Cape Town), those seeds are
+     not enough, and the skyline is traced by hand instead (`trace`): GrabCut
+     then settles only the last few pixels on either side of the line, at full
+     size and piece by piece along it, so each piece learns its own colors.
   2. The sky is the part of that result connected to the top edge; small specks
      of sky inside the land (gaps between leaves) are filled, specks of land in
      the sky (birds, haze) removed.
-  3. At full size, a local colour matte across the edge: each edge pixel is
-     placed between the local sky colour and the local ground colour, which
+  3. At full size, a local color matte across the edge: each edge pixel is
+     placed between the local sky color and the local ground color, which
      follows the photograph's own anti-aliasing, then a guided filter snaps the
      matte to the image's edges. The edge is pulled half a pixel into the
      ground and feathered by one pixel, so no rim of sky is carried in front of
      the name.
   4. Edge pixels are decontaminated (their sky share is removed from their
-     colour), so a part-transparent pixel never shows a pale fringe over the
+     color), so a part-transparent pixel never shows a pale fringe over the
      white name.
+  5. The land takes the shade the page lays over the sky (`veil`). The page
+     darkens each photograph a little so the white name reads on it (`shade` in
+     story.ts), but the cut-out lies above that shade: left as it is, a hazy
+     ridge would glow against the darker sky, and the bits of sky seen through a
+     lantern or a railing would shine. So the cut-out carries the same shade
+     along its skyline and comes out of it further down, where the foreground
+     keeps its own light.
 """
 
 from __future__ import annotations
@@ -48,15 +63,26 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, 'public', 'images', 'destinations')
 
-# The photographs, and what is certainly sky / certainly ground in each, as
-# polygons in fractions of the frame (x, y). Everything between is decided by
-# GrabCut. `sky_sample` is where the sky's colours are read from.
+# The photographs. All places are fractions of the frame (x, y).
+#   sky, ground   what is certainly sky and certainly ground, as polygons;
+#                 everything between is decided by GrabCut.
+#   sky_sample    where the sky's colors are read from.
+#   heightfield   the background is only what lies above the first solid ground
+#                 in each column.
+#   trace         instead of these: the skyline drawn by hand, from the left
+#                 edge to the right one, corner by corner.
+#   solid, clear  with a trace: small places that are land, or sky, whatever
+#                 their colors say.
+#   veil          the shade on the land: how strong (the scene's `shade` in
+#                 story.ts: change the two together), the height down to which
+#                 it is whole, the height at which it is gone.
 PHOTOS = {
     'switzerland': {
         'src': 'public/images/drive/switzerland-gstaad-meadow.jpg',
         'sky': [[(0, 0), (1, 0), (1, 0.33), (0, 0.33)]],
         'ground': [[(0, 0.565), (1, 0.565), (1, 1), (0, 1)]],
         'sky_sample': (0.0, 0.05, 1.0, 0.33),
+        'veil': (0.12, 0.46, 0.56),
     },
     'italy': {
         'src': 'public/images/ac-venice.jpg',
@@ -74,6 +100,7 @@ PHOTOS = {
             [(0, 0.385), (0.165, 0.385), (0.165, 0.7), (0, 0.7)],
         ],
         'sky_sample': (0.25, 0.02, 1.0, 0.5),
+        'veil': (0.24, 0.48, 0.72),
     },
     'croatia': {
         'src': 'public/images/home/hotel-grand-park-rovinj-aerial.jpg',
@@ -91,10 +118,62 @@ PHOTOS = {
         'ground': [[(0, 0.6), (1, 0.6), (1, 1), (0, 1)]],
         'sky_sample': (0.0, 0.3, 1.0, 0.452),
         'heightfield': True,
+        'veil': (0.1, 0.48, 0.6),
+    },
+    'southern-africa': {
+        'src': 'public/images/drive/south-africa-cape-town-aerial-table-mountain.jpg',
+        # Devil's Peak, Table Mountain, Signal Hill, Lion's Head, and at the
+        # right the sea, which is nearly the color of the sky above it: its
+        # horizon is held straight by the strips below and above it.
+        'trace': [
+            (0, 0.364), (0.054, 0.33), (0.071, 0.3245), (0.079, 0.328), (0.09, 0.3245), (0.0965, 0.3175),
+            (0.1005, 0.3195), (0.107, 0.298), (0.111, 0.295), (0.145, 0.31), (0.16, 0.3285), (0.173, 0.3285),
+            (0.19, 0.3385), (0.208, 0.357), (0.2175, 0.354), (0.2275, 0.342), (0.239, 0.343), (0.249, 0.3165),
+            (0.278, 0.31), (0.289, 0.3155), (0.42, 0.314), (0.4885, 0.3055), (0.4925, 0.329), (0.504, 0.329),
+            (0.51, 0.3355), (0.531, 0.346), (0.5335, 0.365), (0.5395, 0.3685), (0.546, 0.38), (0.5555, 0.3805),
+            (0.5625, 0.39), (0.6135, 0.3625), (0.6345, 0.3635), (0.64, 0.3715), (0.683, 0.384), (0.7055, 0.3445),
+            (0.7165, 0.334), (0.727, 0.351), (0.7355, 0.373), (0.7485, 0.3845), (0.781, 0.404), (0.8135, 0.43),
+            (0.845, 0.4505), (0.872, 0.4585), (1, 0.4585),
+        ],
+        'solid': [[(0.87, 0.4598), (1, 0.4598), (1, 0.5), (0.87, 0.5)]],
+        'clear': [[(0.876, 0.44), (1, 0.44), (1, 0.4582), (0.876, 0.4582)]],
+        'veil': (0.08, 0.46, 0.6),
+    },
+    'china': {
+        'src': 'public/images/drive/china-great-wall-watchtower-sunset.jpg',
+        # The far ridge with its watchtowers, pale in the haze at the right.
+        'trace': [
+            (0, 0.4185), (0.01, 0.4125), (0.02, 0.4115), (0.0568, 0.419), (0.062, 0.411), (0.0888, 0.385),
+            (0.1243, 0.3615), (0.1246, 0.3485), (0.1355, 0.345), (0.141, 0.3455), (0.142, 0.3485), (0.16, 0.348),
+            (0.188, 0.356), (0.196, 0.3605), (0.2135, 0.3865), (0.2157, 0.393), (0.2243, 0.3945), (0.2247, 0.3895),
+            (0.2317, 0.3895), (0.2326, 0.3862), (0.2379, 0.386), (0.2383, 0.395), (0.2458, 0.3958), (0.2461, 0.4045),
+            (0.2607, 0.408), (0.2962, 0.4045), (0.3068, 0.399), (0.3086, 0.3942), (0.3237, 0.382), (0.3263, 0.3755),
+            (0.3371, 0.3685), (0.3373, 0.3608), (0.3487, 0.3612), (0.3491, 0.3684), (0.3636, 0.3704), (0.392, 0.365),
+            (0.3991, 0.3678), (0.4098, 0.375), (0.4249, 0.397), (0.4328, 0.4038), (0.4391, 0.403), (0.4443, 0.3975),
+            (0.4446, 0.3845), (0.4595, 0.3845), (0.4701, 0.381), (0.488, 0.37), (0.4882, 0.3598), (0.5013, 0.3602),
+            (0.5017, 0.374), (0.5186, 0.381), (0.5266, 0.3904), (0.5417, 0.4005), (0.5604, 0.4064), (0.5834, 0.4096),
+            (0.5994, 0.4077), (0.6136, 0.4117), (0.6152, 0.4115), (0.6155, 0.406), (0.6257, 0.4056), (0.626, 0.416),
+            (0.6678, 0.433), (0.6775, 0.4282), (0.6917, 0.4151), (0.7231, 0.402), (0.7234, 0.393), (0.7329, 0.3925),
+            (0.7333, 0.403), (0.7593, 0.419), (0.7939, 0.423), (0.8241, 0.4354), (0.833, 0.4297), (0.8685, 0.426),
+            (0.8698, 0.419), (0.8788, 0.419), (0.8796, 0.4265), (0.9004, 0.4389), (0.9279, 0.4482), (0.9501, 0.4455),
+            (0.9714, 0.455), (0.9821, 0.4642), (1, 0.4676),
+        ],
+        # The sunlit side of a tower and the pale wall under a dark coping, both
+        # as light as the sky behind them.
+        'solid': [
+            [(0.3466, 0.363), (0.3484, 0.3636), (0.3484, 0.372), (0.3466, 0.372)],
+            [(0.1975, 0.3668), (0.2085, 0.3835), (0.207, 0.389), (0.196, 0.372)],
+        ],
+        'veil': (0.24, 0.46, 0.62),
     },
 }
 
 WORK = 1600  # long side for GrabCut
+# A traced skyline: how far from the line GrabCut may still decide (a share of
+# the width), and into how many pieces the line is cut for it.
+BAND = 0.004
+PIECES = 8
+SHADE = (36, 26, 11)  # the page's shade, rgb(11 26 36), in OpenCV's order of colors
 
 
 def load(path: str) -> np.ndarray:
@@ -114,7 +193,7 @@ def poly_mask(shape, polys) -> np.ndarray:
 
 
 def sky_likeness(lab: np.ndarray, sample: np.ndarray) -> np.ndarray:
-    """Mahalanobis distance of each pixel's Lab colour to the nearest of the sky sample's colour clusters (three)."""
+    """Mahalanobis distance of each pixel's Lab color to the nearest of the sky sample's color clusters (three)."""
     pts = sample.reshape(-1, 3).astype(np.float32)
     if len(pts) > 60000:
         pts = pts[np.random.default_rng(1).choice(len(pts), 60000, replace=False)]
@@ -165,6 +244,43 @@ def grabcut(img: np.ndarray, cfg: dict) -> np.ndarray:
     return sky_mask
 
 
+def ellipse(r: int) -> np.ndarray:
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+
+
+def traced(img: np.ndarray, cfg: dict) -> np.ndarray:
+    """Binary sky mask (True = sky) at full size, along a skyline drawn by hand."""
+    cv2.setRNGSeed(2)
+    h, w = img.shape[:2]
+    line = cfg['trace']
+    land = poly_mask(img.shape, [[*line, (1, 1), (0, 1)]])
+    near = ellipse(round(BAND * w))
+    mask = np.where(land, cv2.GC_PR_FGD, cv2.GC_PR_BGD).astype(np.uint8)
+    mask[cv2.erode(land.astype(np.uint8), near) == 1] = cv2.GC_FGD
+    mask[cv2.dilate(land.astype(np.uint8), near) == 0] = cv2.GC_BGD
+
+    # Only the rows about the line: what is far from it would teach GrabCut
+    # colors that never meet there.
+    heights = [y for _, y in line]
+    top = max(0, int((min(heights) - 0.05) * h))
+    foot = min(h, int((max(heights) + 0.05) * h))
+    sky = ~land
+    step = w / PIECES
+    for i in range(PIECES):
+        a, b = round(i * step), round((i + 1) * step)
+        # Each piece looks a little past its own ends, so neighbors agree.
+        x0, x1 = max(0, a - round(step / 3)), min(w, b + round(step / 3))
+        piece = mask[top:foot, x0:x1].copy()
+        bgd = np.zeros((1, 65), np.float64)
+        fgd = np.zeros((1, 65), np.float64)
+        cv2.grabCut(img[top:foot, x0:x1].copy(), piece, None, bgd, fgd, 5, cv2.GC_INIT_WITH_MASK)
+        is_sky = (piece == cv2.GC_BGD) | (piece == cv2.GC_PR_BGD)
+        sky[top:foot, a:b] = is_sky[:, a - x0 : b - x0]
+    sky &= ~poly_mask(img.shape, cfg.get('solid', []))
+    sky |= poly_mask(img.shape, cfg.get('clear', []))
+    return clean(sky, top_connected=True)
+
+
 def heightfield(sky: np.ndarray, run: int = 8) -> np.ndarray:
     """Background is only what lies above the first solid ground in each column."""
     h, w = sky.shape
@@ -207,7 +323,7 @@ def box(a: np.ndarray, r: int) -> np.ndarray:
 
 
 def guided(guide: np.ndarray, src: np.ndarray, r: int, eps: float) -> np.ndarray:
-    """He et al.'s guided filter with a colour guide (float32, 0..1)."""
+    """He et al.'s guided filter with a color guide (float32, 0..1)."""
     I = guide
     p = src
     mean_p = box(p, r)
@@ -229,17 +345,22 @@ def guided(guide: np.ndarray, src: np.ndarray, r: int, eps: float) -> np.ndarray
     return (mean_a * I).sum(-1) + mean_b
 
 
-def refine(img: np.ndarray, sky_small: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Full-size alpha (1 = ground) and decontaminated colours."""
+def refine(img: np.ndarray, sky: np.ndarray, cfg: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Full-size alpha (1 = ground) and decontaminated colors."""
     h, w = img.shape[:2]
-    ground = cv2.resize((~sky_small).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR) > 0.5
+    ground = cv2.resize((~sky).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR) > 0.5
 
     # The band either side of the edge in which the matte is worked out.
     band_r = max(6, round(max(h, w) / WORK * 3))
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * band_r + 1, 2 * band_r + 1))
+    # A traced edge is found at full size and right to a pixel or two, so the
+    # land is certain from three pixels in: a sunlit wall as pale as the sky
+    # behind it must not turn half transparent.
+    inner_r = 3 if 'trace' in cfg else band_r
     g8 = ground.astype(np.uint8)
-    inner_full = cv2.erode(g8, k).astype(bool)  # certainly ground
-    outer_full = ~cv2.dilate(g8, k).astype(bool)  # certainly sky
+    solid = poly_mask(img.shape, cfg.get('solid', []))
+    clear = poly_mask(img.shape, cfg.get('clear', []))
+    inner_full = (cv2.erode(g8, ellipse(inner_r)).astype(bool) | solid) & ~clear  # certainly ground
+    outer_full = (~cv2.dilate(g8, ellipse(band_r)).astype(bool) | clear) & ~solid  # certainly sky
     band_full = ~(inner_full | outer_full)
 
     # Work only on the rows the edge crosses (with room for the filters).
@@ -270,7 +391,7 @@ def matte(img: np.ndarray, inner: np.ndarray, outer: np.ndarray, ground: np.ndar
     denom = (d * d).sum(-1)
     a = ((f - S) * d).sum(-1) / np.maximum(denom, 1e-4)
     a = np.clip(a, 0, 1)
-    # Where ground and sky are too alike in colour, trust the segmentation.
+    # Where ground and sky are too alike in color, trust the segmentation.
     weak = denom < 0.004
     a[weak] = ground[weak].astype(np.float32)
     alpha = np.where(inner, 1.0, np.where(outer, 0.0, a)).astype(np.float32)
@@ -289,10 +410,17 @@ def matte(img: np.ndarray, inner: np.ndarray, outer: np.ndarray, ground: np.ndar
     pure = np.where(A > 0.25, (f - (1 - A) * S) / np.maximum(A, 1e-3), F)
     pure = np.clip(pure, 0, 1)
     rgb = np.where((A > 0.0) & (A < 0.995), pure, f)
-    # Below fully transparent pixels, carry the ground colour outward so no
+    # Below fully transparent pixels, carry the ground color outward so no
     # resampler can pull sky into the edge.
     rgb = np.where(A <= 0.0, F, rgb)
     return alpha, (rgb * 255 + 0.5).astype(np.uint8)
+
+
+def veiled(rgb: np.ndarray, strength: float, whole: float, gone: float) -> np.ndarray:
+    """The land in the page's shade: `strength` down to the height `whole`, none from the height `gone`."""
+    y = (np.arange(rgb.shape[0]) + 0.5) / rgb.shape[0]
+    a = (strength * np.clip((gone - y) / (gone - whole), 0, 1)).astype(np.float32)[:, None, None]
+    return (rgb * (1 - a) + np.array(SHADE, np.float32) * a + 0.5).astype(np.uint8)
 
 
 def skyline(alpha: np.ndarray, x0=0.0, x1=1.0) -> dict:
@@ -334,16 +462,17 @@ def run(slug: str, debug: str | None) -> None:
     cfg = PHOTOS[slug]
     img = load(cfg['src'])
     h, w = img.shape[:2]
-    sky_small = grabcut(img, cfg)
-    alpha, rgb = refine(img, sky_small)
+    sky = traced(img, cfg) if 'trace' in cfg else grabcut(img, cfg)
+    alpha, rgb = refine(img, sky, cfg)
+    rgb = veiled(rgb, *cfg['veil'])
     rgba = np.dstack([cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB), (alpha * 255 + 0.5).astype(np.uint8)])
     os.makedirs(OUT_DIR, exist_ok=True)
-    out = os.path.join(OUT_DIR, f'{slug}-fg.webp')
+    out = os.path.join(OUT_DIR, f'{slug}-land.webp')
     Image.fromarray(rgba, 'RGBA').save(out, 'WEBP', quality=86, method=6, alpha_quality=100)
     size = os.path.getsize(out)
     lines = {
         'whole': skyline(alpha),
-        'centre': skyline(alpha, 0.2, 0.8),
+        'center': skyline(alpha, 0.2, 0.8),
         'middle': skyline(alpha, 0.33, 0.67),
     }
     print(f'{slug}: {w}x{h} -> {os.path.relpath(out, ROOT)} ({size // 1024} KB)')

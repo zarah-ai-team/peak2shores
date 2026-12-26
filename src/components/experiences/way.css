@@ -744,3 +744,25 @@
     translate: none;
   }
 }
+/* On paper every part is there, whether or not it was scrolled to. */
+@media print {
+  [data-anim].wy-part .wy-ph,
+  [data-anim].wy-flip .wy-ph,
+  [data-anim].wy-mid .wy-left .wy-ph,
+  [data-anim].wy-mid .wy-right .wy-ph,
+  [data-anim] .wy-jcard .pic {
+    clip-path: none;
+  }
+  [data-anim].wy-lead > *,
+  [data-anim] .wy-copy > :not(ul),
+  [data-anim] .wy-points li,
+  [data-anim] .xp-head > div > *,
+  [data-anim] .xp-head > a,
+  [data-anim] .wy-jlist > li,
+  [data-anim].wy-more .xp-head > div > *,
+  [data-anim] .wy-mlist > li,
+  [data-anim].xp-ask > div > * {
+    opacity: 1;
+    translate: none;
+  }
+}

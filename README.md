@@ -247,7 +247,7 @@ canonical URLs, Open Graph and the sitemap all read from it.
 | `/`                | The full canvas homepage, sections 01–09                    |
 | `/journeys`        | Filterable index (destination / when / who / what inspires) |
 | `/journeys/[slug]` | Statically generated per journey                            |
-| `/destinations`    | Includes the Peaks → Shores signature section               |
+| `/destinations`    | A scroll story per country, then the places still to come   |
 | `/experiences`     | Taste · Connect · Discover · Adventure; the ways to travel  |
 | `/our-story`       | Marc, and the four pillars                                  |
 | `/journal`         | Editorial index, entries marked in preparation              |

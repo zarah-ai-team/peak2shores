@@ -22,7 +22,8 @@ export function WayHero({ way }: { way: WayPage }) {
     hero.button && 'wk-hero-btn',
     hero.heading && 'wk-hero-long',
     hero.place === 'top' && 'wk-hero-top',
-    hero.shade === 'deep' && 'wk-hero-deep',
+    hero.shade && 'wk-hero-deep',
+    hero.shade === 'pale' && 'wk-hero-pale',
   ];
   return (
     <section data-hero aria-labelledby="wy-title" className={classes.filter(Boolean).join(' ')}>
@@ -48,7 +49,8 @@ export function WayHero({ way }: { way: WayPage }) {
         <h1 id="wy-title">{hero.heading ?? way.title}</h1>
         <p className="intro relative">
           <FabMark />
-          {hero.subtitle ?? way.line}
+          {/* A dash stays with the words before it, so no line starts with one. */}
+          {(hero.subtitle ?? way.line).replace(/ ([–—]) /g, '\u00a0$1 ')}
         </p>
         {hero.button && (
           <p className="wk-hero-go relative">

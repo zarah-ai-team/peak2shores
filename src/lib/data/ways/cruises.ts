@@ -176,7 +176,7 @@ export const cruises: WayPage = {
             {
               // The page's earlier yacht picture, retained (para 67).
               src: '/images/drive/croatia-hvar-sailing.jpg',
-              alt: 'A sailing yacht anchored in a clear turquoise cove off Hvar',
+              alt: 'A white sailing yacht with its sails up in a clear turquoise cove off Hvar',
             },
           ],
           title: 'Private Charters',

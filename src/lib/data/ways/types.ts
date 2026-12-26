@@ -6,8 +6,8 @@
  * component (src/components/experiences/kit): the wording, the photographs
  * and the order live in the page's data file, never in the template.
  *
- * Pages written before the kit (small group journeys, private villas) keep the first template's shape, `WayLegacyPage`, and are
- * drawn as they were.
+ * One page written before the kit, the small group journeys', keeps the first
+ * template's shape, `WayLegacyPage`, and is drawn as it was.
  */
 
 export type WayPhoto = {
@@ -77,8 +77,11 @@ export type WayHero = WayPhoto & {
    * the middle of the photograph stays clear. Without it: in the middle.
    */
   place?: 'top';
-  /** With `place: 'top'`: a darker sky, where the photograph is busy behind the words. */
-  shade?: 'deep';
+  /**
+   * With `place: 'top'`, a darker sky behind the words: `deep` where the
+   * photograph is busy there, `pale` where its sky is almost white.
+   */
+  shade?: 'deep' | 'pale';
 };
 
 type SectionBase = {

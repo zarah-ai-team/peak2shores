@@ -1239,5 +1239,14 @@
     "orientation": "landscape",
     "width": 2560,
     "height": 1707
+  },
+  {
+    "file": "/images/drive/thailand-bangkok-wat-arun-sunset.jpg",
+    "destination": "thailand",
+    "topic": "Bangkok",
+    "subject": "Wat Arun, the Temple of Dawn, lit in gold beside the Chao Phraya river in Bangkok at sunset",
+    "orientation": "landscape",
+    "width": 2560,
+    "height": 1440
   }
 ]

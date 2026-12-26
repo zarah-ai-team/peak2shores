@@ -13,3 +13,12 @@
  */
 export const STAGE_LIVE =
   '(min-width: 68.75em) and (min-height: 37.5em) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (scripting: enabled)';
+
+/**
+ * The same in a window high enough for each experience to stand as a
+ * photograph a column wide with its words on its foot (art.css, the block after
+ * the stage's own, word for word: change both). Lower than that, the words
+ * stand beside a smaller one.
+ */
+export const STAGE_TALL =
+  '(min-width: 68.75em) and (min-height: 43em) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (scripting: enabled)';

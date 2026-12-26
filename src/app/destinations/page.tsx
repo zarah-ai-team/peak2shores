@@ -14,6 +14,7 @@ import {
 } from '@/components/destinations/story';
 import { placePhotos } from '@/components/journeys/placePhotos';
 import { journeyBookingTag } from '@/components/pages/journeyStatus';
+import { placesToCome } from '@/lib/comingPlaces';
 import {
   getDestinations,
   getJourneys,
@@ -21,7 +22,7 @@ import {
   type Destination,
   type Journey,
 } from '@/lib/content';
-import { horizon, type HorizonJourney } from '@/lib/data/copy';
+import type { HorizonJourney } from '@/lib/data/copy';
 import { journeyRank } from '@/lib/data/flipbook';
 import { destinationGroupOf, destinationRank } from '@/lib/destinationGroups';
 import { preloadNameFont } from '@/lib/fontPreloads';
@@ -54,24 +55,21 @@ export const revalidate = 3600;
  *    destinations of the journeys in the making as a row of cards (the
  *    user's note of 10 December 2026: the story for the destinations open
  *    now, cards with movement for those to come), each with "Coming soon"
- *    on its photograph and "Hear first", to The Circle's sign-up
- *    (SoonCards).
+ *    on its photograph and "Notify me", a small pop-up that asks for an
+ *    email (SoonCards).
  *
- * Then a closing invitation over a photograph. Every fact is derived from the
- * catalog or the Journey Book: a destination opens for booking as soon as a
- * journey of the catalog goes there (Southern Africa with The Rhythm of
- * Southern Africa), and its place among those to come is given up then.
+ * Then a closing invitation over a photograph. Every fact comes from the
+ * catalog or from `horizon` (lib/data/copy.ts): a destination opens for
+ * booking as soon as a journey of the catalog goes there (Southern Africa with
+ * The Rhythm of Southern Africa), and its place among those to come is given
+ * up then.
  */
 export default async function DestinationsPage() {
   // The first country's name shows in its own letters from the start.
   preloadNameFont();
   const [places, journeys] = await Promise.all([getDestinations(), getJourneys()]);
   const open = openPlaces(places).map((place) => storyPlace(place, journeys));
-  const live = new Set(journeys.map((journey) => journey.slug));
-  const opened = new Set(open.map((place) => place.slug));
-  const coming = horizon
-    .filter((place) => !(place.journey && live.has(place.journey)) && !opened.has(place.slug))
-    .map(soonCard);
+  const coming = placesToCome(journeys, places).map(soonCard);
   const closing = getMedia('dest-private');
 
   return (
@@ -239,6 +237,7 @@ const STOP_COUNTRY: Record<string, string> = {
 const LEAD_PHOTO: Record<string, MediaKey> = {
   'Lake Garda': 'dr-italy-sirmione-lake-garda-aerial',
   Lecce: 'dv-lecce',
+  'Greater Kruger': 'sa-kapama',
 };
 
 /**
@@ -382,7 +381,10 @@ const SOON_FRAME: FrameStep[] = [
   [null, '76vw', 1],
 ];
 
-/** A destination still to come, from the Journey Book: its name, its journey's name and line, and its photograph. */
+/** The dancer in Seville: on a laptop or a tablet the name would lie across her face. */
+const RAISED = new Set(['andalusia-morocco']);
+
+/** A destination still to come (`horizon`): its name, its journey's name once it has one, its line and its photograph. */
 function soonCard(place: HorizonJourney): SoonCard {
   return {
     slug: place.slug,
@@ -390,6 +392,7 @@ function soonCard(place: HorizonJourney): SoonCard {
     title: place.title,
     line: place.line,
     photo: { src: place.photo.src, alt: place.photo.alt, pos: place.photo.pos },
+    raised: RAISED.has(place.slug),
     sizes: coverSizes(place.photo.src, SOON_FRAME),
   };
 }

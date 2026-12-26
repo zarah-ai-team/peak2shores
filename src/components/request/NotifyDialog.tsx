@@ -38,7 +38,8 @@ const keyOf = (n: NotifyOpen) =>
 /**
  * "Notify me" (the client's list of 21 December 2026, B5): a small pop-up
  * that asks for an email alone, for a sold-out departure ("Tell me if a place
- * opens") or a destination still to come on /destinations ("Notify me").
+ * opens") or a destination still to come, on /destinations and /journeys
+ * ("Notify me").
  * It posts to /api/subscribe as kind 'notify', which keeps it in its own
  * list (the Sheet's Notify tab), apart from The Circle.
  *

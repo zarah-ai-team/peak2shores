@@ -8,10 +8,11 @@
  * puts the pages in the homepage's order and is what the rest of the site
  * imports.
  *
- * A page is either built from the kit's sections (`sections`, after the
- * client's review of 9 Dec 2026: Private Travel first) or still in the first
- * template's shape (`lead` and `parts`, written 23 Nov 2026), drawn as it
- * was. No prices, numbers or partners are added anywhere.
+ * The pages are built from the kit's sections (`sections`, after the client's
+ * review of 9 Dec 2026: Private Travel first; Private Villas followed on the
+ * user's note of 26 December 2026). Only the small group journeys are still
+ * in the first template's shape (`lead` and `parts`, written 23 Nov 2026),
+ * drawn as they were. No prices, numbers or partners are added anywhere.
  *
  * Every private way's call to action opens the Private Travel form
  * (PRIVATE_TRAVEL_HREF), in place of the old intake section (Marc's review

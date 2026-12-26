@@ -4,6 +4,7 @@ import { JourneyCollection } from '@/components/journeys/JourneyCollection';
 import { JourneysHero } from '@/components/journeys/JourneysHero';
 import { JourneysMap } from '@/components/journeys/JourneysMap';
 import { JourneyTabs } from '@/components/journeys/JourneyTabs';
+import { UpcomingJourneys } from '@/components/journeys/UpcomingJourneys';
 import { DetailsDifference } from '@/components/journeys/DetailsDifference';
 import { Faq } from '@/components/ui/Faq';
 import { getJourneys, pageMetadata } from '@/lib/content';
@@ -34,19 +35,23 @@ export const metadata = pageMetadata({
  * 3. The Collection: the journey cards with their dropdown filters, and a
  *    Cards / Map switch whose Map view is the globe with the journeys as a
  *    carousel. Each card shows its journey's booking status.
- *    Then, small, Understanding Journey Availability: the three statuses,
- *    Booking Now, Guaranteed and Sold Out, in Marc's words (his review of 9
- *    December 2026).
+ *    Under it, whichever filter or view is chosen, Upcoming Journeys: the
+ *    places whose journeys are still being prepared, on pale cards so that
+ *    they are never taken for ones to book (the user's note of 26 December
+ *    2026; UpcomingJourneys).
+ *    Then Understanding Journey Availability: one board with the three
+ *    statuses, Booking Now, Guaranteed and Sold Out, in Marc's words (his
+ *    review of 9 December 2026).
  * 4. The details that make the difference.
  * 5. Bespoke Private Travel: one slim navy banner with one button.
  * 6. Good to know: the questions. No button of its own since the chat notes
  *    of 9 November 2026: it repeated the floating "Connect with our team".
  *
- * Only the journeys with a page are shown, in Marc's order (`journeyOrder`
- * in data/flipbook.ts: The Rhythm of Southern Africa first since Ishika's
- * notes of 28 November 2026); the flipbook's coming journeys wait until he
- * confirms them. Every card is on the one navy (Marc's review of December
- * 2026; CollectionCard).
+ * The Collection holds only the journeys with a page, in Marc's order
+ * (`journeyOrder` in data/flipbook.ts: The Rhythm of Southern Africa first
+ * since Ishika's notes of 28 November 2026), every card on the one navy
+ * (Marc's review of December 2026; CollectionCard). A place leaves Upcoming
+ * Journeys for it as soon as its journey is in the catalog.
  */
 export default async function JourneysPage() {
   // The full journeys stay on the server: the cards and the map take only
@@ -72,6 +77,7 @@ export default async function JourneysPage() {
         tba={DATE_ON_REQUEST}
         map={<JourneysMap journeys={journeys} />}
       />
+      <UpcomingJourneys />
       <AvailabilityGuide />
       <DetailsDifference />
 

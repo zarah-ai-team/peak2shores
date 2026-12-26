@@ -6,11 +6,13 @@
    user's notes of 22 December 2026: "make it minimal looking and also make it
    professional with corporate feel", then, of the white page that followed,
    "now looks boring, please make it professional and better"). One grid of
-   three columns runs under the whole page, so the words and the photographs
-   of every section start on one of the same three lines; hairlines, straight
-   photographs, every word ranged left; and the ground changes from section to
-   section: white paper, the site's navy, its pale blue, and the sea. No
-   panels, discs, glows or small films, and nothing that lifts or zooms.
+   three columns runs under the whole page, so the words of every section start
+   on one of the same three lines; hairlines, straight photographs, every word
+   ranged left; and the ground changes from section to section: white paper, the
+   site's navy, its pale blue, and a valley among the peaks. No panels, discs, glows or small films, and nothing that lifts
+   under the mouse. Since the user's note of 26 December 2026 ("enhance the look
+   further") the photographs are larger and in full color, and the two that fill
+   the screen come to rest slowly as they arrive.
 
    Newsreader for display, Instrument Sans for everything else; no glass, no
    warm tones. Scoped to `.xa`.
@@ -57,7 +59,7 @@
 
 /* -- 01 The opening --------------------------------------------------------
    Made like a journey's opening (journey-editorial.css, jy-top.css) and the
-   homepage's (the user's choice of 22 December 2026 among three): the film
+   homepage's (the user's choice of 22 December 2026 among three): the photograph
    across the screen; the words at the foot on the left, in title case at a
    journey's size, the line an italic tagline; a light band at the top for
    the header, and the shade behind the words only. Every rule here is a step
@@ -75,8 +77,20 @@
     transform: none;
   }
 }
+/* The photograph comes to rest slowly, once: from a little closer in. */
+.xa .xp-hero .media {
+  animation: xa-rest 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@keyframes xa-rest {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: none;
+  }
+}
 .xa .xp-hero .shade {
-  background: linear-gradient(180deg, rgb(8 20 28 / 0.42) 0%, rgb(8 20 28 / 0) 22%);
+  background: linear-gradient(180deg, rgb(8 20 28 / 0.46) 0%, rgb(8 20 28 / 0) 20%);
 }
 .xa .xp-hero .copy {
   inset: auto 0 0;
@@ -92,13 +106,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(8 20 28 / 0.56) 0%, rgb(8 20 28 / 0.44) 36%, rgb(8 20 28 / 0) 68%),
-    linear-gradient(
-      0deg,
-      rgb(8 20 28 / 0.62) 0,
-      rgb(8 20 28 / 0.56) 6.5rem,
-      rgb(8 20 28 / 0) 12.5rem
-    );
+    linear-gradient(90deg, rgb(8 20 28 / 0.6) 0%, rgb(8 20 28 / 0.46) 32%, rgb(8 20 28 / 0) 58%),
+    linear-gradient(0deg, rgb(8 20 28 / 0.4) 0, rgb(8 20 28 / 0) 9rem);
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 13.5rem);
   mask-image: linear-gradient(180deg, transparent 0, #000 13.5rem);
 }
@@ -154,8 +163,9 @@
   }
 }
 @media (max-width: 600px) {
+  /* The cap (hero.css) keeps "Experiencing" whole with a reader's large letters. */
   .xa .xp-hero h1 {
-    font-size: 2.125rem;
+    font-size: min(2.125rem, 12.2vw);
   }
 }
 @media (orientation: landscape) and (max-height: 500px) {
@@ -202,8 +212,8 @@
   border-radius: var(--round);
   background: var(--color-stone);
 }
-/* The four as an index, where they follow one another below; the stage has
-   its own list of them. */
+/* The four pillars as an index: under the photographs, or on a laptop under
+   the words, its foot level with the photographs'. */
 .xa .xa-index ol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -266,7 +276,7 @@
     margin: 0;
   }
   .xa .xa-pair figure {
-    aspect-ratio: 8 / 9;
+    aspect-ratio: 4 / 5;
   }
   .xa .xa-index {
     grid-area: 2 / one / 3 / two;
@@ -590,9 +600,6 @@
    and its three experiences along the foot. The four stand on one another,
    and all of them share the stage's rows, so nothing moves as they change. */
 @media screen and (min-width: 68.75em) and (min-height: 37.5em) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .xa .xa-index {
-    display: none;
-  }
   .xa .xs {
     --go: 65svh;
     display: grid;
@@ -624,6 +631,16 @@
     top: calc(30% + var(--nav-h) + 1.5rem);
   }
   .xa .xs-pin {
+    /* An experience's photograph, and the room under it for "Connect with our
+       team" at the foot of the screen. */
+    --tile: 19.5svh;
+    --foot: clamp(4.75rem, 10.25svh, 6.5rem);
+    --apart: clamp(1.375rem, 3.5svh, 2.25rem);
+    /* The shade up the photograph's foot: full behind the experiences' words. */
+    --under:
+      var(--deep) 0, rgb(14 47 66 / 0.94) calc(var(--foot) + var(--tile) * 0.75),
+      rgb(14 47 66 / 0.84) calc(var(--foot) + var(--tile) * 1.05),
+      rgb(14 47 66 / 0) calc(var(--foot) + var(--tile) * 2.3);
     position: sticky;
     top: 0;
     overflow: clip;
@@ -631,10 +648,9 @@
     grid-template-columns: var(--thirds);
     grid-template-rows: minmax(0, 1fr) auto;
     column-gap: var(--col);
-    row-gap: clamp(1.375rem, 3.5svh, 2.25rem);
+    row-gap: var(--apart);
     height: 100svh;
-    /* Room for "Connect with our team" at the foot of the screen. */
-    padding-bottom: clamp(4.75rem, 10.25svh, 6.5rem);
+    padding-bottom: var(--foot);
   }
 
   /* Over the photographs (up to 100, below). With wider spacing of the text
@@ -685,11 +701,11 @@
     gap: 1rem;
     width: 100%;
     margin: 0;
-    padding: clamp(0.375rem, 3.4svh - 0.9rem, 1.75rem) 0;
+    padding: clamp(0.375rem, 3.2svh - 0.9rem, 1.625rem) 0;
     border: 0;
     background: none;
     font-family: var(--serif);
-    font-size: clamp(1.875rem, min(2.86vw, 5.3svh), 3.375rem);
+    font-size: clamp(1.75rem, min(2.6vw, 4.7svh), 3.25rem);
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.012em;
@@ -782,17 +798,52 @@
   .xa .xs-p.is-on a {
     pointer-events: auto;
   }
+  /* The photograph fills the stage from behind the list to the screen's right
+     edge and down behind the three experiences, and goes over into the navy on
+     both sides (the user's note of 26 December 2026: "enhance the look
+     further"; until then it ended in an edge at the second column). */
   .xa .xs-pin .xs-photo {
-    grid-area: 1 / two / 2 / full-end;
+    grid-area: 1 / full-start / 3 / full-end;
+    width: auto;
+    margin-left: 20%;
+    margin-bottom: calc(-1 * var(--foot));
     aspect-ratio: auto;
+    background: none;
     opacity: 0;
     transition: opacity 0s linear 0.65s;
+  }
+  .xa .xs-pin .xs-photo::after {
+    inset: 0;
+    height: auto;
+    background:
+      linear-gradient(
+        90deg,
+        var(--deep) 0,
+        rgb(14 47 66 / 0.88) 9%,
+        rgb(14 47 66 / 0.5) 19%,
+        rgb(14 47 66 / 0.14) 32%,
+        rgb(14 47 66 / 0) 42%
+      ),
+      linear-gradient(0deg, var(--under));
+  }
+  /* The one that arrives comes to rest slowly, from a little closer in. */
+  .xa .xs-pin .xs-photo .xs-near {
+    transform: scale(1.06);
+    transition: transform 0s linear 0.65s;
+  }
+  .xa .xs-p.is-on .xs-photo .xs-near {
+    transform: none;
+    transition: transform 7s cubic-bezier(0.2, 0.6, 0.2, 1);
   }
   .xa .xs-p.is-on .xs-photo {
     opacity: 1;
     transition: opacity 0.6s var(--ease);
   }
   .xa .xs-pin .xs-photo figcaption {
+    left: auto;
+    right: var(--side);
+    /* Level with "Signature experiences". */
+    bottom: calc(var(--foot) + var(--tile) + var(--apart) - 0.125rem);
     opacity: 0;
     transition: opacity 0.15s var(--ease);
   }
@@ -814,6 +865,8 @@
     white-space: nowrap;
   }
   .xa .xs-pin .xs-list {
+    /* Over the photograph, which reaches down behind it. */
+    position: relative;
     grid-area: 2 / one / 3 / end;
     grid-template-columns: subgrid;
     margin: 0;
@@ -824,8 +877,10 @@
     opacity: 1;
     transition: opacity 0.45s var(--ease) 0.2s;
   }
+  /* In a low window each experience's words stand beside its photograph, from
+     the photograph's upper edge to its lower. */
   .xa .xs-pin .xs-x {
-    grid-template-columns: min(46%, 26svh) minmax(0, 1fr);
+    grid-template-columns: min(46%, calc(var(--tile) * 4 / 3)) minmax(0, 1fr);
     align-items: stretch;
     gap: 1rem;
   }
@@ -833,7 +888,6 @@
     aspect-ratio: 4 / 3;
     background: var(--color-navy-deep);
   }
-  /* The title from the photograph's upper edge, the journey on its lower. */
   .xa .xs-pin .xs-x .w {
     justify-content: space-between;
     gap: 0.25rem;
@@ -841,12 +895,63 @@
   .xa .xs-pin .xs-x .t {
     margin-top: -0.2em;
     font-size: clamp(1.1875rem, 1.4vw, 1.5rem);
-    line-height: 1.22;
+    line-height: 1.2;
   }
   .xa .xs-pin .xs-x .j {
     margin-bottom: -0.2em;
     font-size: 1rem;
     line-height: 1.4;
+  }
+}
+
+/* The stage in a window high enough (STAGE_TALL in stage.ts): each experience a
+   photograph a column wide with its words on its foot, as the ways to travel
+   have them further down. */
+@media screen and (min-width: 68.75em) and (min-height: 43em) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .xa .xs-pin {
+    --tile: clamp(9.5rem, 35svh - 4.6rem, 20rem);
+    --apart: clamp(1.125rem, 4.4svh - 1.1rem, 2.25rem);
+    /* The words stand on their own photographs: only the label needs it. */
+    --under:
+      var(--deep) 0, rgb(14 47 66 / 0.94) calc(var(--foot) + var(--tile) * 0.55),
+      rgb(14 47 66 / 0.5) calc(var(--foot) + var(--tile) * 1.1),
+      rgb(14 47 66 / 0) calc(var(--foot) + var(--tile) * 1.9);
+  }
+  .xa .xs-pin .xs-x {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: var(--tile);
+    overflow: hidden;
+    border-radius: var(--round);
+    background: var(--color-navy-deep);
+  }
+  .xa .xs-pin .xs-x .pic {
+    position: absolute;
+    inset: 0;
+    align-self: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+  }
+  .xa .xs-pin .xs-x .w {
+    position: relative;
+    width: 100%;
+    padding: 2.75rem 1.25rem 0.9375rem;
+    background: linear-gradient(
+      180deg,
+      rgb(10 34 50 / 0),
+      rgb(10 34 50 / 0.36) 1.25rem,
+      rgb(10 34 50 / 0.76) 2.75rem,
+      rgb(10 34 50 / 0.9)
+    );
+  }
+  .xa .xs-pin .xs-x .t,
+  .xa .xs-pin .xs-x .j {
+    margin-block: 0;
+  }
+  .xa .xs-pin .xs-x .j {
+    font-size: 0.9375rem;
   }
 }
 
@@ -1126,8 +1231,8 @@
 }
 
 /* -- 05 The way on ---------------------------------------------------------
-   From edge to edge, the coast the page opened on, by day; the words over its
-   foot on the left, as the opening has them. */
+   From edge to edge, a valley among the peaks, where the page opened on a
+   shore; the words over its foot on the left, as the opening has them. */
 .xa .xa-close {
   position: relative;
   display: flex;
@@ -1148,9 +1253,9 @@
   inset: 0;
   background: radial-gradient(
     130% 125% at 0 100%,
-    rgb(10 34 50 / 0.86),
-    rgb(10 34 50 / 0.68) 42%,
-    rgb(10 34 50 / 0) 80%
+    rgb(10 34 50 / 0.8),
+    rgb(10 34 50 / 0.54) 40%,
+    rgb(10 34 50 / 0) 72%
   );
 }
 .xa .xa-close .words {
@@ -1176,6 +1281,9 @@
   align-items: center;
   gap: 1rem 2rem;
   margin-top: clamp(1.5rem, 2.2vw, 2.25rem);
+}
+.xa .xa-close :focus-visible {
+  outline-color: var(--sky);
 }
 /* To a finger the second way on is a 44px target too, as on the ways' pages:
    an invisible band centred on its words. */
@@ -1212,9 +1320,6 @@
       rgb(10 34 50 / 0.74) 80%,
       rgb(10 34 50)
     );
-  }
-  .xa .xa-close .view img {
-    object-position: 92% 50%;
   }
 }
 /* The photographs' owners, in one line under the last of them (never on a
@@ -1298,7 +1403,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xa .xp-hero .copy > h1 {
+  .xa .xp-hero .copy > h1,
+  .xa .xp-hero .media {
     animation: none;
   }
   .xa *,

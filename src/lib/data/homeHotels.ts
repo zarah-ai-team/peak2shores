@@ -41,8 +41,11 @@ import type { HomeVisual } from './home';
  * new Venice hotel, the NH Collection Venezia Grand Hotel Palazzo dei Dogi,
  * joins /where-we-stay (item 6).
  */
-export const staysNote =
-  'A curated selection of hotels and lodges that capture the spirit and standard of our stays. Final properties are thoughtfully chosen for each journey and may vary by departure.';
+export const staysNote = [
+  'A curated selection of hotels and lodges that capture the spirit and standard of our stays.',
+  // On a line of its own (the user's note of 26 December 2026).
+  'Final properties are thoughtfully chosen for each journey and may vary by departure.',
+];
 
 /**
  * The opening line of "Where you'll stay" on every journey page: the
@@ -129,7 +132,8 @@ export const stayHotels: StayHotel[] = [
     // The lodge's outdoor whirlpool and the Matterhorn (its own photograph).
     // The guest's head is at 27% of the width and the summit at 56%, so the
     // card holds both on a laptop, a tablet and a phone held sideways; the
-    // village at night, from above, on the back.
+    // lodge itself by day on the back (the user's note of 26 December 2026:
+    // a daytime picture in place of the village at night).
     img: '/images/hotels/the-omnia-zermatt/02-whirlpool-and-matterhorn.jpg',
     alt: 'A guest in The Omnia’s outdoor whirlpool, looking across Zermatt to the Matterhorn',
     pos: '35% 50%',
@@ -140,12 +144,13 @@ export const stayHotels: StayHotel[] = [
       alt: 'The Omnia lit up on a winter evening, the Matterhorn behind it',
       pos: '55% 60%',
     },
-    back: '/images/hotels/the-omnia-zermatt/06-zermatt-at-night.jpg',
+    // The summit stands near the top of the photograph and the lodge's roof
+    // under it: the band holds both.
+    back: '/images/hotels/the-omnia-zermatt/11-lodge-by-day.jpg',
     backAlt:
-      'Zermatt at night under falling snow, its lit church and snowy chalet roofs seen from above',
-    backPos: '46% 52%',
-    // The church keeps its spire in a phone's lower band.
-    backPosNarrow: '46% 25%',
+      'The Omnia’s timber lodge and glass tower on its green slope by day, the snow-capped Matterhorn behind',
+    backPos: '50% 14%',
+    backPosNarrow: '50% 10%',
   },
   {
     place: 'Stresa | Italy',

@@ -3,12 +3,11 @@ import Link from 'next/link';
 import '@/components/home/home.css';
 import '@/components/experiences/art.css';
 import '@/components/experiences/hero.css';
-import { Cinema } from '@/components/experiences/Cinema';
 import { PillarStage, type StagePillar } from '@/components/experiences/PillarStage';
 import { WayReveal } from '@/components/experiences/WayReveal';
 import { WaysRail } from '@/components/experiences/WaysRail';
-import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
-import { STAGE_LIVE } from '@/components/experiences/stage';
+import { coverSizes, heroSizes, type FrameStep } from '@/components/experiences/kit/sizes';
+import { STAGE_LIVE, STAGE_TALL } from '@/components/experiences/stage';
 import { PILLARS, PillarSymbol, isPillar, type PillarId } from '@/components/ui/PillarSymbol';
 import {
   getPageContent,
@@ -31,14 +30,12 @@ export const metadata = pageMetadata({
 /* Shows experiences of the journeys, so it is rebuilt hourly with them. */
 export const revalidate = 3600;
 
-/* The opening film: Positano, slow and quiet under the headline. A phone takes
-   its 720px cut, or the upright one, 900 x 1080 around the same point. */
+/* The opening: Atrani on the Amalfi Coast from the air, in full color (the
+   user's note of 26 December 2026, in place of a film of Positano at dusk). The
+   dark rock at its lower left is the ground the words stand on. */
 const opening = {
-  still: '/images/home/reel-positano.jpg',
-  video: '/video/home/reel-positano.mp4',
-  phone: '/video/home/reel-positano-m.mp4',
-  upright: '/video/home/reel-positano-upright.mp4',
-  alt: 'Positano on the Amalfi Coast, its houses stepped up the cliffs above the sea',
+  src: '/images/drive/italy-amalfi-coast-village-aerial.jpg',
+  alt: 'Atrani on the Amalfi Coast from the air, white houses and an ocher church between green cliffs and the blue sea',
   pos: '58% 50%',
 };
 
@@ -56,10 +53,11 @@ const welcome = [
   },
 ];
 
-/* Behind the way on: the coast the page opened on, by day. */
-const coast = {
-  src: '/images/journeys/jy-dolce-ravello-view.jpg',
-  alt: 'The Amalfi Coast from a garden terrace in Ravello, an umbrella pine above the blue sea',
+/* Behind the way on: the page opens on a shore and closes among the peaks. */
+const peaks = {
+  src: '/images/drive/switzerland-lauterbrunnen-valley-staubbach-falls.jpg',
+  alt: 'Lauterbrunnen in its cliff-walled valley in summer, the Staubbach Falls dropping from the rock face above the village and snowy peaks at the head of the valley',
+  pos: '24% 50%',
 };
 
 /**
@@ -71,22 +69,23 @@ const coast = {
  * professional with corporate feel", then, of the white page that followed,
  * "now looks boring, please make it professional and better"):
  *
- *   01 the opening — a full-bleed film, Marc's headline and subline at its
- *      foot on the left, as on a journey's page ·
- *   02 the introduction, with two upright photographs ·
+ *   01 the opening — a full-bleed photograph in full color, Marc's headline
+ *      and subline at its foot on the left, as on a journey's page ·
+ *   02 the introduction, with two upright photographs and the four pillars as
+ *      an index ·
  *   03 the four pillars, of equal weight, on one navy stage that stays in
  *      place on a laptop while the scroll carries the reader through them,
- *      each with a large photograph and three signature experiences from the
- *      journeys; elsewhere one after another (PillarStage) ·
+ *      each with a photograph that fills it and three signature experiences
+ *      from the journeys; elsewhere one after another (PillarStage) ·
  *   04 the ways to travel, each leading to its own page, in one row that
  *      slides sideways as the homepage's does (the user's choice of 11
  *      December 2026) ·
- *   05 the way on, over the coast by day: the journeys, or a conversation;
- *      and the photographs' credits.
+ *   05 the way on, over the Lauterbrunnen Valley: the journeys, or a
+ *      conversation; and the photographs' credits.
  *
+ * The photographs are the larger and the more colorful ones since the user's
+ * note of 26 December 2026 ("amazing and colorful", "enhance the look").
  * Each pillar keeps its anchor (#taste, #connect, #discover, #adventure).
- * Every photograph is on the page from the first paint; the opening's film
- * joins once the page has loaded (components/experiences/Cinema).
  */
 export default async function ExperiencesPage() {
   const [{ experiences }, signature] = await Promise.all([
@@ -114,7 +113,7 @@ export default async function ExperiencesPage() {
     ...pillars.flatMap((p) => [p.photo.src, ...p.experiences.map((x) => x.photo.src)]),
     ...welcome.map((w) => w.src),
     ...travel.map((w) => w.img),
-    coast.src,
+    peaks.src,
   ]);
 
   return (
@@ -122,17 +121,15 @@ export default async function ExperiencesPage() {
       {/* 01 — The opening, made like a journey's (hero.css, art.css). */}
       <section data-hero aria-labelledby="xa-title" className="xp-hero wy-hero">
         <div className="media">
-          <Cinema
-            still={opening.still}
+          <Image
+            src={opening.src}
             alt={opening.alt}
-            video={opening.video}
-            phone={opening.phone}
-            upright={opening.upright}
-            pos={opening.pos}
-            // On an upright phone or tablet the 16:9 frame covers a tall box,
-            // so its file is chosen wider, as for the homepage's opening.
-            sizes="(max-width: 900px) and (orientation: portrait) 160vw, 100vw"
+            fill
+            sizes={heroSizes(opening.src)}
             priority
+            fetchPriority="high"
+            className="fill"
+            style={{ objectPosition: opening.pos }}
           />
         </div>
         <div className="shade" />
@@ -163,8 +160,7 @@ export default async function ExperiencesPage() {
             </figure>
           ))}
         </div>
-        {/* The four as an index, where they follow one another; the stage has
-            its own list of them (art.css). */}
+        {/* The four it speaks of, as an index: each the way to its pillar. */}
         <nav aria-label="The four pillars" className="xa-index" data-no-settle>
           <ol>
             {PILLARS.map((p) => (
@@ -204,11 +200,12 @@ export default async function ExperiencesPage() {
       <WayReveal className="xa-close" labelledBy="xa-close-title" still>
         <div className="view" data-no-settle>
           <Image
-            src={coast.src}
-            alt={coast.alt}
+            src={peaks.src}
+            alt={peaks.alt}
             fill
-            sizes={coverSizes(coast.src, WHOLE)}
+            sizes={coverSizes(peaks.src, WHOLE)}
             className="fill photo-grade"
+            style={{ objectPosition: peaks.pos }}
           />
         </div>
         <div className="words" data-no-settle>
@@ -251,14 +248,19 @@ const GROUND: Record<PillarId, StagePillar['ground']> = {
 /**
  * How a small frame crops a photograph that its middle would not serve: the
  * chef and the boat builder at work, closer than the rooms around them, and
- * the nearest boat off Capri whole. The guests' faces are blurred in the
- * photograph of the calligraphy class: the frame shows the brushes, the
- * papers and the hands.
+ * the nearest boat off Capri whole. On a laptop's stage the frame is about half
+ * as high as it is wide: heads, the chef's hat, the cross on the dome and the
+ * summit still stand whole in it. The guests' faces are blurred in the
+ * photograph of the calligraphy class: the frame shows the brushes, the papers
+ * and the hands.
  */
 const CROP: Partial<Record<string, { pos: string; zoom?: number }>> = {
-  '/images/drive/china-chengdu-sichuan-cuisine-museum-chef.jpg': { pos: '36% 48%', zoom: 1.8 },
+  '/images/drive/china-chengdu-sichuan-cuisine-museum-chef.jpg': { pos: '36% 35%', zoom: 1.8 },
+  '/images/journeys/jy-sicily-cooking-class.jpg': { pos: '50% 20%' },
   '/images/drive/china-xian-calligraphy-class-guests-writing.jpg': { pos: '72% 95%', zoom: 2.8 },
-  '/images/drive/italy-venice-gondola-craftsman.jpg': { pos: '12% 40%', zoom: 1.6 },
+  '/images/drive/italy-venice-gondola-craftsman.jpg': { pos: '12% 32%', zoom: 1.6 },
+  '/images/drive/italy-palermo-maiolica-dome.jpg': { pos: '50% 8%' },
+  '/images/drive/switzerland-jungfraujoch-sphinx-observatory.jpg': { pos: '45% 15%' },
   '/images/drive/italy-capri-boat-tour.jpg': { pos: '100% 62%' },
 };
 
@@ -310,34 +312,37 @@ function stagePillar(x: Experience, all: SignatureExperience[]): StagePillar[] {
 /* -- The frames, for the photographs' `sizes` (coverSizes) -------------------
    Each frame's width and shape at each screen width, as art.css draws it. */
 
-/* A pillar's large photograph: two thirds of a laptop's screen, on the stage
-   as tall as the window leaves it; across a tablet and a phone. `zoom`: the
-   closer crop of the wide frame is cut from a file as many times as wide. */
+/* A pillar's large photograph: on the stage four fifths of the screen's width
+   and all its height; two thirds of a laptop's screen where there is no stage;
+   across a tablet and a phone. `zoom`: the closer crop of the wide frame is cut
+   from a file as many times as wide. */
 const large = (zoom = 1): FrameStep[] => {
-  const wide = `${Math.ceil(66 * zoom)}vw` as const;
+  const stage = `${Math.ceil(80 * zoom)}vw` as const;
   return [
-    [`${STAGE_LIVE} and (max-aspect-ratio: 5/4)`, wide, 1],
-    [`${STAGE_LIVE} and (max-aspect-ratio: 3/2)`, wide, 1.2],
-    [STAGE_LIVE, wide, 3 / 2],
-    ['(min-width: 1100px)', wide, 16 / 9],
+    [`${STAGE_LIVE} and (max-aspect-ratio: 5/4)`, stage, 0.9],
+    [`${STAGE_LIVE} and (max-aspect-ratio: 3/2)`, stage, 1.1],
+    [STAGE_LIVE, stage, 1.35],
+    ['(min-width: 1100px)', `${Math.ceil(66 * zoom)}vw`, 16 / 9],
     ['(min-width: 480px)', '100vw', 4 / 3],
     [null, '100vw', 1],
   ];
 };
 
-/* An experience's: beside its title on the stage and on a phone, over it on a
-   tablet. `zoom`: the closer crop is cut from a file as many times as wide. */
+/* An experience's: under its title on the stage, or beside it in a low window
+   and on a phone; over it on a tablet. `zoom`: the closer crop is cut from a
+   file as many times as wide. */
 const small = (zoom = 1): FrameStep[] => [
-  [`${STAGE_LIVE} and (min-width: 1920px)`, `${Math.ceil(270 * zoom)}px`, 4 / 3],
-  [STAGE_LIVE, `${Math.ceil(14 * zoom)}vw`, 4 / 3],
+  [`${STAGE_TALL} and (min-width: 1920px)`, `${Math.ceil(580 * zoom)}px`, 1.7],
+  [STAGE_TALL, `${Math.ceil(30 * zoom)}vw`, 1.6],
+  [STAGE_LIVE, `${Math.ceil(16 * zoom)}vw`, 4 / 3],
   ['(min-width: 641px)', `${Math.ceil(31 * zoom)}vw`, 3 / 2],
   [null, `${Math.ceil(144 * zoom)}px`, 4 / 3],
 ];
 
 /* The introduction's two. */
 const UPRIGHT: FrameStep[] = [
-  ['(min-width: 1920px)', '580px', 0.9],
-  ['(min-width: 1100px)', '31vw', 0.9],
+  ['(min-width: 1920px)', '580px', 4 / 5],
+  ['(min-width: 1100px)', '31vw', 4 / 5],
   ['(min-width: 641px)', '47vw', 1],
   [null, '45vw', 4 / 5],
 ];

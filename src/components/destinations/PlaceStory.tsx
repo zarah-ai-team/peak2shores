@@ -12,9 +12,11 @@ import {
   type MouseEvent,
   type SyntheticEvent,
 } from 'react';
+import { Chevron } from '@/components/home/HomeMedia';
 import { cardTone } from '@/components/journeys/cardTones';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { Tied } from '@/components/ui/Tied';
+import { useDragScroll } from '@/components/ui/useDrag';
 import type { StoryPlace, StoryScene } from './story';
 
 /** The Circle's sign-up, on the homepage: where every "hear first" on the site leads. */
@@ -34,11 +36,14 @@ const CIRCLE_HREF = '/#circle';
  * 3. Details, only from the pill. The page holds still, the name shrinks to a
  *    heading at top left, the photograph darkens and drifts, the country's
  *    line and its journeys come in on the left and a row of photographs (the
- *    places the journeys stay, then the journeys) slides in from the right;
- *    the wheel, a swipe or the arrow keys move the row sideways. Close (or
- *    Escape) puts the scene back and lets the page scroll again. Under a
- *    finger the page is never held: a stroke up or down closes the details
- *    and goes on, as does leaving for another country from the site's menu.
+ *    places the journeys stay, then the journeys) slides in from the right.
+ *    The row moves in every way a reader may try (the user's note of 26
+ *    December 2026): by the wheel or a trackpad, by a mouse that takes hold
+ *    of it, by a swipe, by the arrow keys and by the two buttons under it
+ *    (`cardRow`). Close (or Escape) puts the scene back and lets the page
+ *    scroll again. Under a finger the page is never held: a stroke up or
+ *    down closes the details and goes on, as does leaving for another
+ *    country from the site's menu.
  *
  * Layout is CSS (destinations.css): one tall article per country holding a
  * pinned stage, so the next stage scrolls up with the one it replaces. The
@@ -55,10 +60,10 @@ const CIRCLE_HREF = '/#circle';
  *
  * Readers who ask for reduced motion get no pinning and no movement: each
  * country is its photograph with its name, then its details, in the flow. So
- * does a phone held sideways, or a very small one, whose screen is too short
- * for a country's details to stand in the stage (`FLOW`). A turn of the device, which changes
- * every country's length and may change the layout, keeps the reader in the
- * same country, at the same moment in it.
+ * does a phone held sideways, a very small one or a low window, too short for
+ * a country's details to stand in the stage (`FLOW`). A turn of the device,
+ * which changes every country's length and may change the layout, keeps the
+ * reader in the same country, at the same moment in it.
  */
 export function PlaceStory({
   places,
@@ -173,10 +178,16 @@ export function PlaceStory({
 /**
  * Where the story is laid out in the flow, nothing pinned and nothing moving:
  * for readers who ask for less motion, and on a screen too short for the
- * stage, a phone held sideways or a very small one. The same query as
- * destinations.css.
+ * details to stand in the stage, a phone held sideways, a very small one or a
+ * low window. In em, so that text set larger in the browser counts as well.
+ * The same query as destinations.css.
  */
-const FLOW = '(prefers-reduced-motion: reduce), (max-height: 500px)';
+const FLOW = [
+  '(prefers-reduced-motion: reduce)',
+  '(max-height: 31.25em)',
+  '(min-width: 600.02px) and (max-width: 68.74em) and (max-height: 37.5em)',
+  '(max-width: 19.99em) and (max-height: 40em)',
+].join(', ');
 
 /**
  * The stage photograph's `sizes`. On a screen narrower than the photograph's
@@ -199,19 +210,23 @@ const stageSizes = ({ width, height }: StoryScene) => {
 
 /** A card's photograph. On a phone it fills the height its card's words leave
     it, so a wide photograph is drawn a little wider than the card. */
-const CARD_SIZES = '(max-width: 600px) 90vw, (max-width: 900px) 72vw, 24vw';
+const CARD_SIZES =
+  '(max-width: 639px) 90vw, (max-width: 899px) 47vw, (max-aspect-ratio: 4/5) 47vw, (min-width: 2800px) 16vw, (min-width: 2100px) 22vw, 28vw';
 
 /** The flow layout of destinations.css, for a page without JavaScript. */
 const STATIC = [
-  '.dz-ui,.dz-mark,.dz-bar{display:none}',
+  '.dz-ui,.dz-mark,.dz-foot{display:none}',
   '.dz-place,.dz-place:last-of-type{height:auto;padding:0}',
   '.dz-ui+.dz-place,.dz-story[data-lead] .dz-ui+.dz-place{margin-top:0}',
   '.dz-stage{position:relative;top:auto;height:auto;margin-top:0}',
   '.dz-scene{position:relative;height:var(--dz-hs);overflow:hidden;overflow:clip}',
   '.dz-detail{position:relative;height:auto;padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:clamp(3rem,6vw,5.5rem);pointer-events:auto}',
   '.dz-h,.dz-copy-body,.dz-cards{opacity:1}',
-  '.dz-scroll{padding-bottom:.75rem;scrollbar-width:auto}',
-  '.dz-shut{display:none}',
+  '.dz-scroll{padding-bottom:.75rem;scrollbar-width:thin;scrollbar-color:#fff transparent}',
+  '.dz-card-img{max-height:none}',
+  '.hc .dz-shut{display:none}',
+  '.dz-story{--dz-hroom:100vw}',
+  '.dz-tl{display:block}',
   '.hc .btn.dz-hear{display:inline-flex}',
 ].join('');
 
@@ -240,6 +255,10 @@ const Place = memo(function Place({
 }) {
   const { scene, soon } = place;
   const titleId = `${place.slug}-title`;
+  const cardsId = `${place.slug}-cards`;
+  /** The row of cards: a mouse draws it along, as a finger does. */
+  const scroller = useRef<HTMLDivElement>(null);
+  useDragScroll(scroller);
   const loading = eager ? 'eager' : 'lazy';
   const cardLoading = cards ? 'eager' : 'lazy';
   const sizes = stageSizes(scene);
@@ -418,7 +437,7 @@ const Place = memo(function Place({
             </div>
 
             <div className="dz-cards">
-              <div className="dz-scroll">
+              <div ref={scroller} id={cardsId} className="dz-scroll">
                 <ol className="dz-row" aria-label={`${place.country}: where the journeys stay`}>
                   {/* The stays take cobalt, blue and azure in turn (cardTone).
                     The journeys that follow are on the one navy of every
@@ -503,9 +522,33 @@ const Place = memo(function Place({
                   ))}
                 </ol>
               </div>
-              <span className="dz-bar" aria-hidden>
-                <i />
-              </span>
+              {/* Under the row, how far it has travelled and a button each way
+                  (`cardRow`; the user's note of 26 December 2026). At an end
+                  the button that way is marked as disabled, neither taken away
+                  nor switched off (`disabled`), which would drop the focus of
+                  a reader on the keyboard. */}
+              <div className="dz-foot">
+                <span className="dz-bar" aria-hidden>
+                  <i />
+                </span>
+                <button
+                  type="button"
+                  className="dz-step"
+                  aria-label={`Previous places in ${place.country}`}
+                  aria-controls={cardsId}
+                  aria-disabled
+                >
+                  <Chevron dir="left" />
+                </button>
+                <button
+                  type="button"
+                  className="dz-step"
+                  aria-label={`Next places in ${place.country}`}
+                  aria-controls={cardsId}
+                >
+                  <Chevron dir="right" />
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -558,7 +601,7 @@ function Name({ lines }: { lines: string[] }) {
           <span className="dz-br" />
         </>
       )}
-      {line}
+      <span className="dz-ln">{line}</span>
     </Fragment>
   ));
 }
@@ -638,13 +681,12 @@ type Parts = {
   fg: HTMLElement | null;
   dim: HTMLElement | null;
   name: HTMLElement | null;
+  lines: HTMLElement[];
   head: HTMLElement | null;
   body: HTMLElement | null;
   detail: HTMLElement | null;
   cards: HTMLElement | null;
-  scroll: HTMLElement | null;
   row: HTMLElement | null;
-  bar: HTMLElement | null;
   end: HTMLElement | null;
 };
 
@@ -657,6 +699,8 @@ type Geo = {
   height: number;
   rise: number;
   shrink: { dx: number; dy: number; s: number };
+  /** Each line of the name: how far it stands in from the name's left edge. */
+  indent: number[];
   slide: number;
 };
 
@@ -670,6 +714,181 @@ type Spot = { i: number; details: boolean; phase: number; t: number } | { after:
 
 /** The running story: its details opened and closed from the pill, and its clean-up. */
 type Story = { open: (i: number) => void; close: () => void; destroy: () => void };
+
+/** A country's row of cards, for the story that opens it. */
+type CardRow = {
+  wheel: (event: WheelEvent) => void;
+  /** On (1) or back (-1) by the cards in view; `held`, from a key held down. */
+  step: (dir: 1 | -1, held?: boolean) => void;
+  /** Back at its first card, at once. */
+  reset: () => void;
+  destroy: () => void;
+};
+
+/**
+ * A country's row of cards and the foot under it: the line that shows how far
+ * the row has travelled, and its two buttons. The row is a plain sideways
+ * scroller: a finger moves it by itself, and a mouse takes hold of it
+ * (`useDragScroll`, in Place). From here come the wheel's glide and the steps
+ * of the buttons and the arrow keys. Each sets off from where the row really
+ * stands and lets go as soon as something else moves it, so that no two of
+ * them ever pull at it together.
+ */
+function cardRow(cards: HTMLElement): CardRow | null {
+  const el = cards.querySelector<HTMLElement>('.dz-scroll');
+  const row = cards.querySelector<HTMLElement>('.dz-row');
+  const line = cards.querySelector<HTMLElement>('.dz-bar > i');
+  const [back, on] = cards.querySelectorAll<HTMLElement>('.dz-step');
+  if (!el || !row || !line || !back || !on) return null;
+
+  /** Where the wheel or a step has sent the row, until it is there. */
+  let goal: number | null = null;
+  /** The wheel's glide: its next frame, and where it last put the row, to the
+      fraction (the browser may keep whole pixels only). */
+  let frame = 0;
+  let at = 0;
+
+  /** How far the row can go. */
+  const room = () => el.scrollWidth - el.clientWidth;
+
+  /** The foot, as the row stands. */
+  const show = () => {
+    const left = el.scrollLeft;
+    const end = room();
+    // Every card in view: nothing to move, so no foot (destinations.css).
+    cards.toggleAttribute('data-still', end < 2);
+    back.setAttribute('aria-disabled', String(left < 2));
+    on.setAttribute('aria-disabled', String(left > end - 2));
+    line.style.transform = `scaleX(${clamp((left + el.clientWidth) / el.scrollWidth).toFixed(4)})`;
+    if (!frame && goal !== null && Math.abs(left - goal) < 2) goal = null;
+  };
+
+  const stop = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    goal = null;
+  };
+  /** Ends a smooth scroll of the browser's own where the row stands. */
+  const halt = () => el.scrollTo({ left: el.scrollLeft, behavior: 'instant' });
+
+  const glide = () => {
+    frame = 0;
+    // Moved by something else since the last frame: it has the row now.
+    if (goal === null || Math.abs(el.scrollLeft - at) > 2) return stop();
+    at += (goal - at) * 0.18;
+    if (Math.abs(goal - at) < 0.5) at = goal;
+    el.scrollLeft = at;
+    if (at === goal) goal = null;
+    else frame = requestAnimationFrame(glide);
+  };
+  const wheel = (event: WheelEvent) => {
+    // The mouse has hold of the row: its wheel, turned meanwhile, does nothing.
+    if (event.buttons & 1) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? el.clientWidth : 1;
+    goal = clamp((goal ?? el.scrollLeft) + delta * unit, 0, room());
+    if (frame) return;
+    halt();
+    at = el.scrollLeft;
+    frame = requestAnimationFrame(glide);
+  };
+
+  /** Moves the row by the browser's own smooth scrolling, or at once for a
+      reader who asks for less motion. */
+  const send = (to: number) => {
+    stop();
+    if (Math.abs(to - el.scrollLeft) < 1) return;
+    goal = to;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: to, behavior: still ? 'instant' : 'smooth' });
+  };
+  /** Where a card stands: how far the row has gone with it at the start, and its far edge. */
+  const place = (card: HTMLElement) => ({
+    start: card.offsetLeft - (parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0),
+    edge: card.offsetLeft + card.offsetWidth,
+    half: card.offsetWidth / 2,
+  });
+  // A step goes by whole cards, as many as are in view: on, the first card the
+  // far edge cuts off or hides comes to the row's start; back, the last one
+  // hidden before the start comes into view, again with a whole card first. It
+  // counts from where the row is already going, so a quick second press counts
+  // in full, and it takes along what would be left at an end, if that is less
+  // than half a card.
+  const step = (dir: 1 | -1, held = false) => {
+    if (held && goal !== null) return;
+    const from = goal ?? el.scrollLeft;
+    const view = el.clientWidth;
+    const end = room();
+    // In the order they stand: on a phone the journeys come first.
+    const all = Array.from(row.children as HTMLCollectionOf<HTMLElement>, place).sort(
+      (a, b) => a.start - b.start,
+    );
+    let to: number;
+    if (dir > 0) {
+      const next = all.find((card) => card.start > from + 1 && card.edge > from + view + 1);
+      to = next && end - next.start >= next.half ? next.start : end;
+    } else {
+      const last = all.filter((card) => card.start < from - 1).pop();
+      const first = last && all.find((card) => card === last || card.start + view >= last.edge);
+      to = first && first.start >= first.half ? first.start : 0;
+    }
+    send(to);
+  };
+  // A card the Tab key reaches comes wholly into view: the browser leaves one
+  // that is partly in view as it is, cut off at the edge.
+  const onFocus = (event: FocusEvent) => {
+    const target = event.target as HTMLElement;
+    const card = target.closest<HTMLElement>('.dz-card');
+    if (!card || !target.matches(':focus-visible')) return;
+    const { start, edge } = place(card);
+    const left = el.scrollLeft;
+    if (start < left - 1 || edge > left + el.clientWidth + 1) send(Math.min(start, room()));
+  };
+
+  const onBack = () => step(-1);
+  const onOn = () => step(1);
+  // A hand on the row has it at once. Under a mouse the browser's own smooth
+  // scrolling is ended too, or the row would jump as the drag begins; a finger
+  // ends that by itself.
+  const onHand = (event: PointerEvent) => {
+    stop();
+    if (event.pointerType === 'mouse') halt();
+  };
+  const onRest = () => {
+    if (!frame) goal = null;
+  };
+  back.addEventListener('click', onBack);
+  on.addEventListener('click', onOn);
+  el.addEventListener('focusin', onFocus);
+  el.addEventListener('pointerdown', onHand);
+  el.addEventListener('scroll', show, { passive: true });
+  el.addEventListener('scrollend', onRest);
+  const sizes = new ResizeObserver(() => {
+    stop();
+    show();
+  });
+  sizes.observe(el);
+  sizes.observe(row);
+
+  return {
+    wheel,
+    step,
+    reset: () => {
+      stop();
+      el.scrollTo({ left: 0, behavior: 'instant' });
+    },
+    destroy: () => {
+      stop();
+      back.removeEventListener('click', onBack);
+      on.removeEventListener('click', onOn);
+      el.removeEventListener('focusin', onFocus);
+      el.removeEventListener('pointerdown', onHand);
+      el.removeEventListener('scroll', show);
+      el.removeEventListener('scrollend', onRest);
+      sizes.disconnect();
+    },
+  };
+}
 
 /** How long the details take to open, and to close (ms). */
 const OPENING = 1100;
@@ -700,17 +919,20 @@ function drive(
         fg: q('.dz-fgw'),
         dim: q('.dz-dim'),
         name: q('.dz-name > span'),
+        lines: Array.from(article.querySelectorAll<HTMLElement>('.dz-name .dz-ln')),
         head: q('.dz-h'),
         body: q('.dz-copy-body'),
         detail: q('.dz-detail'),
         cards: q('.dz-cards'),
-        scroll: q('.dz-scroll'),
-        row: q('.dz-row'),
-        bar: q('.dz-bar > i'),
+        row: q('.dz-scroll'),
         end: document.getElementById(`${article.id}-end`),
       };
     },
   );
+  /** Each country's row of cards; none for a place still to come. */
+  const rows = parts.map((p) => p.cards && cardRow(p.cards));
+  /** The site's menu open over the page (SiteMenu). */
+  const menuOpen = () => document.documentElement.hasAttribute('data-nav-open');
   const pill = story.querySelector<HTMLElement>('.dz-see');
   const rail = story.querySelector<HTMLElement>('.dz-rail');
   const thumb = story.querySelector<HTMLElement>('.dz-rail > i');
@@ -810,6 +1032,7 @@ function drive(
         height,
         rise: Math.max(nameBox.h * 1.3, height * 0.2),
         shrink: { dx: headBox.x - nameBox.x, dy: headBox.y - nameBox.y, s },
+        indent: p.lines.map((line) => (nameBox.w - line.offsetWidth) / 2),
         slide: Math.min(vw * 0.5, Math.max(0, vw - cardsBox.x) * 0.6),
       };
     });
@@ -919,8 +1142,7 @@ function drive(
       if (t >= 1) {
         const { i, to } = tween;
         tween = null;
-        if (to) parts[i].article.setAttribute('data-open', 'full');
-        else shut(i);
+        if (!to) parts[i].article.removeAttribute('data-open');
       } else schedule();
     }
 
@@ -946,6 +1168,13 @@ function drive(
         'transform',
         `translate3d(${(g.shrink.dx * ds).toFixed(2)}px, ${(lift + g.shrink.dy * ds).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`,
       );
+      // A name on two lines is centered and the heading set left, so on the
+      // way the shorter line moves to the left as well: "Africa" stood twice,
+      // side by side, for a moment as the heading took over. On one line the
+      // two are plain text, which a transform does not move.
+      p.lines.forEach((line, k) =>
+        set(line, 'transform', `translate3d(${(-g.indent[k] * ds).toFixed(2)}px, 0, 0)`),
+      );
       const nameIn = span(r, 0, 0.3);
       const swap = span(d, 0.47, 0.56);
       set(p.name, 'opacity', shown(Math.min(nameIn, 1 - swap)));
@@ -956,8 +1185,8 @@ function drive(
       set(p.head, 'opacity', shown(swap));
 
       // The photograph darkens and drifts; its cut-out drifts with it (so the
-      // two never part) and fades as the name leaves it, which changes no
-      // pixel of the photograph itself.
+      // two never part) and fades as the name leaves it: the land goes into
+      // the shade that lies on its photograph, the first of the darkening.
       const drift = easeInOut(d);
       const zoom = 1 + 0.055 * drift;
       const pan = -0.012 * drift * g.height;
@@ -971,18 +1200,12 @@ function drive(
       set(p.body, 'opacity', shown(words));
       set(p.body, 'transform', `translate3d(0, ${((1 - easeOut(words)) * 24).toFixed(2)}px, 0)`);
 
+      // The scroller itself, not the list in it: moved within its scroller, the
+      // list counts as further to scroll, and Safari kept that room, empty,
+      // after the last card.
       const enter = easeOut(span(d, 0.5, 1));
       set(p.row, 'transform', `translate3d(${((1 - enter) * g.slide).toFixed(2)}px, 0, 0)`);
       set(p.cards, 'opacity', shown(enter));
-      // Under the row, how much of it has been seen.
-      if (d > 0 && p.scroll && p.scroll.scrollWidth) {
-        const { scrollLeft, clientWidth, scrollWidth } = p.scroll;
-        set(
-          p.bar,
-          'transform',
-          `scaleX(${clamp((scrollLeft + clientWidth) / scrollWidth).toFixed(4)})`,
-        );
-      }
       set(p.detail, 'pointer-events', d > 0.6 ? 'auto' : 'none');
 
       // The pill: in as a country arrives, out as its details open.
@@ -993,10 +1216,11 @@ function drive(
     // arrived for good, and kept the pill on over the details of the next.
     pillOn = Math.min(pillOn, 1 - span(Math.max(...amount), 0, 0.2));
 
-    if (pill) {
-      set(pill, 'opacity', pillOn.toFixed(3));
-      set(pill, 'visibility', pillOn < 0.02 ? 'hidden' : 'visible');
-    }
+    // Out, the pill is out of reach as well; not while the details close,
+    // when the focus has already come back to it (close).
+    const closing = tween?.to === 0;
+    set(pill, 'opacity', pillOn.toFixed(3));
+    set(pill, 'visibility', pillOn < 0.02 && !closing ? 'hidden' : 'visible');
     // The progress line shows with the pill, and steps back for the details.
     set(rail, 'opacity', pillOn.toFixed(3));
     if (thumb && geo.length) {
@@ -1033,21 +1257,17 @@ function drive(
     });
   };
 
-  /** The details all the way closed: the row back to its start. */
-  function shut(i: number) {
-    const p = parts[i];
-    p.article.removeAttribute('data-open');
-    if (p.scroll) p.scroll.scrollLeft = 0;
-    rowGoal = 0;
-  }
-
   let held = false;
   const lockPage = (on: boolean) => {
     if (on === held) return;
     held = on;
-    const html = document.documentElement;
-    if (on) html.setAttribute('data-dz-open', '');
-    else html.removeAttribute('data-dz-open');
+    document.documentElement.toggleAttribute('data-dz-open', on);
+    // Stopped, the page's smooth scrolling still cancels every stroke of a
+    // finger that is not quite level, for the page's own: on a touch laptop
+    // the row then stood still under it. And the site's menu, closing over the
+    // open details, starts it again, and the wheel moved the page as well as
+    // the row. So it is told to leave the wheel and the finger alone.
+    document.body.toggleAttribute('data-lenis-prevent', on);
     window.dispatchEvent(new Event(on ? 'p2s:scroll-lock' : 'p2s:scroll-unlock'));
   };
 
@@ -1068,6 +1288,7 @@ function drive(
     opened = i;
     openedAt = window.scrollY;
     parts[i].article.setAttribute('data-open', '');
+    rows[i]?.reset();
     reach();
     // A wheel moves the row while the page holds still. A finger has the row
     // for its sideways strokes and the page for the others (render).
@@ -1082,9 +1303,12 @@ function drive(
     if (opened === null) return;
     const i = opened;
     opened = null;
-    parts[i].article.setAttribute('data-open', '');
     // Focus inside the details goes back to the pill before they leave reach.
-    if (parts[i].detail?.contains(document.activeElement)) pill?.focus({ preventScroll: true });
+    // It is hidden while they are open, and could not take it.
+    if (parts[i].detail?.contains(document.activeElement)) {
+      set(pill, 'visibility', 'visible');
+      pill?.focus({ preventScroll: true });
+    }
     reach();
     lockPage(false);
     tweenTo(i, 0);
@@ -1105,7 +1329,7 @@ function drive(
       lockPage(false);
       amount[i] = 0;
       tween = null;
-      shut(i);
+      parts[i].article.removeAttribute('data-open');
     }
     layout = next;
     running = next === 'pinned';
@@ -1182,7 +1406,7 @@ function drive(
       performance.now() - lastWheel > 1200 ||
       !html.classList.contains('lenis') ||
       html.classList.contains('lenis-stopped') ||
-      html.hasAttribute('data-nav-open')
+      menuOpen()
     )
       return;
     const to = restingPoint(window.scrollY);
@@ -1193,43 +1417,35 @@ function drive(
     idle = window.setTimeout(settle, 160);
   };
 
-  // With the details open, the wheel moves the row of photographs sideways,
-  // easing towards where it has been sent; a swipe or the keys move it natively.
-  let rowGoal = 0;
-  let rowFrame = 0;
-  const glideRow = () => {
-    rowFrame = 0;
-    const el = opened !== null ? parts[opened].scroll : null;
-    if (!el) return;
-    const dx = rowGoal - el.scrollLeft;
-    if (Math.abs(dx) < 1.5) {
-      el.scrollLeft = rowGoal;
-      return;
-    }
-    el.scrollLeft += dx * 0.18;
-    rowFrame = requestAnimationFrame(glideRow);
-  };
+  // With the details open, the wheel moves their row of photographs sideways,
+  // wherever on the screen the pointer is. Not with Ctrl, which is how a pinch
+  // on a trackpad arrives: that zooms the page. And not while the site's menu
+  // is open over them: it scrolls by the wheel itself.
   const onWheel = (event: WheelEvent) => {
     lastWheel = performance.now();
     if (event.deltaY) heading = Math.sign(event.deltaY);
-    if (!running || opened === null) return;
+    if (!running || opened === null || event.ctrlKey || menuOpen()) return;
     event.preventDefault();
-    const el = parts[opened].scroll;
-    if (!el) return;
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? el.clientWidth : 1;
-    const from = rowFrame ? rowGoal : el.scrollLeft;
-    rowGoal = clamp(from + delta * unit, 0, el.scrollWidth - el.clientWidth);
-    if (!rowFrame) rowFrame = requestAnimationFrame(glideRow);
+    rows[opened]?.wheel(event);
   };
 
-  // A swipe or the keys moving the row: its line follows.
-  const onRowScroll = () => schedule();
   const onClick = (event: Event) => {
     if ((event.target as HTMLElement).closest('[data-shut]')) close();
   };
+  // The keys: Escape closes the open details, and the left and right arrows
+  // move their row as its buttons do, wherever in the story the reader is. In
+  // the flow, where every country's details stand open, the arrows move the
+  // row that has the focus. The site's menu, open over them, has its own keys.
   const onKey = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && opened !== null) close();
+    if (menuOpen()) return;
+    if (event.key === 'Escape' && opened !== null) return close();
+    const dir = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    // With one of these held the arrows are the browser's own (Alt and Left, back a page).
+    if (!dir || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const i = opened ?? parts.findIndex((p) => p.cards?.contains(document.activeElement));
+    if (!rows[i]) return;
+    event.preventDefault();
+    rows[i].step(dir, event.repeat);
   };
 
   const onFonts = () => {
@@ -1243,7 +1459,6 @@ function drive(
   window.addEventListener('resize', onResize);
   document.addEventListener('keydown', onKey);
   story.addEventListener('click', onClick);
-  for (const p of parts) p.scroll?.addEventListener('scroll', onRowScroll, { passive: true });
   flow.addEventListener('change', start);
   const sizes = new ResizeObserver(onResize);
   sizes.observe(story);
@@ -1261,7 +1476,6 @@ function drive(
       running = false;
       layout = null;
       if (frame) cancelAnimationFrame(frame);
-      if (rowFrame) cancelAnimationFrame(rowFrame);
       if (idle) window.clearTimeout(idle);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('scroll', onMove);
@@ -1269,7 +1483,7 @@ function drive(
       window.removeEventListener('resize', onResize);
       document.removeEventListener('keydown', onKey);
       story.removeEventListener('click', onClick);
-      for (const p of parts) p.scroll?.removeEventListener('scroll', onRowScroll);
+      for (const row of rows) row?.destroy();
       flow.removeEventListener('change', start);
       sizes.disconnect();
       ahead.disconnect();

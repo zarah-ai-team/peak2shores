@@ -200,7 +200,7 @@ export function topicOf(value: string | undefined) {
   const titles = [
     ...Object.values(wayFeatures).map((f) => f.title),
     ...collectionTopics(),
-    ...horizon.map((h) => h.title),
+    ...horizon.flatMap((h) => h.title ?? []),
     ...soonEntries().map((s) => s.title),
     ...comingSoon.map((c) => c.title),
   ];

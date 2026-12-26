@@ -62,6 +62,32 @@
     rgb(8 20 28 / 0.32) 100%
   );
 }
+/* `shade: 'pale'`: an almost white sky, as behind the villas' pool. The dark
+   goes as far down as the words do, which is much the same distance from the
+   top on every screen, and lets go under them little by little (at once, its
+   end drew a line across the sky), so the pool keeps its light. A phone's
+   shade is `deep`'s own (hero.css). */
+.xp-hero.wy-hero.wk-hero-top.wk-hero-pale .shade {
+  --words: clamp(16.5rem, 36%, 19.5rem);
+  background: linear-gradient(
+    180deg,
+    rgb(8 20 28 / 0.62) 0%,
+    rgb(8 20 28 / 0.59) var(--words),
+    rgb(8 20 28 / 0.54) calc(var(--words) + 3%),
+    rgb(8 20 28 / 0.44) calc(var(--words) + 8%),
+    rgb(8 20 28 / 0.3) calc(var(--words) + 14%),
+    rgb(8 20 28 / 0.16) calc(var(--words) + 20%),
+    rgb(8 20 28 / 0.06) calc(var(--words) + 26%),
+    rgb(8 20 28 / 0) calc(var(--words) + 33%),
+    rgb(8 20 28 / 0) 78%,
+    rgb(8 20 28 / 0.32) 100%
+  );
+}
+/* Its button stands on the pale pool, where the light blue focus ring would be
+   lost: a navy band goes behind the ring. */
+.xp-hero.wy-hero.wk-hero-pale .btn:focus-visible {
+  box-shadow: 0 0 0 0.4375rem rgb(14 47 66 / 0.85);
+}
 /* On a phone the photograph fills the opening's height, so its subject
    stands as far down as it does in the photograph (the lion's face from 37%
    of the height, about 245px on a phone browser with its bars showing): the
@@ -112,9 +138,11 @@
 .wk-cta .lab {
   color: var(--ice);
 }
+/* The cap acts only on a phone with the reader's letters at twice their size:
+   it keeps the longest word ("Extraordinary") on the screen. */
 .wk-sec h2,
 .wk-cta h2 {
-  font-size: var(--h2);
+  font-size: min(var(--h2), 12.2vw);
   line-height: 1.08;
   letter-spacing: -0.008em;
   text-wrap: balance;
@@ -1408,5 +1436,20 @@
   }
   .wk-gal-list {
     scroll-behavior: auto;
+  }
+}
+/* On paper every part is there, whether or not it was scrolled to, and the
+   closing panel keeps its navy ground, so its white words can be read. */
+@media print {
+  .wk-cta {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-anim] .wk-r {
+    opacity: 1;
+    translate: none;
+  }
+  [data-anim] .wk-pic img {
+    scale: none;
   }
 }

@@ -213,7 +213,7 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
                   </span>
                   <span className="k">Coming soon · {journey.place}</span>
                   <h3 id={`soon-${journey.slug}`} className="t">
-                    {journey.title}
+                    {journey.title ?? journey.place}
                   </h3>
                   <span className="f">{journey.line}</span>
                 </article>
