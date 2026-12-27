@@ -40,8 +40,8 @@ export type RateRow = {
  * The columns, in Marc's words (his review of 9 December 2026), the same on
  * every journey. There is no single-supplement column and no single
  * supplement figure anywhere (his ruling of 7 December 2026): one price per
- * person, and one note with the table that a single supplement is available
- * upon request (JyDates).
+ * person; that single occupancy is available at a supplement is said once, in
+ * Pricing & Journey Details (journeyRateTypes.ts).
  */
 const COLUMNS = {
   begins: 'Journey Begins',

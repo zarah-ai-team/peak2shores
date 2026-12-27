@@ -6,7 +6,6 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  type CSSProperties,
   type KeyboardEvent,
 } from 'react';
 import Image from 'next/image';
@@ -19,10 +18,8 @@ import { STAGE_LIVE } from './stage';
 type Framed = {
   src: string;
   sizes: string;
-  /** The crop: CSS object-position, two percentages where there is a `zoom`. */
+  /** The crop: CSS object-position. */
   pos?: string;
-  /** Closer in on that point: 2 shows half the photograph's width. */
-  zoom?: number;
 };
 
 export type StagePillar = {
@@ -51,15 +48,10 @@ const subscribe = (changed: () => void) => {
 const isLive = () => window.matchMedia(STAGE).matches;
 const notYet = () => false;
 
-/**
- * A photograph in its frame. A closer crop is drawn larger than the frame that
- * cuts it (art.css), not scaled up once it is drawn: with the site's grade on
- * it, which is a filter, Safari would show that blurred.
- */
-function Photo({ of: { src, sizes, pos, zoom }, alt }: { of: Framed; alt: string }) {
-  const [x, y] = zoom && pos ? pos.split(' ') : [];
+/** A photograph in its frame, in a box that moves with it as it comes to rest (art.css). */
+function Photo({ of: { src, sizes, pos }, alt }: { of: Framed; alt: string }) {
   return (
-    <span className="xs-near" style={{ '--zoom': zoom, '--x': x, '--y': y } as CSSProperties}>
+    <span className="xs-near">
       <Image
         src={src}
         alt={alt}

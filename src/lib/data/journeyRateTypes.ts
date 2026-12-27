@@ -6,34 +6,37 @@
  * data/journeyRates.ts re-exports it, and the rest of the site imports from
  * there.
  *
- * What is shared is held once (Marc's review of 9 December 2026: the same
- * wording on every journey) and is not a field of a journey's rates, so no
- * journey can drift from it:
+ * What is shared is held once (Marc's reviews of 9 and 26 December 2026: the
+ * same wording on every journey) and is not a field of a journey's rates, so
+ * no journey can drift from it:
  *  - the sentence under "Additional information" (INFORMATION_INTRO);
  *  - the standard statements of "Pricing & Journey Details" (PRICING), around
  *    which a journey sets only its own lines (`details`, `detailsAfter`);
  *  - the whole of "Booking & Payment" (BOOKING_PAYMENT);
  *  - the common lines of "What’s Not Included" (NOT_INCLUDED_COMMON), which
- *    follow a journey's own lines (`notIncluded`).
+ *    follow a journey's own lines (`notIncluded`), unless Marc writes the
+ *    whole list for a journey (China Reimagined).
  * The sentence under "Dates and prices" has a shared default (RATES_INTRO)
  * that a journey may replace with its own (`intro`), only where the
  * client's copy document gives that journey one (Swiss Elegance).
  *
- * The shared texts are the standard texts of the client's copy document of
- * 5 December 2026 (its template, S5 to S10), word for word, with Marc's
- * ruling of 7 December applied: one price per person, double occupancy, and
- * no single-supplement column or figure anywhere, for good. A departure
- * therefore has no field for one, and wherever a standard text spoke of
- * single occupancy it now says that a single supplement is available upon
- * request (SINGLE_SUPPLEMENT_NOTE: in the Dates & Prices introduction and in
- * Pricing & Journey Details).
+ * The shared texts come from the client's copy document of 5 December 2026
+ * (its template, S5 to S10); Pricing & Journey Details and Booking & Payment
+ * are in Marc's wording of 26 December 2026. His ruling of 7 December holds:
+ * one price per person, double occupancy, and no column or figure for single
+ * occupancy anywhere, for good. A departure therefore has no field for one;
+ * Pricing & Journey Details says that it is available at a supplement upon
+ * request. A page says each of these things once: the price basis, single
+ * occupancy and the guarantee stand in Pricing & Journey Details alone, so
+ * neither RATES_INTRO nor a journey's own `intro` repeats them.
  */
 
 import type { RateIconName } from '@/components/journeys/RateIcon';
-import { booking, MAX_GUESTS, MIN_GUESTS } from '@/lib/availability';
+import { booking, BOOKING_DEPOSIT, MAX_GUESTS, MIN_GUESTS } from '@/lib/availability';
+import { LEGAL } from './legal';
 
-/** A line of the additional information, with its icon. */
-export type RateItem = { icon: RateIconName; text: string };
+/** A line of the additional information, with its icon; `title` is a short heading over it. */
+export type RateItem = { icon: RateIconName; title?: string; text: string };
 
 /** Lines of "What’s Included" under a short sub-heading: "Accommodation & Hospitality". */
 export type RateGroup = { title: string; items: RateItem[] };
@@ -97,7 +100,8 @@ export type JourneyRates = {
   included: RateItem[] | RateGroup[];
   /**
    * What’s Not Included: the journey's own lines (its flight line first),
-   * then the lines every journey shares. Build it with `notIncluded`.
+   * then the lines every journey shares. Build it with `notIncluded`, unless
+   * Marc gives the journey its whole list: then that list alone.
    */
   excluded: RateItem[];
   /**
@@ -118,21 +122,14 @@ export type JourneyRates = {
 /* -- The shared texts ------------------------------------------------------------ */
 
 /**
- * The one thing the site says about a single supplement, in Marc's words
- * (his ruling of 7 December 2026). It stands wherever a standard text spoke
- * of single occupancy: as the last sentence of the Dates & Prices
- * introduction and as a line of Pricing & Journey Details. No figure, ever.
- */
-export const SINGLE_SUPPLEMENT_NOTE = 'Single supplement available upon request.';
-
-/**
  * The sentence under "Dates and prices" where a journey gives none of its
- * own: the client's standard introduction (S5 of the copy document of 5
- * December 2026), word for word, its last sentence on single occupancy
- * replaced by SINGLE_SUPPLEMENT_NOTE (Marc's ruling of 7 December), and
- * "double occupancy" as the client's list of 21 December 2026 says it.
+ * own: the first sentence of the client's standard introduction (S5 of the
+ * copy document of 5 December 2026). Its other two, on the price basis and
+ * on single occupancy, are the first lines of Pricing & Journey Details
+ * (PRICING), just below on the same page, and are not said twice; the table
+ * itself names its price "per person" and "double occupancy".
  */
-export const RATES_INTRO = `Each departure welcomes a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests. Prices are per person in US dollars, based on double occupancy. ${SINGLE_SUPPLEMENT_NOTE}`;
+export const RATES_INTRO = `Each departure welcomes a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests.`;
 
 /**
  * In place of the table while a journey has no published date: one line that
@@ -155,30 +152,34 @@ export const INFORMATION_HEADINGS = {
 
 /**
  * The standard statements of Pricing & Journey Details, the same on every
- * journey: the price basis, the group and when a departure is guaranteed in
- * the client's wording of 21 December 2026 ("use one wording on every
- * journey"), and the single supplement in Marc's sentence. The price basis
- * and the group read as in the Dates & Prices introduction (RATES_INTRO), so
- * a page says each the same way in both places; the guarantee is held in
- * lib/availability.ts, where the booking explanations read it too.
+ * journey, in Marc's wording of 26 December 2026: the price basis, single
+ * occupancy (never a figure), the size of the group and when a departure is
+ * guaranteed. The short explanations of the statuses (the Journeys page, a
+ * departure's details in the table) are his too, in lib/availability.ts.
  */
 export const PRICING = {
   basis: {
     icon: 'tag',
     text: 'Prices are per person in US dollars, based on double occupancy.',
   },
-  single: { icon: 'single', text: SINGLE_SUPPLEMENT_NOTE },
+  single: {
+    icon: 'single',
+    text: 'Single occupancy is available at a supplement upon request.',
+  },
   group: {
     icon: 'group',
-    text: `Each departure welcomes a minimum of ${MIN_GUESTS} and a maximum of ${MAX_GUESTS} guests.`,
+    text: `Each departure is limited to a maximum of ${MAX_GUESTS} guests, with a minimum of ${MIN_GUESTS} paying guests required to operate.`,
   },
-  guaranteed: { icon: 'check', text: booking.guaranteed },
+  guaranteed: {
+    icon: 'check',
+    text: 'Departures are officially guaranteed once the minimum group size has been reached and all essential supplier arrangements have been secured.',
+  },
 } as const satisfies Record<string, RateItem>;
 
 /**
- * Pricing & Journey Details as the card lists it: the price basis and the
- * note on the single supplement, the journey's own lines, the group and when
- * a departure is guaranteed, then any lines of its own that close the card.
+ * Pricing & Journey Details as the card lists it: the price basis and single
+ * occupancy, the journey's own lines, the group and when a departure is
+ * guaranteed, then any lines of its own that close the card.
  */
 export function pricingDetails(
   rates: Pick<JourneyRates, 'details' | 'detailsAfter'> = {},
@@ -194,15 +195,22 @@ export function pricingDetails(
 }
 
 /**
- * Booking & Payment, identical on every journey: Marc's three sentences (the
- * later version, which he wrote for Italy Uncovered, The Adriatic Collection
- * and The Soul of Sicily; the client's standard text S7). The card adds the
- * link to the booking terms.
+ * Booking & Payment, identical on every journey: Marc's three entries of 26
+ * December 2026, each under its short heading. The card adds the link to the
+ * booking terms.
  */
 export const BOOKING_PAYMENT: readonly RateItem[] = [
-  { icon: 'card', text: booking.deposit },
-  { icon: 'shield', text: booking.refund },
-  { icon: 'document', text: booking.terms },
+  {
+    icon: 'card',
+    title: 'Secure Your Place',
+    text: `Secure your place with an initial booking deposit of ${BOOKING_DEPOSIT} per person.`,
+  },
+  {
+    icon: 'shield',
+    title: 'Book with Confidence',
+    text: 'Should Peaks2Shores decide not to proceed with the scheduled departure, your booking deposit will be fully refunded or, at your preference, applied as a credit toward a personalized Private Journey.',
+  },
+  { icon: 'document', title: LEGAL.bookingTerms.title, text: booking.terms },
 ];
 
 /**

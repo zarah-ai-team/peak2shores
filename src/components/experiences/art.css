@@ -348,21 +348,11 @@
   aspect-ratio: 1;
   background: var(--color-navy-deep);
 }
-/* A photograph in its frame; a closer crop (--zoom) is as many times as large
-   as the frame, around the point it keeps. A pillar's own has the crop in a
-   laptop's wide frame only. */
+/* A photograph's box, as large as its frame; on the stage it comes to rest
+   from a little closer in (below). */
 .xa .xs-near {
-  --near: var(--zoom, 1);
   position: absolute;
-  top: calc((1 - var(--near)) * var(--y, 50%));
-  left: calc((1 - var(--near)) * var(--x, 50%));
-  width: calc(100% * var(--near));
-  height: calc(100% * var(--near));
-}
-@media (max-width: 68.74em) {
-  .xa .xs-photo .xs-near {
-    --near: 1;
-  }
+  inset: 0;
 }
 /* The place, on a shade along the photograph's foot. */
 .xa .xs-photo::after {

@@ -1,13 +1,14 @@
 import { Fragment } from 'react';
 import { PageTitle } from '@/components/ui/Editorial';
 import { Reveal } from '@/components/motion/Reveal';
+import { LEGAL } from '@/lib/data/legal';
 import { pageMetadata } from '@/lib/seo';
 import credits from '../../../public/images/credits.json';
 
 export const metadata = pageMetadata({
-  title: 'Photography credits',
+  title: LEGAL.credits.title,
   description: 'Sources and licenses for the photographs and films credited on this page.',
-  path: '/credits',
+  path: LEGAL.credits.href,
   noindex: true,
 });
 

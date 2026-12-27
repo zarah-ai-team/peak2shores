@@ -1,4 +1,4 @@
-import type { HotelRecord } from '../hotelTypes';
+import { shots, type HotelRecord } from '../hotelTypes';
 
 /*
  * China Reimagined, Yichang (1 night, after the cruise). The other tabs are
@@ -14,12 +14,12 @@ export const hotel: HotelRecord = {
   tabs: [
     {
       id: 'hotel',
-      // Marc's description (his brief of 1 December 2026), word for word.
-      text: 'A contemporary riverside retreat offering a comfortable overnight stay following our Yangtze River cruise, with views of the river and an opportunity to unwind before continuing to Shanghai.',
+      // Marc's description (his review of 26 December 2026), word for word.
+      text: 'A contemporary riverside retreat in Yichang, providing a relaxing transition between our memorable Yangtze River cruise and the cosmopolitan energy of Shanghai. Enjoy the tranquil riverfront setting and welcoming surroundings.',
     },
     {
       id: 'rooms',
-      // The first sentence is the client's (the copy document of 5 December 2026, page 87).
+      // The first sentence is the client's (December 2026).
       text: 'River-view rooms for a restful night beside the Yangtze. The hotel has 266 rooms and suites, looking out to the Yangtze or over the city.',
     },
     {
@@ -35,29 +35,89 @@ export const hotel: HotelRecord = {
       text: 'The hotel stands beside the Yangtze in Wujiagang, the city’s main urban district; Binjiang Park, Yichang Wharf and Wanda Plaza are a short distance away.',
     },
   ],
-  /* A STAND-IN, not the hotel: a photograph of the Yangtze's gorges above
-     Yichang from Marc's China imagery, shown as a photograph of the place
-     (`place: true`), as the Beijing record does. The client's Content Library
-     holds a folder of this hotel's own photographs, but her email of 13
-     December 2026 releases only the Xi'an, Chengdu, Shanghai and cruise
-     libraries ("Please use only the photos above for now"; "Liberty China is
-     gathering the other hotels"), so they wait, with the record that used
-     them, outside the site until she confirms them and their credit line
-     (18 December 2026). Its `credit` says what the photograph shows and names
-     no one, so the pop-up prints no credit line: it is a stock picture, and
-     the client's rule is that stock is never credited. Only 1200px wide, so a
-     little soft. */
-  photos: [
-    {
-      src: '/images/drive/china-yangtze-gorge-green-river-boats.jpg',
-      alt: 'Small boats on a green river winding between steep, forest-covered cliffs in the gorges of the Yangtze',
-      width: 1200,
-      height: 1067,
-      tab: 'hotel',
-      card: true,
-      credit: 'Photo of the Yangtze',
-      source: 'Marc’s China destination imagery (the client’s Drive), 17 Dec 2026',
-      place: true,
-    },
-  ],
+  /* The hotel's own photographs: the card is its tower above the river, and
+     The Rooms opens on a room over the Yangtze (Marc's review of 26 December
+     2026). Their own names say only "Chinese restaurant", "breakfast
+     restaurant" and "bar", so the alt texts do not use the names in the Dining
+     text. None shows the streets around the hotel, so Nearby has no photograph
+     and does not show. */
+  photos: shots(
+    'Photo: © Wyndham Grand Yichang Riverside',
+    'https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview',
+    [
+      {
+        src: '/images/hotels/wyndham-grand-yichang/01-hotel-tower-above-the-yangtze.jpg',
+        alt: 'Wyndham Grand Yichang Riverside at sunset: the hotel’s glass tower above the Yangtze, boats moored along the bank below and the city and hills beyond',
+        width: 2500,
+        height: 1667,
+        tab: 'hotel',
+        card: true,
+        // The top of the tower stays in a low window's wide frame.
+        pos: '50% 36%',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/02-lobby-reception.jpg',
+        alt: 'The lobby: reception desks of white marble beneath tall panels painted with clouds, a patterned black-and-white floor and a spiral staircase at the far end',
+        width: 2560,
+        height: 1707,
+        tab: 'hotel',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/03-lobby-lounge-at-dusk.jpg',
+        alt: 'The lobby’s lounge at dusk: sofas and armchairs on a polished stone floor beneath a hanging sculpture of dark rods, with windows from floor to ceiling onto the hills',
+        width: 2560,
+        height: 1707,
+        tab: 'hotel',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/04-room-with-river-view.jpg',
+        alt: 'A guest room with a large bed, an armchair and a desk by floor-to-ceiling windows, the Yangtze, a bridge and the city far below',
+        width: 2560,
+        height: 1707,
+        tab: 'rooms',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/05-twin-room-with-city-view.jpg',
+        alt: 'A guest room with two beds, an armchair and a desk by a floor-to-ceiling window looking over the city to the hills',
+        width: 2560,
+        height: 1707,
+        tab: 'rooms',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/06-chinese-restaurant-river-view.jpg',
+        alt: 'The Chinese restaurant: a large round table laid for a banquet beneath a cluster of hanging lamps, with windows onto the Yangtze and green hills',
+        width: 2560,
+        height: 1707,
+        tab: 'dining',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/07-breakfast-restaurant.jpg',
+        alt: 'The breakfast restaurant: a teal banquette and laid tables on a stone floor beneath a large hanging lamp of amber panels, with more tables toward the windows',
+        width: 2560,
+        height: 1707,
+        tab: 'dining',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/08-bar.jpg',
+        alt: 'The bar: leather sofas and armchairs beneath a ceiling ringed with amber light, and a curved wall of windows onto the Yangtze and the city',
+        width: 2560,
+        height: 1707,
+        tab: 'dining',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/09-indoor-pool.jpg',
+        alt: 'The indoor pool: a long pool beside windows onto the river, with loungers and rolled towels in the foreground',
+        width: 2560,
+        height: 1707,
+        tab: 'spa',
+      },
+      {
+        src: '/images/hotels/wyndham-grand-yichang/10-indoor-pool-at-sunset.jpg',
+        alt: 'The indoor pool at sunset: loungers and two wicker pods beside the water, the river and a bridge through the windows',
+        width: 2560,
+        height: 1707,
+        tab: 'spa',
+      },
+    ],
+  ),
 };

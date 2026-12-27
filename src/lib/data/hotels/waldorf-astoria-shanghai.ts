@@ -2,10 +2,10 @@ import { shots, type HotelRecord } from '../hotelTypes';
 
 /*
  * China Reimagined, Shanghai (3 nights). The other tabs are our words from
- * the facts on the hotel's own pages at Hilton (hilton.com refuses automated
- * readers, so from the group's Chinese site, hilton.com.cn, read 17 December
- * 2026). Of its restaurants and lounges only the Long Bar and Wei Jing Ge
- * are named: those pages give the other names in Chinese only.
+ * the facts on the hotel's own pages at Hilton (read on the group's Chinese
+ * site, hilton.com.cn, 17 December 2026). Of its restaurants and lounges only
+ * the Long Bar and Wei Jing Ge are named: those pages give the other names in
+ * Chinese only.
  */
 export const hotel: HotelRecord = {
   id: 'waldorf-astoria-shanghai',
@@ -16,8 +16,8 @@ export const hotel: HotelRecord = {
   tabs: [
     {
       id: 'hotel',
-      // Marc's description (his brief of 1 December 2026), word for word.
-      text: 'One of Shanghai’s most distinguished luxury addresses, combining the historic elegance of the former Shanghai Club with contemporary sophistication. Its exceptional location on the iconic Bund provides a memorable setting for the final chapter of our journey.',
+      // Marc's description (his review of 26 December 2026), word for word.
+      text: 'An iconic address on Shanghai’s historic Bund, where the grandeur of a bygone era meets contemporary luxury. Housed across a magnificent heritage building and a modern tower, the Waldorf Astoria embodies Shanghai’s captivating contrasts and provides an exceptional finale to our journey through China.',
     },
     {
       id: 'rooms',
@@ -36,40 +36,35 @@ export const hotel: HotelRecord = {
       text: 'The hotel stands on the Bund beside the Huangpu River; the Nanjing Road pedestrian street is 1.5 kilometers away and the Shanghai Museum 1.8 kilometers.',
     },
   ],
-  /* The hotel's own photographs, from the client's China library (Ishika's
-     email of 13 December 2026), in place of the stand-in: all eight it holds,
-     at the size it holds them (1,400 pixels high). She has given no credit
-     line for them yet ("Liberty China will confirm the credit lines for the
-     Waldorf Astoria and the Victoria Isabella"), so they carry the hotel's
-     name until she does. The library names the restaurants "Chinese
-     restaurant" and "breakfast restaurant" only, so the photographs are
-     described that way. It has no photograph of the Long Bar or the pool, and
-     none of the surroundings other than the card's view along the Bund, so
-     Nearby has no photograph and does not show. */
+  /* The hotel's own photographs, most of them 1,400 pixels high. The card is
+     the lobby of its historic building, and the building itself follows, cut
+     from a wider view along the Bund (Marc's review of 26 December 2026).
+     Their own names say only "Chinese restaurant" and "breakfast restaurant",
+     so the alt texts do too. None shows the Long Bar, the pool or the streets
+     around the hotel, so Nearby has no photograph and does not show. */
   photos: shots(
-    '© Waldorf Astoria Shanghai on the Bund',
+    'Photo: © Waldorf Astoria Shanghai on the Bund',
     'https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/',
     [
       {
-        // The card: the hotel stands at the left of this wide view, so both
-        // the card and the pop-up keep that side (`pos`).
-        src: '/images/hotels/waldorf-astoria-shanghai/01-hotel-on-the-bund-at-dusk.jpg',
-        alt: 'Waldorf Astoria Shanghai on the Bund at dusk, from above: the hotel’s stone building with two small domed turrets in the foreground, its tower behind, and the Bund’s promenade curving along the Huangpu River',
-        width: 2560,
-        height: 1366,
-        tab: 'hotel',
-        card: true,
-        pos: '0% 50%',
-      },
-      {
-        // An upright photograph: `pos` keeps the chandeliers and the flowers
-        // in the pop-up's 3:2 frame.
+        // The card. An upright photograph: `pos` keeps the glass vault and both
+        // chandeliers in the card's and the pop-up's frames.
         src: '/images/hotels/waldorf-astoria-shanghai/02-columned-lobby.jpg',
-        alt: 'The hotel’s columned lobby: white columns and curved balconies with iron railings beneath a vaulted glass ceiling, two crystal chandeliers, and a table of blue and white flowers on a black-and-white marble floor',
+        alt: 'The hotel’s columned lobby: white columns and curved balconies with iron railings beneath a vaulted glass ceiling, and two crystal chandeliers one behind the other',
         width: 1272,
         height: 1400,
         tab: 'hotel',
-        pos: '50% 40%',
+        card: true,
+        pos: '50% 24%',
+      },
+      {
+        src: '/images/hotels/waldorf-astoria-shanghai/09-heritage-building-at-dusk.jpg',
+        alt: 'Waldorf Astoria Shanghai on the Bund at dusk, from above: the hotel’s white stone building with its columns, lit windows and two small domed turrets, the Bund’s other buildings beside it, and the hotel’s tower behind at the left',
+        width: 1383,
+        height: 922,
+        tab: 'hotel',
+        // On a phone the frame is narrower: the cut keeps the hotel's side.
+        pos: '0% 50%',
       },
       {
         src: '/images/hotels/waldorf-astoria-shanghai/03-lobby.jpg',

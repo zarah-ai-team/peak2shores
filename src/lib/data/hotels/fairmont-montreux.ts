@@ -136,6 +136,8 @@ export const hotel: HotelRecord = {
         width: 2560,
         height: 1708,
         tab: 'nearby',
+        // The boat stays whole in a low window's wide frame.
+        pos: '50% 95%',
       },
     ],
   ),

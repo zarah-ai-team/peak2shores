@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { LEGAL } from '@/lib/data/legal';
+import type { Journey } from '@/lib/journeys';
 import './journey-editorial.css';
 import './journey-rates.css';
 
@@ -22,17 +24,22 @@ const nameOf = (credit: string) =>
  * outside the hotel pop-ups (a museum, a restaurant, a railway; the journey's
  * `photoCredits`, each as the client gave it), each once, in the journey's
  * order. A hotel's photographs are credited in its pop-up, and free stock is
- * never credited. The link leads to the site's page of photography credits.
- * The line is the page's own small print (journey-editorial.css, 5a).
- * Nothing renders for a journey without entries.
+ * never credited. Where the page shows illustrations rather than photographs,
+ * the same line says which (an entry's `illustrations`: China Reimagined).
+ * The link leads to the site's page of photography credits. The line is the
+ * page's own small print (journey-editorial.css, 5a). Nothing renders for a
+ * journey without entries.
  */
-export function JyCredits({ credits }: { credits?: readonly string[] }) {
-  const names = [...new Set((credits ?? []).map(nameOf).filter(Boolean))];
-  if (names.length === 0) return null;
+export function JyCredits({ credits = [] }: { credits?: Journey['photoCredits'] }) {
+  const names = credits.flatMap((c) => (typeof c === 'string' ? nameOf(c) || [] : []));
+  const drawn = credits.flatMap((c) => (typeof c === 'string' ? [] : c.illustrations));
+  if (names.length + drawn.length === 0) return null;
   return (
     <div className="jy jcr">
       <p className="dp-foot">
-        Photographs: {names.join(' · ')}. <Link href="/credits">Photography credits</Link>
+        {names.length > 0 && `Photographs: ${[...new Set(names)].join(' · ')}. `}
+        {drawn.length > 0 && `Illustrative imagery: ${drawn.join(' · ')}. `}
+        <Link href={LEGAL.credits.href}>{LEGAL.credits.title}</Link>
       </p>
     </div>
   );

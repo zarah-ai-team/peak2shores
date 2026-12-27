@@ -67,7 +67,9 @@ const framesFor = (n: number): FrameStep[] =>
  * a row swiped sideways. An experience tagged with one of the four pillars
  * (Taste, Connect, Discover, Adventure) carries its symbol and name beside
  * its number. An experience whose photograph is missing keeps its place, on
- * the slot's own colour, and says so in development.
+ * the slot's own colour, and says so in development. `signature.note` is one
+ * small line under them all, about their pictures (China Reimagined's are
+ * illustrations, and the line says so).
  */
 export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer['signature']> }) {
   const items = signature.items.map((x) => ({ ...x, m: getMedia(x.media) }));
@@ -128,6 +130,7 @@ export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer
           })}
         </ol>
       </SlideRow>
+      {signature.note && <p className="sig-note">{signature.note}</p>}
     </section>
   );
 }

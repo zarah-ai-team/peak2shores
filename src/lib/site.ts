@@ -48,11 +48,7 @@ export const site = {
    * falls back to the inquiry form on /plan.
    */
   bookingUrl: null as string | null,
-  /**
-   * Seller of Travel registration (California, Florida and others require it
-   * to be displayed). Marc is confirming the number; when set, it appears in
-   * the footer on every page.
-   */
+  /** A Seller of Travel registration number; when set, it appears in the footer on every page. */
   sellerOfTravel: null as string | null,
   /** The Instagram profile, for structured data and the /links page. */
   instagram: 'https://www.instagram.com/peaks2shores/' as string | null,
@@ -63,11 +59,6 @@ export const site = {
    * switch only governs training. Currently allowed, as before.
    */
   allowAiTraining: true,
-  /**
-   * The legal pages exist with their full structure but await Marc's final
-   * wording. While true they carry a draft notice and are kept out of search.
-   */
-  legalDraft: true,
   /** Switzerland is heritage, not an office (Marc, October 2026). */
   locations: 'Miami-based · Swiss-inspired',
   legalName: 'Peaks2Shores, Inc.',

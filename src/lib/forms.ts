@@ -19,6 +19,14 @@ export async function failureMessage(res: Response): Promise<string> {
   return '';
 }
 
+/** The line above a form's button while `count` of its fields are marked. */
+export function markedAbove(count: number): string {
+  if (count === 0) return '';
+  return count === 1
+    ? 'Please check the field marked above.'
+    : `Please check the ${count} fields marked above.`;
+}
+
 /**
  * Send a form to its endpoint.
  *
@@ -53,7 +61,7 @@ export async function postForm(path: string, body: unknown): Promise<Response> {
 export const privacyConsent = {
   before: 'I agree to the',
   policy: { label: 'Privacy Policy', href: '/privacy' },
-  unticked: 'Please tick the box to agree to the Privacy Policy.',
+  unticked: 'Please check the box to agree to the Privacy Policy.',
 } as const;
 
 /** The tick box's label as one sentence, for the request's record. */
@@ -121,4 +129,105 @@ export function internationalPhone(value: string): string | null {
   if (phone.length > journeyFormLimits.phone || !/^\+[\d\s().-]+$/.test(phone)) return null;
   const digits = phone.replace(/\D/g, '').length;
   return digits >= 7 && digits <= 15 ? phone : null;
+}
+
+/* -- The acceptance of the booking conditions (/accept-terms) --------------- */
+
+/**
+ * The words of the acceptance (Marc's review of 26 December 2026). The page
+ * shows `statement` beside its tick box, and /api/acceptance puts this same
+ * sentence on record, never one the browser sent. Change the wording here and
+ * both follow.
+ */
+export const acceptance = {
+  statement:
+    'I confirm that I have read and agree to the Peaks2Shores Booking Terms & Conditions and the applicable Service-Specific Terms & Conditions, including the deposit, payment and cancellation conditions.',
+  /** The document that comes with a guest's own booking documents. */
+  serviceTerms: 'Service-Specific Terms & Conditions',
+} as const;
+
+/** The longest booking reference, and the longest name of a document with its version. */
+export const acceptanceLimits = { reference: 40, serviceTerms: 120 } as const;
+
+/** Text on one line, its spaces tidied, with nothing invisible in it. */
+export function oneLine(value: string) {
+  return value
+    .replace(/\p{Cf}/gu, '')
+    .replace(/[\s\p{C}]+/gu, ' ')
+    .trim();
+}
+
+/** What a mail program turns into a link ("example.com"). */
+const WEB_ADDRESS = /[\p{L}\p{N}-]\.\p{L}{2,}/u;
+
+/**
+ * A booking reference: letters and digits, with spaces, dots, dashes, slashes,
+ * "_" or "#" among them, or null for anything else and for what reads as a web
+ * address. Every kind of dash reads as a plain one, since a mail program may
+ * have changed it. The Apps Script makes the team's links by the same rule
+ * (`REFERENCE` in docs/integrations/requests-apps-script.gs): change both
+ * together.
+ */
+export function bookingReference(value: string): string | null {
+  const reference = oneLine(value).replace(/[\p{Pd}\u2212]/gu, '-');
+  return reference.length <= acceptanceLimits.reference &&
+    /^#?[\p{L}\p{N}][\p{L}\p{M}\p{N} ._/#-]*$/u.test(reference) &&
+    !WEB_ADDRESS.test(reference)
+    ? reference
+    : null;
+}
+
+/**
+ * The name and version of the Service-Specific Terms & Conditions as the team's
+ * link gives them ("Swiss Elegance, June 2027, version 1"): letters, digits and
+ * plain marks, and nothing that reads as a web address. Null for anything else,
+ * never a part of it: a name cut short would put another document on record.
+ * The Apps Script has the same rule (`DOCUMENT`): change both together.
+ */
+export function serviceTermsName(value: string): string | null {
+  const name = oneLine(value);
+  return name.length <= acceptanceLimits.serviceTerms &&
+    /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .,:;'‘’&+/()#_·–—-]*$/u.test(name) &&
+    !WEB_ADDRESS.test(name)
+    ? name
+    : null;
+}
+
+/** What the acceptance asks for, in the order of its form. */
+export const acceptanceFields = ['name', 'email', 'reference', 'consent'] as const;
+export type AcceptanceField = (typeof acceptanceFields)[number];
+
+/**
+ * An acceptance as it was given: its fields tidied, and what is wrong with it,
+ * field by field, in the sentences shown under the fields. The page asks before
+ * it sends and /api/acceptance before it records, so the two always agree.
+ * Nothing is cut to size: what is too long is refused, since the record holds
+ * what the guest wrote.
+ */
+export function readAcceptance(given: {
+  name: string;
+  email: string;
+  reference: string;
+  consent: boolean;
+}) {
+  const values = {
+    name: oneLine(given.name),
+    email: oneLine(given.email),
+    reference: bookingReference(given.reference) ?? '',
+  };
+  const errors: Partial<Record<AcceptanceField, string>> = {};
+  if (!values.name || values.name.length > journeyFormLimits.name) {
+    errors.name = 'Please enter your full name.';
+  }
+  if (!values.email) errors.email = 'Please enter your email address.';
+  else if (values.email.length > journeyFormLimits.email || !EMAIL_PATTERN.test(values.email)) {
+    errors.email = 'Please enter an email address like name@example.com.';
+  }
+  if (!values.reference) {
+    errors.reference = oneLine(given.reference)
+      ? 'Please check the reference: letters, digits and dashes, as in our email.'
+      : 'Please enter the booking reference from our email.';
+  }
+  if (!given.consent) errors.consent = 'Please check the box to accept the conditions.';
+  return { values, errors };
 }

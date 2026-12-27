@@ -110,10 +110,19 @@
 .jr-leg.is-boat .on {
   stroke-dasharray: 1 7;
 }
-/* A flight: a dashed arc, bowed higher than the roads (legPath). */
-.jr-leg.is-air .base,
+/* A flight: one fine, unbroken line, about half the weight of the others, in
+   an arc bowed higher than the roads (legPath), with a small aircraft on it
+   (.jr-plane): told at a glance, and without its color, from the dashed
+   railway, the dotted boat and the solid road (Marc's review of 26 December
+   2026). */
+.jr-leg.is-air .base {
+  stroke-width: 1.5;
+}
 .jr-leg.is-air .on {
-  stroke-dasharray: 7 6;
+  stroke-width: 2;
+}
+.jr-leg.is-air .glow {
+  stroke-width: 5.5;
 }
 /* Each leg's mask: one dash as long as the leg, set by RouteLive (`reach`),
    its ends and turns round, so a leg that doubles back (Rovinj to Motovun
@@ -134,7 +143,8 @@
 }
 .jr-pin,
 .jr-traveller,
-.jr-boat {
+.jr-boat,
+.jr-plane {
   position: absolute;
   width: 0;
   height: 0;
@@ -414,9 +424,43 @@
 .jr-key .is-boat {
   stroke-dasharray: 1 5;
 }
+/* A flight's sample: its fine arc and, over it, its aircraft, edged in the
+   key's ground so the arc stops short of it. */
 .jr-key .is-air {
-  stroke-dasharray: 3.5 3;
-  stroke-linecap: butt;
+  stroke-width: 1.5;
+}
+.jr-key .plane {
+  fill: var(--lake);
+  stroke: var(--color-panel);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+/* A key of four ways (China Reimagined: road, rail, boat and air) stands
+   whole. Beside the stays on a laptop it takes the first line under the map,
+   from its left edge: on the line below, the "Connect with our team" button
+   of a small laptop would lie over three of the four. In a narrow column its
+   ways draw closer, so that they share one line. */
+@media (min-width: 1024px) {
+  .jr-foot:has(.jr-key > span:nth-child(4)) {
+    justify-content: flex-start;
+    column-gap: 1.5rem;
+  }
+  .jr-key:has(> span:nth-child(4)) {
+    order: -2;
+    flex: 1 0 100%;
+  }
+}
+@media (max-width: 379.98px),
+  (min-width: 600px) and (max-width: 1023px),
+  (max-width: 1023px) and (orientation: landscape) {
+  .jr-key:has(> span:nth-child(4)) {
+    column-gap: 0.625rem;
+  }
+  .jr-key:has(> span:nth-child(4)) > span > svg:first-child {
+    width: 1.5rem;
+    height: auto;
+  }
 }
 /* The small boat of the map (.jr-boat, lit), beside the boat's line in the
    key on a journey whose map marks a boat's way with it. */
@@ -557,6 +601,11 @@
   letter-spacing: -0.008em;
   color: var(--ink);
   text-wrap: balance;
+}
+/* A chapter's name kept together after the dash (RouteLive): it moves to the
+   next line whole. */
+.jr-part .jr-cname {
+  display: inline-block;
 }
 .jr-part .sub {
   margin: 0;
@@ -1425,10 +1474,12 @@
   color: var(--ink);
 }
 /* What is optional that day: apart from what the day includes, on a dashed
-   hairline of its own, marked "Optional" in the lake blue. */
+   hairline of its own, the day's full width however short the words, marked
+   "Optional" in the lake blue. */
 .jr-days p.jr-optl {
   display: flex;
   align-items: flex-start;
+  align-self: stretch;
   gap: 0.5625rem;
   margin: 1rem 0 0;
   padding: 0.875rem 0 0 1.625rem;
@@ -1442,6 +1493,64 @@
 .jr-days p.jr-optl .k {
   font-style: normal;
   color: var(--lake);
+}
+/* The browser's text set large, on a phone (from about 125% on a small one)
+   and in the column beside the map (from about 150% on a tablet or a phone
+   held sideways), where the longest words no longer fit beside their day or
+   their label and were cut at the column's edge: the day's number stands
+   above its title and what the day includes under its label, across the
+   column; the chapters' and days' titles are as large as their longest word
+   can be on one line ("Reimagined", "Contemporary"); a place's tab gives its
+   pin's room to its name; and what is longer still breaks rather than be
+   cut. At the usual size only a screen under 296px wide, or a phone under
+   592px held sideways, is as narrow. */
+@media (max-width: 18.49em),
+  (min-width: 600px) and (max-width: 36.99em),
+  (max-width: 36.99em) and (orientation: landscape) {
+  .jr-part h3 {
+    font-size: min(1.75rem, 11.5vw);
+  }
+  .jr-hd .jr-tag {
+    font-size: min(var(--type-label), 6.4vw);
+    letter-spacing: 0.06em;
+  }
+  .jr-hd .jr-tag svg {
+    display: none;
+  }
+  .jr-days .dh {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    row-gap: 0.25rem;
+    font-size: min(1.3125rem, 9.5vw);
+  }
+  .jr-days .bar {
+    display: none;
+  }
+  .jr-main .jr-brief li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .jr-inc li,
+  .jr-days p.jr-optl {
+    flex-wrap: wrap;
+  }
+  .jr-inc li > :last-child,
+  .jr-days p.jr-optl > :last-child {
+    flex: 0 1 100%;
+  }
+  .jr-part h3,
+  .jr-part .sub,
+  .jr-hd .jr-tag,
+  .jr-ht .jr-hotel,
+  .jr-days {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .jr-hotel .nw,
+  .jr-main .jr-opt .when > span,
+  .jr-main .jr-places li {
+    white-space: normal;
+  }
 }
 /* A fingertip's target: the hotel's name reaches a little round itself
    (44px tall), with no change to how it sits; the fold's button is 44px
@@ -1469,9 +1578,15 @@
     transition: none;
   }
 }
-/* On paper an opened stay's days print whole, without their buttons (after
-   the fold's and the button's own rules, which it overrides). */
+/* On paper every stay stands open and its days print whole, without their
+   buttons (after the fold's and the button's own rules, which it overrides). */
 @media print {
+  .jr-body {
+    grid-template-rows: 1fr;
+  }
+  .jr-body > div {
+    opacity: 1;
+  }
   .jr-dmore {
     grid-template-rows: 1fr;
   }
@@ -1862,6 +1977,47 @@
    where its point lies on another boat's at this size (RouteLive). */
 .jr-boat[data-hide] {
   visibility: hidden;
+}
+/* A flight's aircraft, on its arc and turned the way it flies (RouteLive sets
+   its place and --turn): quiet until its leg is drawn, then in the route's
+   blue as the line passes it. Its white edge parts it from the map and from
+   its own line. Under the places and their names, which stay on top. */
+.jr-plane {
+  z-index: 1;
+  pointer-events: none;
+}
+.jr-plane svg {
+  position: absolute;
+  left: -0.8125rem;
+  top: -0.8125rem;
+  width: 1.625rem;
+  height: 1.625rem;
+  overflow: visible;
+  fill: #7b8e98;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  rotate: var(--turn);
+  transition:
+    fill 0.5s 0.5s,
+    opacity 0.4s,
+    rotate var(--cam) var(--ease);
+}
+.jr-plane.on svg {
+  fill: var(--brand);
+}
+/* Not shown where the map has no room for it (RouteLive). */
+.jr-plane[data-hide] svg {
+  opacity: 0;
+}
+@container (max-width: 24rem) {
+  .jr-plane svg {
+    left: -0.6875rem;
+    top: -0.6875rem;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
 }
 .jr-traveller::before {
   background: radial-gradient(circle, rgb(17 144 203 / 0.45), rgb(17 144 203 / 0) 70%);

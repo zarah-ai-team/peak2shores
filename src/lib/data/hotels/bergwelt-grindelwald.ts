@@ -118,6 +118,8 @@ export const hotel: HotelRecord = {
         width: 2560,
         height: 1708,
         tab: 'dining',
+        // The laid table stays in a low window's wide frame.
+        pos: '50% 100%',
         source:
           'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/snkjbt3ftzpnmkpk94x5g29',
       },
@@ -148,8 +150,9 @@ export const hotel: HotelRecord = {
         width: 1707,
         height: 2560,
         tab: 'nearby',
-        // An upright photograph: the frame keeps the skyline and the top of the gable.
-        pos: '50% 40%',
+        // An upright photograph: the frame keeps the rock face and the gable, in a
+        // low window's wide frame too.
+        pos: '50% 50%',
         source:
           'https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/ktqq99bfgmnmwphvkvkbf26',
       },

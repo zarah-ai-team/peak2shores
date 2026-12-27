@@ -80,6 +80,8 @@ export function splitDay(paras: string[]): [string[], string[]] {
  * never reads as included. The same in a stay of the itinerary
  * (RouteLive: its days `h4` under the stay's `h3`, or `h5` under a chapter's
  * stay) and in a journey's own extension (JyAddOn, `level` 3 under its `h2`).
+ * With `anchors` each day has an address of its own (`#day-4`): the itinerary's
+ * days only, as an extension may count from the same numbers.
  * Renders on the server or in the browser alike; only the fold is the
  * browser's.
  */
@@ -87,10 +89,12 @@ export function JourneyDays({
   days,
   className,
   level = 4,
+  anchors = false,
 }: {
   days: DayView[];
   className?: string;
   level?: 3 | 4 | 5;
+  anchors?: boolean;
 }) {
   const Heading = level === 3 ? 'h3' : level === 5 ? 'h5' : 'h4';
   return (
@@ -98,7 +102,7 @@ export function JourneyDays({
       {days.map((d) => {
         const [lead, rest] = splitDay(paragraphsOf(d.text));
         return (
-          <li key={`${d.n}-${d.title}`}>
+          <li key={`${d.n}-${d.title}`} id={anchors ? `day-${d.n}` : undefined}>
             <Heading className="dh">
               <span className="dn">Day {d.n}</span> <span className="bar" aria-hidden />{' '}
               <span className="dt">{d.title}</span>

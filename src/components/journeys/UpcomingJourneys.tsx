@@ -26,8 +26,9 @@ const FRAME: FrameStep[] = [
 
 /**
  * Upcoming Journeys, on the Journeys page under The Collection (the user's
- * note of 26 December 2026): the journeys in the making, in a color of their
- * own, so a visitor knows at a glance that these cannot be booked yet.
+ * note of 26 December 2026): the journeys in the making, in Marc's order
+ * (`horizon` in lib/data/copy.ts) and a color of their own, so a visitor knows
+ * at a glance that these cannot be booked yet.
  *
  * Each card is the journey card (CollectionCard) at first light: the same
  * corners, type and place for its status, but a pale sky-blue body with navy
@@ -99,7 +100,7 @@ export async function UpcomingJourneys() {
         <li className="jup-ask">
           <h3>Have another destination in&nbsp;mind?</h3>
           <p className="jup-line">
-            Tell us where you would like to go, and we will design a private journey around you.
+            Tell us where you would like to go, and we will design a Private Journey around you.
           </p>
           <p className="jup-go" data-fab-clear>
             <Link className="jup-btn solid" href={PRIVATE_TRAVEL_HREF}>

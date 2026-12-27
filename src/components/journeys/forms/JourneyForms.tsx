@@ -99,7 +99,8 @@ function requestOf(
       opts.departure ??
       (journey.departures?.length === 1 ? journey.departures[0].value : undefined),
     addOn: addOn ? { id: addOn.id, label: addOn.label } : undefined,
-    // The Booking Terms, beside the deposit, while the journey can be booked.
+    // The Booking Terms & Conditions, beside the deposit, while the journey can
+    // be booked.
     terms: Boolean(journey.cta) && !addOn,
   };
 }

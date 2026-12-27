@@ -57,7 +57,7 @@ export const rates: JourneyRates = {
     },
     {
       icon: 'guide',
-      text: 'A dedicated English-speaking Peaks2Shores Journey Director, complemented by knowledgeable local guides and destination specialists.',
+      text: 'A dedicated English-speaking Peaks2Shores Journey Director, complemented by expert local guides and destination specialists.',
     },
   ],
   excluded: notIncluded([

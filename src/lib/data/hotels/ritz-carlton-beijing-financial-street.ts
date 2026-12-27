@@ -1,9 +1,10 @@
 import type { HotelRecord } from '../hotelTypes';
 
 /*
- * China Reimagined, Beijing (3 nights). The name is Marc's (his brief of 1
- * December 2026). The other tabs are our words from the facts on the hotel's
- * own pages at ritzcarlton.com (read 17 December 2026).
+ * China Reimagined, Beijing (3 nights). The other tabs are our words from the
+ * facts on the hotel's own pages at ritzcarlton.com (read 17 December 2026).
+ * The Ritz-Carlton has two hotels in Beijing: only photographs of this one,
+ * on Financial Street, belong here.
  */
 export const hotel: HotelRecord = {
   id: 'ritz-carlton-beijing-financial-street',
@@ -14,8 +15,8 @@ export const hotel: HotelRecord = {
   tabs: [
     {
       id: 'hotel',
-      // Marc's description (his brief of 1 December 2026), word for word.
-      text: 'An elegant urban retreat in the heart of Beijing’s Financial Street district, combining contemporary luxury with understated Chinese influences. A sophisticated and comfortable introduction to China’s fascinating capital.',
+      // Marc's description (his review of 26 December 2026), word for word.
+      text: 'An elegant retreat in the heart of Beijing, combining refined contemporary luxury with subtle Chinese influences. Sophisticated interiors, gracious hospitality and beautifully appointed accommodations provide a welcoming sanctuary after exploring the capital’s extraordinary imperial heritage.',
     },
     {
       id: 'rooms',
@@ -34,17 +35,9 @@ export const hotel: HotelRecord = {
       text: 'The hotel stands in Beijing’s Financial Street district, with shopping, culture and entertainment around it; Taipingqiao station on subway Line 19 is about a nine-minute walk away.',
     },
   ],
-  /* A STAND-IN, not the hotel: the photograph of the Temple of Heaven in
-     Beijing from Marc's Drive, shown as a photograph of the place (`place:
-     true`) until the hotel's own arrive (requested from the China office on
-     5 December 2026, sorted by tab). Wanted: the hotel from outside or its
-     lobby for the card and "The Hotel"; a guest room; a restaurant; the
-     pool; the Financial Street district. A tab shows once a photograph is
-     filed under it. The client's Content Library of 13 December 2026 has no
-     folder for this hotel yet, so the stand-in stays. Its `credit` says what
-     the photograph shows and names no one, so the pop-up prints no credit
-     line: it is a stock picture Marc sourced, and the client's rule is that
-     stock is never credited (Ishika's email of 13 December 2026). */
+  /* A photograph of the city, not of the hotel (`place: true`): the Temple of
+     Heaven. Its `credit` says what it shows and names no one, so the pop-up
+     prints no credit line. A tab shows once a photograph is filed under it. */
   photos: [
     {
       src: '/images/drive/china-beijing-temple-of-heaven.jpg',
@@ -55,7 +48,7 @@ export const hotel: HotelRecord = {
       card: true,
       pos: '42% 60%',
       credit: 'Photo of Beijing',
-      source: 'Marc’s Drive, 9 Dec 2026 round (R010)',
+      source: 'Supplied by the client, December 2026',
       place: true,
     },
   ],

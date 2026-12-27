@@ -17,6 +17,7 @@ import {
 } from '@/lib/content';
 import { experiencesIntro, type Experience } from '@/lib/data/copy';
 import { ways } from '@/lib/data/home';
+import { LEGAL } from '@/lib/data/legal';
 import { wayPages } from '@/lib/data/ways';
 import { photoOwners } from '@/lib/photoOwners';
 
@@ -115,6 +116,10 @@ export default async function ExperiencesPage() {
     ...travel.map((w) => w.img),
     peaks.src,
   ]);
+  // The same line says which experiences are shown by an illustration.
+  const illustrated = pillars.flatMap((p) =>
+    p.experiences.filter((x) => isIllustration(x.photo.src)).map((x) => x.title),
+  );
 
   return (
     <div className="hc xa" data-ends-dark>
@@ -226,9 +231,11 @@ export default async function ExperiencesPage() {
           </div>
         </div>
       </WayReveal>
-      {owners.length > 0 && (
+      {owners.length + illustrated.length > 0 && (
         <p className="xa-credit">
-          Photographs: {owners.join(' · ')}. <Link href="/credits">Photography credits</Link>
+          {owners.length > 0 && `Photographs: ${owners.join(' · ')}. `}
+          {illustrated.length > 0 && `Illustrative imagery: ${illustrated.join(' · ')}. `}
+          <Link href={LEGAL.credits.href}>{LEGAL.credits.title}</Link>
         </p>
       )}
     </div>
@@ -246,23 +253,25 @@ const GROUND: Record<PillarId, StagePillar['ground']> = {
 };
 
 /**
- * How a small frame crops a photograph that its middle would not serve: the
- * chef and the boat builder at work, closer than the rooms around them, and
- * the nearest boat off Capri whole. On a laptop's stage the frame is about half
- * as high as it is wide: heads, the chef's hat, the cross on the dome and the
- * summit still stand whole in it. The guests' faces are blurred in the
- * photograph of the calligraphy class: the frame shows the brushes, the papers
- * and the hands.
+ * How a small frame crops a photograph that its middle would not serve. On a
+ * laptop's stage the frame is about half as high as it is wide, and the words
+ * stand on its foot: the faces at the tasting, the calligrapher and his guests,
+ * the cross on the dome and the summit are whole above them, and the canal
+ * shows behind the boat builder (Marc's review of 26 December 2026). Off Capri
+ * the nearest boat is whole.
  */
-const CROP: Partial<Record<string, { pos: string; zoom?: number }>> = {
-  '/images/drive/china-chengdu-sichuan-cuisine-museum-chef.jpg': { pos: '36% 35%', zoom: 1.8 },
-  '/images/journeys/jy-sicily-cooking-class.jpg': { pos: '50% 20%' },
-  '/images/drive/china-xian-calligraphy-class-guests-writing.jpg': { pos: '72% 95%', zoom: 2.8 },
-  '/images/drive/italy-venice-gondola-craftsman.jpg': { pos: '12% 32%', zoom: 1.6 },
-  '/images/drive/italy-palermo-maiolica-dome.jpg': { pos: '50% 8%' },
-  '/images/drive/switzerland-jungfraujoch-sphinx-observatory.jpg': { pos: '45% 15%' },
-  '/images/drive/italy-capri-boat-tour.jpg': { pos: '100% 62%' },
+const CROP: Partial<Record<string, string>> = {
+  '/images/drive/south-africa-guests-la-motte-tasting.jpg': '50% 100%',
+  '/images/journeys/jy-sicily-cooking-class.jpg': '50% 20%',
+  '/images/drive/italy-venice-gondola-craftsman.jpg': '50% 41%',
+  '/images/drive/china-xian-calligraphy-illustration.jpg': '50% 60%',
+  '/images/drive/italy-palermo-maiolica-dome.jpg': '50% 8%',
+  '/images/drive/switzerland-jungfraujoch-sphinx-observatory.jpg': '45% 15%',
+  '/images/drive/italy-capri-boat-tour.jpg': '100% 62%',
 };
+
+/** An illustration among the photographs, known by its file's name (lib/media.ts). */
+const isIllustration = (src: string) => src.endsWith('-illustration.jpg');
 
 /** No line ends on a lone "A" or starts with a dash, and no short word is left alone on the last one. */
 const together = (words: string) =>
@@ -290,21 +299,13 @@ function stagePillar(x: Experience, all: SignatureExperience[]): StagePillar[] {
       name: x.title,
       line: x.body,
       ground: GROUND[x.slug],
-      photo: { ...x.photo, sizes: coverSizes(x.photo.src, large(x.photo.zoom)) },
-      experiences: signatureOf(x, all).map(({ title, href, journey, photo: { src, pos } }) => {
-        const crop = CROP[src];
-        return {
-          title: together(title),
-          journey: journey.name,
-          href,
-          photo: {
-            src,
-            sizes: coverSizes(src, small(crop?.zoom)),
-            pos: crop?.pos ?? pos,
-            zoom: crop?.zoom,
-          },
-        };
-      }),
+      photo: { ...x.photo, sizes: coverSizes(x.photo.src, LARGE) },
+      experiences: signatureOf(x, all).map(({ title, href, journey, photo: { src, pos } }) => ({
+        title: together(title),
+        journey: journey.name,
+        href,
+        photo: { src, sizes: coverSizes(src, SMALL), pos: CROP[src] ?? pos },
+      })),
     },
   ];
 }
@@ -314,29 +315,24 @@ function stagePillar(x: Experience, all: SignatureExperience[]): StagePillar[] {
 
 /* A pillar's large photograph: on the stage four fifths of the screen's width
    and all its height; two thirds of a laptop's screen where there is no stage;
-   across a tablet and a phone. `zoom`: the closer crop of the wide frame is cut
-   from a file as many times as wide. */
-const large = (zoom = 1): FrameStep[] => {
-  const stage = `${Math.ceil(80 * zoom)}vw` as const;
-  return [
-    [`${STAGE_LIVE} and (max-aspect-ratio: 5/4)`, stage, 0.9],
-    [`${STAGE_LIVE} and (max-aspect-ratio: 3/2)`, stage, 1.1],
-    [STAGE_LIVE, stage, 1.35],
-    ['(min-width: 1100px)', `${Math.ceil(66 * zoom)}vw`, 16 / 9],
-    ['(min-width: 480px)', '100vw', 4 / 3],
-    [null, '100vw', 1],
-  ];
-};
+   across a tablet and a phone. */
+const LARGE: FrameStep[] = [
+  [`${STAGE_LIVE} and (max-aspect-ratio: 5/4)`, '80vw', 0.9],
+  [`${STAGE_LIVE} and (max-aspect-ratio: 3/2)`, '80vw', 1.1],
+  [STAGE_LIVE, '80vw', 1.35],
+  ['(min-width: 1100px)', '66vw', 16 / 9],
+  ['(min-width: 480px)', '100vw', 4 / 3],
+  [null, '100vw', 1],
+];
 
 /* An experience's: under its title on the stage, or beside it in a low window
-   and on a phone; over it on a tablet. `zoom`: the closer crop is cut from a
-   file as many times as wide. */
-const small = (zoom = 1): FrameStep[] => [
-  [`${STAGE_TALL} and (min-width: 1920px)`, `${Math.ceil(580 * zoom)}px`, 1.7],
-  [STAGE_TALL, `${Math.ceil(30 * zoom)}vw`, 1.6],
-  [STAGE_LIVE, `${Math.ceil(16 * zoom)}vw`, 4 / 3],
-  ['(min-width: 641px)', `${Math.ceil(31 * zoom)}vw`, 3 / 2],
-  [null, `${Math.ceil(144 * zoom)}px`, 4 / 3],
+   and on a phone; over it on a tablet. */
+const SMALL: FrameStep[] = [
+  [`${STAGE_TALL} and (min-width: 1920px)`, '580px', 1.7],
+  [STAGE_TALL, '30vw', 1.6],
+  [STAGE_LIVE, '16vw', 4 / 3],
+  ['(min-width: 641px)', '31vw', 3 / 2],
+  [null, '144px', 4 / 3],
 ];
 
 /* The introduction's two. */

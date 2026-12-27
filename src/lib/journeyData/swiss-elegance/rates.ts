@@ -1,8 +1,4 @@
-import {
-  notIncluded,
-  SINGLE_SUPPLEMENT_NOTE,
-  type JourneyRates,
-} from '@/lib/data/journeyRateTypes';
+import { notIncluded, type JourneyRates } from '@/lib/data/journeyRateTypes';
 
 /*
  * Swiss Elegance, Italian Lakes & Milanese Flair: one departure in 2027,
@@ -14,8 +10,8 @@ import {
  * The selling price is to follow, so the table reads "On request"; a single
  * supplement is never shown (journeyRateTypes.ts).
  * The opening sentence is this journey's own, as its tab of the copy
- * document gives it (section 9), its last sentence on single occupancy
- * replaced by the note on the single supplement (his ruling of 7 December).
+ * document gives it (section 9); what followed it there, on the price basis
+ * and single occupancy, is said once, in Pricing & Journey Details.
  * What's Included (his 18 lines, in his order: hotels, meals, transport,
  * experiences, personal support), What's Not Included (his flight line,
  * then the common lines every journey shares, the document's block S10) and
@@ -24,7 +20,8 @@ import {
  */
 export const rates: JourneyRates = {
   currency: 'USD',
-  intro: `Designed for an intimate group of just 10–18 guests, this journey offers a more personal and enriching travel experience. Prices are per person in US dollars, based on double occupancy. ${SINGLE_SUPPLEMENT_NOTE}`,
+  intro:
+    'Designed for an intimate group of just 10–18 guests, this journey offers a more personal and enriching travel experience.',
   begins: 'Lucerne',
   ends: 'Milan',
   departures: [{ start: '2027-06-07', end: '2027-06-19', confirmed: 0 }],

@@ -56,7 +56,7 @@ export async function GET() {
     `> ${site.description}`,
     '',
     `${site.name} (${site.legalName}) designs small luxury group journeys for intimate groups of travelers, ` +
-      `each personally curated by founder ${site.founder.name}, plus private journeys on the traveler's own dates. ` +
+      `each personally curated by founder ${site.founder.name}, plus Private Journeys on the traveler's own dates. ` +
       `Based in Miami, with Swiss roots. Founded ${site.founded}. ` +
       `Group journeys are designed for ${site.groupSize}. ` +
       `Each departure shows one of three statuses: ${STATUSES.map((s) => `${availability[s].label} (${inline(availability[s].meaning)})`).join(', ')}. ` +

@@ -1,37 +1,35 @@
-import { availability, limitedAvailability, STATUSES } from '@/lib/availability';
+import { availability, booking, BOOKING_DEPOSIT, STATUSES, statusGuide } from '@/lib/availability';
 import { site } from '@/lib/site';
 
-export type FaqItem = { question: string; answer: string };
+/** A question and its answer: one text, or a paragraph for each. */
+export type FaqItem = { question: string; answer: string | readonly string[] };
 
-/**
- * The three statuses with the meanings Marc gives them in the legend (his
- * review of 9 December 2026), read from availability.ts so that the answer
- * never differs from a journey's page: "Booking Now: reservations open;
- * departure not yet guaranteed. Guaranteed: …"
- */
-const STATUS_MEANINGS = STATUSES.map((status) => {
-  const { label, meaning } = availability[status];
-  return `${label}: ${meaning.charAt(0).toLowerCase()}${meaning.slice(1)}`;
-}).join(' ');
+/** The questions on one matter, under its name. */
+export type FaqGroup = { title: string; items: readonly FaqItem[] };
 
 /** Marc's answer on group size (his review of 23 November 2026), word for word. */
 const GROUPS =
   'Our journeys are designed for a minimum of 10 and a maximum of 18 guests. Small enough to feel personal, yet large enough to create a wonderful sense of shared discovery and connection.';
 
+/**
+ * What each status means, a line each, as the table above the questions has
+ * it: "Booking Now: Reservations are open …"
+ */
+const STATUS_MEANINGS = STATUSES.map(
+  (status) => `${availability[status].label}: ${statusGuide[status].means}`,
+);
+
 /*
- * The FAQ, worded as in the launch brief (28 Oct), but for the deposit: it
- * secures a place from "Booking Now" on, as Marc's statuses have said since 9
- * December (lib/availability.ts). Questions whose answer is
- * still a [placeholder] for Marc are left out until he supplies it, never
- * published half-written:
- *   journeys — "What is included?" (meals and other inclusions per journey),
- *              "How active is the journey?" (pace and walking per journey);
- *   plan     — "How far ahead should I plan?" (lead time).
- * "Can I combine Swiss Elegance with Italy Uncovered?" belongs on
- * those two journey pages only, and goes in when they are on the site.
+ * The questions of three pages. Whatever an answer says of the group, the
+ * statuses and the booking deposit is also said in lib/availability.ts and on
+ * the journeys' own pages (data/journeyRateTypes.ts): a change there belongs
+ * here too.
  */
 
-/** On every journey page, under Dates & Rates. */
+/**
+ * For a journey's own page, worded as in the launch brief (28 October 2026).
+ * No page shows them now.
+ */
 export const journeyFaq: FaqItem[] = [
   {
     question: 'How large is the group?',
@@ -50,22 +48,23 @@ export const journeyFaq: FaqItem[] = [
   {
     question: 'Can I travel on my own dates?',
     answer:
-      'Yes. Any journey can become a private journey for your family or friends, with the same hotels and the same people on the ground.',
+      'Yes. Any journey can become a Private Journey for your family or friends, with the same hotels and the same people on the ground.',
   },
   {
     question: 'Do I need travel insurance?',
-    answer: 'Yes. Comprehensive travel insurance is required. Details are in our Booking Terms.',
+    answer:
+      'We strongly recommend comprehensive travel insurance. Details are in our Booking Terms & Conditions.',
   },
   {
     question: 'How do I request a place?',
-    answer: `Choose Request your place on the journey’s page, or write to ${site.email}. A booking deposit secures your place; see the Booking Terms for the payment schedule.`,
+    answer: `Choose Request your place on the journey’s page, or write to ${site.email}. A booking deposit secures your place; see the Booking Terms & Conditions for more.`,
   },
 ];
 
 /** At the end of the Plan Your Journey page. */
 export const planFaq: FaqItem[] = [
   {
-    question: 'How does planning a private journey work?',
+    question: 'How does planning a Private Journey work?',
     answer:
       'Tell us a little about who’s traveling and when. Our team will be in touch, and we design the journey around you.',
   },
@@ -81,61 +80,131 @@ export const planFaq: FaqItem[] = [
 ];
 
 /**
- * "Good to know" on the Journeys page: the questions Ishika drafted (3 Nov)
- * that already have an answer, with Marc's own answers and his question on
- * the availability statuses (his review of 23 November 2026, sections 3D and
- * 4). The rest of her list waits for Marc's picks and his answers to the
- * [bracketed] parts.
- *
- * Three more, on more general matters, since Marc's review of 24 December
- * 2026: asking for a place, flights, and insurance and documents. They follow
- * what the journeys' own pages say (journeyRateTypes.ts, availability.ts, and
- * every journey's What's Included): a change there belongs here too. The list
- * keeps to the journeys themselves: no question on a guest's own situation,
- * such as traveling alone (the user's note of 27 December 2026).
+ * "Good to know" on the Journeys page: Marc's four groups, in his order and
+ * his words (his review of 26 December 2026). Six questions were there before
+ * and keep his earlier answers under their new wording, but for the one on
+ * when a journey is guaranteed, which answers with the table's own sentences.
+ * No question on traveling alone (the user's note of 27 December 2026).
  */
-export const journeysFaq: FaqItem[] = [
+export const journeysFaq: FaqGroup[] = [
   {
-    question: 'How large are the groups?',
-    answer: GROUPS,
+    title: 'The Peaks2Shores Experience',
+    items: [
+      {
+        question: 'How many guests travel on each small luxury group journey?',
+        answer: GROUPS,
+      },
+      {
+        question: 'What is the pace of a Peaks2Shores journey?',
+        answer:
+          'Thoughtfully balanced. Each journey blends enriching discoveries and memorable experiences with time to slow down, explore independently and simply enjoy being there.',
+      },
+      {
+        question: 'Who will accompany us throughout the journey?',
+        answer:
+          'Our journeys are accompanied by a dedicated, experienced English-speaking Journey Director, complemented by carefully selected local guides and destination specialists who bring each destination’s history, culture and traditions to life.',
+      },
+      {
+        question: 'What type of hotels and accommodations can I expect?',
+        answer: [
+          'We believe where you stay is an integral part of how you experience a destination. Our hotels, lodges and other accommodations are thoughtfully selected for their distinctive character, authentic sense of place, exceptional hospitality and comfort.',
+          'Featured properties are subject to availability and final confirmation. Should an alternative be required, we will carefully select a property of comparable quality and character.',
+        ],
+      },
+      {
+        question: 'Will I have time to explore independently?',
+        answer:
+          'Absolutely. We believe the luxury of time is one of the most important elements of an extraordinary journey. Our itineraries thoughtfully balance curated experiences with opportunities to relax, enjoy your surroundings and explore at your own pace.',
+      },
+    ],
   },
   {
-    question: 'What do the different journey availability statuses mean?',
-    // The Limited Availability sentence: the client's list of 21 December 2026.
-    answer: `Each departure shows one of three statuses. ${STATUS_MEANINGS} When only a few places remain, a guaranteed departure also shows ${limitedAvailability.label}. Each journey’s page shows the status of every departure beside its dates; the journey itself shows Guaranteed as soon as one of them is guaranteed, and Sold Out only once every one is full.`,
+    title: 'Reservations, Payments & Availability',
+    items: [
+      {
+        question: 'How do I reserve my place on a journey?',
+        answer: `Simply select your preferred journey and departure date and submit a booking request without obligation. Our team will personally connect with you to discuss the details and guide you through the booking process. A booking deposit of ${BOOKING_DEPOSIT} per person secures your place once your reservation is confirmed.`,
+      },
+      {
+        question: 'When is my journey guaranteed to depart?',
+        answer: [
+          booking.guaranteed,
+          `Each scheduled departure displays one of three availability statuses. Only “${availability.guaranteed.label}” means that your departure is officially confirmed.`,
+          ...STATUS_MEANINGS,
+        ],
+      },
+      {
+        question: 'What happens if my journey does not reach the minimum group size?',
+        answer:
+          'Should Peaks2Shores not proceed with a scheduled departure, your booking deposit will be fully refunded or, at your preference, applied as a credit toward a personalized Private Journey.',
+      },
+      {
+        question: 'What is included in the journey price?',
+        answer:
+          'Every detail is thoughtfully considered. Depending on the journey, inclusions may feature exceptional accommodations, private transfers, expert local guides, distinctive culinary experiences and carefully curated activities. Full details are outlined on each journey page.',
+      },
+      {
+        question: 'How do I make payments, and what are the cancellation policies?',
+        answer:
+          'Payments can be arranged by credit card or bank transfer. The applicable payment schedules, cancellation policies and other booking conditions are outlined in our journey-specific Terms & Conditions, which will be provided during the booking process.',
+      },
+    ],
   },
   {
-    question: 'How do I request my place?',
-    answer: `Choose your departure on the journey’s page and send us your request, or write to ${site.email}. It commits you to nothing: our team will be in touch to answer your questions and guide you through the next steps. Your place is then secured with a booking deposit.`,
+    title: 'Preparing for Your Journey',
+    items: [
+      {
+        question: 'When should I arrange my international flights?',
+        answer:
+          'International airfare is not included in our journey prices. We recommend waiting until your departure has been officially guaranteed before purchasing non-refundable airline tickets, or booking a fully refundable ticket. Our team will be happy to provide guidance regarding arrival and departure airports and recommended flight timings.',
+      },
+      {
+        question: 'How physically demanding are your journeys?',
+        answer:
+          'Each journey is different. While our itineraries are thoughtfully paced, certain experiences may involve extended walking, uneven terrain, stairs, higher altitudes or other physical considerations. We encourage you to discuss any specific requirements with our team before booking so we can help you select the journey best suited to you.',
+      },
+      {
+        question: 'Can you accommodate dietary preferences and special requirements?',
+        answer:
+          'We understand that every traveler is different. Please share any dietary preferences, allergies, mobility considerations or other special requirements with us during the booking process. We will work closely with our local partners to accommodate your needs wherever possible.',
+      },
+      {
+        question: 'Do I need travel insurance?',
+        answer:
+          'We strongly recommend comprehensive travel insurance, including coverage for trip cancellation, interruption, overseas medical expenses and emergency evacuation. Our team can provide guidance on important considerations when preparing for your journey.',
+      },
+      {
+        question: 'What about passports, visas and entry requirements?',
+        answer: [
+          'Passport, visa, health and other entry requirements vary depending on your nationality, personal circumstances and the destinations included in your journey. We encourage all guests to consult the relevant embassies, consulates and other official authorities well in advance of travel for the most up-to-date information.',
+          'Each traveler is responsible for obtaining the necessary travel documents and ensuring compliance with all applicable entry, transit and health requirements throughout their journey.',
+        ],
+      },
+      {
+        question: 'What support will I receive before and during my journey?',
+        answer:
+          'Personal care is at the heart of the Peaks2Shores experience. From your initial inquiry through your travel preparations and throughout your journey, our team and trusted local partners are there to provide guidance, assistance and personalized support.',
+      },
+    ],
   },
   {
-    question: 'What is the pace like?',
-    answer:
-      'Thoughtfully balanced. Each journey blends enriching discoveries and memorable experiences with time to slow down, explore independently and simply enjoy being there.',
-  },
-  {
-    question: 'What’s included?',
-    answer:
-      'Every detail is thoughtfully considered. Depending on the journey, inclusions may feature exceptional accommodations, private transfers, expert local guides, distinctive culinary experiences and carefully curated activities. Full details are outlined on each journey page.',
-  },
-  {
-    question: 'Are international flights included?',
-    answer:
-      'No. International flights are not included; we’re happy to advise on the best connections. Any flight that is part of the journey itself is listed under What’s Included on its page.',
-  },
-  {
-    question: 'What should I know about insurance, passports and visas?',
-    answer:
-      'We strongly recommend travel and medical insurance for every guest. Passport, visa and entry requirements depend on your nationality and on the countries you visit, so please check the official sources for your own situation well before you travel. Insurance and any passport, visa and entry fees are not included in the price of a journey.',
-  },
-  {
-    question: 'Can you arrange a private or customized journey?',
-    answer:
-      'Absolutely. Beyond our published journeys, we create beautifully tailored travel experiences shaped around your interests, aspirations and preferred dates. Whether you’re traveling with family, friends or as a private group, we’ll work with you to design a journey that is uniquely yours.',
-  },
-  {
-    question: 'Will more journeys and departure dates be announced?',
-    answer:
-      'Absolutely. We’re continually developing new journeys and releasing additional departure dates. Join The Circle to be among the first to discover what’s coming next and receive our latest journey announcements and updates.',
+    title: 'Personalizing Your Experience',
+    items: [
+      {
+        question: 'Can I extend my journey before or after the scheduled departure?',
+        answer:
+          'Absolutely! Whether you wish to arrive a few days earlier, extend your stay in a favorite destination, combine two of our signature journeys or discover an entirely new region, our team would be delighted to create a personalized extension exclusively for you.',
+      },
+      {
+        question: 'Can I experience a journey privately or have one designed exclusively for me?',
+        answer:
+          'Absolutely. Beyond our published journeys, we create beautifully tailored travel experiences shaped around your interests, aspirations and preferred dates. Whether you’re traveling with family, friends or as a private group, we’ll work with you to design a journey that is uniquely yours.',
+      },
+      {
+        question: 'Will additional journeys and departure dates be announced?',
+        answer:
+          'Absolutely. We’re continually developing new journeys and releasing additional departure dates. Join The Circle to be among the first to discover what’s coming next and receive our latest journey announcements and updates.',
+      },
+    ],
   },
 ];

@@ -190,12 +190,10 @@ export const hotels: HotelRecord[] = [
      Marc's own description; the other tabs are our words from the facts on each
      hotel's, and the cruise line's, official website. The Victoria Isabella, the
      ship of the three nights on the Yangtze, is held as a hotel so that it has
-     its card and pop-up. Five show their own photographs, from the library the
-     client gave for each in December 2026, each linked to the hotel's (the
-     cruise line's) official website. The Ritz-Carlton Beijing, Financial
-     Street has none of its own yet (requested from the China office on
-     5 December 2026): it shows Marc's photograph of the Temple of Heaven, as a
-     photograph of a place (`place: true`), until they arrive. */
+     its card and pop-up. Five show their own photographs, each linked to the
+     hotel's (the cruise line's) official website. The Ritz-Carlton Beijing,
+     Financial Street shows a photograph of the city, the Temple of Heaven
+     (`place: true`). */
   ritzCarltonBeijingFinancialStreet,
   ritzCarltonXian,
   stRegisChengdu,

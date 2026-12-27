@@ -601,6 +601,8 @@ textarea.jf-control {
   flex-direction: column;
   align-items: flex-start;
   gap: 1rem;
+  /* With doubled text an email address is wider than a phone's pop-up. */
+  overflow-wrap: anywhere;
 }
 .jf-done-h {
   margin: 0;

@@ -33,7 +33,7 @@ export type RequestOpen = {
   departure?: string;
   /** The journey's add-on the button asks about (its Rome extension): ticked as the pop-up opens. */
   addOn?: { id: string; label: string };
-  /** Offer the Booking Terms: a journey that can be booked. */
+  /** Offer the Booking Terms & Conditions: a journey that can be booked. */
   terms?: boolean;
   /** The way to travel whose page the button stands on ("Safari"). */
   way?: string;

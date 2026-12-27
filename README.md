@@ -183,11 +183,13 @@ phone link on the site appears when a real one is set.
 ## Forms and the API
 
 `POST /api/enquiry` takes requests (the request pop-up and the form on `/plan`).
-`POST /api/subscribe` takes The Circle, journey flyers and "Notify me". Both use
+`POST /api/subscribe` takes The Circle, journey flyers and "Notify me".
+`POST /api/acceptance` takes a guest's acceptance of the booking conditions
+(`/accept-terms`). All use
 the guards in `src/lib/api.ts`: same-origin only, JSON only, a 16KB body cap,
 field-length caps and an in-memory limit of 5 requests a minute per IP address
-and route. Both check a honeypot and refuse a form without its Privacy Policy
-tick. What a button was about (the journey, its departure and add-ons, the
+and route. All check a honeypot and refuse a form without its tick (the Privacy
+Policy, or the booking conditions). What a button was about (the journey, its departure and add-ons, the
 experience, the destination) is kept only when it is one of the site's own
 (`src/lib/requestInput.ts`). Logs record that a submission arrived, never who
 sent it.
@@ -200,7 +202,7 @@ IP address).
 Delivery lives in `src/lib/delivery.ts`. Each route hands its checked payload to
 `deliver()`, which posts one flat JSON object (`FormPayload`) to a webhook:
 
-- `ENQUIRY_WEBHOOK_URL`: requests.
+- `ENQUIRY_WEBHOOK_URL`: requests, and the acceptance of the booking conditions.
 - `SUBSCRIBE_WEBHOOK_URL`: The Circle, flyers and "Notify me". It may be the
   same URL.
 - `WEBHOOK_SECRET`: the shared secret the webhook checks. Its older name,
@@ -253,6 +255,7 @@ canonical URLs, Open Graph and the sitemap all read from it.
 | `/journal`         | Editorial index, entries marked in preparation              |
 | `/plan`            | Private travel, this year's departures, the enquiry form    |
 | `/credits`         | Photography attribution, generated from the manifest        |
+| `/accept-terms`    | Acceptance of the booking conditions, by the team's link    |
 
 Plus `not-found`, `error`, `sitemap.xml`, `robots.txt`, icons and share images.
 

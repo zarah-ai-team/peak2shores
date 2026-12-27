@@ -3,7 +3,7 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
 /** What slides in as it is scrolled to, for browsers without scroll-driven animation. */
 const SLIDES = [
@@ -140,8 +140,11 @@ export function SmoothScroll() {
   // A new visit (a card, a link: not Back or Forward, and not to a section,
   // #…) opens at the top: Lenis keeps a scroll position of its own, and
   // would otherwise carry the last page's onto the new one.
+  // A layout effect, so it runs as the page changes: by the next frame a
+  // glide not quite finished (a card pressed just after a scroll) would have
+  // taken the new page off the section the router had gone to.
   const visited = useRef<string | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     goal.current = null;
     const l = lenis.current;
     const fresh = visited.current !== null && !traversed.current && !window.location.hash;

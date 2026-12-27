@@ -5,7 +5,7 @@
  *
  * What a static host cannot do, and what this does instead:
  *
- * - The two form endpoints (src/app/api) cannot run. They are set aside for
+ * - The form endpoints (src/app/api) cannot run. They are set aside for
  *   the build, and the forms offer a ready-written email (src/lib/forms.ts).
  * - Photographs cannot be resized on request. Every size next/image may ask
  *   for is written ahead of time to out/_img (src/lib/staticImageLoader.ts).

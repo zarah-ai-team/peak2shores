@@ -10,10 +10,10 @@ import type { DifferenceIconName } from '@/lib/journeyTypes';
  *
  * Some are Lucide's (lucide.dev, ISC License; Copyright (c) Lucide
  * Contributors 2022, portions Copyright (c) Cole Bemis 2013-2022 as part of
- * Feather, MIT): the compass, the globe, the bed, the train, the binoculars,
- * the hourglass, the two people and the rosette. A drawing is never the only
- * thing that names its point: it is hidden from assistive technology and
- * always set beside the point's title.
+ * Feather, MIT): the compass, the globe, the bed, the building, the train,
+ * the binoculars, the hourglass, the two people and the rosette. A drawing is
+ * never the only thing that names its point: it is hidden from assistive
+ * technology and always set beside the point's title.
  */
 const DRAWINGS: Record<DifferenceIconName, string[]> = {
   // A compass: the ring and the needle.
@@ -51,6 +51,16 @@ const DRAWINGS: Record<DifferenceIconName, string[]> = {
     'M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4',
     'M12 4v6',
     'M2 18h20',
+  ],
+  // A grand building between its two lower wings.
+  building: [
+    'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z',
+    'M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2',
+    'M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2',
+    'M10 6h4',
+    'M10 10h4',
+    'M10 14h4',
+    'M10 18h4',
   ],
   // A train seen from the front.
   rail: [

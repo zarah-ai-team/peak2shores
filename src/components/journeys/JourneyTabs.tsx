@@ -294,6 +294,10 @@ export function JourneyTabs({
     // off for it: the Journeys cards fit themselves to the screen a frame
     // later, and the section rises by as much as they shrink.
     const from = target.getBoundingClientRect().top + window.scrollY;
+    // Where the last move was to leave the section. It is looked at once more
+    // when the page rests: a glide of the browser's own that had only paused
+    // adds what was left of it to the move, and the section is moved again.
+    let aimed = Number.NaN;
     let timer = 0;
     let giveUp = 0;
     let stopped = false;
@@ -344,6 +348,10 @@ export function JourneyTabs({
       const moves = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
       const y = window.scrollY;
       const top = target.getBoundingClientRect().top;
+      if (Math.abs(top - aimed) < 2) {
+        stop();
+        return;
+      }
       // Under the bar alone if the header is, or will be, away after the move
       // (as Header.tsx decides: past HIDE_AFTER, a move down of over 8px, or
       // none to speak of while it is away, and no keyboard focus in it); else
@@ -368,9 +376,12 @@ export function JourneyTabs({
         return;
       }
       const shift = Math.abs(top + y - from);
-      if (Math.abs(move) > headerHeight + barHeight + shift) return;
-      stop();
-      if (Math.abs(move) < 2) return;
+      if (Number.isNaN(aimed) && Math.abs(move) > headerHeight + barHeight + shift) return;
+      if (Math.abs(move) < 2) {
+        stop();
+        return;
+      }
+      aimed = top - move;
       window.scrollTo({ top: y + move, behavior: moves ? 'smooth' : 'instant' });
     };
     for (const type of TAKE_OVER) window.addEventListener(type, stop, { passive: true });

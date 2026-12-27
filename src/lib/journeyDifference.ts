@@ -9,8 +9,10 @@ import type { DifferenceIconName, JourneyFlyer } from './journeyTypes';
  * S3), and one closing quote ends the section everywhere (S4). Both are held
  * here and nowhere else: whatever a journey's data gives for them
  * (`difference.shared`, `difference.closing`) is not read, so no journey can
- * drift from them. Constants and one helper only, so any file may import
- * from here.
+ * drift from them. One exception, for the points alone: a journey for which
+ * Marc writes all six himself shows his six and none of the standard ones
+ * (China Reimagined, his review of 26 December 2026). Constants and one
+ * helper only, so any file may import from here.
  */
 
 /** The section's headline, the same on every journey. */
@@ -18,6 +20,9 @@ export const DIFFERENCE_TITLE = 'The Peaks2Shores Difference';
 
 /** The in-page menu's name for the section. */
 export const DIFFERENCE_TAB = 'The Difference';
+
+/** Every journey shows this many points. */
+const POINTS = 6;
 
 /** Points 04 to 06: the same three on every journey, word for word, in this order. */
 export const DIFFERENCE_SHARED = [
@@ -55,15 +60,15 @@ export type DifferencePoint = { title: string; text: string; icon: DifferenceIco
 
 /**
  * A journey's points in the order they are numbered: its own (01 to 03), then
- * the three every journey shares (04 to 06), in the standard words.
+ * the three every journey shares (04 to 06), in the standard words. A journey
+ * that gives all six itself shows only those.
  */
 export function differencePoints(difference: Difference): DifferencePoint[] {
-  return [
-    ...difference.items.map((item, i) => ({
-      title: item.title,
-      text: item.text,
-      icon: item.icon ?? OWN_ICONS[i % OWN_ICONS.length],
-    })),
-    ...DIFFERENCE_SHARED.map(({ title, text, icon }) => ({ title, text, icon })),
-  ];
+  const own = difference.items.map((item, i) => ({
+    title: item.title,
+    text: item.text,
+    icon: item.icon ?? OWN_ICONS[i % OWN_ICONS.length],
+  }));
+  if (own.length >= POINTS) return own;
+  return [...own, ...DIFFERENCE_SHARED.map(({ title, text, icon }) => ({ title, text, icon }))];
 }

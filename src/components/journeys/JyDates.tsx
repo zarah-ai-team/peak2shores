@@ -24,6 +24,7 @@ import {
   type RateDeparture,
   type RateItem,
 } from '@/lib/data/journeyRates';
+import { LEGAL } from '@/lib/data/legal';
 import { priceOrRequest, usd } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
@@ -199,14 +200,21 @@ function StatusKey({
  */
 const LONG_GROUP = 6;
 
-/** A line of a card's list: its icon and its words. */
+/** A card's lines, each with its icon, and its short heading where it has one (Booking & Payment). */
 function Lines({ items }: { items: readonly RateItem[] }) {
   return (
     <ul>
       {items.map((it) => (
         <li key={it.text}>
           <RateIcon name={it.icon} className="dpi-i" />
-          <span>{it.text}</span>
+          {it.title ? (
+            <div>
+              <h4 className="dpi-t">{it.title}</h4>
+              <p>{it.text}</p>
+            </div>
+          ) : (
+            <span>{it.text}</span>
+          )}
         </li>
       ))}
     </ul>
@@ -218,20 +226,20 @@ function Lines({ items }: { items: readonly RateItem[] }) {
  * 9 November 2026, item 21; Marc's review of 9 December 2026). Two sections.
  *
  * The first holds the departures as a ruled table, one structure however
- * many there are, under a sentence on the group and the price basis (the
- * journey's own, else the shared one) and over the legend of the three
- * statuses; with the table, among its small notes, the one line that a
- * single supplement is available upon request (Marc's ruling of 7 December
- * 2026: no column and no figure for it). A journey whose date Marc has not
- * published shows, in place of the table, its year and one line inviting an
- * inquiry, with the page's inquiry button; a journey that has run says so
- * and leads on.
+ * many there are, under a sentence on the group (the journey's own, else the
+ * shared one) and over the legend of the three statuses. A journey whose
+ * date Marc has not published shows, in place of the table, its year and one
+ * line inviting an inquiry, with the page's inquiry button; a journey that
+ * has run says so and leads on.
  *
  * The second sets out, in four cards on the light blue, what is included
  * (in groups under sub-headings where the data has them), what is not, the
- * pricing and journey details, and booking and payment. The last two are the
- * shared texts (journeyRateTypes.ts), the same on every journey, around the
- * journey's own lines; the last card leads to the booking terms.
+ * pricing and journey details (the price basis and single occupancy among
+ * them, without a column or a figure for the latter: Marc's ruling of 7
+ * December 2026), and booking and payment, in three entries under short
+ * headings. The last two are the shared texts (journeyRateTypes.ts), the
+ * same on every journey, around the journey's own lines; the last card leads
+ * to the booking terms.
  */
 export function JyDates({ journey }: { journey: Journey }) {
   const rates = ratesFor(journey);
@@ -377,7 +385,7 @@ export function JyDates({ journey }: { journey: Journey }) {
                 )}
                 {c.id === 'booking' && (
                   // `data-fab-clear`: "Connect with our team" steps aside for it.
-                  <Link className="tlink" href="/booking-terms" data-fab-clear>
+                  <Link className="tlink" href={LEGAL.bookingTerms.href} data-fab-clear>
                     {/* A no-break space: the arrow never stands alone on a line. */}
                     Read the Booking Terms{'\u00a0'}→
                   </Link>

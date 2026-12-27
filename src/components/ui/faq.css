@@ -1,0 +1,105 @@
+/*
+ * The questions in groups (Faq), at the end of the Journeys page (Marc's
+ * review of 26 December 2026): each group under its name in the lake blue, on
+ * a line, with a small minus at the right edge that turns into a plus once the
+ * group is folded. The questions in it look as they do in a list without
+ * groups.
+ */
+/* Beside a list this long the heading stays with the reader: under the page's
+   own menu, and up with it as the header steps aside (JourneyTabs). */
+@media (min-width: 64rem) {
+  .faq-grouped > :first-child {
+    position: sticky;
+    top: calc(var(--nav-h-compact) + 5rem);
+    align-self: start;
+  }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .faq-grouped > :first-child {
+    transition: top 0.45s var(--ease-editorial);
+  }
+}
+/* Above the list until then, also where it is a reader's large letters that
+   make a wide screen narrow: the site grid's own steps are in pixels. */
+@media not all and (min-width: 64rem) {
+  .faq-grouped > * {
+    grid-column: 1 / -1;
+  }
+}
+.faq-grouped .kicker {
+  font-size: max(var(--type-kicker), 12px);
+}
+.faq-intro {
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* On a small phone with a reader's double-size letters, the longest words
+   ("accommodations") stay clear of the signs. */
+.faq-grouped summary {
+  grid-template-columns: minmax(0, 1fr) min(1.5rem, 10vw);
+  column-gap: min(1rem, 4vw);
+}
+.faq-grouped .h4 {
+  font-size: min(clamp(1.3125rem, 1.48vw, 1.75rem), 10.3vw);
+}
+.faq-grouped .h5 {
+  font-size: min(clamp(1.125rem, 1.11vw, 1.3125rem), 9vw);
+}
+
+.faq-group + .faq-group {
+  margin-top: clamp(2.25rem, 3.2vw, 3.25rem);
+}
+.faq-group > summary {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-ink);
+  list-style: none;
+  cursor: pointer;
+}
+.faq-group > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-group > summary h3 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-acqua-text);
+  transition: color 0.3s var(--ease-editorial);
+}
+@media (hover: hover) {
+  .faq-group > summary:hover h3 {
+    color: var(--color-brand-deep);
+  }
+}
+.faq-group > summary:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 0.25rem;
+}
+/* The minus, and the plus's upright stroke while the group is folded: over the
+   middle of the questions' own signs. */
+.faq-sign {
+  position: relative;
+  justify-self: end;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.125rem;
+  color: var(--color-acqua-text);
+}
+.faq-sign::before,
+.faq-sign::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 0.75px) 0 auto;
+  border-top: 1.5px solid;
+  transition: transform 0.3s var(--ease-editorial);
+}
+.faq-group:not([open]) > summary .faq-sign::after {
+  transform: rotate(90deg);
+}

@@ -16,20 +16,21 @@ export const book: JourneyBook = {
 
 /* The client asks for five on the card, in the order of the route: the Great
    Wall, the Terracotta Warriors, the giant pandas, the Three Gorges and the
-   Bund at night (page 82). All five are from the client's library of 17
-   December 2026. It has no Terracotta Warriors: Xi'an's Tang Paradise at
-   night stands second (PICTURE WANTED). The fourth, Marc's picture of a
-   gorge, is 1200 pixels wide: enough for a card, never for its lead. No file
-   twice: the card's pictures are told apart by their file. */
+   Bund at night (page 82). They are from the client's library of 17 December
+   2026, the Warriors from Marc's review of 26 December 2026. The fourth,
+   Marc's picture of a gorge, is 1200 pixels wide: enough for a card, never
+   for its lead. No file twice: the card's pictures are told apart by their
+   file. */
 export const cardPhotos: CardPhoto[] = [
   {
     src: '/images/drive/china-great-wall-watchtower-sunset.jpg',
     alt: 'The Great Wall of China climbing over green hills to a watchtower as the sun sets behind the mountains',
   },
-  // Xi'an, in place of the Terracotta Warriors
+  // Xi'an
   {
-    src: '/images/drive/china-xian-tang-paradise-night.jpg',
-    alt: 'A pavilion in Tang Paradise park, Xi’an, lit in gold against the night sky',
+    src: '/images/drive/china-xian-terracotta-warriors-pit.jpg',
+    alt: 'The Terracotta Warriors near Xi’an: rows of clay soldiers in the long trenches of the great excavation hall',
+    pos: '80% 72%',
   },
   // Chengdu
   {

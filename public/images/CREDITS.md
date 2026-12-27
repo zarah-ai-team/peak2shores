@@ -436,11 +436,11 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-the-omnia-zermatt-09` | hotels/the-omnia-zermatt/09-lounge.jpg | [the-omnia.com](https://the-omnia.com/en/dine) | The Omnia, Zermatt |
 | `hotel-the-omnia-zermatt-10` | hotels/the-omnia-zermatt/10-matterhorn.jpg | [the-omnia.com](https://the-omnia.com/en) | The Omnia, Zermatt |
 | `hotel-the-omnia-zermatt-11` | hotels/the-omnia-zermatt/11-lodge-by-day.jpg | [the-omnia.com](https://the-omnia.com/en) | The Omnia, Zermatt |
-| `hotel-victoria-isabella-01` | hotels/victoria-isabella/01-ship-on-the-yangtze.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-victoria-isabella-02` | hotels/victoria-isabella/02-atrium-lobby.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
-| `hotel-victoria-isabella-03` | hotels/victoria-isabella/03-cabin-with-twin-beds.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-victoria-isabella-04` | hotels/victoria-isabella/04-cabin.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-victoria-isabella-05` | hotels/victoria-isabella/05-dining-room.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
+| `hotel-victoria-isabella-06` | hotels/victoria-isabella/06-ship-on-the-river.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
+| `hotel-victoria-isabella-07` | hotels/victoria-isabella/07-cabin-with-balcony.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-villa-aminta-stresa-01` | hotels/villa-aminta-stresa/01-villa-and-isola-bella.jpg | [villa-aminta.it](https://www.villa-aminta.it/) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-02` | hotels/villa-aminta-stresa/02-junior-suite-lake-view.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/luxury-hotel-rooms-lake-maggiore-view/junior-suite-lake-view) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-03` | hotels/villa-aminta-stresa/03-veranda.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
@@ -464,7 +464,6 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-villa-athena-agrigento-10` | hotels/villa-athena-agrigento/10-terrazza-at-night.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/terrazza-degli-dei-restaurant-agrigento) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-11` | hotels/villa-athena-agrigento/11-federico-ii.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/federico-ii-restaurant-temples-terrace) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-12` | hotels/villa-athena-agrigento/12-private-entrance.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/private-access-valley-of-temples-agrigento) | Villa Athena Resort |
-| `hotel-waldorf-astoria-shanghai-01` | hotels/waldorf-astoria-shanghai/01-hotel-on-the-bund-at-dusk.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-waldorf-astoria-shanghai-02` | hotels/waldorf-astoria-shanghai/02-columned-lobby.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-waldorf-astoria-shanghai-03` | hotels/waldorf-astoria-shanghai/03-lobby.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-waldorf-astoria-shanghai-04` | hotels/waldorf-astoria-shanghai/04-room-with-pudong-view.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
@@ -472,6 +471,17 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-waldorf-astoria-shanghai-06` | hotels/waldorf-astoria-shanghai/06-chinese-restaurant.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-waldorf-astoria-shanghai-07` | hotels/waldorf-astoria-shanghai/07-breakfast-restaurant.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-waldorf-astoria-shanghai-08` | hotels/waldorf-astoria-shanghai/08-spa-treatment-room.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
+| `hotel-waldorf-astoria-shanghai-09` | hotels/waldorf-astoria-shanghai/09-heritage-building-at-dusk.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
+| `hotel-wyndham-grand-yichang-01` | hotels/wyndham-grand-yichang/01-hotel-tower-above-the-yangtze.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-02` | hotels/wyndham-grand-yichang/02-lobby-reception.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-03` | hotels/wyndham-grand-yichang/03-lobby-lounge-at-dusk.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-04` | hotels/wyndham-grand-yichang/04-room-with-river-view.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-05` | hotels/wyndham-grand-yichang/05-twin-room-with-city-view.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-06` | hotels/wyndham-grand-yichang/06-chinese-restaurant-river-view.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-07` | hotels/wyndham-grand-yichang/07-breakfast-restaurant.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-08` | hotels/wyndham-grand-yichang/08-bar.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-09` | hotels/wyndham-grand-yichang/09-indoor-pool.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
+| `hotel-wyndham-grand-yichang-10` | hotels/wyndham-grand-yichang/10-indoor-pool-at-sunset.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
 
 ## Photographs from the places we visit
 

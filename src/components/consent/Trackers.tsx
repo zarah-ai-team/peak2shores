@@ -17,7 +17,11 @@ type FbqStub = ((...args: unknown[]) => void) & {
   push: FbqStub;
   loaded: boolean;
   version: string;
+  disablePushState?: boolean;
 };
+
+/** Its address names a guest's booking: nothing is loaded there, and no visit to it is counted. */
+const UNCOUNTED = '/accept-terms';
 
 /** Each tracker's script goes in once per page load, however often consent changes. */
 const started = { ga: false, meta: false, gtm: false };
@@ -76,6 +80,9 @@ function loadMeta(w: TrackerWindow, id: string) {
     fbq.push = fbq;
     fbq.loaded = true;
     fbq.version = '2.0';
+    // The pixel would count every change of the address by itself, /accept-terms
+    // among them. Later pages are counted below, each once.
+    fbq.disablePushState = true;
     fbq.queue = [];
     w.fbq = fbq;
     if (!w._fbq) w._fbq = fbq;
@@ -127,6 +134,7 @@ export function Trackers() {
     const before = was.current;
     was.current = consent;
     if (consent === 'granted') {
+      if (pathname === UNCOUNTED) return;
       if (trackers.ga) loadGa(w, trackers.ga);
       if (trackers.meta) loadMeta(w, trackers.meta);
       if (trackers.gtm) loadGtm(w, trackers.gtm);
@@ -145,7 +153,7 @@ export function Trackers() {
       clearTrackerCookies();
       window.location.reload();
     }
-  }, [consent]);
+  }, [consent, pathname]);
 
   // The pixel counts the first page itself (loadMeta); later pages of the
   // visit are drawn without a page load, so each is counted here.
@@ -154,6 +162,8 @@ export function Trackers() {
     const previous = lastPath.current;
     lastPath.current = pathname;
     if (previous === null || previous === pathname) return;
+    // The page after it is counted as the tags load (loadMeta).
+    if (previous === UNCOUNTED || pathname === UNCOUNTED) return;
     if (started.meta) (window as TrackerWindow).fbq?.('track', 'PageView');
   }, [pathname]);
 

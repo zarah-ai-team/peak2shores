@@ -15,8 +15,8 @@ export const hotel: HotelRecord = {
   tabs: [
     {
       id: 'hotel',
-      // Marc's description (his brief of 1 December 2026), word for word.
-      text: 'A contemporary luxury hotel that offers a refined contrast to Xi’an’s extraordinary imperial heritage. Elegant interiors and elevated hospitality provide a relaxing retreat after discovering the treasures of China’s ancient Silk Road capital.',
+      // Marc's description (his review of 26 December 2026), word for word.
+      text: 'Inspired by the rich heritage of one of China’s great ancient capitals, The Ritz-Carlton, Xi’an brings together contemporary sophistication, thoughtful Chinese design elements and exceptional hospitality. A refined retreat from which to discover the fascinating legacy of the Silk Road.',
     },
     {
       id: 'rooms',
@@ -31,23 +31,27 @@ export const hotel: HotelRecord = {
       text: 'A spa that takes a whole floor, with a zen garden, couples’ suites and a pool; the hotel also has an indoor pool and a fitness center.',
     },
   ],
-  /* The hotel's own photographs, from the client's Content Library (Ishika's
-     email of 13 December 2026: its folders Hotel and exterior, Rooms, Dining,
-     Spa pool and fitness), with the credit line as she gives it. They replace
-     the photograph of Beijing that stood in until they arrived. */
+  /* The hotel's own photographs. The card and the first of them are the lobby
+     with its lattice screens (Marc's review of 26 December 2026); the hotel
+     from outside comes last. */
   photos: shots(
     'Photo: © The Ritz-Carlton, Xi’an',
     'https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/',
     [
       {
-        src: '/images/hotels/ritz-carlton-xian/01-hotel-at-dusk.jpg',
-        alt: 'The Ritz-Carlton, Xi’an at dusk: the hotel’s tower of dark glass and pale stone with its lit sign at the top, apartment towers of the city around it',
+        src: '/images/hotels/ritz-carlton-xian/03-lobby-staircase.jpg',
+        alt: 'The lobby staircase: lit steps rising beside tall lattice screens, a tree sculpture and armchairs before windows onto greenery',
         width: 2560,
-        height: 1920,
+        height: 1672,
         tab: 'hotel',
         card: true,
-        // Taller than the card and the gallery: the cut keeps the sign and the roof.
-        pos: '50% 12%',
+      },
+      {
+        src: '/images/hotels/ritz-carlton-xian/04-lobby.jpg',
+        alt: 'The lobby: sofas and armchairs around a long open fire, dark columns and lattice screens high above',
+        width: 2560,
+        height: 1800,
+        tab: 'hotel',
       },
       {
         src: '/images/hotels/ritz-carlton-xian/02-entrance-and-sculpture.jpg',
@@ -57,18 +61,13 @@ export const hotel: HotelRecord = {
         tab: 'hotel',
       },
       {
-        src: '/images/hotels/ritz-carlton-xian/03-lobby-staircase.jpg',
-        alt: 'The lobby staircase: lit steps rising beside tall lattice screens, a tree sculpture and armchairs before windows onto greenery',
+        src: '/images/hotels/ritz-carlton-xian/01-hotel-at-dusk.jpg',
+        alt: 'The Ritz-Carlton, Xi’an at dusk: the hotel’s tower of dark glass and pale stone with its lit sign at the top, apartment towers of the city around it',
         width: 2560,
-        height: 1672,
+        height: 1920,
         tab: 'hotel',
-      },
-      {
-        src: '/images/hotels/ritz-carlton-xian/04-lobby.jpg',
-        alt: 'The lobby: sofas and armchairs around a long open fire, dark columns and lattice screens high above',
-        width: 2560,
-        height: 1800,
-        tab: 'hotel',
+        // Taller than the gallery: the cut keeps the sign and the roof.
+        pos: '50% 12%',
       },
       {
         src: '/images/hotels/ritz-carlton-xian/05-deluxe-room.jpg',

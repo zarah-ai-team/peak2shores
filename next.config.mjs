@@ -46,6 +46,19 @@ export const legacyRedirects = [
   { source: '/journeys/the-italian-experience', destination: '/journeys/italy-uncovered' },
 ];
 
+/* The flyers' first file names, online on 27 December 2026 before each was given
+   a name that begins with Peaks2Shores. */
+const flyerRedirects = [
+  ['china-reimagined', 'China-Reimagined'],
+  ['italy-uncovered', 'Italy-Uncovered'],
+  ['swiss-elegance', 'Swiss-Elegance'],
+  ['adriatic-collection', 'The-Adriatic-Collection'],
+  ['rhythm-of-southern-africa', 'The-Rhythm-of-Southern-Africa'],
+].map(([from, to]) => ({
+  source: `/flyers/${from}.pdf`,
+  destination: `/flyers/Peaks2Shores-${to}.pdf`,
+}));
+
 /* Preview and staging copies (Vercel previews, Netlify deploy previews) —
    never indexed. Mirrors src/lib/env.ts. */
 const isProduction = process.env.VERCEL_ENV
@@ -101,7 +114,7 @@ const nextConfig = {
         destination: 'https://peaks2shores.com/:path*',
         statusCode: 301,
       },
-      ...legacyRedirects.map((r) => ({ ...r, statusCode: 301 })),
+      ...[...legacyRedirects, ...flyerRedirects].map((r) => ({ ...r, statusCode: 301 })),
     ];
   },
   /* The Journey Book: the stand-alone, page-turning coming-soon page kept in

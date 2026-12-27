@@ -19,9 +19,10 @@ import './difference.css';
  * The first three points are the journey's own (`items`). The last three and
  * the closing quote are the same on every journey, word for word: both are
  * held once, in lib/journeyDifference.ts, and a journey's own `shared` or
- * `closing` is not read, so no journey can drift from them. The introduction
- * is the journey's own (`intro`). Copy is the client's; nothing here adds to
- * it.
+ * `closing` is not read, so no journey can drift from them. A journey for
+ * which Marc writes all six points shows those six alone (China Reimagined),
+ * and closes on the same quote. The introduction is the journey's own
+ * (`intro`). Copy is the client's; nothing here adds to it.
  *
  * `media` was the photograph beside the points; the page may still pass it,
  * and it is no longer shown.

@@ -1,0 +1,192 @@
+/*
+ * /accept-terms (AcceptTermsForm): on the pale blue ground of /plan, the words
+ * beside a white card that holds the two documents and the form, on top of the
+ * journey forms' look (journeys/forms/journey-forms.css, scoped to `.jf`).
+ * Every rule for the form is scoped `.jf.at`, so it wins by specificity
+ * whatever order the stylesheets load in.
+ */
+
+.at-page {
+  background: var(--color-stone);
+}
+.at-page .at-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 5.08vw, 6rem) clamp(4rem, 7vw, 7rem);
+}
+@media (min-width: 64rem) {
+  .at-page .at-in {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 5vw, 6rem);
+    align-items: start;
+  }
+}
+/* A laptop's rem is 14.4px: the small words, here and in the form, stop at 12px. */
+.at-page .at-label {
+  font-size: max(var(--type-label), 12px);
+}
+/* The title keeps to two lines beside the card, and with doubled text on a
+   phone its longest word still fits the line. */
+.at-page .page-title {
+  font-size: min(clamp(2.125rem, 3.6vw, 3.875rem), 13vw);
+}
+
+.jf.at {
+  min-width: 0;
+  padding: clamp(1.5rem, 2.4vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.75rem);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 2rem 4.5rem -1.5rem rgb(14 47 66 / 0.16);
+  overflow-wrap: break-word;
+}
+.jf.at .jf-label {
+  font-size: max(var(--type-label), 12px);
+}
+.jf.at :is(.jf-error, .jf-reply) {
+  font-size: max(0.8125rem, 12px);
+}
+
+/* -- The two documents ------------------------------------------------------ */
+.jf.at .at-read {
+  display: grid;
+  gap: 0.625rem;
+}
+.jf.at .at-read .jf-label {
+  margin: 0;
+}
+.jf.at .at-docs {
+  margin: 0;
+  padding: 0 min(1.125rem, 6vw);
+  border-radius: 0.875rem;
+  background: var(--color-panel);
+  list-style: none;
+}
+.jf.at .at-docs > li + li {
+  border-top: 1px solid var(--jf-rule);
+}
+/* A document's row: its name, then its version, beside it where there is room. */
+.jf.at .at-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding-block: 0.875rem;
+  color: var(--jf-ink);
+  text-decoration: none;
+}
+@container jf (width >= 34rem) {
+  .jf.at .at-doc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+/* With doubled text on a phone its longest word still fits its line. */
+.jf.at .at-doc-t {
+  font-family: var(--font-display);
+  font-size: min(1.1875rem, 8vw);
+  line-height: 1.25;
+}
+.jf.at .at-doc-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-acqua-deep);
+  text-underline-offset: 0.22em;
+}
+.jf.at .at-doc-t svg {
+  display: inline-block;
+  vertical-align: baseline;
+}
+.jf.at .at-doc-s {
+  font-size: max(0.8125rem, 12px);
+  line-height: 1.5;
+  color: var(--color-stone-text);
+}
+.jf.at .at-doc-s b {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--jf-ink);
+}
+@media (hover: hover) {
+  .jf.at a.at-doc:hover {
+    color: var(--color-acqua-text);
+  }
+}
+
+/* -- The tick box: its sentence takes several lines, the box stands on the first -- */
+.jf.at .jf-consent {
+  align-items: flex-start;
+  font-size: max(0.9375rem, 14px);
+  color: var(--jf-ink);
+}
+.jf.at .jf-consent input {
+  margin-top: 0.0625rem;
+}
+
+/* -- The result --------------------------------------------------------------- */
+/* With doubled text an email address is wider than a phone's card. */
+.jf.at .jf-done {
+  overflow-wrap: anywhere;
+}
+.jf.at .jf-done-h {
+  max-width: none;
+}
+.jf.at .jf-done-h span {
+  display: inline-block;
+}
+/* Where the form has made way for its result, or for the way by email, the words
+   beside it no longer ask for the box. */
+.at-page:has(.at-record, .at-copy) .at-ask {
+  display: none;
+}
+.jf.at .at-record {
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid var(--jf-rule);
+}
+.jf.at .at-record > div {
+  display: grid;
+  gap: 0.125rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--jf-rule);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.jf.at .at-record dt {
+  color: var(--jf-muted);
+}
+.jf.at .at-record dd {
+  min-width: 0;
+  margin: 0;
+}
+@container jf (width >= 34rem) {
+  .jf.at .at-record > div {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  }
+}
+/* The words of the email, to read and to copy. */
+.jf.at .at-copy {
+  width: 100%;
+  max-width: none;
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.875rem;
+  background: var(--color-panel);
+  white-space: pre-line;
+}
+
+/* Without JavaScript the form cannot be sent (lib/intro sets `data-js`). */
+html:not([data-js]) .jf.at .jf-form {
+  display: none;
+}
+@media (forced-colors: active) {
+  .jf.at,
+  .jf.at .at-docs,
+  .jf.at .at-copy {
+    border: 1px solid CanvasText;
+  }
+  /* The halo that marks the field in use is a shadow, which this mode leaves out. */
+  .jf.at .jf-control:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

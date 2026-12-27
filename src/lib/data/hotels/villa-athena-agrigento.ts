@@ -71,6 +71,8 @@ export const hotel: HotelRecord = {
         width: 1920,
         height: 1280,
         tab: 'rooms',
+        // The temple stays whole in a low window's wide frame.
+        pos: '50% 15%',
         source:
           'https://www.hotelvillaathena.it/en/rooms-suites-temple-view-agrigento/temple-view-room',
       },

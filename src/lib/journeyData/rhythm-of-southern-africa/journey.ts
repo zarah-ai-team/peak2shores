@@ -33,6 +33,11 @@ import { experience, type Journey } from '@/lib/journeyTypes';
  * photographs of Chapters One and Three the evenings the client's Content
  * Library covers (the sunset catamaran, GOLD Restaurant, The Boma), each
  * credited in `photoCredits`.
+ *
+ * His review of 26 December 2026 gives two stays their own picture: Cape
+ * Town the travelers in the yellow frame before Table Mountain, beside the
+ * stay's row; Victoria Falls the sunset on the Zambezi, which stands among
+ * its chapter's photographs.
  */
 export const journey: Journey = {
   slug: 'rhythm-of-southern-africa',
@@ -194,7 +199,10 @@ export const journey: Journey = {
               'Discover the Cape Peninsula, from Chapman’s Peak Drive and Cape Point to the African penguins of Boulders Beach.',
               'Savor the Cape Winelands, then an evening of food, music and rhythm at GOLD Restaurant.',
             ],
-            media: 'sa-cape-town',
+            // Marc's picture for the stay, beside its row: the chapter's three
+            // photographs above it stay as they are.
+            media: 'dr-south-africa-guests-table-mountain-frame',
+            showMedia: true,
             days: [
               {
                 n: 1,
@@ -292,13 +300,13 @@ export const journey: Journey = {
         title: 'Chapter Three – Victoria Falls',
         subtitle: 'The Wonders of the Zambezi & Beyond',
         // Under the chapter's large photograph, its first and last evenings:
-        // the sunset on the Zambezi of Day 8 (Marc's Drive) and the dancers
-        // of The Boma, the farewell dinner of Day 11 (the Victoria Falls
-        // Safari Collection's own photograph; its credit is in
+        // the sunset on the Zambezi of Day 8 (Marc's picture for the stay)
+        // and the dancers of The Boma, the farewell dinner of Day 11 (the
+        // Victoria Falls Safari Collection's own photograph; its credit is in
         // `photoCredits`).
         photos: [
           'dr-zimbabwe-victoria-falls-aerial',
-          'sa-zambezi',
+          'dr-zimbabwe-zambezi-sunset-boats',
           'dr-zimbabwe-boma-dinner-dancers',
         ],
         stays: [
@@ -312,7 +320,8 @@ export const journey: Journey = {
               'Cross into Zambia for the Elephant Café, and into Botswana for Chobe by land and water.',
               'Discover Victoria Falls, The Smoke That Thunders, before a farewell Boma dinner.',
             ],
-            media: 'sa-victoria-falls',
+            // One of the chapter's photographs above, so not shown again here.
+            media: 'dr-zimbabwe-zambezi-sunset-boats',
             days: [
               {
                 n: 8,

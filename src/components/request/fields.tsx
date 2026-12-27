@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode, Ref } from 'react';
+import { LEGAL } from '@/lib/data/legal';
 import { privacyConsent } from '@/lib/forms';
 
 /* The parts the request and "Notify me" pop-ups share, in the journey forms'
@@ -91,13 +92,13 @@ export function NewTab() {
 }
 
 /**
- * "Read the Booking Terms". It opens in a new tab, as the Privacy Policy
- * does, so the form and what was typed in it are still here.
+ * "Read the Booking Terms & Conditions". It opens in a new tab, as the Privacy
+ * Policy does, so the form and what was typed in it are still here.
  */
 export function BookingTermsLink() {
   return (
-    <Link href="/booking-terms" target="_blank" rel="noopener" className="jf-link">
-      Read the Booking Terms
+    <Link href={LEGAL.bookingTerms.href} target="_blank" rel="noopener" className="jf-link">
+      Read the {LEGAL.bookingTerms.title}
       <span className="sr-only"> (opens in a new tab)</span>
       <NewTab />
     </Link>

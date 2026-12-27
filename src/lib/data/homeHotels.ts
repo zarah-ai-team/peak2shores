@@ -48,10 +48,11 @@ export const staysNote = [
 ];
 
 /**
- * The opening line of "Where you'll stay" on every journey page: the
- * client's standard hotel introduction (S1 of the copy document of 5
- * December 2026). Marc's ruling of 7 December: the same line on every page,
- * so the section shows it whatever a journey's own `staysIntro` says.
+ * The opening line of "Where you'll stay" on the journey pages: the client's
+ * standard hotel introduction (S1 of the copy document of 5 December 2026),
+ * the same line on every page (Marc's ruling of 7 December), unless he writes
+ * a journey one of its own (`staysIntro` in its record: China Reimagined's,
+ * which speaks of its cruise too).
  */
 export const staysOpening =
   'Handpicked luxury properties, selected for their character, exceptional hospitality and authentic sense of place.';

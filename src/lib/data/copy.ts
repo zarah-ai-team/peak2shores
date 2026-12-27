@@ -69,7 +69,7 @@ export const reasons = [
   {
     n: '01',
     title: 'Small by design',
-    body: 'Intimate luxury group journeys shared with a small circle of fellow travelers — or a private journey designed entirely around the way you love to travel.',
+    body: 'Intimate luxury group journeys shared with a small circle of fellow travelers — or a Private Journey designed entirely around the way you love to travel.',
   },
   {
     n: '02',
@@ -348,9 +348,19 @@ export type ExperiencePhoto = {
   place?: string;
   /** Where its frame crops it (CSS object-position). */
   pos?: string;
-  /** Closer in on that point, in a laptop's wide frame. */
-  zoom?: number;
 };
+
+/**
+ * One of a pillar's three cards: a signature experience, by its journey
+ * (`title`, a part of the title, where a journey has two under the same
+ * pillar); or a card of this page's own, for a moment its journey tells in the
+ * itinerary: its title, its photograph and where it leads on the journey's
+ * page (`at`, the end of the address: an anchor, before it the day of the
+ * journey the moment belongs to).
+ */
+export type PillarCard =
+  | { journey: string; title?: string }
+  | { journey: string; title: string; media: MediaKey; at: string };
 
 /**
  * One of the four pillars of every journey (Marc's point 45, 28 Nov 2026),
@@ -365,13 +375,12 @@ export type Experience = {
   body: string;
   photo: ExperiencePhoto;
   /**
-   * Its three signature experiences, by their journey; `title`, a part of the
-   * title, where a journey has two under the same pillar. Their words and
-   * photographs are the journeys' own (content/index, getSignatureExperiences),
-   * so what Marc changes there changes here. The place of a journey that has
-   * left or been withdrawn goes to the pillar's next one.
+   * Its three cards. A signature experience's words and photograph are its
+   * journey's own (content/index, getSignatureExperiences), so what Marc
+   * changes there changes here. The place of a journey that has left or been
+   * withdrawn goes to the pillar's next one.
    */
-  signature: { journey: string; title?: string }[];
+  signature: PillarCard[];
 };
 
 /**
@@ -400,7 +409,14 @@ export const experiences: Experience[] = [
     },
     signature: [
       { journey: 'swiss-elegance' },
-      { journey: 'china-reimagined' },
+      // Marc's title and photograph (his review of 26 December 2026). The
+      // Winelands are Day 4 of the journey, in its first stay.
+      {
+        journey: 'rhythm-of-southern-africa',
+        title: 'Savoring the Cape Winelands',
+        media: 'dr-south-africa-guests-la-motte-tasting',
+        at: '#day-4',
+      },
       { journey: 'soul-of-sicily' },
     ],
   },
@@ -485,24 +501,30 @@ export type HorizonJourney = {
 };
 
 /**
- * The journeys in the making: first the Journey Book's, in its order ("Our
- * curated collection", pages 21-28), each with the Journey Book's own
- * photograph; then Thailand, India, Egypt and Peru (the user's list of 26
- * December 2026), named by Marc but for India. One list for every page: "More to
- * come" on /destinations (Ishika's notes of 24 and 28 Nov 2026), "Upcoming
- * Journeys" on /journeys, and the safaris among them on /experiences/safari;
- * each until its journey (`journey`) is in the catalog.
+ * The journeys in the making, in Marc's order (his review of 26 December
+ * 2026). One list for every page: "More to come" on /destinations (Ishika's
+ * notes of 24 and 28 Nov 2026), "Upcoming Journeys" on /journeys, and the
+ * safaris among them on /experiences/safari; each until its journey
+ * (`journey`) is in the catalog, as those of the last two are.
+ *
+ * Andalusia & Morocco, Australia & New Zealand, Southern Italy and China are
+ * the Journey Book's ("Our curated collection", pages 21-28), with its own
+ * photographs, and Kenya & Tanzania with another. Egypt, Peru, Thailand and
+ * India are not in it (the user's list of 26 December 2026): the names and
+ * lines of the first three are Marc's (his review of 24 December 2026), and
+ * so are Egypt's and Thailand's photographs; Peru's is a free stock one,
+ * chosen for the light the others are in (the user's note of 27 December
+ * 2026). India's line is ours.
  */
 export const horizon: HorizonJourney[] = [
   {
-    slug: 'southern-italy',
-    place: 'Southern Italy',
-    title: 'Experience La Dolce Vita in Southern Italy',
-    line: 'From Puglia to the Amalfi Coast and the allure of Capri.',
-    journey: 'dolce-vita-southern-italy',
+    slug: 'egypt',
+    place: 'Egypt',
+    title: 'Ancient Splendors & the Magic of the Nile',
+    line: 'From Cairo’s legendary pyramids to the magnificent temples of Luxor and the timeless beauty of the Nile.',
     photo: {
-      src: '/journey-book/img/positano.jpg',
-      alt: 'Positano on the Amalfi Coast from the sea',
+      src: '/images/drive/egypt-cairo-pyramid-camel.jpg',
+      alt: 'A traveler on a camel with an embroidered saddle before one of the pyramids of Giza, under a blue sky',
       pos: '62% 50%',
     },
   },
@@ -517,8 +539,6 @@ export const horizon: HorizonJourney[] = [
       pos: '40% 40%',
     },
   },
-  // The Rhythm of Southern Africa is no longer in the making: it has its page
-  // (rhythm-of-southern-africa) and is booking now (Marc's email of 28 Nov 2026).
   {
     slug: 'kenya-tanzania',
     place: 'Kenya & Tanzania',
@@ -534,16 +554,14 @@ export const horizon: HorizonJourney[] = [
     },
   },
   {
-    slug: 'china',
-    place: 'China',
-    title: 'China Reimagined',
-    line: 'Where ancient wonders meet modern marvels.',
-    // Its page (the client's copy document of 5 December 2026): while that
-    // journey is in the catalog, China is no longer "coming soon".
-    journey: 'china-reimagined',
+    slug: 'peru',
+    place: 'Peru',
+    title: 'From the Andes to the Heart of the Inca Empire',
+    line: 'Discover Lima’s celebrated culinary heritage, the enchanting Sacred Valley and the mystical wonders of Machu Picchu.',
     photo: {
-      src: '/journey-book/img/china.jpg',
-      alt: 'The Temple of Heaven in Beijing framed by a painted gateway and a paper parasol',
+      src: '/images/journeys/jy-peru-machu-picchu-sunrise.jpg',
+      alt: 'The first sun on the terraces of Machu Picchu and the peak of Huayna Picchu, the blue ridges of the Andes behind them',
+      pos: '24% 50%',
     },
   },
   {
@@ -557,11 +575,6 @@ export const horizon: HorizonJourney[] = [
       pos: '0% 50%',
     },
   },
-  // The next four are not in the Journey Book (the user's note of 26 December
-  // 2026). The names and lines of Thailand, Egypt and Peru are Marc's (his
-  // review of 24 December 2026), and so are Thailand's and Egypt's
-  // photographs; Peru's is a free stock one, chosen for the light the others
-  // are in (the user's note of 27 December 2026). India's line is ours.
   {
     slug: 'thailand',
     place: 'Thailand',
@@ -583,26 +596,31 @@ export const horizon: HorizonJourney[] = [
       pos: '20% 50%',
     },
   },
+  // The Rhythm of Southern Africa is no longer in the making: it has its page
+  // (rhythm-of-southern-africa) and is booking now (Marc's email of 28 Nov 2026).
   {
-    slug: 'egypt',
-    place: 'Egypt',
-    title: 'Ancient Splendors & the Magic of the Nile',
-    line: 'From Cairo’s legendary pyramids to the magnificent temples of Luxor and the timeless beauty of the Nile.',
+    slug: 'southern-italy',
+    place: 'Southern Italy',
+    title: 'Experience La Dolce Vita in Southern Italy',
+    line: 'From Puglia to the Amalfi Coast and the allure of Capri.',
+    journey: 'dolce-vita-southern-italy',
     photo: {
-      src: '/images/drive/egypt-cairo-pyramid-camel.jpg',
-      alt: 'A traveler on a camel with an embroidered saddle before one of the pyramids of Giza, under a blue sky',
+      src: '/journey-book/img/positano.jpg',
+      alt: 'Positano on the Amalfi Coast from the sea',
       pos: '62% 50%',
     },
   },
   {
-    slug: 'peru',
-    place: 'Peru',
-    title: 'From the Andes to the Heart of the Inca Empire',
-    line: 'Discover Lima’s celebrated culinary heritage, the enchanting Sacred Valley and the mystical wonders of Machu Picchu.',
+    slug: 'china',
+    place: 'China',
+    title: 'China Reimagined',
+    line: 'Where ancient wonders meet modern marvels.',
+    // Its page (the client's copy document of 5 December 2026): while that
+    // journey is in the catalog, China is no longer "coming soon".
+    journey: 'china-reimagined',
     photo: {
-      src: '/images/journeys/jy-peru-machu-picchu-sunrise.jpg',
-      alt: 'The first sun on the terraces of Machu Picchu and the peak of Huayna Picchu, the blue ridges of the Andes behind them',
-      pos: '24% 50%',
+      src: '/journey-book/img/china.jpg',
+      alt: 'The Temple of Heaven in Beijing framed by a painted gateway and a paper parasol',
     },
   },
 ];

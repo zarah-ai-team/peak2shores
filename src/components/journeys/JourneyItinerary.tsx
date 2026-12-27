@@ -4,7 +4,7 @@ import { hotelByName } from '@/lib/data/hotels';
 import type { FlyerStay } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import type { DayView } from './JourneyDays';
-import { frameRoute, legKey, modeLabel, routeLegs } from './JourneyMap';
+import { frameRoute, modeLabel, routeLegs } from './JourneyMap';
 import { RouteLive, type RouteStep } from './RouteLive';
 import './itinerary.css';
 
@@ -80,9 +80,12 @@ const names = (a: string, b: string) => {
 /**
  * A chapter's heading as every journey words it, "Chapter One – Cape Town"
  * (ruling R25): a no-break space before the dash, so the dash never starts a
- * line of its own at any width.
+ * line of its own at any width. A line break after the dash in the data keeps
+ * the chapter's name together: where the two do not fit one line, the name
+ * starts the next ("The Wonders of Imperial China", never "Chapter One – The"
+ * over "Wonders of Imperial China"). RouteLive draws it so.
  */
-const chapterTitle = (title: string) => title.replace(/ ([–—]) /g, '\u00a0$1 ');
+const chapterTitle = (title: string) => title.replace(/ ([–—])(?=\s)/g, '\u00a0$1');
 
 /**
  * A place's name on its tab, its hyphenated words kept whole on a narrow
@@ -90,6 +93,13 @@ const chapterTitle = (title: string) => title.replace(/ ([–—]) /g, '\u00a0$1
  * which has no width and is not read out, after each hyphen.
  */
 const tabName = (place: string) => place.replace(/-/g, '-\u2060');
+
+/**
+ * A stay's line, its hotel's name never broken at a hyphen ("2 nights at The
+ * Ritz-" over "Carlton, Xi’an") nor after "St.".
+ */
+const hotelLine = (line: string, hotel?: string) =>
+  hotel ? line.replace(hotel, tabName(hotel).replace(/\bSt\. /g, 'St.\u00a0')) : line;
 
 /**
  * The itinerary, stay by stay, after the design sample "Itinerary": a dark
@@ -264,11 +274,13 @@ export function JyItinerary({
      large photographs and the stay is the chapter's one overnight stay, or
      its one stay: the chapter's photograph is the stay's too (ruling R28;
      the client's review of 9 December 2026, paragraph 600). The stay keeps
-     its photograph in the data, though no page draws it at present. */
+     its photograph in the data, though no page draws it at present. A stay
+     that asks for it (`showMedia`) shows its own there too: another picture
+     than the chapter's (the Sichuan opera under the pandas of Chengdu). */
   const ownPhoto = (stay: FlyerStay, p: number, src: string | undefined) => {
     const big = partPhotos[p];
     if (!src || big.some((x) => x.src === src)) return false;
-    if (!big.length) return true;
+    if (!big.length || stay.showMedia) return true;
     const all = flyer.parts[p].stays;
     const overnight = all.filter((s) => s.nights).length;
     return !(all.length === 1 || (stay.nights && overnight === 1));
@@ -301,7 +313,7 @@ export function JyItinerary({
       pin: i >= 0 ? route[i].name : stay.place,
       days,
       nights: n ? `${n} ${n === 1 ? 'night' : 'nights'}` : '',
-      tagline: stay.tagline,
+      tagline: hotelLine(stay.tagline, hotel?.name),
       intro: stay.intro,
       doing: stay.doing,
       program: stay.days?.length ? daysOf(stay, hotel, flyer.hotels) : undefined,
@@ -377,7 +389,7 @@ export function JyItinerary({
       label={`Map of ${journey.region}, ${journey.country}: the route from ${ends}${arrivalWords}`}
       summary={`${slept} stays · ${nights} nights`}
       ends={ends}
-      legend={modes.map((mode) => ({ mode, label: modeLabel[mode], d: legKey(mode) }))}
+      legend={modes.map((mode) => ({ mode, label: modeLabel[mode] }))}
       arrival={arrival}
       end={`Day ${journey.days}`}
       before={before}

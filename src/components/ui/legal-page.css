@@ -1,0 +1,283 @@
+/*
+ * The legal pages (LegalPage): what the shared classes do not cover, and the
+ * print style. Every rule is scoped to the component's own classes, so it
+ * holds whatever order the stylesheets arrive in.
+ */
+
+/* -- The page: title, introduction, the column beside the text, the text ---- */
+
+/* The shared size; with doubled text on a phone the longest word of a title
+   still fits its line. */
+.lgl .page-title {
+  font-size: min(clamp(2.125rem, 3.6vw, 4.25rem), 15vw);
+}
+.lgl .lgl-intro {
+  margin-top: 1.5rem;
+}
+.lgl .lgl-side {
+  margin-top: calc(2 * var(--spacing-block));
+}
+/* The date stays in one piece. */
+.lgl .lgl-date time {
+  white-space: nowrap;
+}
+.lgl .lgl-text {
+  margin-top: 2.5rem;
+}
+@media (min-width: 64rem) {
+  /* The column stands beside both the introduction and the text, and stays
+     while they are read. Contents taller than the window scroll by themselves
+     there; the room at the edges is for the focus ring. */
+  .lgl .lgl-intro {
+    margin-top: calc(2 * var(--spacing-block));
+  }
+  .lgl .lgl-side {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    grid-row: 2 / span 2;
+    grid-column-start: 1;
+    align-self: start;
+    max-height: calc(100svh - var(--nav-h) - 2.5rem);
+    margin-inline: -0.5rem;
+    padding: 0 0.5rem 0.5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+
+/* -- The text -------------------------------------------------------------- */
+
+.lgl .lgl-intro > * + *,
+.lgl .lgl-part > .prose-body + .prose-body {
+  margin-top: 1rem;
+}
+/* A long address or a long word never widens a narrow page, or large text. */
+.lgl {
+  overflow-wrap: break-word;
+}
+
+.lgl .lgl-list {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.lgl .lgl-list > li {
+  padding-left: 0.25rem;
+}
+.lgl .lgl-list > li + li {
+  margin-top: 0.25rem;
+}
+.lgl .lgl-list > li::marker {
+  color: var(--color-brand);
+}
+
+/* Names and their meanings (the three departure statuses): a ruled list, the
+   name beside its meaning, or above it where the screen is narrow. */
+.lgl .lgl-means {
+  border-top: 1px solid var(--color-line);
+}
+.lgl .lgl-means > div {
+  display: grid;
+  gap: 0.125rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+@media (min-width: 40rem) {
+  .lgl .lgl-means > div {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+}
+.lgl .lgl-means dt {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.lgl .lgl-means dd {
+  margin: 0;
+}
+
+.lgl .lgl-address {
+  font-style: normal;
+}
+.lgl .lgl-address > span {
+  display: block;
+}
+
+/* To a finger a link in the text is 44px tall. The padding of words in a line
+   takes no room, so the lines stay where they are; those of an address stand
+   further apart instead, so that its two links do not lie over each other. */
+@media (pointer: coarse) {
+  .lgl .prose-link {
+    padding-block: calc((2.75rem - 1.25em) / 2);
+  }
+  .lgl .lgl-address > span:has(a) {
+    line-height: 2.75rem;
+  }
+}
+
+/* -- The column beside the text -------------------------------------------- */
+
+.lgl .lgl-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--color-body);
+}
+.lgl .lgl-print > svg {
+  flex-shrink: 0;
+  width: max(16px, 1.15em);
+  height: auto;
+}
+.lgl .lgl-print > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-acqua-deep);
+  text-underline-offset: 0.22em;
+}
+@media (hover: hover) {
+  .lgl .lgl-print:hover {
+    color: var(--color-brand-deep);
+  }
+}
+/* Without JavaScript there is nothing to press (lib/intro sets `data-js`). */
+html:not([data-js]) .lgl .lgl-print {
+  display: none;
+}
+
+@media (min-width: 64rem) and (pointer: fine) {
+  .lgl .lgl-print {
+    min-height: 2.25rem;
+  }
+  /* The rows of a long list stand closer, so that a laptop shows it whole. */
+  .lgl .lgl-toc[data-long] a {
+    min-height: 1.75rem;
+    padding-block: 0.25rem;
+  }
+}
+
+/* -- On paper -------------------------------------------------------------- */
+
+/* What only paper shows. */
+.lgl .lgl-paper {
+  display: none;
+}
+
+@page legal {
+  margin: 20mm 24mm 22mm;
+  @bottom-right {
+    content: counter(page) ' / ' counter(pages);
+    font:
+      8pt 'Helvetica Neue',
+      Arial,
+      sans-serif;
+    color: #000;
+  }
+}
+
+/* The words alone, black on white: the title, the introduction, the effective
+   date and the numbered sections. The header, the contact button and the
+   cookie banner are taken away for every page in globals.css. */
+@media print {
+  /* The header's room above the page goes with the header. */
+  html:has(.lgl) {
+    --nav-h: 0px;
+  }
+  body:has(.lgl) {
+    page: legal;
+    background: #fff;
+  }
+  body:has(.lgl) footer[data-ground],
+  .lgl .lgl-screen,
+  .lgl .lgl-print,
+  html:not([data-js]) .lgl .lgl-print {
+    display: none;
+  }
+  .lgl .lgl-paper {
+    display: inline;
+  }
+
+  .lgl {
+    --color-ink: #000;
+    --color-body: #000;
+    --color-muted: #000;
+    --color-brand: #000;
+    --color-line: #8c8c8c;
+    color: #000;
+  }
+  .lgl.container-site,
+  .lgl .measure {
+    max-width: none;
+    padding: 0;
+  }
+  .lgl .grid-site {
+    display: block;
+  }
+  .lgl .lgl-side {
+    position: static;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .lgl .kicker {
+    margin-bottom: 3mm;
+    font-size: 9pt;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .lgl .page-title {
+    font-size: 24pt;
+    line-height: 1.1;
+  }
+  .lgl .lgl-intro {
+    margin-top: 6mm;
+  }
+  .lgl .lgl-date {
+    margin-block: 5mm 8mm;
+    font-size: 10pt;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .lgl .lgl-text {
+    margin-top: 0;
+  }
+  .lgl .lgl-text > :is(.lgl-part, p) {
+    padding-block: 5mm;
+  }
+  .lgl .h5 {
+    margin-bottom: 2mm;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+  .lgl .prose-body,
+  .lgl .prose-body-sm {
+    font-size: 10pt;
+    line-height: 1.5;
+    break-inside: avoid;
+  }
+  .lgl .lgl-intro > * + *,
+  .lgl .lgl-part > .prose-body + .prose-body {
+    margin-top: 2.25mm;
+  }
+  .lgl .prose-link {
+    padding: 0;
+    text-decoration: none;
+  }
+  /* The end of a sheet never parts a paragraph, nor a list from the words
+     that open it. */
+  .lgl .lgl-text p:has(+ :is(ul, dl)) {
+    break-after: avoid;
+  }
+  .lgl .lgl-means > div {
+    grid-template-columns: 30mm minmax(0, 1fr);
+    padding-block: 1.5mm;
+  }
+  .lgl .lgl-address > span:has(a) {
+    line-height: inherit;
+  }
+}

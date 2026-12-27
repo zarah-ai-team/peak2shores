@@ -6,25 +6,21 @@ import { chinaDepartures } from './dates';
 /*
  * China Reimagined, the seventh journey: 15 days from Beijing to Shanghai.
  *
- * Its words are the client's: the 92-page copy document of 5 December 2026
- * (pages 81-92, a draft Marc has still to sign off), read with his rulings of
- * 7 and 12 December: 15 days, Day 1 the arrival in Beijing (the document's
- * Day 1, the flight from the United States, is dropped and its days are
- * renumbered); The St. Regis Chengdu; the optional day in Suzhou is shown;
- * the Victoria Isabella is named in the hotels' note. Where the document is
- * silent (the Beijing hotel's full name), Marc's own brief of 1 December 2026
- * fills in. No rate yet. The overview's words, Marc's note, the overview's
- * five pictures, the names on the hero's timeline and the "&" in its dates
- * are Marc's own review of 26 December 2026, word for word.
+ * Its words are Marc's. His review of 26 December 2026 gave, word for word,
+ * the overview and his note, the highlights, the Signature Experiences, the
+ * four chapters with their fifteen days, the introduction to the hotels and
+ * the six points of The Peaks2Shores Difference. The route, the hotels and
+ * the card's description are the client's copy document of 5 December 2026
+ * (pages 81-92), read with his rulings of 7 and 12 December: 15 days, Day 1
+ * the arrival in Beijing; The St. Regis Chengdu; the optional day in Suzhou
+ * is shown; the Victoria Isabella is named in the hotels' note.
  *
- * PICTURES: all from the client's own library (her Drive of 17 December
- * 2026): Marc's destination imagery, the China office's photographs of the
- * experiences, and one each from the cruise line's and the Yichang hotel's
- * folders (the ship on the Yangtze; Yichang's riverside). The Temple of
- * Heaven is the hero Marc prefers (`heroMedia`). The library has no
- * Terracotta Warriors, no Forbidden City, no Three Gorges Dam and no large
- * picture of the Three Gorges: where the client asks for one of these, the
- * nearest true picture stands there, and the place says which is wanted.
+ * PICTURES: all from the client's own library: Marc's destination imagery,
+ * the China office's photographs of the experiences and the cruise line's of
+ * its ship. The Temple of Heaven is the hero Marc prefers (`heroMedia`). The
+ * four Signature Experiences and the Yichang stay show illustrations, and
+ * the page says so: under the four (`signature.note`) and in the line at its
+ * foot (`photoCredits`).
  */
 
 /** The Great Wall at sunset, Marc's: the overview's large picture, the lists and the card. */
@@ -54,15 +50,12 @@ export const journey: Journey = {
   // for this journey, in its order (5 December 2026, page 89), where it marks
   // them "any three".
   moreJourneys: ['rhythm-of-southern-africa', 'swiss-elegance', 'adriatic-collection'],
-  /* The two places whose own photographs this page shows outside the hotel
-     pop-ups: the cruise line (the ship on the Yangtze: Signature Experience
-     03 and the hero's timeline). The Yichang hotel's own view of the river
-     is held until the client releases that library (18 December 2026). The
-     client has given no credit line for the ship yet ("Liberty China will confirm the credit lines"), so
-     each carries the line its hotel record carries until she does. Marc's
-     destination imagery is stock and the China office's photographs of the
-     experiences need no credit line (her email of 13 December 2026). */
-  photoCredits: ['© Victoria Isabella'],
+  /* The one place whose own photograph this page shows outside the hotel
+     pop-ups, the cruise line (her ship on the Yangtze, on the hero's
+     timeline), with the credit its hotel record carries; Marc's destination
+     imagery is stock and the China office's photographs of the experiences
+     need no credit line. Then where the page shows illustrations. */
+  photoCredits: ['© Victoria Isabella', { illustrations: 'Signature Experiences and Yichang' }],
   region: 'Beijing to Shanghai',
   coords: [112.5, 34],
   /* The map the client asks for (page 86; Marc's brief): Beijing to Xi'an,
@@ -210,10 +203,8 @@ export const journey: Journey = {
        itinerary keep the dam's name). The nights and the lines under the
        names are worked out from the stays and the route. A place's picture
        fills the hero while the place is pointed at, so only large pictures
-       stand here. Xi'an's is Tang Paradise at night (the library has no
-       Terracotta Warriors); the cruise's is the ship herself. The Three
-       Gorges have none: the library's one picture of them is 1200 pixels
-       wide, too small for the hero, which keeps its own. */
+       stand here: the Three Gorges and Yichang have none, and the hero keeps
+       its own for them. */
     heroTimeline: [
       { place: 'Beijing', photo: 'dr-china-beijing-temple-of-heaven' },
       { place: 'The Great Wall', photo: GREAT_WALL },
@@ -225,12 +216,9 @@ export const journey: Journey = {
         stop: 'Yangtze River',
         photo: 'dr-china-yangtze-victoria-isabella-ship',
       },
-      // PICTURE WANTED (`photo`): the Three Gorges, large.
       { place: 'Three Gorges', stop: 'Three Gorges Dam' },
-      // PICTURE WANTED (`photo`): Yichang. The hotel's own view of the river
-      // waits until the client releases its library (see the Wyndham record).
       { place: 'Yichang' },
-      { place: 'Shanghai', photo: 'dr-china-shanghai-yuyuan-bazaar-dusk' },
+      { place: 'Shanghai', photo: 'dr-china-shanghai-huangpu-night-skyline' },
     ],
     introTitle: 'Where Ancient Wonders Meet Modern Marvels',
     // Marc's four paragraphs (his review of 26 December 2026), word for word.
@@ -242,14 +230,15 @@ export const journey: Journey = {
     ],
     /* Marc's composition (26 December 2026): the Great Wall large, and beside
        it four pictures of one size: Xi'an and Shanghai above, the giant
-       pandas and the Yangtze below. The library has no Terracotta Warriors:
-       Xi'an's Tang Paradise stands in their place (PICTURE WANTED). */
+       pandas and the Yangtze below. The Yangtze's is a part, closer by, of
+       the photograph that opens Chapter Three, so that the page shows two
+       views of the gorge and not one picture twice. */
     introPhotos: [
       GREAT_WALL,
       'dr-china-xian-tang-paradise-night',
       'dr-china-shanghai-lujiazui-skyline-dusk',
       'dr-china-chengdu-giant-pandas-resting',
-      'dr-china-yangtze-gorge-green-river-boats',
+      'dr-china-yangtze-gorge-green-river-boats-detail',
     ],
     // Marc's note, in his words (26 December 2026).
     marcNote: {
@@ -258,24 +247,24 @@ export const journey: Journey = {
         'Yet, equally special are those more personal moments — learning an ancient art, sharing an authentic local meal or simply taking the time to observe everyday life and appreciate a culture so different from our own.',
       ],
     },
-    /* Three chapters (pages 84-86), headed as on every journey, each with
-       the client's capitals line under it. The stays' own lines are their
-       nights and hotel, as the document words them ("3 nights at …", "3
-       nights aboard the Victoria Isabella"). Each day stands under the stay
-       where its night is spent, names that night's hotel, which opens the
-       hotel's pop-up, and lists its meals in the site's one style. What is
-       optional that day, at extra cost, is in the day's line for it: the
-       page prints "Optional" before it.
+    /* Marc's four chapters and fifteen days (his review of 26 December 2026),
+       each chapter headed as on every journey, with its subtitle under it.
+       The stays' own lines are their nights and hotel. Each day stands under
+       the stay where its night is spent, names that night's hotel, which
+       opens the hotel's pop-up, and lists its meals in the site's one style.
+       What is optional that day, at additional cost, is in the day's line for
+       it: the page prints "Optional" before it. A stay's `doing` lines are not
+       shown (the stay opens to its days); search engines read them.
 
-       PICTURES: Chapter One has the Great Wall by day (the overview shows
-       it at sunset), Chapter Two a giant panda at Chengdu's panda base,
-       Chapter Three the skyline of Lujiazui across the Huangpu at night.
-       Each stay has a small picture of its own beside its row; Shanghai's,
-       its chapter's one stay, is its chapter's (a stay's picture is not
-       shown while it is its chapter's too). */
+       PICTURES: each chapter opens with a large photograph: the Great Wall by
+       day (the overview shows it at sunset), a giant panda at Chengdu's panda
+       base, the gorge and Pudong at night. Each stay has a small picture of
+       its own beside its row; so do Chengdu and Shanghai, the only stays of
+       their chapters (`showMedia`). */
     parts: [
       {
-        title: 'Chapter One – Imperial China',
+        // The line break keeps the chapter's name together after the dash.
+        title: 'Chapter One –\nThe Wonders of Imperial China',
         subtitle: 'Beijing, the Great Wall & Xi’an',
         photos: ['dr-china-great-wall-watchtower-green-hills'],
         stays: [
@@ -283,7 +272,6 @@ export const journey: Journey = {
             place: 'Beijing',
             nights: 3,
             tagline: '3 nights at The Ritz-Carlton Beijing, Financial Street',
-            // Not shown (the stay opens to its days); kept for search engines.
             doing: [
               'Walk the Great Wall and discover the imperial treasures of the Forbidden City and the Temple of Heaven.',
             ],
@@ -291,61 +279,57 @@ export const journey: Journey = {
               {
                 n: 1,
                 title: 'Welcome to Beijing',
-                text: 'Arrive in Beijing, where a personal welcome at the airport and luggage sent directly to our hotel make for an effortless start. Settle in before coming together for a welcome dinner.',
+                text: 'Welcome to China and its fascinating capital, where centuries of imperial history meet the energy of a modern metropolis. A personalized airport welcome and dedicated luggage arrangements ensure a seamless introduction to our journey.\n\nSettle into the elegant surroundings of The Ritz-Carlton and take some time to relax after your travels. This evening, come together with your fellow travelers for a welcome dinner as we celebrate the beginning of our discoveries across China.',
                 overnight: 'The Ritz-Carlton Beijing, Financial Street',
                 meals: 'Dinner',
               },
               {
                 n: 2,
                 title: 'The Imperial Heart of China',
-                text: 'Discover the vast courtyards and palaces of the Forbidden City, home to emperors for five centuries, and the serene Temple of Heaven, where they prayed for good harvests.',
+                text: 'Immerse yourself in the grandeur of imperial Beijing as we discover the magnificent Forbidden City, home to China’s emperors for nearly five centuries. Explore its majestic courtyards, ornate palaces and remarkable architectural treasures, revealing fascinating stories of life within the imperial court.\n\nDiscover the exquisite Temple of Heaven, a masterpiece of traditional Chinese architecture where emperors once performed sacred ceremonies in the hope of abundant harvests. Together, these extraordinary landmarks offer a captivating introduction to China’s rich cultural and spiritual heritage.',
                 overnight: 'The Ritz-Carlton Beijing, Financial Street',
                 meals: 'Breakfast & Dinner',
               },
               {
                 n: 3,
-                title: 'The Great Wall',
-                text: 'Walk a section of the Great Wall as it winds across the mountains north of Beijing. This evening, enjoy Beijing’s most celebrated dish at a Peking duck dinner.',
+                title: 'The Legendary Great Wall of China',
+                text: 'Experience one of the world’s most extraordinary architectural achievements as we venture into the mountains north of Beijing to discover the legendary Great Wall of China. Walk along its ancient ramparts, admire the sweeping mountain vistas and appreciate the remarkable history behind this enduring symbol of Chinese civilization.\n\nThis evening, discover another of Beijing’s celebrated traditions as we savor an authentic Peking duck dinner, experiencing the distinctive flavors and culinary craftsmanship behind one of China’s most iconic dishes.',
                 overnight: 'The Ritz-Carlton Beijing, Financial Street',
                 meals: 'Breakfast & Dinner',
               },
             ],
-            // Beijing's own picture, the Temple of Heaven: not a stand-in here.
-            // (The client names the Forbidden City too.)
-            media: 'dr-china-beijing-temple-of-heaven',
+            media: 'dr-china-beijing-forbidden-city-meridian-gate',
           },
           {
             place: 'Xi’an',
             nights: 2,
             tagline: '2 nights at The Ritz-Carlton, Xi’an',
             doing: [
-              'Stand before the Terracotta Warriors of Xi’an and learn the art of Chinese calligraphy from a practicing master.',
+              'Marvel at the extraordinary Terracotta Warriors of Xi’an and immerse yourself in the centuries-old art of Chinese calligraphy.',
             ],
             days: [
               {
                 n: 4,
-                title: 'The Summer Palace & the Road to Xi’an',
-                text: 'Stroll the lakeside gardens of the Summer Palace before traveling by first-class bullet train to Xi’an, the ancient capital at the start of the Silk Road.',
+                title: 'Beijing’s Imperial Gardens & the Ancient Silk Road',
+                text: 'Discover the tranquil beauty of Beijing’s magnificent Summer Palace, where ornate pavilions, beautifully landscaped gardens and the shimmering waters of Kunming Lake reflect the elegance of China’s imperial past.\n\nExperience China’s remarkable high-speed rail network in first-class comfort as we journey to Xi’an, an ancient imperial capital and historic gateway to the legendary Silk Road. Settle into the elegant surroundings of The Ritz-Carlton before enjoying dinner.',
                 overnight: 'The Ritz-Carlton, Xi’an',
                 meals: 'Breakfast & Dinner',
               },
               {
                 n: 5,
-                title: 'The Terracotta Army & the Art of the Brush',
-                text: 'Stand before the thousands of Terracotta Warriors, each with its own face, guarding the tomb of China’s first emperor. In the afternoon, enjoy a private calligraphy class with a master, followed by a dumpling banquet and a Tang Dynasty performance.',
+                title: 'The Terracotta Warriors & the Art of the Brush',
+                text: 'Marvel at the extraordinary Terracotta Warriors, one of the world’s greatest archaeological discoveries. Created more than 2,000 years ago to accompany China’s first emperor into the afterlife, these remarkably detailed figures offer a fascinating glimpse into the history and craftsmanship of ancient China.\n\nImmerse yourself in the centuries-old art of Chinese calligraphy during a hands-on experience, discovering the beauty and meaning behind this treasured cultural tradition. This evening, savor a traditional dumpling banquet and experience the splendor of the Tang Dynasty through an enchanting performance of traditional music, dance and colorful costumes.',
                 overnight: 'The Ritz-Carlton, Xi’an',
                 meals: 'Breakfast & Dinner',
               },
             ],
-            // The calligraphy class of Day 5. PICTURE WANTED: the Terracotta
-            // Warriors (the library has none).
-            media: 'dr-china-xian-calligraphy-class-teacher',
+            media: 'dr-china-xian-terracotta-warriors-pit',
           },
         ],
       },
       {
-        title: 'Chapter Two – Sichuan & the Yangtze',
-        subtitle: 'Pandas, Spice & the Three Gorges',
+        title: 'Chapter Two –\nThe Soul of Sichuan',
+        subtitle: 'Chengdu · Giant Pandas, Culinary Traditions & Cultural Discovery',
         photos: ['dr-china-chengdu-panda-base-eating-bamboo'],
         stays: [
           {
@@ -353,28 +337,35 @@ export const journey: Journey = {
             nights: 2,
             tagline: '2 nights at The St. Regis Chengdu',
             doing: [
-              'Meet the giant pandas of Chengdu and cook the celebrated dishes of Sichuan at the Sichuan Cuisine Museum.',
+              'Encounter Chengdu’s beloved giant pandas, discover authentic Sichuan flavors through a hands-on cooking experience and enjoy traditional Sichuan opera.',
             ],
             days: [
               {
                 n: 6,
-                title: 'Xi’an’s City Wall & the Journey to Chengdu',
-                text: 'Discover Xi’an’s remarkably preserved City Wall before continuing by bullet train to Chengdu, where a traditional hotpot dinner introduces the bold flavors of Sichuan.',
+                title: 'Ancient City Walls & the Flavors of Sichuan',
+                text: 'Discover Xi’an’s remarkably preserved ancient City Wall, an impressive testament to the city’s imperial heritage. Admire its imposing fortifications and gain a fascinating perspective on the contrast between the historic city and the vibrant metropolis that surrounds it.\n\nContinue by first-class high-speed train to Chengdu, the cultural and culinary heart of Sichuan, celebrated for its relaxed way of life and extraordinary gastronomic traditions. This evening, experience the convivial atmosphere and distinctive flavors of an authentic Sichuan hotpot dinner.',
                 overnight: 'The St. Regis Chengdu',
                 meals: 'Breakfast & Dinner',
               },
               {
                 n: 7,
-                title: 'Giant Pandas & the Flavors of Sichuan',
-                text: 'Begin early, when the giant pandas are at their most active. In the afternoon, cook Sichuan classics at the Sichuan Cuisine Museum, then end the day with the astonishing face-changers of Sichuan opera.',
+                title: 'Giant Pandas & the Art of Sichuan Living',
+                text: 'Begin our day with an unforgettable encounter with China’s beloved giant pandas, observing these remarkable animals during the cooler morning hours when they are typically most active. Discover more about the conservation efforts dedicated to protecting one of the world’s most treasured species.\n\nImmerse yourself in Sichuan’s celebrated culinary heritage during a hands-on cooking experience, discovering the distinctive ingredients, aromatic spices and traditional techniques behind its wonderfully complex flavors. This evening, experience the captivating artistry of traditional Sichuan opera, including its extraordinary face-changing performance, where performers transform their colorful masks in the blink of an eye.',
                 overnight: 'The St. Regis Chengdu',
-                // The document: "Breakfast, cooking class".
-                meals: 'Breakfast & Cooking Class',
+                meals: 'Breakfast & Cooking Experience',
               },
             ],
-            // Sichuan opera, the evening of Day 7 (the pandas are the chapter's picture).
+            // The Sichuan opera of Day 7's evening; the pandas open the chapter.
             media: 'dr-china-chengdu-sichuan-opera-performer',
+            showMedia: true,
           },
+        ],
+      },
+      {
+        title: 'Chapter Three – The Mighty Yangtze',
+        subtitle: 'Chongqing, the Three Gorges & Yichang',
+        photos: ['dr-china-yangtze-gorge-green-river-boats'],
+        stays: [
           {
             place: 'Yangtze River',
             nights: 3,
@@ -385,33 +376,30 @@ export const journey: Journey = {
             days: [
               {
                 n: 8,
-                title: 'Chongqing & Embarkation',
-                text: 'Travel by bullet train to Chongqing, the gateway to the Yangtze. Enjoy Eling Park with a tea break and dinner before boarding the Victoria Isabella in the evening.',
+                title: 'Chongqing & the Gateway to the Yangtze',
+                text: 'Journey by first-class high-speed train to Chongqing, a fascinating metropolis built among steep hills at the confluence of the Yangtze and Jialing rivers.\n\nDiscover the scenic surroundings of Eling Park and enjoy a traditional Chinese tea break, taking time to appreciate the city’s remarkable setting. Following dinner, embark on the Victoria Isabella, settle into your elegantly appointed Executive Cabin with its private balcony and prepare for three memorable nights on the mighty Yangtze.',
                 overnight: 'Victoria Isabella',
                 meals: 'Breakfast & Dinner',
               },
               {
                 n: 9,
-                title: 'Life on the Yangtze',
-                text: 'Explore Shuanggui Mountain, then enjoy the river at a gentle pace from your private balcony.',
+                title: 'Life Along the Mighty Yangtze',
+                text: 'Awaken to the ever-changing landscapes of the Yangtze, a river that has shaped China’s history, culture and daily life for thousands of years. Venture ashore to explore Shuanggui Mountain, discovering its tranquil natural surroundings and cultural heritage.\n\nEnjoy the unhurried rhythm of river cruising, relax on board and watch the passing landscapes unfold from the comfort of your private balcony.',
                 overnight: 'Victoria Isabella',
                 meals: 'Breakfast, Lunch & Dinner',
-                // The document: "Optional, at extra cost: …"; the page prints "Optional" itself.
-                optional: 'At extra cost: the Ghost City and a Three Kingdoms show.',
+                optional:
+                  'At additional cost: Fengdu Ghost City and a Three Kingdoms cultural performance.',
               },
               {
                 n: 10,
-                title: 'The Qutang and Wu Gorges',
-                text: 'Sail through the most dramatic stretch of the Yangtze, where sheer cliffs rise from the river, and explore the Goddess Stream by smaller boat. The evening ends with the Captain’s farewell dinner.',
+                title: 'The Spectacular Three Gorges',
+                text: 'Experience some of China’s most breathtaking natural scenery as we sail through the magnificent Qutang and Wu Gorges, where towering cliffs, mist-covered mountains and dramatic rock formations rise above the waters of the Yangtze.\n\nExplore the enchanting Goddess Stream aboard a smaller boat, allowing us to venture deeper into this remarkable landscape and appreciate its natural beauty from a different perspective. This evening, come together for the Captain’s farewell dinner as we celebrate our discoveries along the river.',
                 overnight: 'Victoria Isabella',
                 meals: 'Breakfast, Lunch & Dinner',
-                optional: 'At extra cost: White Emperor City or the Peak of the Three Gorges.',
+                optional: 'At additional cost: White Emperor City or the Peak of the Three Gorges.',
               },
             ],
-            // Chongqing at night, where the ship is boarded on the evening of Day
-            // 8: the library's one picture of the gorges stands in the overview
-            // (Marc, 26 December 2026), and the ship under the Signature
-            // Experiences. PICTURE WANTED: the Qutang or the Wu Gorge, large.
+            // Chongqing at night, where the ship is boarded on the evening of Day 8.
             media: 'dr-china-chongqing-hongyadong-night',
           },
           {
@@ -419,26 +407,28 @@ export const journey: Journey = {
             nights: 1,
             tagline: '1 night at Wyndham Grand Yichang Riverside',
             doing: [
-              'Visit the Three Gorges Dam, one of the largest engineering projects on Earth, before disembarking in Yichang and discovering the Tribes of the Three Gorges.',
+              'Discover the extraordinary Three Gorges Dam, one of the world’s most ambitious engineering achievements and a fascinating illustration of modern China’s technological capabilities.',
+              'Following disembarkation, discover a different side of life along the Yangtze at the Three Gorges Tribe scenic area, where traditional riverside architecture, local customs and cultural traditions offer a glimpse into the region’s rich heritage.',
             ],
             days: [
               {
                 n: 11,
-                title: 'The Three Gorges Dam & Yichang',
-                text: 'Visit the Three Gorges Dam, one of the largest engineering projects on Earth, before disembarking in Yichang and discovering the Tribes of the Three Gorges.',
+                title: 'Engineering Marvels & Riverside Traditions',
+                text: 'Discover the extraordinary Three Gorges Dam, one of the world’s most ambitious engineering achievements and a fascinating illustration of modern China’s technological capabilities.\n\nFollowing disembarkation, discover a different side of life along the Yangtze at the Three Gorges Tribe scenic area, where traditional riverside architecture, local customs and cultural traditions offer a glimpse into the region’s rich heritage.\n\nConclude our day in Yichang, relaxing in the comfortable surroundings of our riverside hotel before continuing to Shanghai the following morning.',
                 overnight: 'Wyndham Grand Yichang Riverside',
                 meals: 'Breakfast & Dinner',
               },
             ],
-            // PICTURE WANTED (`media`): Yichang. The hotel's own view of the river
-            // waits until the client releases its library (see the Wyndham record).
+            // An illustration (`photoCredits` says so): a part, closer by, of the
+            // one under Signature Experience 03, so the two are not one picture.
+            media: 'dr-china-three-gorges-tribe-dancer-illustration',
           },
         ],
       },
       {
-        title: 'Chapter Three – Shanghai',
-        subtitle: 'The City of the Future, by the River',
-        photos: ['dr-china-shanghai-huangpu-night-skyline'],
+        title: 'Chapter Four – Shanghai Reimagined',
+        subtitle: 'Timeless Elegance & the City of Tomorrow',
+        photos: ['dr-china-shanghai-pudong-panorama-night'],
         stays: [
           {
             place: 'Shanghai',
@@ -450,36 +440,38 @@ export const journey: Journey = {
             days: [
               {
                 n: 12,
-                title: 'Shanghai by Night',
-                text: 'Fly to Shanghai and settle into our hotel on the Bund. After dinner, discover the illuminated city from the water on a private Huangpu River cruise.',
+                title: 'Shanghai Illuminated',
+                text: 'Fly to Shanghai, China’s captivating cosmopolitan metropolis, and settle into the elegant surroundings of our hotel on the historic Bund.\n\nThis evening, following dinner, experience one of the most spectacular cityscapes in the world during an exclusive private cruise along the Huangpu River. Admire the beautifully illuminated historic waterfront on one side and the futuristic skyline of Pudong on the other — a magnificent introduction to Shanghai’s extraordinary contrasts.',
                 overnight: 'Waldorf Astoria Shanghai on the Bund',
                 meals: 'Breakfast & Dinner',
               },
               {
                 n: 13,
-                title: 'Classical Gardens & Modern Shanghai',
-                text: 'Wander the classical Yuyuan Garden and the lanes of the Old Town, then the stylish restored shikumen houses of Xintiandi. The afternoon is yours.',
+                title: 'The Timeless & Contemporary Faces of Shanghai',
+                text: 'Discover a different side of Shanghai as we explore the exquisite classical architecture, tranquil ponds and intricately designed pavilions of Yuyuan Garden, before wandering through the atmospheric lanes of the Old Town.\n\nExperience the city’s more contemporary character in fashionable Xintiandi, where beautifully restored traditional shikumen houses blend seamlessly with stylish boutiques, cafés and restaurants.\n\nThe remainder of the day is yours to discover Shanghai at your own pace.',
                 overnight: 'Waldorf Astoria Shanghai on the Bund',
                 meals: 'Breakfast',
               },
               {
                 n: 14,
-                title: 'Shanghai, Your Way & a Farewell Above the Bund',
-                text: 'A day entirely at leisure. This evening, gather on a rooftop terrace above the Bund for our farewell dinner.',
+                title: 'Shanghai at Your Leisure & a Spectacular Farewell',
+                text: 'Enjoy the luxury of an unhurried day in Shanghai. Perhaps explore its elegant neighborhoods, discover contemporary art galleries, indulge in some shopping, stroll along the historic Bund or simply unwind in the exceptional surroundings of our hotel.\n\nThis evening, gather for a memorable rooftop farewell dinner overlooking Shanghai’s magnificent waterfront and illuminated skyline. Raise a glass to the extraordinary places, fascinating people, shared experiences and wonderful memories that have made our journey through China so special.',
                 overnight: 'Waldorf Astoria Shanghai on the Bund',
                 meals: 'Breakfast & Farewell Dinner',
                 // Shown: Marc's ruling of 7 December 2026.
-                optional: 'At extra cost: a day trip to the canal town of Suzhou.',
+                optional:
+                  'At additional cost: An excursion to Suzhou, celebrated for its picturesque canals, classical gardens and rich cultural heritage.',
               },
               {
                 n: 15,
-                title: 'Farewell, China',
-                text: 'After breakfast, transfer to Shanghai airport for your journey home.',
+                title: 'Until We Meet Again, China',
+                text: 'Following breakfast, bid farewell to China as you transfer to Shanghai Airport for your onward journey, taking home wonderful memories of a country of extraordinary beauty, fascinating traditions and captivating contrasts.',
                 meals: 'Breakfast',
               },
             ],
-            // Its chapter's picture, so not shown beside the row.
-            media: 'dr-china-shanghai-huangpu-night-skyline',
+            // The Old Town of Day 13; Pudong at night opens the chapter.
+            media: 'dr-china-shanghai-yuyuan-bazaar-dusk',
+            showMedia: true,
           },
         ],
       },
@@ -519,75 +511,91 @@ export const journey: Journey = {
         url: 'https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/',
       },
     ],
+    // Marc's introduction for this journey, which speaks of the cruise too (26 December 2026).
+    staysIntro:
+      'Handpicked luxury hotels and an exceptional river cruise experience, selected for their distinctive character, exceptional hospitality and authentic sense of place.',
     // The journey's own note under the cards: the ship is named in it (Marc's ruling of 7 December 2026).
     hotelsNote:
       'Our featured hotels and the Victoria Isabella are subject to availability at the time of confirmation. Should an alternative be required, we will carefully select a property or ship of comparable quality and character.',
-    // The client's six (page 84).
+    // Marc's six (his review of 26 December 2026).
     highlights: [
-      'Walk the Great Wall and discover the imperial treasures of the Forbidden City and the Temple of Heaven.',
-      'Stand before the Terracotta Warriors of Xi’an and learn the art of Chinese calligraphy from a practicing master.',
-      'Meet the giant pandas of Chengdu and cook the celebrated dishes of Sichuan at the Sichuan Cuisine Museum.',
-      'Travel between Beijing, Xi’an, Chengdu and Chongqing by first-class bullet train.',
-      'Sail through the Qutang and Wu Gorges of the Yangtze aboard the Victoria Isabella, with a private balcony in every cabin.',
-      'Discover Shanghai by night on a private Huangpu River cruise and celebrate with a rooftop farewell above the Bund.',
+      'Walk along the legendary Great Wall and discover Beijing’s imperial treasures, including the Forbidden City, Temple of Heaven and magnificent Summer Palace.',
+      'Marvel at the extraordinary Terracotta Warriors of Xi’an and immerse yourself in the centuries-old art of Chinese calligraphy.',
+      'Encounter Chengdu’s beloved giant pandas, discover authentic Sichuan flavors through a hands-on cooking experience and enjoy traditional Sichuan opera.',
+      'Experience China’s remarkable contrasts aboard first-class high-speed trains and discover the fascinating mountain metropolis of Chongqing.',
+      'Sail through the spectacular Three Gorges of the Yangtze aboard Victoria Isabella and marvel at the monumental Three Gorges Dam.',
+      'Experience Shanghai’s dazzling skyline aboard a private Huangpu River cruise and celebrate our journey with a memorable rooftop farewell overlooking the Bund.',
     ],
-    /* The client's four (page 84), each with the client's own photograph of
-       it: the calligraphy class in Xi'an; the chef of the cooking class at
-       the Sichuan Cuisine Museum; the Victoria Isabella on the Yangtze (the
-       library has no large picture of the gorges themselves); the rooftop
-       terrace set for the farewell dinner. The pillar beside each is our
-       choice. */
+    /* Marc's four (his review of 26 December 2026), one for each of his four
+       pillars. Their pictures are illustrations of the experiences, and the
+       note under the cards says so. */
     signature: {
       intro:
-        'Extraordinary moments that bring us closer to China’s traditions, flavors and people.',
+        'Extraordinary moments that invite us to look beyond China’s iconic landmarks and connect more deeply with its people, traditions and culture.',
       items: [
         {
           title: 'The Art of the Brush in Xi’an',
-          text: 'In a private studio in Xi’an’s historic lane of brush and ink makers, a practicing calligrapher introduces the “four treasures of the study” and guides you as you write a character of personal meaning, such as fortune, harmony or your own name, to take home.',
-          media: 'dr-china-xian-calligraphy-class-guests-writing',
+          text: 'Discover the beauty and meaning behind one of China’s most treasured artistic traditions. Through a hands-on calligraphy experience, explore the delicate relationship between brush, ink and paper while creating your own personal expression of this centuries-old art.',
+          media: 'dr-china-xian-calligraphy-illustration',
           pillar: 'connect',
         },
         {
-          title: 'The Flavors of Sichuan, Hands On',
-          text: 'At the Sichuan Cuisine Museum, where chili-bean paste ferments in hundreds of clay jars, step into chef’s whites to prepare kung pao chicken, mapo tofu and panda-shaped dumplings, and taste more than twenty Sichuan specialties.',
-          media: 'dr-china-chengdu-sichuan-cuisine-museum-chef',
+          title: 'The Art of Sichuan Cuisine',
+          text: 'Immerse yourself in one of China’s most celebrated culinary traditions. Discover the distinctive ingredients, aromatic spices and fascinating techniques behind Sichuan cuisine as you prepare and savor authentic regional dishes during a hands-on cooking experience.',
+          media: 'dr-china-sichuan-cooking-illustration',
           pillar: 'taste',
         },
         {
-          title: 'Through the Three Gorges',
-          text: 'Sail the Yangtze through the dramatic Qutang and Wu Gorges aboard the Victoria Isabella, with time to explore the Goddess Stream and the remarkable Three Gorges Dam.',
-          media: 'dr-china-yangtze-victoria-isabella-ship',
+          title: 'Beyond the Three Gorges',
+          text: 'Discover the dramatic landscapes and fascinating cultural heritage of the Yangtze River aboard Victoria Isabella. Beyond its towering cliffs and picturesque river valleys, explore the traditions, stories and distinctive ways of life of the communities that call this remarkable region home.',
+          media: 'dr-china-three-gorges-tribe-illustration',
           pillar: 'adventure',
         },
         {
-          title: 'Shanghai Above the Bund',
-          text: 'After a private evening cruise on the Huangpu River, gather on a rooftop terrace above the Bund for a farewell dinner, with Shanghai’s historic waterfront on one side and the Lujiazui skyline on the other.',
-          media: 'dr-china-shanghai-rooftop-terrace-dinner',
+          title: 'Shanghai Illuminated',
+          text: 'Experience the magic of Shanghai after dark aboard a private Huangpu River cruise, taking in the city’s spectacular illuminated skyline. Celebrate our journey with an elegant rooftop farewell dinner overlooking the iconic Bund, a memorable finale to our discoveries across China.',
+          media: 'dr-china-shanghai-river-cruise-illustration',
           pillar: 'discover',
         },
       ],
+      note: 'Illustrative imagery',
     },
-    /* The Peaks2Shores Difference (page 87): the intro and points 01 to 03.
-       Points 04 to 06 and the closing quote are the standard ones, held once
-       for every journey (lib/journeyDifference.ts). The drawings beside the
-       points are our choice. */
+    /* The Peaks2Shores Difference: the introduction and all six points are
+       Marc's for this journey (his review of 26 December 2026), each with the
+       drawing he names for it. The closing quote is the standard one, held
+       once for every journey (lib/journeyDifference.ts). */
     difference: {
-      intro: 'A more personal, thoughtfully paced and immersive way to experience China.',
+      intro: 'A more personal, thoughtfully curated and immersive way to experience China.',
       items: [
         {
-          title: 'China’s Great Icons, Thoughtfully Paced',
+          title: 'China’s Great Icons, Reimagined',
           icon: 'compass',
-          text: 'From the Great Wall and the Terracotta Warriors to the giant pandas and the Three Gorges, discover China’s most extraordinary sights without the rush, with time to understand and enjoy them.',
+          text: 'From the Great Wall and the Terracotta Warriors to the giant pandas and the majestic Three Gorges, experience China’s extraordinary landmarks through a thoughtfully curated journey that goes beyond the expected.',
         },
         {
           title: 'Seamless Travel Throughout',
           icon: 'rail',
-          text: 'First-class bullet trains with station lounges, a river cruise with a balcony in every cabin, personal arrival assistance and luggage carried separately on every travel day.',
+          text: 'First-class high-speed rail, VIP station lounges, personalized arrival assistance, dedicated luggage arrangements and a scenic Yangtze River cruise make discovering China remarkably effortless.',
         },
         {
-          title: 'Traditions You Take Part In',
-          icon: 'craft',
-          text: 'Learn calligraphy from a master, cook the dishes of Sichuan and share the flavors of each region, connecting with China’s culture rather than simply observing it.',
+          title: 'Authentic Connections & Signature Moments',
+          icon: 'connect',
+          text: 'Discover the art of Chinese calligraphy, master the flavors of Sichuan alongside local culinary experts and experience traditions through meaningful encounters with the people who keep them alive.',
+        },
+        {
+          title: 'The Luxury of Time',
+          icon: 'time',
+          text: 'Thoughtfully paced days balance inspiring discoveries with meaningful time at leisure, allowing you to enjoy your surroundings, explore independently or simply savor the moment.',
+        },
+        {
+          title: 'Exceptional Stays, Thoughtfully Selected',
+          icon: 'building',
+          text: 'From distinguished luxury hotels in China’s most fascinating cities to a private balcony overlooking the Yangtze, our carefully selected accommodations are an integral part of the journey itself.',
+        },
+        {
+          title: 'Small Groups. Personal Attention.',
+          icon: 'group',
+          text: 'With just 10–18 guests, a dedicated English-speaking Journey Director accompanying you throughout and expert local guides, enjoy a more intimate, personal and enriching way to discover China.',
         },
       ],
     },

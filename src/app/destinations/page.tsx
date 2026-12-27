@@ -49,12 +49,12 @@ export const revalidate = 3600;
  * 1. Open for booking now: the countries the journeys go to, starting with
  *    the first country on the first screen (the owner's note of 18 Nov 2026).
  *    "See details" opens each one's journeys, a card to each.
- * 2. More to come: a short heading with one line under it, then the
- *    destinations of the journeys in the making as a row of cards (the
- *    user's note of 10 December 2026: the story for the destinations open
- *    now, cards with movement for those to come), each with "Coming soon"
- *    on its photograph and "Notify me", a small pop-up that asks for an
- *    email (SoonCards).
+ * 2. More to come: an opening in Marc's words (his review of 26 December
+ *    2026), then the destinations of the journeys in the making as a row of
+ *    cards (the user's note of 10 December 2026: the story for the
+ *    destinations open now, cards with movement for those to come), each with
+ *    "Coming soon" on its photograph and "Notify me", a small pop-up that asks
+ *    for an email (SoonCards).
  *
  * Then a closing invitation over a photograph. Every fact comes from the
  * catalog or from `horizon` (lib/data/copy.ts): a destination opens for
@@ -84,12 +84,21 @@ export default async function DestinationsPage() {
 
       {coming.length > 0 && (
         <>
-          {/* More to come: the heading, then the places still to come as
+          {/* More to come: Marc's opening, then the places still to come as
               cards, on paper after the story of those open now. */}
           <section className="dz-next" aria-labelledby="dz-next-title">
             <div className="dz-next-in">
-              <h2 id="dz-next-title">More to come</h2>
-              <p>The places our next journeys will take you. Each one is coming soon.</p>
+              <p className="lab">A world of possibilities</p>
+              <h2 id="dz-next-title">The Next Chapter of Discovery</h2>
+              <p>
+                Our passion for discovering extraordinary places never stands still. We are
+                thoughtfully curating an exciting collection of new journeys, bringing together
+                remarkable destinations, exceptional stays and authentic experiences.
+              </p>
+              <p>
+                Discover where we are heading next and be among the first to experience these
+                extraordinary journeys.
+              </p>
             </div>
             <SoonCards places={coming} />
           </section>

@@ -931,7 +931,9 @@
   .jy .ess-g li:last-child {
     padding-right: 0;
   }
+  /* Room for two lines, so that the texts under the titles start level. */
   .jy .ess-g h3 {
+    min-height: 2.5em;
     font-size: clamp(1.125rem, 1.25vw, 1.3125rem);
   }
 }

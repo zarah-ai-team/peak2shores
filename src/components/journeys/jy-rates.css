@@ -177,6 +177,20 @@
   text-transform: uppercase;
   color: var(--color-stone-text);
 }
+/* A line under a short heading of its own (Booking & Payment, Marc's review of
+   26 December 2026): the heading in the lines' own type, only heavier, so the
+   card stays as quiet as its neighbors. */
+.jy .dpi-c .dpi-t {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: inherit;
+}
+.jy .dpi-c .dpi-t + p {
+  margin: 0.25rem 0 0;
+}
 @media (max-width: 899.98px) {
   .jy .dpi-gr {
     columns: 1;

@@ -1151,6 +1151,14 @@
 .journey-day[open] .day-toggle::after {
   transform: rotate(0deg);
 }
+/* Forced colours (Windows high contrast) repaint backgrounds, which is all the
+   plus is: it keeps the text colour. */
+@media (forced-colors: active) {
+  .journey-day .day-toggle::before,
+  .journey-day .day-toggle::after {
+    background: CanvasText;
+  }
+}
 .journey-day > summary:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 0.25rem;

@@ -87,6 +87,8 @@ export const hotel: HotelRecord = {
       width: 1000,
       height: 1500,
       tab: 'dining',
+      // An upright photograph: the frame keeps the glasses and the candle.
+      pos: '50% 60%',
       source: 'https://patriapalace.com/en/restaurant',
     },
     {
@@ -99,10 +101,12 @@ export const hotel: HotelRecord = {
     },
     {
       src: '/images/hotels/patria-palace-lecce/08-basilica-di-santa-croce.jpg',
-      alt: 'The Baroque facade of the Basilica of Santa Croce across the street, an aperitivo table in the foreground',
+      alt: 'The Baroque facade of the Basilica of Santa Croce across the street, its rose window in the sun',
       width: 1000,
       height: 1500,
       tab: 'nearby',
+      // An upright photograph: the frame keeps the rose window.
+      pos: '50% 36%',
     },
   ]),
 };

@@ -40,6 +40,7 @@ import type {
   JournalArticle,
   JournalCategory,
   Journey,
+  JourneyPillar,
   JourneySummary,
   MenuPhoto,
   Navigation,
@@ -202,23 +203,36 @@ export async function getExperienceBySlug(slug: string): Promise<Experience | nu
  * join, each under its pillar, in Marc's order of the journeys. Read from the
  * journeys' own records: a title Marc changes on a journey changes on the
  * Experiences page too, with the link to it, and a journey that is not
- * released yet lends none.
+ * released yet lends none. After a journey's own come the cards the
+ * Experiences page writes for it (`PillarCard` with a photograph), which so
+ * come and go with it.
  */
 export async function getSignatureExperiences(
   opts?: ContentQueryOptions,
 ): Promise<SignatureExperience[]> {
+  const written = (await source.experiences()).flatMap((x) =>
+    x.signature.flatMap((card) =>
+      'media' in card ? [{ ...card, pillar: x.slug as JourneyPillar }] : [],
+    ),
+  );
   return (await getJourneys(opts))
     .filter((journey) => journey.status !== 'past')
     .sort((a, b) => journeyRank(a.slug) - journeyRank(b.slug))
     .flatMap((journey) =>
-      (journey.flyer?.signature?.items ?? []).flatMap(({ pillar, title, media: key }) => {
+      [
+        ...(journey.flyer?.signature?.items ?? []).map((x) => ({
+          ...x,
+          at: `#${signatureId(x.title)}`,
+        })),
+        ...written.filter((x) => x.journey === journey.slug),
+      ].flatMap(({ pillar, title, media: key, at }) => {
         const { src, pos } = getMedia(key);
         if (!pillar || !src) return [];
         return [
           {
             pillar,
             title,
-            href: `/journeys/${journey.slug}#${signatureId(title)}`,
+            href: `/journeys/${journey.slug}${at}`,
             photo: { src, ...(pos ? { pos } : {}) },
             journey: { slug: journey.slug, name: shortName(journey.title) },
           },

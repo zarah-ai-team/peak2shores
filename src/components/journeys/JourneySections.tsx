@@ -9,6 +9,7 @@ import { FactList, MetaItem, SectionLabel } from '@/components/ui/Editorial';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { journeyTagStatus } from '@/components/pages/journeyStatus';
 import { isNew, type Journey, type JourneyDetail, type JourneySummary } from '@/lib/content';
+import { LEGAL } from '@/lib/data/legal';
 import { fromPriceLabel } from '@/lib/journeyPrice';
 import { journeyStays } from '@/lib/journeys';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
@@ -437,8 +438,8 @@ export function DatesAndRates({ journey, cta }: { journey: Journey; cta: string 
             >
               <h3 className="kicker mb-4">Not included</h3>
               <p className="prose-body-sm measure mb-stack">{notIncluded(detail.notIncluded)}</p>
-              <ButtonLink href="/booking-terms" variant="rule" arrow>
-                Booking terms
+              <ButtonLink href={LEGAL.bookingTerms.href} variant="rule" arrow>
+                {LEGAL.bookingTerms.title}
               </ButtonLink>
             </Reveal>
           </div>
@@ -446,11 +447,11 @@ export function DatesAndRates({ journey, cta }: { journey: Journey; cta: string 
           <div className="flex flex-wrap items-baseline gap-x-10 gap-y-4 border-t border-line pt-6">
             <p className="prose-body-sm measure m-0">
               {journey.flyer
-                ? 'International flights are not included. Deposit, payments and cancellation are set out in the booking terms.'
+                ? `International flights are not included. Deposit, payments and cancellation are set out in the ${LEGAL.bookingTerms.title}.`
                 : 'What the rate includes is confirmed with the full write-up of the journey.'}
             </p>
-            <ButtonLink href="/booking-terms" variant="rule" arrow>
-              Booking terms
+            <ButtonLink href={LEGAL.bookingTerms.href} variant="rule" arrow>
+              {LEGAL.bookingTerms.title}
             </ButtonLink>
           </div>
         )}

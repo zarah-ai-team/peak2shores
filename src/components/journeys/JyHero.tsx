@@ -6,7 +6,7 @@ import { availabilityText } from '@/lib/availability';
 import type { Journey } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
 import { scheduledDepartures } from '@/lib/data/journeyRates';
-import { flyerFileName, flyerLinks } from '@/lib/flyerLinks';
+import { flyerLinks } from '@/lib/flyerLinks';
 import { fromPriceLabel } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 import type { RouteStop } from '@/lib/journeyTypes';
@@ -162,11 +162,11 @@ function placesOf(j: Journey): HeroPlace[] {
 
 /**
  * "Download the flyer", at the foot of the hero (the user's request of 26
- * December 2026): the PDF comes down at once, under the journey's own name.
+ * December 2026): the PDF comes down at once.
  */
 function FlyerButton({ href, title }: { href: string; title: string }) {
   return (
-    <a className="btn jy-fly" href={href} download={flyerFileName(title)}>
+    <a className="btn jy-fly" href={href} download>
       <svg viewBox="0 0 24 24" aria-hidden>
         <path d="M12 4v11.5M6.75 10.5 12 15.75l5.25-5.25M5 20h14" />
       </svg>

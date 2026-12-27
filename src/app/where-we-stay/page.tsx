@@ -76,9 +76,9 @@ export default function WhereWeStayPage() {
       </ol>
 
       <section className="container-site wws-end">
-        <p>Each of these places can be part of a private journey shaped around you.</p>
+        <p>Each of these places can be part of a Private Journey shaped around you.</p>
         <Link className="btn btn-ink" href={PRIVATE_TRAVEL_HREF}>
-          Start a private journey <Arrow />
+          Start a Private Journey <Arrow />
         </Link>
       </section>
     </>

@@ -1,12 +1,10 @@
 import { shots, type HotelRecord } from '../hotelTypes';
 
 /*
- * China Reimagined, Chengdu (2 nights): The St. Regis, not the Shangri-La
- * (Marc's ruling of 7 December 2026). The other tabs are our words from the
- * facts on the hotel's own pages at Marriott (marriott.com refuses automated
- * readers, so from the group's Chinese site, marriott.com.cn, read 17
- * December 2026). Its restaurants are described, not named: those pages give
- * their names in Chinese only.
+ * China Reimagined, Chengdu (2 nights). The other tabs are our words from the
+ * facts on the hotel's own pages at Marriott (read on the group's Chinese
+ * site, marriott.com.cn, 17 December 2026). Its restaurants are described, not
+ * named: those pages give their names in Chinese only.
  */
 export const hotel: HotelRecord = {
   id: 'st-regis-chengdu',
@@ -17,12 +15,12 @@ export const hotel: HotelRecord = {
   tabs: [
     {
       id: 'hotel',
-      // Marc's description (his brief of 1 December 2026), word for word.
-      text: 'A sophisticated urban sanctuary in the heart of Chengdu, combining contemporary elegance with the refined hospitality associated with the St. Regis brand.',
+      // Marc's description (his review of 26 December 2026), word for word.
+      text: 'Timeless elegance meets the vibrant spirit of Sichuan at The St. Regis Chengdu. Beautifully appointed accommodations, sophisticated surroundings and the brand’s signature personalized hospitality offer an exceptional setting in which to unwind after discovering Chengdu’s cultural and culinary treasures.',
     },
     {
       id: 'rooms',
-      // The first sentence is the client's (the copy document of 5 December 2026, page 87).
+      // The first sentence is the client's (December 2026).
       text: 'Spacious rooms with butler service, a short walk from Taikoo Li and Chunxi Road. The Deluxe rooms measure at least 65 square meters, with ceilings 3.7 meters high, and the St. Regis butlers are on call around the clock.',
     },
     {
@@ -38,14 +36,9 @@ export const hotel: HotelRecord = {
       text: 'IFS, Taikoo Li and Chunxi Road are close at hand; Kuanzhai Alley and Jinli Ancient Street are about 15 minutes away by car, and the Chengdu Research Base of Giant Panda Breeding about 30 minutes.',
     },
   ],
-  /* The hotel's own photographs, from the client's Content Library (Ishika's
-     email of 13 December 2026), with the credit line as she gives it. They
-     replace the photograph of Beijing that stood in until they arrived. The
-     library holds six, none larger than 1920 px, and they are shown at their
-     own size: the hotel, two rooms and two restaurants (its sixth, a second
-     view of the breakfast restaurant, carries the hotel's logo in a corner
-     and is not used). It has none of the pool or of the streets around the
-     hotel, so Spa & Wellness and Nearby wait for a photograph. */
+  /* The hotel's own photographs, none wider than 1500 px, shown at their own
+     size. None shows the pool or the streets around the hotel, so Spa &
+     Wellness and Nearby have no photograph and do not show. */
   photos: shots(
     'Photo: © The St. Regis Chengdu',
     'https://www.marriott.com/en-us/hotels/ctuxr-the-st-regis-chengdu/overview/',
@@ -57,6 +50,8 @@ export const hotel: HotelRecord = {
         height: 666,
         tab: 'hotel',
         card: true,
+        // The sign at the top of the tower stays in a low window's wide frame.
+        pos: '50% 36%',
       },
       {
         src: '/images/hotels/st-regis-chengdu/02-room-with-king-bed.jpg',

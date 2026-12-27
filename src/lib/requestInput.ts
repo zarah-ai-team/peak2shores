@@ -2,7 +2,8 @@
  * What a form sent, read and checked on the server: the page it came from,
  * where the visit came from, and what its button was about.
  *
- * SERVER ONLY — read by /api/enquiry and /api/subscribe.
+ * SERVER ONLY — read by /api/enquiry and /api/subscribe (and /api/acceptance,
+ * for the site's address).
  *
  * The guest's automatic reply is sent from welcome@ to whatever address was
  * typed, so it must never repeat words a stranger could have written. What a

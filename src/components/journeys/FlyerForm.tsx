@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { formAttribution } from '@/lib/attribution';
 import { flyerCircleLine, rememberCircleJoined } from '@/lib/circle';
-import { flyerFileName } from '@/lib/flyerLinks';
 import { EMAIL_PATTERN, circleConsent, failureMessage, postForm } from '@/lib/forms';
 import { site } from '@/lib/site';
 
@@ -129,7 +128,7 @@ export function FlyerForm({
   );
 
   const download = href && (
-    <a className="btn btn-ink ess-fly-dl" href={href} download={flyerFileName(title)}>
+    <a className="btn btn-ink ess-fly-dl" href={href} download>
       Download the flyer <span className="ess-fly-pdf">(PDF)</span>
     </a>
   );

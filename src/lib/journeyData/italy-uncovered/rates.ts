@@ -109,7 +109,7 @@ export const rates: JourneyRates = {
         // The people, last of the journey's own inclusions (Marc's ruling of 7 December 2026).
         {
           icon: 'guide',
-          text: 'A dedicated English-speaking Peaks2Shores Journey Director throughout the journey, complemented by knowledgeable local guides and specialists.',
+          text: 'A dedicated English-speaking Peaks2Shores Journey Director throughout the journey, complemented by expert local guides and specialists.',
         },
       ],
     },

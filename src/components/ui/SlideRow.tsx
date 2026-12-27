@@ -8,6 +8,8 @@ import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from
  * focus while it slides, so the arrow keys move it in every browser, and is
  * no stop for the Tab key where there is nothing to move, or where the row
  * runs by itself and only a phone may move it (Our Story's strip of guests).
+ * A link on a card reached with the Tab key brings its card to the row's
+ * start; a tap moves nothing.
  */
 export function SlideRow({
   className,
@@ -39,6 +41,10 @@ export function SlideRow({
       role="region"
       aria-label={label}
       tabIndex={slides ? 0 : undefined}
+      onFocus={({ target, currentTarget }) => {
+        if (target === currentTarget || !target.matches(':focus-visible')) return;
+        target.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'start' });
+      }}
     >
       {children}
     </div>

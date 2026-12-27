@@ -404,4 +404,42 @@ From his Drive, and his own choices, but for those marked "ours". Two files are 
 
 The Destinations page shows journey cards alone since then: where a row above says Destinations ("ITALY"), ("SWITZERLAND") or ("CROATIA"), the photograph is no longer there. `drive/croatia-dubrovnik-rooftops.jpg` and `drive/zimbabwe-victoria-falls-bridge.jpg` are now on no page.
 
-**The flyers.** `public/flyers/<slug>.pdf` are the client's PDFs, unchanged, five of them so far. The photographs inside them are the client's own choice.
+**The flyers.** `public/flyers/Peaks2Shores-….pdf` are the client's PDFs, unchanged, five of them so far. The photographs inside them are the client's own choice.
+
+## The stays of China Reimagined, 27 December 2026
+
+Marc's review of 26 December 2026: each stay shows the property itself. Every photograph is the property's own and has its row in `credits.json`; the new files are marked so. A stay's card is on the journey's page, the rest in its pop-up.
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `hotels/ritz-carlton-xian/03-lobby-staircase.jpg` | The lobby's staircase beside tall lattice screens | The hotel's own | The card of The Ritz-Carlton, Xi'an, in place of `01-hotel-at-dusk.jpg`, which is now the last under "The Hotel" |
+| `hotels/victoria-isabella/06-ship-on-the-river.jpg` (new) | The ship on the Yangtze, seen close from ahead | The cruise line's own: a closer cut of the photograph in `01-ship-on-the-yangtze.jpg` | The card of the Victoria Isabella, in place of 01 |
+| `hotels/victoria-isabella/07-cabin-with-balcony.jpg` (new) | A cabin with its balcony | The cruise line's own: a closer cut of the photograph in `03-cabin-with-twin-beds.jpg` | The first under "The Rooms", in place of 03 |
+| `hotels/wyndham-grand-yichang/01-hotel-tower-above-the-yangtze.jpg` (new) | The hotel's tower above the Yangtze at sunset | The hotel's own, cut closer | The card of the Wyndham Grand Yichang Riverside, in place of `drive/china-yangtze-gorge-green-river-boats.jpg` |
+| `hotels/wyndham-grand-yichang/02-lobby-reception.jpg` to `10-indoor-pool-at-sunset.jpg` (nine, new) | The lobby and its lounge, two rooms, two restaurants, the bar and the pool | The hotel's own | Its pop-up |
+| `hotels/waldorf-astoria-shanghai/02-columned-lobby.jpg` | The columned lobby of the historic building | The hotel's own | The card of the Waldorf Astoria Shanghai on the Bund, in place of `01-hotel-on-the-bund-at-dusk.jpg` |
+| `hotels/waldorf-astoria-shanghai/09-heritage-building-at-dusk.jpg` (new) | The historic building at dusk, the hotel's tower behind it | The hotel's own: a cut of the photograph in 01 | The second under "The Hotel" |
+
+The St. Regis Chengdu keeps its photographs. The Ritz-Carlton Beijing, Financial Street keeps the one of the city, `drive/china-beijing-temple-of-heaven.jpg`.
+
+No page shows `hotels/victoria-isabella/01-ship-on-the-yangtze.jpg`, `hotels/victoria-isabella/03-cabin-with-twin-beds.jpg` and `hotels/waldorf-astoria-shanghai/01-hotel-on-the-bund-at-dusk.jpg` any more.
+
+## The photographs of Marc's review of 26 December 2026
+
+From his Drive, and his own choices. The four illustrations were made with AI, which the pages that show them say in their one credits line ("Illustrative imagery"), and China Reimagined under its Signature Experiences as well.
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `drive/china-beijing-forbidden-city-meridian-gate.jpg` (new) | The Forbidden City: the Meridian Gate behind the marble railings of the Golden Water River | Drive, "Beijing Forbidden City shutterstock_2712346939.jpg" | China Reimagined, the Beijing stay |
+| `drive/china-xian-terracotta-warriors-pit.jpg` (new) | The Terracotta Warriors in the great excavation hall | Drive, "Xian Terracotta Warriors shutterstock_2611109655.jpg" | China Reimagined, the Xi'an stay and the journey's card |
+| `drive/china-shanghai-pudong-panorama-night.jpg` (new) | Pudong's towers in a bend of the Huangpu River after dark | Drive, "Shanghai shutterstock_1918893878.jpg" | China Reimagined, Chapter Four |
+| `drive/zimbabwe-zambezi-sunset-boats.jpg` (new) | Boats on the Zambezi at sunset | Drive, "IMG_2347.HEIC" | The Rhythm of Southern Africa, Chapter Three, in place of the same photograph's earlier file (`zimbabwe-zambezi-sunset-cruise.jpg`) |
+| `drive/south-africa-guests-table-mountain-frame.jpg` (new) | A group in and around a yellow picture frame, Table Mountain behind them | Drive, "WhatsApp Image 2026-07-24 (2).jpeg" | The Rhythm of Southern Africa, the Cape Town stay |
+| `drive/south-africa-guests-la-motte-tasting.jpg` (new) | A wine tasting at La Motte in the Cape Winelands | Drive, "La Motte tasting.jpeg" | Experiences (Taste, "Savoring the Cape Winelands") |
+| `drive/china-xian-calligraphy-illustration.jpg` (new) | A calligrapher and a small group around his table | Illustration, Drive, "Chinese calligraphy artists AI shutterstock_4277737869.jpg" | China Reimagined, Signature 01; Experiences (Connect) |
+| `drive/china-sichuan-cooking-illustration.jpg` (new) | A chef and a small group cooking Sichuan dishes | Illustration, Drive, "Sichuan cooking AI shutterstock_4277743463.jpg" | China Reimagined, Signature 02 |
+| `drive/china-three-gorges-tribe-illustration.jpg` (new) | A dancer and two musicians beside a river gorge | Illustration, Drive, "Three Gorges Tribes in Yichang AI shutterstock_4277746921.jpg" | China Reimagined, Signature 03 |
+| `drive/china-three-gorges-tribe-dancer-illustration.jpg` (new) | The dancer and the musicians, closer by | A cut of the illustration above | China Reimagined, the Yichang stay |
+| `drive/china-shanghai-river-cruise-illustration.jpg` (new) | Travelers on a river cruise before Shanghai's lit skyline | Illustration, Drive, "Shanghai River Cruise AI shutterstock_4277755371.jpg" | China Reimagined, Signature 04 |
+| `drive/china-yangtze-gorge-green-river-boats.jpg` | Boats in a green gorge of the Yangtze | Its row above | China Reimagined, Chapter Three; the journey's card and the Journal, as before |
+| `drive/china-yangtze-gorge-green-river-boats-detail.jpg` (new) | The boats in the gorge, closer by | A cut of the photograph above | China Reimagined, the fifth picture of the overview |

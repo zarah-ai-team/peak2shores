@@ -1002,6 +1002,15 @@
     "driveTitle": "yangtze-river-cruise.jpg"
   },
   {
+    "file": "/images/drive/china-yangtze-gorge-green-river-boats-detail.jpg",
+    "destination": "china",
+    "topic": "Yangtze River",
+    "subject": "Part of the gorge photograph, closer by: the green river and its boats between the cliffs",
+    "orientation": "landscape",
+    "width": 840,
+    "height": 560
+  },
+  {
     "file": "/images/drive/china-yangtze-victoria-isabella-ship.jpg",
     "destination": "china",
     "topic": "Yangtze River",
@@ -1257,5 +1266,114 @@
     "orientation": "landscape",
     "width": 2560,
     "height": 1707
+  },
+  {
+    "file": "/images/drive/china-shanghai-pudong-panorama-night.jpg",
+    "destination": "china",
+    "topic": "Shanghai",
+    "subject": "Shanghai after dark from above: the lit towers of Pudong in a bend of the Huangpu River, boats on the water and the rooftops of the Bund in front",
+    "orientation": "landscape",
+    "width": 2560,
+    "height": 1705,
+    "driveTitle": "Shanghai shutterstock_1918893878.jpg"
+  },
+  {
+    "file": "/images/drive/china-beijing-forbidden-city-meridian-gate.jpg",
+    "destination": "china",
+    "topic": "Beijing",
+    "subject": "The Forbidden City in Beijing: the red walls and golden roofs of the Meridian Gate behind the carved marble railings of the Golden Water River",
+    "orientation": "landscape",
+    "width": 2560,
+    "height": 1707,
+    "driveTitle": "Beijing Forbidden City shutterstock_2712346939.jpg"
+  },
+  {
+    "file": "/images/drive/china-xian-terracotta-warriors-pit.jpg",
+    "destination": "china",
+    "topic": "Xi’an",
+    "subject": "The Terracotta Warriors near Xi’an: rows of clay soldiers in the long trenches of the great excavation hall",
+    "orientation": "landscape",
+    "width": 2560,
+    "height": 1920,
+    "driveTitle": "Xian Terracotta Warriors shutterstock_2611109655.jpg"
+  },
+  {
+    "file": "/images/drive/zimbabwe-zambezi-sunset-boats.jpg",
+    "destination": "zimbabwe",
+    "topic": "Victoria Falls",
+    "subject": "Boats on the Zambezi above Victoria Falls as a red sun sinks behind the trees on the far bank",
+    "orientation": "landscape",
+    "width": 2560,
+    "height": 1920,
+    "driveTitle": "IMG_2347.HEIC"
+  },
+  {
+    "file": "/images/drive/south-africa-guests-table-mountain-frame.jpg",
+    "destination": "south-africa",
+    "topic": "Cape Town",
+    "subject": "A group of travelers in and around a large yellow picture frame in Cape Town, Table Mountain behind them",
+    "orientation": "portrait",
+    "width": 1339,
+    "height": 1600,
+    "driveTitle": "WhatsApp Image 2026-07-24 (2).jpeg"
+  },
+  {
+    "file": "/images/drive/south-africa-guests-la-motte-tasting.jpg",
+    "destination": "south-africa",
+    "topic": "Cape Winelands",
+    "subject": "Travelers on both sides of a long wooden table at a wine tasting at La Motte in the Cape Winelands",
+    "orientation": "landscape",
+    "width": 2560,
+    "height": 1893,
+    "driveTitle": "La Motte tasting.jpeg"
+  },
+  {
+    "file": "/images/drive/china-xian-calligraphy-illustration.jpg",
+    "destination": "china",
+    "topic": "Xi’an",
+    "subject": "An elderly calligrapher writing a large character on a paper scroll while a small group of travelers watches from around the table",
+    "orientation": "square",
+    "width": 1024,
+    "height": 1024,
+    "driveTitle": "Chinese calligraphy artists AI shutterstock_4277737869.jpg"
+  },
+  {
+    "file": "/images/drive/china-sichuan-cooking-illustration.jpg",
+    "destination": "china",
+    "topic": "Chengdu",
+    "subject": "A chef and a small group in white jackets cooking Sichuan dishes together at a long stove, chilies and dumplings in front of them",
+    "orientation": "square",
+    "width": 1024,
+    "height": 1024,
+    "driveTitle": "Sichuan cooking AI shutterstock_4277743463.jpg"
+  },
+  {
+    "file": "/images/drive/china-three-gorges-tribe-illustration.jpg",
+    "destination": "china",
+    "topic": "Yichang",
+    "subject": "A dancer in an embroidered blue dress and two musicians performing for travelers beside a river gorge",
+    "orientation": "square",
+    "width": 1024,
+    "height": 1024,
+    "driveTitle": "Three Gorges Tribes in Yichang AI shutterstock_4277746921.jpg"
+  },
+  {
+    "file": "/images/drive/china-three-gorges-tribe-dancer-illustration.jpg",
+    "destination": "china",
+    "topic": "Yichang",
+    "subject": "Part of the Three Gorges Tribe illustration, closer by: the dancer in her silver headdress and the two musicians",
+    "orientation": "landscape",
+    "width": 660,
+    "height": 528
+  },
+  {
+    "file": "/images/drive/china-shanghai-river-cruise-illustration.jpg",
+    "destination": "china",
+    "topic": "Shanghai",
+    "subject": "Travelers on the deck of a river cruise at dusk, the lit skyline of Shanghai across the water",
+    "orientation": "portrait",
+    "width": 914,
+    "height": 1024,
+    "driveTitle": "Shanghai River Cruise AI shutterstock_4277755371.jpg"
   }
 ]

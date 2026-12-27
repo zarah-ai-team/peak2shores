@@ -6,18 +6,15 @@ import { chinaDepartures } from './dates';
  * of arrival in Beijing to the day of departure from Shanghai (dates.ts; the
  * client's list of 12 December 2026): April 11–25, May 16–30, September
  * 12–26 and October 17–31. None has confirmed guests yet, so each is Booking
- * Now. The selling price is to follow, so the table reads "On request"; a
- * single supplement is never shown (journeyRateTypes.ts).
+ * Now. The selling price is to follow, so the table reads "On request".
  *
- * What's Included is the client's ten lines (the copy document of 5 December
- * 2026, pages 88-89), already in the order every journey keeps:
- * accommodation, meals, transport, experiences, people. What's Not Included
- * is the standard list every journey shares (that document's S10), with this
- * journey's own flight line (Marc's ruling of 7 December: "the same wording
- * as the other journeys"); the document's own draft list is not used. The
- * opening sentence, Pricing & Journey Details and Booking & Payment are the
- * texts every journey shares (journeyRateTypes.ts); the one line of
- * `details` is the journey's own.
+ * What's Included (ten lines, in the order every journey keeps:
+ * accommodation, meals, transport, experiences, people) and What's Not
+ * Included are Marc's lists for this journey, word for word (his review of
+ * 26 December 2026). He gives the second one whole, so the common lines of
+ * the other journeys are not added to it. The opening sentence, Pricing &
+ * Journey Details and Booking & Payment are the texts every journey shares
+ * (journeyRateTypes.ts); the one line of `details` is the journey's own.
  */
 export const rates: JourneyRates = {
   currency: 'USD',
@@ -27,44 +24,50 @@ export const rates: JourneyRates = {
   included: [
     {
       icon: 'hotel',
-      text: '14 nights: 11 nights in five handpicked hotels and 3 nights aboard the Victoria Isabella, with daily breakfast.',
+      text: '14 nights of carefully selected accommodation, including 11 nights in five handpicked hotels and three nights aboard the Victoria Isabella in an Executive Cabin with a private balcony.',
     },
     {
       icon: 'meal',
-      text: 'The dinners outlined in the itinerary, including welcome and farewell dinners, and all meals during the cruise.',
+      text: 'Daily breakfast, selected meals as outlined in the itinerary, including welcome and farewell dinners, and all meals during the Yangtze River cruise.',
     },
-    { icon: 'plane', text: 'Personal arrival assistance at Beijing airport.' },
+    { icon: 'plane', text: 'Personalized arrival assistance at Beijing airport.' },
     {
       icon: 'train',
-      text: 'First-class bullet trains from Beijing to Xi’an, Chengdu and Chongqing, with station lounges.',
+      text: 'First-class high-speed rail travel between Beijing, Xi’an, Chengdu and Chongqing, including designated station lounge access.',
     },
-    { icon: 'plane', text: 'The flight from Yichang to Shanghai, with airport lounge access.' },
     {
-      icon: 'luggage',
-      text: 'Luggage carried separately, with porter service, on every travel day.',
+      icon: 'plane',
+      text: 'Domestic flight from Yichang to Shanghai, including airport lounge access.',
+    },
+    {
+      icon: 'car',
+      text: 'Private group transportation, airport and railway station transfers, dedicated luggage arrangements and porterage as specified in the itinerary.',
     },
     {
       icon: 'boat',
-      text: 'Three included shore excursions: Shuanggui Mountain, the Goddess Stream and the Three Gorges Dam.',
+      text: 'Included Yangtze River shore excursions to Shuanggui Mountain, Goddess Stream and the Three Gorges Dam.',
     },
     {
       icon: 'ticket',
-      text: 'All experiences in the itinerary, including the calligraphy class, the Sichuan cooking class, Sichuan opera and a private Huangpu River cruise, with entrance fees.',
+      text: 'All scheduled sightseeing, entrance fees and included signature experiences, including Chinese calligraphy, Sichuan cooking, Sichuan opera and a private Huangpu River cruise.',
     },
-    { icon: 'gratuity', text: 'Gratuities for guides, drivers and the tour leader.' },
+    { icon: 'gratuity', text: 'Gratuities for guides, drivers and the Journey Director.' },
     {
       icon: 'guide',
-      text: 'A dedicated Peaks2Shores Journey Director throughout, complemented by expert local guides in each city.',
+      text: 'A dedicated English-speaking Peaks2Shores Journey Director accompanying the group throughout, complemented by expert local guides in each destination.',
     },
   ],
   excluded: [
     { icon: 'plane', text: 'International flights to Beijing and from Shanghai.' },
-    { icon: 'sparkle', text: 'Optional experiences and activities during leisure time.' },
+    { icon: 'sparkle', text: 'Optional excursions and activities during leisure time.' },
     { icon: 'glass', text: 'Meals and beverages not specified in the itinerary.' },
-    { icon: 'sparkle', text: 'Personal expenses and spa treatments.' },
-    { icon: 'shield', text: 'Travel and medical insurance, which we strongly recommend.' },
+    { icon: 'sparkle', text: 'Personal expenses, spa treatments and other incidental charges.' },
+    {
+      icon: 'shield',
+      text: 'Personal travel, trip cancellation and medical insurance, which we strongly recommend.',
+    },
     { icon: 'passport', text: 'Applicable passport, visa and entry fees.' },
-    { icon: 'gratuity', text: 'Gratuities not specifically included.' },
+    { icon: 'gratuity', text: 'Gratuities not specifically included in the journey.' },
   ],
   details: [{ icon: 'route', text: 'The journey begins in Beijing and concludes in Shanghai.' }],
 };

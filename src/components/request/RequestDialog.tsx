@@ -10,6 +10,7 @@ import {
   failureMessage,
   internationalPhone,
   journeyFormLimits as limits,
+  markedAbove,
   postForm,
   privacyConsent,
 } from '@/lib/forms';
@@ -110,7 +111,7 @@ function aboutWords(r: RequestOpen, date: string) {
   if (r.journey) return [r.journey.title, date].filter(Boolean).join(', ');
   if (r.topic) return [r.topic, r.date].filter(Boolean).join(', ');
   if (r.destination) return r.destination;
-  return r.way ? `a private journey (${r.way})` : 'a private journey';
+  return r.way ? `a Private Journey (${r.way})` : 'a Private Journey';
 }
 
 /** "Message us on WhatsApp", with what the request is about already written. */
@@ -279,7 +280,7 @@ export function RequestDialog({
       ? 'Request your place'
       : shown.interest
         ? 'Register your interest'
-        : 'Plan a private journey');
+        : 'Plan a Private Journey');
   const intro = journey
     ? request.addOn
       ? `Tell us what you have in mind. Sending a request commits you to nothing: ${FIRST_NAME} will reply personally.`
@@ -300,7 +301,7 @@ export function RequestDialog({
     if (!tried) return;
     const found = check(next);
     setErrors(found);
-    if (CHECKED.every((f) => !found[f])) setSummary('');
+    setSummary(markedAbove(CHECKED.filter((f) => found[f]).length));
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -312,16 +313,11 @@ export function RequestDialog({
     setErrors(found);
     setTried(true);
     setServerError('');
+    setSummary(markedAbove(wrong.length));
     if (wrong.length > 0) {
-      setSummary(
-        wrong.length === 1
-          ? 'Please check the field marked above.'
-          : `Please check the ${wrong.length} fields marked above.`,
-      );
       refs[wrong[0]].current?.focus();
       return;
     }
-    setSummary('');
 
     const phone = values.phone.trim()
       ? (internationalPhone(fullPhone(values.country, values.phone)) ?? '')
@@ -336,7 +332,7 @@ export function RequestDialog({
         ['Journey', journey?.title ?? ''],
         ['Departure', date],
         ['Add-ons', ticked.map((a) => a.label).join(', ')],
-        ['Private journey', journey || interest ? '' : (request.way ?? 'Yes')],
+        ['Private Journey', journey || interest ? '' : (request.way ?? 'Yes')],
         ['Coming soon', interest ? 'Register interest' : ''],
         ['About', journey ? '' : (request.topic ?? request.destination ?? '')],
         ['Date', journey ? '' : (request.date ?? '')],
@@ -428,7 +424,7 @@ export function RequestDialog({
   const country = dialCodeOf(values.country);
 
   // The top of the panel: what the request is about, given by its button.
-  const aboutLabel = shown.journey ? 'Journey' : shown.interest ? 'Coming soon' : 'Private journey';
+  const aboutLabel = shown.journey ? 'Journey' : shown.interest ? 'Coming soon' : 'Private Journey';
   const aboutTitle =
     shown.journey?.title ??
     shown.topic ??

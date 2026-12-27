@@ -60,7 +60,8 @@ export type Hotel = {
 /**
  * How a leg of the route is traveled, which sets how its line is drawn: road
  * solid, rail long-dashed, boat dotted, and 'air', a flight between regions
- * (The Rhythm of Southern Africa), as a dashed arc bowed higher than the rest.
+ * (The Rhythm of Southern Africa, China Reimagined), as one fine, unbroken arc
+ * bowed higher than the rest, with a small aircraft on it.
  */
 export type RouteMode = 'road' | 'rail' | 'boat' | 'air';
 
@@ -209,6 +210,7 @@ export type DifferenceIconName =
   | 'craft'
   | 'peaks'
   | 'stay'
+  | 'building'
   | 'rail'
   | 'safari'
   | 'horizon'
@@ -228,6 +230,12 @@ export type FlyerStay = {
   /** "A Peaks2Shores moment", where the flyer has one. */
   moment?: string;
   media?: MediaKey;
+  /**
+   * Show `media` beside the stay's row even where the stay is its chapter's
+   * only one. By default such a stay shows none, since its chapter opens
+   * with a large photograph of its own (JourneyItinerary).
+   */
+  showMedia?: boolean;
   /**
    * The stay's days in Marc's words, where he has written them (The Soul of
    * Sicily, 27 Nov 2026): listed under the stay when it is opened, in place
@@ -343,10 +351,11 @@ export type JourneyFlyer = {
    */
   hotelsNote?: string;
   /**
-   * No longer read: the standard hotel introduction stands on every journey
-   * (Marc's ruling of 7 December 2026; `staysOpening` in data/homeHotels.ts,
-   * shown by Stays.tsx whatever is set here). The field is kept so that
-   * older data still passes the type check; set it on no journey.
+   * This journey's own opening sentence of "Where you'll stay", in place of
+   * the standard one (`staysOpening` in data/homeHotels.ts), only where Marc
+   * writes one: China Reimagined's, which speaks of its cruise too (his
+   * review of 26 December 2026). Left out: the standard sentence, the same on
+   * every other journey (his ruling of 7 December 2026).
    */
   staysIntro?: string;
   /**
@@ -365,33 +374,39 @@ export type JourneyFlyer = {
    * The journey's signature experiences, each with its photograph, in a
    * section of their own after the overview (Marc's brief for The Soul of
    * Sicily, 27 Nov 2026): what sets it apart from a conventional tour. An
-   * item's `pillar` draws that pillar's symbol beside it.
+   * item's `pillar` draws that pillar's symbol beside it. `note` is one small
+   * line under the cards, about their pictures: "Illustrative imagery", where
+   * they are illustrations and not photographs.
    */
   signature?: {
     intro?: string;
     items: { title: string; text: string; media: MediaKey; pillar?: JourneyPillar }[];
+    note?: string;
   };
   /**
    * "The Peaks2Shores Difference": what sets the journey apart, as short
    * titled points, in a section of its own with an in-page menu entry. The
    * title defaults to "The Peaks2Shores Difference", the menu's name for it
    * (`tab`) to "The Difference". The journey's own: `intro` and points 01
-   * to 03 (`items`). Points 04 to 06 and the closing quote are the same on
-   * every journey and held once, in lib/journeyDifference.ts (Marc's ruling
-   * of 7 December 2026); `shared` and `closing` here are no longer read.
+   * to 03 (`items`). Points 04 to 06 are the same on every journey and held
+   * once, in lib/journeyDifference.ts (Marc's ruling of 7 December 2026),
+   * unless a journey gives all six points itself: it then shows its own six
+   * and no other (China Reimagined, his review of 26 December 2026). The
+   * closing quote is the same on every journey; `shared` and `closing` here
+   * are no longer read.
    */
   difference?: {
     title?: string;
     tab?: string;
     intro?: string;
     /**
-     * Points 01 to 03. `icon` is the small drawing beside the point
-     * (components/journeys/DifferenceIcon.tsx); left out, the first three
-     * take a compass, a wine glass and a bed, in that order.
+     * Points 01 to 03, or all six (above). `icon` is the small drawing beside
+     * the point (components/journeys/DifferenceIcon.tsx); left out, the first
+     * three take a compass, a wine glass and a bed, in that order.
      */
     items: { title: string; text: string; icon?: DifferenceIconName }[];
     /**
-     * No longer read: points 04 to 06 are the same on every journey, titles
+     * No longer read: the standard points 04 to 06 have one wording, titles
      * and words (DIFFERENCE_SHARED in lib/journeyDifference.ts, the client's
      * standard text S3). Kept so that data which still sets it passes the
      * type check.
@@ -628,9 +643,12 @@ export type Journey = {
    * Essential information: "Photographs: A · B." (JyCredits, which leaves
    * out a label an entry brings with it, "Photo:" or "Photo credit:", and
    * prints each credit once). Hotels are credited in their pop-ups and free
-   * stock is never credited: neither belongs here. No entries, no line.
+   * stock is never credited: neither belongs here. An entry of
+   * `illustrations` names where the page shows illustrations rather than
+   * photographs, and the line says so after the credits: "Illustrative
+   * imagery: Signature Experiences and Yichang." No entries, no line.
    */
-  photoCredits?: string[];
+  photoCredits?: (string | { illustrations: string })[];
   region: string;
   /** Where the journey sits on the globe: [longitude, latitude]. */
   coords: [number, number];

@@ -28,12 +28,13 @@ export type SoonCard = {
 };
 
 /**
- * "More to come" on the Destinations page as cards (the user's note of 10
- * December 2026: the open destinations keep their scroll story, the ones to
- * come become cards, with movement). Each card is a photograph with "Coming
- * soon" on it, the place's name, its journey and line, and "Notify me", a
- * small pop-up that asks for an email alone (the client's list of 21
- * December 2026, B5); the whole card answers the pointer.
+ * The places still to come on the Destinations page, under "The Next Chapter
+ * of Discovery", as cards (the user's note of 10 December 2026: the open
+ * destinations keep their scroll story, the ones to come become cards, with
+ * movement). Each card is a photograph with "Coming soon" on it, the place's
+ * name, its journey and line, and "Notify me", a small pop-up that asks for an
+ * email alone (the client's list of 21 December 2026, B5); the whole card
+ * answers the pointer.
  *
  * Moving (destinations.css draws every state): once the script has run and
  * found the cards below the fold they wait (`data-anim="wait"`), then pop up

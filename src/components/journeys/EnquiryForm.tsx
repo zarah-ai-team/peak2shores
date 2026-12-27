@@ -242,7 +242,7 @@ export function EnquiryForm({
         setSummary(
           [
             title ??
-              (where.length ? `A private journey to ${where.join(', ')}` : 'A private journey'),
+              (where.length ? `A Private Journey to ${where.join(', ')}` : 'A Private Journey'),
             party,
             guestLine,
             field('travelWindow'),
@@ -257,7 +257,7 @@ export function EnquiryForm({
             Name: field('name'),
             Email: field('email'),
             Phone: field('phone'),
-            Journey: title ?? 'A private journey',
+            Journey: title ?? 'A Private Journey',
             Where: where.join(', '),
             'Traveling as': party,
             Guests: String(guests),
@@ -310,7 +310,7 @@ export function EnquiryForm({
           <p className="pe-lab">Plan your journey</p>
           <h1 id={`${id}-h`}>Start with a conversation.</h1>
           <p className="pe-intro">
-            Join one of our upcoming departures, or design a private journey on your own dates.
+            Join one of our upcoming departures, or design a Private Journey on your own dates.
             Either way it begins the same way: you tell us a little, and we take it from there.
           </p>
 
@@ -416,7 +416,7 @@ export function EnquiryForm({
                   <RateIcon name={isDep ? 'group' : 'compass'} />
                 </span>
                 <div className="pe-steps">
-                  <b>{isDep ? 'Join a departure' : 'Design a private journey'}</b>
+                  <b>{isDep ? 'Join a departure' : 'Design a Private Journey'}</b>
                   <span>Tell us a little; it takes two minutes.</span>
                 </div>
                 <span className="pe-count" aria-hidden>
@@ -732,7 +732,7 @@ const PATHS: { value: Path; t: string; s: string; icon: RateIconName }[] = [
   },
   {
     value: 'private',
-    t: 'Design a private journey',
+    t: 'Design a Private Journey',
     s: 'Only your names on the list, on your dates',
     icon: 'compass',
   },

@@ -946,18 +946,26 @@ html[data-dz-open] .dz-scroll {
 }
 
 /* -- 03 More to come ----------------------------------------------------- */
-/* The heading the second group opens with (Ishika's notes of 28 November
-   2026): a pause on paper between the countries open for booking and the
-   places still to come, which follow full screen as the countries do. */
+/* The opening of the second group (Ishika's notes of 28 November 2026), in
+   Marc's words since his review of 26 December 2026: label, heading and two
+   short paragraphs, a pause on paper between the countries open for booking
+   and the cards of the places still to come. */
 .dz-next {
   background: var(--paper);
   color: var(--ink);
   padding: clamp(5rem, 9vw, 9.5rem) var(--dz-side);
   text-align: center;
 }
-.dz-next-in {
-  max-width: 46rem;
-  margin-inline: auto;
+/* 12px at least, also on a laptop, where the site's labels are smaller. */
+.dz .dz-next .lab {
+  margin: 0;
+  font-size: max(0.75rem, 12px);
+  color: var(--lake);
+}
+/* As far above the heading as the first paragraph is below it: the heading is
+   larger here than in the site's other section openings. */
+.dz .dz-next .lab + h2 {
+  margin-top: clamp(1rem, 1.6vw, 1.5rem);
 }
 .dz-next h2 {
   margin: 0;
@@ -969,14 +977,18 @@ html[data-dz-open] .dz-scroll {
   color: var(--title);
   text-wrap: balance;
 }
-.dz-next-in > p {
-  margin: clamp(1rem, 1.6vw, 1.5rem) 0 0;
+.dz-next-in > p:not(.lab) {
+  max-width: 46rem;
+  margin: clamp(1rem, 1.6vw, 1.5rem) auto 0;
   font-family: var(--sans);
   font-weight: 300;
   font-size: clamp(1rem, 1.1vw, 1.1875rem);
   line-height: 1.6;
   color: #3a434a;
   text-wrap: balance;
+}
+.dz-next-in > p:not(.lab) + p {
+  margin-top: 1em;
 }
 
 /* -- 03 More to come: the cards (SoonCards) -------------------------------- */

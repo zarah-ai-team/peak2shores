@@ -29,7 +29,7 @@ export const revalidate = 3600;
 export const metadata = pageMetadata({
   title: 'Plan your journey',
   description:
-    'Start with a conversation, not a form. Join a departure, or design a private journey on your own dates with the same hotels and the same people on the ground.',
+    'Start with a conversation, not a form. Join a departure, or design a Private Journey on your own dates with the same hotels and the same people on the ground.',
   path: '/plan',
 });
 

@@ -861,8 +861,7 @@ export const media = {
   },
   'sa-catamaran': {
     label: 'The Rhythm of Southern Africa · Cape Town from the sea',
-    brief:
-      'Table Mountain from a sunset cruise in Table Bay (Wikimedia Commons, credited), until Mark’s photographs of the catamaran arrive.',
+    brief: 'Table Mountain from a sunset cruise in Table Bay (Wikimedia Commons, credited).',
     tone: '#5e7f98',
     src: '/images/journeys/jy-africa-table-mountain-from-the-sea.jpg',
     alt: 'Table Mountain above Cape Town seen from the water of Table Bay, a red buoy in the foreground',
@@ -1017,8 +1016,7 @@ export const media = {
   },
   'sc-gangi': {
     label: 'The Soul of Sicily · Behind the doors of Sicilian aristocracy',
-    brief:
-      'Marc’s Drive: Palermo from above, its maiolica dome and the mountains. Until a photograph of Palazzo Gangi comes from Liberty Sicily.',
+    brief: 'Marc’s Drive: Palermo from above, its maiolica dome and the mountains.',
     tone: '#5d7a8a',
     src: '/images/drive/italy-palermo-maiolica-dome.jpg',
     alt: 'A maiolica-tiled dome above the rooftops and churches of Palermo, the mountains beyond',
@@ -1225,7 +1223,7 @@ export const media = {
   },
   'dv-rome-vatican': {
     label: 'La Dolce Vita in Southern Italy · Rome extension · The Vatican',
-    brief: 'St. Peter’s Basilica from the outside (no interiors without clear licence).',
+    brief: 'St. Peter’s Basilica from the outside.',
     tone: '#5d82a8',
     src: '/images/journeys/jy-dolce-rome-st-peters.jpg',
     alt: 'St. Peter’s Basilica and the obelisk of St. Peter’s Square under a clear blue sky',
@@ -2727,7 +2725,7 @@ export const media = {
   'dr-switzerland-lauterbrunnen-valley-staubbach-falls': {
     label: 'Drive · switzerland lauterbrunnen valley staubbach falls',
     brief:
-      'Jungfrau Railways media library (dam.jungfrau.ch), from the client’s list of 13 Dec 2026. Credit © Jungfrau Railways, wording to be confirmed by the client. Added 17 Dec 2026.',
+      'Jungfrau Railways media library (dam.jungfrau.ch), from the client’s list of 13 Dec 2026. Credit © Jungfrau Railways. Added 17 Dec 2026.',
     tone: '#5f7388',
     src: '/images/drive/switzerland-lauterbrunnen-valley-staubbach-falls.jpg',
     alt: 'Lauterbrunnen in its cliff-walled valley in summer, the Staubbach Falls dropping from the rock face above the village and snowy peaks at the head of the valley',
@@ -2814,7 +2812,7 @@ export const media = {
     tone: '#36414d',
     src: '/images/drive/china-chengdu-sichuan-opera-performer.jpg',
     alt: 'A masked Sichuan opera performer with a red fan on stage in Chengdu, musicians behind him',
-    pos: '50% 84%',
+    pos: '50% 62%',
   },
   'dr-china-chongqing-hongyadong-night': {
     label: 'Drive · china chongqing hongyadong night',
@@ -2828,15 +2826,24 @@ export const media = {
   'dr-china-yangtze-gorge-green-river-boats': {
     label: 'Drive · china yangtze gorge green river boats',
     brief:
-      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit. Only 1200 px wide: small frames only.',
+      'Marc’s China destination imagery (the client’s Drive), added 17 Dec 2026. Stock: no credit. Only 1200 px wide: opens Chapter Three, no larger frame.',
     tone: '#465665',
     src: '/images/drive/china-yangtze-gorge-green-river-boats.jpg',
     alt: 'Small boats on a green river winding between steep, forest-covered cliffs in the gorges of the Yangtze',
+    pos: '50% 72%',
+  },
+  'dr-china-yangtze-gorge-green-river-boats-detail': {
+    label: 'Drive · china yangtze gorge green river boats detail',
+    brief:
+      'Part of the gorge photograph above, 840 px wide, for small frames on a page that shows the whole of it too (China Reimagined).',
+    tone: '#465665',
+    src: '/images/drive/china-yangtze-gorge-green-river-boats-detail.jpg',
+    alt: 'Boats on the green water of a Yangtze gorge, sheer cliffs on both sides',
   },
   'dr-china-yangtze-victoria-isabella-ship': {
     label: 'Drive · china yangtze victoria isabella ship',
     brief:
-      'The client’s Drive, Victoria Isabella Yangtze cruise (17 Dec 2026): the cruise line’s own picture. Credit line not given by the client yet.',
+      'The client’s Drive, Victoria Isabella Yangtze cruise (17 Dec 2026): the cruise line’s own picture.',
     tone: '#697f96',
     src: '/images/drive/china-yangtze-victoria-isabella-ship.jpg',
     alt: 'The river cruise ship Victoria Isabella on the Yangtze, hills in the haze behind her',
@@ -3018,6 +3025,100 @@ export const media = {
     tone: '#687e95',
     src: '/images/drive/germany-oktoberfest-tent-friends.jpg',
     alt: 'Friends in traditional Bavarian dress sharing beer and a pretzel in an Oktoberfest tent in Munich',
+  },
+  /* ---- The client’s Drive, December 26 ----------------------------------- */
+  'dr-china-shanghai-pudong-panorama-night': {
+    label: 'Drive · china shanghai pudong panorama night',
+    brief: 'Marc’s Drive (his review of 26 December 2026).',
+    tone: '#4d5e6f',
+    src: '/images/drive/china-shanghai-pudong-panorama-night.jpg',
+    alt: 'Shanghai after dark from above: the lit towers of Pudong in a bend of the Huangpu River, boats on the water and the rooftops of the Bund in front',
+    pos: '50% 40%',
+  },
+  'dr-china-beijing-forbidden-city-meridian-gate': {
+    label: 'Drive · china beijing forbidden city meridian gate',
+    brief: 'Marc’s Drive (his review of 26 December 2026).',
+    tone: '#738ca5',
+    src: '/images/drive/china-beijing-forbidden-city-meridian-gate.jpg',
+    alt: 'The Forbidden City in Beijing: the red walls and golden roofs of the Meridian Gate behind the carved marble railings of the Golden Water River',
+    pos: '78% 40%',
+  },
+  'dr-china-xian-terracotta-warriors-pit': {
+    label: 'Drive · china xian terracotta warriors pit',
+    brief: 'Marc’s Drive (his review of 26 December 2026).',
+    tone: '#526476',
+    src: '/images/drive/china-xian-terracotta-warriors-pit.jpg',
+    alt: 'The Terracotta Warriors near Xi’an: rows of clay soldiers in the long trenches of the great excavation hall',
+    pos: '80% 72%',
+  },
+  'dr-zimbabwe-zambezi-sunset-boats': {
+    label: 'Drive · zimbabwe zambezi sunset boats',
+    brief: 'Marc’s Drive (his review of 26 December 2026).',
+    tone: '#657a90',
+    src: '/images/drive/zimbabwe-zambezi-sunset-boats.jpg',
+    alt: 'Boats on the Zambezi above Victoria Falls as a red sun sinks behind the trees on the far bank',
+    pos: '55% 40%',
+  },
+  'dr-south-africa-guests-table-mountain-frame': {
+    label: 'Drive · south africa guests table mountain frame',
+    brief: 'Marc’s Drive (his review of 26 December 2026).',
+    tone: '#7088a0',
+    src: '/images/drive/south-africa-guests-table-mountain-frame.jpg',
+    alt: 'A group of travelers in and around a large yellow picture frame in Cape Town, Table Mountain behind them',
+    pos: '50% 36%',
+  },
+  'dr-south-africa-guests-la-motte-tasting': {
+    label: 'Drive · south africa guests la motte tasting',
+    brief: 'Marc’s Drive (his review of 26 December 2026).',
+    tone: '#60758a',
+    src: '/images/drive/south-africa-guests-la-motte-tasting.jpg',
+    alt: 'Travelers on both sides of a long wooden table at a wine tasting at La Motte in the Cape Winelands',
+    pos: '50% 70%',
+  },
+  'dr-china-xian-calligraphy-illustration': {
+    label: 'Drive · china xian calligraphy illustration',
+    brief:
+      'Marc’s Drive (his review of 26 December 2026). Made with AI: shown as an illustration, with a line that says so.',
+    tone: '#4e5f70',
+    src: '/images/drive/china-xian-calligraphy-illustration.jpg',
+    alt: 'An elderly calligrapher writing a large character on a paper scroll while a small group of travelers watches from around the table',
+    pos: '50% 70%',
+  },
+  'dr-china-sichuan-cooking-illustration': {
+    label: 'Drive · china sichuan cooking illustration',
+    brief:
+      'Marc’s Drive (his review of 26 December 2026). Made with AI: shown as an illustration, with a line that says so.',
+    tone: '#4f6071',
+    src: '/images/drive/china-sichuan-cooking-illustration.jpg',
+    alt: 'A chef and a small group in white jackets cooking Sichuan dishes together at a long stove, chilies and dumplings in front of them',
+    pos: '50% 44%',
+  },
+  'dr-china-three-gorges-tribe-illustration': {
+    label: 'Drive · china three gorges tribe illustration',
+    brief:
+      'Marc’s Drive (his review of 26 December 2026). Made with AI: shown as an illustration, with a line that says so.',
+    tone: '#657a90',
+    src: '/images/drive/china-three-gorges-tribe-illustration.jpg',
+    alt: 'A dancer in an embroidered blue dress and two musicians performing for travelers beside a river gorge',
+    pos: '22% 40%',
+  },
+  'dr-china-three-gorges-tribe-dancer-illustration': {
+    label: 'Drive · china three gorges tribe dancer illustration',
+    brief:
+      'Part of the illustration above, 660 px wide, for the small frame of the Yichang stay. Made with AI: shown as an illustration, with a line that says so.',
+    tone: '#657a90',
+    src: '/images/drive/china-three-gorges-tribe-dancer-illustration.jpg',
+    alt: 'A dancer in a silver headdress and an embroidered blue dress, with a flutist and a lute player beside her, in a river gorge',
+    pos: '15% 40%',
+  },
+  'dr-china-shanghai-river-cruise-illustration': {
+    label: 'Drive · china shanghai river cruise illustration',
+    brief:
+      'Marc’s Drive (his review of 26 December 2026). Made with AI: shown as an illustration, with a line that says so.',
+    tone: '#55677a',
+    src: '/images/drive/china-shanghai-river-cruise-illustration.jpg',
+    alt: 'Travelers on the deck of a river cruise at dusk, the lit skyline of Shanghai across the water',
+    pos: '80% 26%',
   },
 } as const satisfies Record<string, MediaSlot>;
 

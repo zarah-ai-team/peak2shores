@@ -318,11 +318,15 @@ export function Dialog({
       onKeyDown={onKeyDown}
       className="group/dialog fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden overscroll-contain border-0 bg-transparent p-0 text-ink backdrop:bg-transparent"
     >
-      {/* The page: a press on it closes. It is dimmed in see-through navy, but
-          for the strip a sheet leaves lit at its top. */}
+      {/* The page: a press on it closes, but not the second click of a double
+          click on a form's button, which the shorter answer has left standing
+          beside the panel. It is dimmed in see-through navy, but for the strip
+          a sheet leaves lit at its top. */}
       <div
         aria-hidden
-        onClick={() => latest.current.onClose()}
+        onClick={(event) => {
+          if (event.detail < 2) latest.current.onClose();
+        }}
         className="absolute inset-0 touch-none"
       >
         <div

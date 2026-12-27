@@ -33,6 +33,24 @@
  * experience, the destination) has been checked by the website against its
  * own pages; the guest's message is never repeated to them.
  *
+ * And, since 27 December 2026, kind 'acceptance' (AcceptancePayload): a guest
+ * accepted the booking conditions on /accept-terms, before the team sends the
+ * secure payment link. Its fields:
+ *   name, email, reference       who accepted, and for which booking
+ *   serviceTerms                 the Service-Specific Terms & Conditions, by
+ *                                the name and version in the team's link
+ *   bookingTermsVersion, bookingTermsEffective, bookingTermsUrl
+ *                                the Booking Terms & Conditions in force
+ *   consent                      the sentence accepted
+ *   sentAt, acceptedOn           when: a timestamp, and the same in words
+ *   form, page, pageUrl, secret  as above
+ * The website cannot know which bookings exist, and anyone can open the page. So
+ * the team makes the links in the tab "Acceptance links", which signs them: the
+ * page shows a reference and a document only when they come from such a link.
+ * Each acceptance is compared with that tab, and the row says whether they agree.
+ * Only then does the guest get the confirmation, in the tab's own words;
+ * otherwise welcome@ is asked to look into it first.
+ *
  * WHAT IT ANSWERS: { ok: true, guestEmailed: true|false } once the request is
  * in the Sheet (or, if the Sheet failed, in welcome@'s inbox), else
  * { ok: false, error }. The website shows the guest its "email us instead"
@@ -43,9 +61,10 @@
  * the same automatic reply (the same form about the same thing) once every 6
  * hours, and at most SETTINGS.repliesPerMailbox replies in that time, whatever
  * they are about. A repeat is still written to the Sheet, but sends nothing to
- * the guest, and only a repeated request is told to welcome@. And when the day's email quota runs low (SETTINGS.mailReserve),
- * guests get no automatic reply and welcome@ gets notes about requests only,
- * so the last emails of the day go to new requests.
+ * the guest, and only a repeated request or acceptance is told to welcome@. And
+ * when the day's email quota runs low (SETTINGS.mailReserve), guests get no
+ * automatic reply and welcome@ gets notes about requests and acceptances only,
+ * so the last emails of the day go to those.
  *
  * No prices appear in any email.
  */
@@ -68,11 +87,16 @@ const SETTINGS = {
   /** Who will be in touch, in the replies. */
   founder: 'Marc',
   siteUrl: 'https://peaks2shores.com',
+  /**
+   * The address this website answers at: the start of each link in LINKS.tab.
+   * Once peaks2shores.com points at it, put that here and run setup() again.
+   */
+  linkSite: 'https://peak2shores-theta.vercel.app',
   /** Whether welcome@ gets an email for each kind (the row is always written). */
-  tellTeam: { request: true, circle: true, flyer: true, notify: true },
+  tellTeam: { request: true, circle: true, flyer: true, notify: true, acceptance: true },
   /** Hours before the same address gets the same automatic reply again (6 at most). */
   replyOncePerHours: 6,
-  /** Emails kept back each day for the notes about requests. */
+  /** Emails kept back each day for the notes about requests and acceptances. */
   mailReserve: 20,
   /** Automatic replies one mailbox may get in replyOncePerHours, whatever it asks about. */
   repliesPerMailbox: 10,
@@ -84,6 +108,18 @@ const TABS = {
   circle: 'Circle',
   flyer: 'Flyers',
   notify: 'Notify',
+  acceptance: 'Acceptances',
+};
+
+/**
+ * The tab where the team makes a guest's link to /accept-terms: two columns to
+ * fill in, and the link, which onEdit() writes beside them.
+ */
+const LINKS = {
+  tab: 'Acceptance links',
+  reference: 'Booking reference',
+  document: 'Service-Specific Terms & Conditions',
+  link: 'Link for the guest',
 };
 
 /* -- The columns ---------------------------------------------------------------
@@ -145,6 +181,21 @@ const COLUMNS = {
     ...ATTRIBUTION,
     ['Notified', () => ''],
   ],
+  acceptance: [
+    ['Accepted', (p) => new Date(p.sentAt)],
+    ['Name', (p) => p.name],
+    ['Email', (p) => p.email],
+    ['Booking reference', (p) => p.reference],
+    ['Service-Specific Terms & Conditions', (p) => p.serviceTerms || 'Not named in the link'],
+    [
+      'Booking Terms & Conditions',
+      (p) => 'Version ' + p.bookingTermsVersion + ', effective ' + p.bookingTermsEffective,
+    ],
+    ['Sentence accepted', (p) => p.consent],
+    ['Link check', (p) => p.link.check],
+    ['Guest emailed', () => ''],
+    ['Payment link sent', () => ''],
+  ],
 };
 
 /* -- The web app -------------------------------------------------------------- */
@@ -184,6 +235,7 @@ function doGet() {
  * failure: the website would ask the guest to send it again.
  */
 function handle(p) {
+  if (p.kind === 'acceptance') p.link = checkLink(p);
   let saved = null;
   let circleSaved = null;
   const lock = LockService.getScriptLock();
@@ -217,9 +269,10 @@ function handle(p) {
   let teamTold = false;
   // When the row could not be written, the team's email is the record. A
   // repeat, or any other form near the day's limit, is not worth one: only the
-  // notes about requests always go.
+  // notes about requests and acceptances always go.
+  const alwaysTold = p.kind === 'request' || p.kind === 'acceptance';
   const noteWanted =
-    SETTINGS.tellTeam[p.kind] && (p.kind === 'request' || (first && mailLeft() > SETTINGS.mailReserve));
+    SETTINGS.tellTeam[p.kind] && (alwaysTold || (first && mailLeft() > SETTINGS.mailReserve));
   if (noteWanted || !saved) {
     try {
       tellTeam(p, saved, circleSaved);
@@ -235,7 +288,12 @@ function handle(p) {
 
   // What the Sheet says under "Guest emailed".
   let reply = 'No';
-  if (!first) {
+  if (p.kind === 'acceptance' && p.link.check !== 'OK') {
+    // Anyone can type a reference and an address: no email says "recorded, the
+    // payment link is next" for a booking that is not in the tab.
+    if (first) forgetReply(p);
+    reply = 'No (check the link)';
+  } else if (!first) {
     reply = 'No (already emailed)';
   } else if (mailLeft() <= SETTINGS.mailReserve) {
     forgetReply(p);
@@ -275,11 +333,14 @@ function handle(p) {
 
 /** What makes two replies the same: the form, what it is about, the mailbox. */
 function replyKey(p) {
-  const about =
-    p.kind === 'circle'
-      ? ''
-      : [p.journeySlug, p.date, p.topic, p.destination, p.way].filter(Boolean).join('/');
-  return 'reply:' + scrambled(p.kind + '|' + about + '|' + mailbox(p.email));
+  const about = {
+    circle: [],
+    // A corrected acceptance is confirmed again.
+    acceptance: [p.reference, p.serviceTerms, p.name],
+  }[p.kind] || [p.journeySlug, p.date, p.topic, p.destination, p.way];
+  return (
+    'reply:' + scrambled(p.kind + '|' + about.filter(Boolean).join('/') + '|' + mailbox(p.email))
+  );
 }
 
 /** The key under which a mailbox's replies are counted. */
@@ -388,7 +449,10 @@ function saveRow(p) {
   );
   const valueOf = {};
   columns.forEach((c) => (valueOf[c[0]] = c[1]));
-  sheet.appendRow(names.map((name) => (valueOf[name] ? cell(valueOf[name](p)) : '')));
+  // An acceptance is kept as it was given: the Sheet may not read a reference
+  // such as "2027-01" as a date, nor drop the zero of "014".
+  const asText = p.kind === 'acceptance';
+  sheet.appendRow(names.map((name) => (valueOf[name] ? cell(valueOf[name](p), asText) : '')));
   return { sheet: sheet, row: sheet.getLastRow(), names: names };
 }
 
@@ -410,13 +474,153 @@ function setCell(saved, header, value) {
   if (column !== -1) saved.sheet.getRange(saved.row, column + 1).setValue(value);
 }
 
-/** A value as the Sheet should hold it: text that starts like a formula stays text. */
-function cell(value) {
-  if (value === undefined || value === null) return '';
+/**
+ * A value as the Sheet should hold it: text that starts like a formula stays
+ * text, and with `asText` so does everything written.
+ */
+function cell(value, asText) {
+  if (value === undefined || value === null || value === '') return '';
   if (value instanceof Date || typeof value === 'number') return value;
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   const text = String(value);
-  return /^[=+\-@]/.test(text) ? "'" + text : text;
+  return asText || /^[=+\-@]/.test(text) ? "'" + text : text;
+}
+
+/* -- The links to /accept-terms --------------------------------------------------- */
+
+/**
+ * What the website takes as a booking reference and as the name of a document
+ * (src/lib/forms.ts: bookingReference, serviceTermsName). Change both together.
+ */
+const REFERENCE = /^#?[\p{L}\p{N}][\p{L}\p{M}\p{N} ._/#-]*$/u;
+const DOCUMENT = /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .,:;'‘’&+/()#_·–—-]*$/u;
+const WEB_ADDRESS = /[\p{L}\p{N}-]\.\p{L}{2,}/u;
+const LONGEST = { reference: 40, document: 120 };
+
+/**
+ * Google runs this by itself after every edit made by hand: once a row of the
+ * tab "Acceptance links" has its reference and its document, the link stands
+ * beside them.
+ */
+function onEdit(e) {
+  const sheet = e.range.getSheet();
+  if (sheet.getName() !== LINKS.tab) return;
+  const from = Math.max(e.range.getRow(), 2);
+  writeLinks(sheet, from, e.range.getLastRow() - from + 1);
+}
+
+/** Writes the links of `count` rows, from row `from` on. */
+function writeLinks(sheet, from, count) {
+  if (count < 1) return;
+  const names = headers(sheet, [LINKS.reference, LINKS.document, LINKS.link]);
+  const rows = sheet.getRange(from, 1, count, names.length).getDisplayValues();
+  const links = rows.map((row) => [
+    linkFor(row[names.indexOf(LINKS.reference)], row[names.indexOf(LINKS.document)]),
+  ]);
+  sheet.getRange(from, names.indexOf(LINKS.link) + 1, count, 1).setValues(links);
+}
+
+/** A guest's link, or in its place what is still missing or cannot be used. */
+function linkFor(givenReference, givenDocument) {
+  const reference = oneLine(givenReference).replace(/[\p{Pd}\u2212]/gu, '-');
+  const doc = oneLine(givenDocument);
+  if (!reference && !doc) return '';
+  if (!reference) return 'Add the booking reference';
+  if (!doc) return 'Add the document, with its version';
+  const usable = (text, rule, longest) =>
+    text.length <= longest && rule.test(text) && !WEB_ADDRESS.test(text);
+  if (!usable(reference, REFERENCE, LONGEST.reference)) {
+    return 'Reference: letters, digits and dashes only, ' + LONGEST.reference + ' at most';
+  }
+  if (!usable(doc, DOCUMENT, LONGEST.document)) {
+    return (
+      'Document: no quotation marks, no web address, ' + LONGEST.document + ' characters at most'
+    );
+  }
+  const secret = property('WEBHOOK_SECRET');
+  if (!secret) return 'Add the script property WEBHOOK_SECRET, then run setup';
+  const page = SETTINGS.linkSite.replace(/\/+$/, '') + '/accept-terms';
+  const link = page + '?ref=' + inAddress(reference) + '&doc=' + inAddress(doc);
+  return link + '&sig=' + signatureOf(reference, doc, secret);
+}
+
+/**
+ * A link's signature: only who has the secret can make it, so nobody else can
+ * put words on the page. The website makes the same sum before it shows what a
+ * link says (src/lib/acceptanceLink.ts): change both together.
+ */
+function signatureOf(reference, doc, secret) {
+  return Utilities.computeHmacSha256Signature(
+    ['accept-terms', reference, doc].join('\n'),
+    secret,
+    Utilities.Charset.UTF_8,
+  )
+    .map((byte) => ('0' + (byte & 255).toString(16)).slice(-2))
+    .join('')
+    .slice(0, 32);
+}
+
+/** Text for an address, without a mark that a mail program would not take as part of a link. */
+function inAddress(text) {
+  return encodeURIComponent(text).replace(
+    /[.'()]/g,
+    (mark) => '%' + mark.charCodeAt(0).toString(16).toUpperCase(),
+  );
+}
+
+/**
+ * Compares an acceptance with the tab "Acceptance links". The last row of its
+ * reference counts, since a new version of a document gets a new row.
+ * `check` is what the Sheet says under "Link check"; `reference` and `document`
+ * are the team's own words, or '' where they differ.
+ */
+function checkLink(p) {
+  const link = { check: 'Check the reference', reference: '', document: '' };
+  try {
+    const sheet = spreadsheet().getSheetByName(LINKS.tab);
+    const last = sheet ? sheet.getLastRow() : 0;
+    if (last < 2) return link;
+    const names = headers(sheet, []);
+    const made = sheet
+      .getRange(2, 1, last - 1, names.length)
+      .getDisplayValues()
+      .map((row) => ({
+        reference: oneLine(row[names.indexOf(LINKS.reference)]),
+        document: oneLine(row[names.indexOf(LINKS.document)]),
+      }))
+      .filter((row) => alike(row.reference, p.reference))
+      .pop();
+    if (!made) return link;
+    link.reference = made.reference;
+    if (alike(made.document, p.serviceTerms)) {
+      link.check = 'OK';
+      link.document = made.document;
+    } else {
+      link.check = 'Check the document';
+    }
+  } catch (err) {
+    console.error('Link check: ' + err);
+  }
+  return link;
+}
+
+/** Whether two texts say the same, whatever their capitals, spaces and dashes. */
+function alike(a, b) {
+  const plain = (text) =>
+    String(text || '')
+      .toLowerCase()
+      .split(/[^\p{L}\p{M}\p{N}]+/u)
+      .filter(Boolean)
+      .join('-');
+  return plain(a) !== '' && plain(a) === plain(b);
+}
+
+/** Text on one line, its spaces tidied, with nothing invisible in it. */
+function oneLine(text) {
+  return String(text || '')
+    .replace(/\p{Cf}/gu, '')
+    .replace(/[\s\p{C}]+/gu, ' ')
+    .trim();
 }
 
 /* -- The emails ----------------------------------------------------------------- */
@@ -505,10 +709,36 @@ function guestMail(p) {
     };
   }
 
+  if (p.kind === 'acceptance') {
+    return {
+      subject: 'Your acceptance of the booking conditions',
+      lines: [
+        hello,
+        '',
+        'Thank you. We have recorded your acceptance of the booking conditions, given on ' +
+          p.acceptedOn +
+          ':',
+        '',
+        '“' + p.consent + '”',
+        '',
+        'Booking reference: ' + p.link.reference,
+        'Booking Terms & Conditions, effective ' +
+          p.bookingTermsEffective +
+          ': ' +
+          p.bookingTermsUrl,
+        'Service-Specific Terms & Conditions: ' + p.link.document,
+        '',
+        'We will send you the secure payment link next.',
+        '',
+        'If you did not accept these conditions, or if anything is not right, simply reply to this email.',
+      ].concat(sign),
+    };
+  }
+
   // A request.
   const about = aboutOf(p);
   return {
-    subject: 'Your request: ' + (p.journey || p.topic || p.destination || 'a private journey'),
+    subject: 'Your request: ' + (p.journey || p.topic || p.destination || 'a Private Journey'),
     lines: [
       hello,
       '',
@@ -536,13 +766,20 @@ function tellTeam(p, saved, circleSaved) {
       ' (' +
       p.email +
       ')',
+    acceptance:
+      (p.kind === 'acceptance' && p.link.check !== 'OK' ? 'Check first: conditions' : 'Conditions') +
+      ' accepted: ' +
+      p.reference +
+      ' (' +
+      p.name +
+      ')',
   };
   const lines = ['From the website: ' + who, ''];
   COLUMNS[p.kind].forEach((c) => {
     const name = c[0];
     if (name === 'Received' || name === 'Guest emailed' || name === 'Status') return;
     if (name === 'Flyer sent' || name === 'Notified') return;
-    const value = c[1](p);
+    const value = name === 'Accepted' ? p.acceptedOn : c[1](p);
     if (value !== undefined && value !== null && value !== '') lines.push(name + ': ' + value);
   });
   lines.push('');
@@ -553,6 +790,20 @@ function tellTeam(p, saved, circleSaved) {
       : 'NOT in the Sheet: it could not be written. Please add it by hand.',
   );
   if (p.kind === 'request') lines.push('Reply to this email to answer the guest directly.');
+  if (p.kind === 'acceptance') {
+    const doubt = p.link.reference
+      ? 'the tab “' + LINKS.tab + '” names another document for this reference.'
+      : 'this booking reference is not in the tab “' + LINKS.tab + '”.';
+    lines.push(
+      '',
+      p.link.check === 'OK'
+        ? 'Next: compare the name and the email with the booking, then send the payment link.'
+        : 'Check first: ' +
+            doubt +
+            ' The guest has had no confirmation. Write to them, and send the payment link, only once that is clear.',
+      'Reply to this email to write to the guest directly.',
+    );
+  }
 
   MailApp.sendEmail({
     to: teamEmail(),
@@ -572,7 +823,7 @@ function aboutOf(p) {
   }
   if (p.topic) return [p.topic, p.date].filter(Boolean).join(', ');
   if (p.destination) return 'our journey to ' + p.destination;
-  return p.way ? 'a private journey (' + p.way + ')' : 'a private journey';
+  return p.way ? 'a Private Journey (' + p.way + ')' : 'a Private Journey';
 }
 
 function requestType(p) {
@@ -601,12 +852,31 @@ function greeting(p) {
 /** One bare address: no brackets, quotes or commas. The website checks the same (src/lib/forms.ts). */
 const EMAIL = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]{2,}$/;
 
+/** What an acceptance cannot do without: a record that lacks one of these proves nothing. */
+const ACCEPTANCE = [
+  'name',
+  'reference',
+  'bookingTermsVersion',
+  'bookingTermsEffective',
+  'bookingTermsUrl',
+  'consent',
+  'sentAt',
+  'acceptedOn',
+];
+
 function problemWith(p) {
   if (!TABS[p.kind]) return 'unknown-kind';
   if (typeof p.email !== 'string' || !EMAIL.test(p.email.trim())) {
     return 'bad-email';
   }
-  if (p.kind === 'request' && !(typeof p.name === 'string' && p.name.trim())) return 'no-name';
+  const given = (key) => typeof p[key] === 'string' && p[key].trim() !== '';
+  if (p.kind === 'request' && !given('name')) return 'no-name';
+  if (
+    p.kind === 'acceptance' &&
+    !(ACCEPTANCE.every(given) && !isNaN(new Date(p.sentAt).getTime()))
+  ) {
+    return 'incomplete-acceptance';
+  }
   return '';
 }
 
@@ -647,9 +917,11 @@ function answer(body) {
 /* -- Run these from the editor ----------------------------------------------------- */
 
 /**
- * Run once after pasting the script: creates the four tabs with their headers
- * and asks Google for the permissions the script needs (the Sheet, sending
- * email as you). Check the log for the result.
+ * Run once after pasting the script: creates the tabs with their headers and
+ * asks Google for the permissions the script needs (the Sheet, sending email as
+ * you). Check the log for the result. It may be run again at any time: nothing
+ * in the tabs is lost, and the links in "Acceptance links" are written anew,
+ * for example after a change of SETTINGS.linkSite.
  */
 function setup() {
   Object.keys(TABS).forEach((kind) => {
@@ -658,6 +930,13 @@ function setup() {
       COLUMNS[kind].map((c) => c[0]),
     );
   });
+  const links = spreadsheet().getSheetByName(LINKS.tab) || spreadsheet().insertSheet(LINKS.tab);
+  const names = headers(links, [LINKS.reference, LINKS.document, LINKS.link]);
+  // As plain text, or Sheets would read a reference such as "2027-01" as a date.
+  [LINKS.reference, LINKS.document].forEach((name) => {
+    links.getRange(1, names.indexOf(name) + 1, links.getMaxRows(), 1).setNumberFormat('@');
+  });
+  writeLinks(links, 2, links.getLastRow() - 1);
   const first = spreadsheet().getSheetByName('Sheet1');
   if (first && first.getLastRow() === 0 && spreadsheet().getSheets().length > 1) {
     spreadsheet().deleteSheet(first);

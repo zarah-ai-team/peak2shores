@@ -39,17 +39,18 @@ export const metadata = pageMetadata({
  *    places whose journeys are still being prepared, on pale cards so that
  *    they are never taken for ones to book (the user's note of 26 December
  *    2026; UpcomingJourneys).
- *    Then Understanding Journey Availability: one board with the three
- *    statuses, Booking Now, Guaranteed and Sold Out, in Marc's words (his
- *    review of 9 December 2026).
+ *    Then Understanding Journey Availability: a table of the three statuses,
+ *    Booking Now, Guaranteed and Sold Out, and the booking deposit under it,
+ *    in Marc's words (his review of 26 December 2026).
  *    On a phone held upright (the client's layout of 24 December 2026) the
  *    filters are one button with a sheet (FilterSheet), each card lists its
  *    itinerary by country, and the three statuses are cards of their own,
  *    swiped sideways.
  * 4. The details that make the difference.
  * 5. Bespoke Private Travel: one slim navy banner with one button.
- * 6. Good to know: the questions. No button of its own since the chat notes
- *    of 9 November 2026: it repeated the floating "Connect with our team".
+ * 6. Good to know: the questions, in four groups (Marc's review of 26 December
+ *    2026). No button of its own since the chat notes of 9 November 2026: it
+ *    repeated the floating "Connect with our team".
  *
  * The Collection holds only the journeys with a page, in Marc's order
  * (`journeyOrder` in data/flipbook.ts: The Rhythm of Southern Africa first
@@ -109,9 +110,10 @@ export default async function JourneysPage() {
           gutter, in line with every section above them (a laptop keeps the
           site container's). */}
       <Faq
-        items={journeysFaq}
+        groups={journeysFaq}
         label="Good to know"
         title="Frequently asked questions"
+        intro="Everything you need to know as you begin planning your extraordinary journey with us."
         className="pt-section-sm max-lg:px-[clamp(1.25rem,3.39vw,4rem)] pointer-coarse:px-[clamp(1.25rem,3.39vw,4rem)]"
       />
     </>

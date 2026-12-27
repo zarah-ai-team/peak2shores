@@ -128,6 +128,16 @@
   color: #3b464f;
 }
 
+/* One small line under the cards, about their pictures ("Illustrative
+   imagery"): the credit lines' size (12px at least), in the page's quiet
+   grey, on its own line at the gutter on every screen. */
+.jy.sig .sig-note {
+  margin: clamp(1.75rem, 2.8vw, 2.5rem) 0 0;
+  font-size: max(0.8125rem, 12px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 /* -- How many stand in a row (the client's review of 9 December 2026) --------
    Three or four experiences a journey, each with a large photograph. Three
    stand three across, their photographs upright so each is larger. Four stand

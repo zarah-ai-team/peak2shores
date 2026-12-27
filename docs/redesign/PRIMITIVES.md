@@ -161,8 +161,8 @@ All paths are under `@/components/…`. Unless marked *(client)*, they are serve
   - The legacy `compact` boolean still works.
 - It handles `{delivered:false}` honestly (offers the email address) and includes the `website` honeypot. Prop: `className`.
 
-### `LegalPage`, `legalRobots`: `ui/LegalPage`
-`{title, intro, updated, sections: {heading, body[]}[]}`. It renders a sticky TOC and the draft notice (from `site.legalDraft`). `legalRobots` keeps draft legal pages noindex.
+### `LegalPage`: `ui/LegalPage`
+`{page, intro[], sections: {heading, body[]}[], updated?, children?}`. `page` names an entry of `lib/data/legal.ts` (title, address, effective date). It renders the date, "Print or save as PDF", a sticky TOC and the related documents.
 
 ### Motion: `motion/*`
 - `Reveal {variant?: 'fade'|'scale'|'mask', direction?, delay?, distance? (default 16), amount?, as?}`. Use `variant="mask"` for **section headlines only**, once per section. Body and meta blocks get `delay={0.1}`.

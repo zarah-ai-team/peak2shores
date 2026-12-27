@@ -12,8 +12,9 @@ import {
 } from 'react';
 import { Tied } from '@/components/ui/Tied';
 import type { RouteMode } from '@/lib/journeys';
-import { holdHeader, keepPlace } from '@/lib/keepPlace';
+import { bringUp, keepPlace } from '@/lib/keepPlace';
 import { HotelName, JourneyDays, type DayView } from './JourneyDays';
+import { flightAt, PLANE, PLANE_BOX, WaySample } from './routeMarks';
 import { stayPhotoSizes } from './stayPhoto';
 import { TravelIcon } from './TravelIcons';
 
@@ -149,12 +150,31 @@ function reach(d: string) {
   return len * 1.02 + 4;
 }
 
+/**
+ * Points along a path, about 3 canvas units apart: on the lines through its
+ * points and its curves' control points, which the curves keep close to.
+ */
+function pointsOn(d: string) {
+  const v = (d.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+  const out: [number, number][] = [];
+  for (let k = 2; k + 1 < v.length; k += 2) {
+    const [x0, y0, x1, y1] = [v[k - 2], v[k - 1], v[k], v[k + 1]];
+    const m = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 3));
+    for (let t = 0; t < m; t++) out.push([x0 + ((x1 - x0) * t) / m, y0 + ((y1 - y0) * t) / m]);
+  }
+  return out;
+}
+
 /** The order the ways are drawn in, one over the other: the roads first, a boat on top. */
 const LAYER: Record<RouteMode, number> = { road: 0, air: 1, rail: 2, boat: 3 };
 
 /** The boat of the site's icons (RateIcon), on a 24-unit grid. */
 const BOAT =
   'M3 16.5 5 20h14l2-3.5H3ZM6 16.5V11h12v5.5M9 11V7h6v4M12 7V3M3 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1';
+
+/** Where on its arc a flight's aircraft may fly (0 its start, 1 its end): halfway, or up to a tenth from either end. */
+const HALFWAY = 0.5;
+const ALONG = Array.from({ length: 21 }, (_, k) => 0.1 + k * 0.04);
 
 /**
  * The itinerary, live: the map follows the stays as you read them. Scrolling
@@ -207,8 +227,8 @@ export function RouteLive({
   label: string;
   summary: string;
   ends: string;
-  /** Each way of traveling the route takes, with its sample line (`d`, a short line by default). */
-  legend: { mode: Leg['mode']; label: string; d?: string }[];
+  /** Each way of traveling the route takes, in the key's words. */
+  legend: { mode: Leg['mode']; label: string }[];
   /**
    * An arrival only some guests travel, into the journey's first place (from
    * Milan by Modena, for guests continuing from Swiss Elegance): its path,
@@ -295,28 +315,38 @@ export function RouteLive({
       ),
     [legs],
   );
-  /* Points along every piece of the route, about 3 canvas units apart (on
-     the lines through its points and its curves' control points, which the
-     curves keep close to): where a small boat would hide the route. */
-  const lines = useMemo(() => {
-    const out: [number, number][] = [];
-    for (const leg of legs) {
-      for (const part of leg.parts ?? [leg]) {
-        const v = (part.d.match(/-?\d*\.?\d+/g) ?? []).map(Number);
-        for (let k = 2; k + 1 < v.length; k += 2) {
-          const [x0, y0, x1, y1] = [v[k - 2], v[k - 1], v[k], v[k + 1]];
-          const m = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 3));
-          for (let t = 0; t < m; t++)
-            out.push([x0 + ((x1 - x0) * t) / m, y0 + ((y1 - y0) * t) / m]);
-        }
-      }
-    }
-    return out;
-  }, [legs]);
+  /* The flights: each one's arc, on which a small aircraft flies, and its leg. */
+  const flights = useMemo(
+    () =>
+      legs.flatMap((leg, i) =>
+        (leg.parts ?? [leg])
+          .filter((part) => part.mode === 'air')
+          .map((part) => ({ d: part.d, leg: i })),
+      ),
+    [legs],
+  );
+  /* Points along the route: its boats' ways, each on its own, which no name
+     hides on the whole route, and every piece of it, which a small boat keeps
+     off. */
+  const sails = useMemo(
+    () =>
+      legs.flatMap((leg) =>
+        (leg.parts ?? [leg]).filter((part) => part.mode === 'boat').map((part) => pointsOn(part.d)),
+      ),
+    [legs],
+  );
+  const lines = useMemo(
+    () => legs.flatMap((leg) => (leg.parts ?? [leg]).flatMap((part) => pointsOn(part.d))),
+    [legs],
+  );
   // Where each boat sits beside its point, once measured against the frame
   // (px); `hide` for one not shown in this view (off the map, or on another
   // boat's point at this size).
   const [spots, setSpots] = useState<{ x: number; y: number; hide?: boolean }[]>([]);
+  // How far along its arc each flight's aircraft flies in the view shown
+  // (halfway, until that is measured against the frame too); `hide` where the
+  // part of the arc on the map has no room for it.
+  const [flown, setFlown] = useState<{ t: number; hide?: boolean }[]>([]);
 
   /* Follow the reading: the stay whose top has passed the eye line is the one
      on the map. The eye line sits just under the map where the map rides
@@ -482,17 +512,27 @@ export function RouteLive({
     }
     setOpen((o) => (o === k ? -1 : k));
   };
+  /** A stay at the top of the screen: with its chapter's name on a phone, beside the map elsewhere. */
   const bring = (k: number) => {
-    holdHeader();
-    list.current?.children[k]?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const li = list.current?.children[k];
+    const stay = window.matchMedia(PHONE).matches ? li : li?.querySelector('.jr-stay');
+    if (stay) bringUp(stay);
+  };
+  /** Whether a stay stands in the window, with room for its first day's title (8rem) below it. */
+  const inSight = (k: number) => {
+    const top = list.current?.children[k]?.querySelector('.jr-top')?.getBoundingClientRect();
+    const page = getComputedStyle(document.documentElement);
+    const bars = parseFloat(page.scrollPaddingTop) || 0;
+    const room = 8 * (parseFloat(page.fontSize) || 16);
+    return !!top && top.top >= bars - 1 && top.bottom + room <= window.innerHeight;
   };
   /**
-   * A place chosen on the map. On a phone its stay may be many screens from
-   * the one being read, so it is brought to the reader: opened, at the top of
-   * the screen. On a tablet and a laptop the list is chosen from as before.
+   * A place chosen on the map. Its stay may be many screens from the one being
+   * read: it is brought to the reader, opened, at the top of the screen. On a
+   * tablet and a laptop a stay in sight beside the map opens where it stands.
    */
   const pick = (k: number) => {
-    if (!window.matchMedia(PHONE).matches) {
+    if (!window.matchMedia(PHONE).matches && inSight(k)) {
       choose(k);
       return;
     }
@@ -519,6 +559,21 @@ export function RouteLive({
     const t = window.setTimeout(() => setSnap(-1), 50);
     return () => window.clearTimeout(t);
   }, [open]);
+
+  /* An address can name a day (`#day-4`: the Experiences page's card for the
+     Cape Winelands). Its stay stands open on arrival, at once, so the page's
+     menu finds the day at its full height and brings it to its place
+     (JourneyTabs, as it does a section). */
+  useEffect(() => {
+    const day = Number(/^#day-(\d+)$/.exec(window.location.hash)?.[1]);
+    const k = steps.findIndex((x) => x.program?.some((d) => d.n === day));
+    if (k < 0) return;
+    setActive(k);
+    setSnap(k);
+    setOpen(k);
+    const t = window.setTimeout(() => setSnap(-1), 900);
+    return () => window.clearTimeout(t);
+  }, [steps]);
 
   const step = active >= 0 ? steps[active] : null;
   const here = step && step.at >= 0 ? markers[step.at] : null;
@@ -578,7 +633,8 @@ export function RouteLive({
      just off the map turns its name away from it, so that no name, or part
      of one ("ontreux"), shows without its dot. A map whose places crowd
      (`crowded`), or that marks places along the way beside its overnight
-     places (`minor`), is placed so at every size. */
+     places (`minor`), is placed so at every size. The small boats and the
+     flights' aircraft are set after the names, clear of them. */
   useEffect(() => {
     const el = frame.current;
     const layer = pins.current;
@@ -590,7 +646,14 @@ export function RouteLive({
       if (!live) return;
       const next: Name[] = markers.map((m) => ({ side: m.side, nx: 0 }));
       let boatsAt: { x: number; y: number; hide?: boolean }[] = marks.map(() => ({ x: 0, y: 0 }));
-      if (crowded || small.matches || markers.some((m) => m.minor) || marks.length) {
+      let planesAt: { t: number; hide?: boolean }[] = flights.map(() => ({ t: HALFWAY }));
+      if (
+        crowded ||
+        small.matches ||
+        markers.some((m) => m.minor) ||
+        marks.length ||
+        flights.length
+      ) {
         const fw = el.clientWidth;
         const fh = el.clientHeight - cut;
         // The camera's box is centred in the frame (on a laptop it is the frame).
@@ -676,6 +739,37 @@ export function RouteLive({
           i === hereAt ? 0 : !markers[i].minor ? 1 : steps.some((x) => x.at === i) ? 2 : 3;
         const order = markers.map((_, i) => i).sort((a, b) => rank(a) - rank(b) || a - b);
         const shown = at.map(({ x, y }) => x >= 0 && x <= fw && y >= 0 && y <= fh);
+        // A point of the canvas on the screen.
+        const px = ({ x, y }: { x: number; y: number }) => ({
+          x: (fw - cw) / 2 + ((x * s + tx) / W) * cw,
+          y: (fh - ch) / 2 + ((y * s + ty) / H) * ch,
+        });
+        // Each flight's arc in steps of a 24th: an overnight place's name may
+        // cross a flight (up to five steps of it) but does not lie along it,
+        // where it would hide the way between two places (the Three Gorges'
+        // over the flight from Yichang to Shanghai, on a phone).
+        const flyAt = (d: string, t: number) => px(flightAt(d, t));
+        const arcs = flights.map(({ d }) =>
+          Array.from({ length: 23 }, (_, k) => flyAt(d, (k + 1) / 24)),
+        );
+        const inside = (all: { x: number; y: number }[], b: Box) =>
+          all.filter((p) => p.x > b.l && p.x < b.r && p.y > b.t && p.y < b.b).length;
+        const onFlights = (b: Box) =>
+          arcs.reduce((sum, arc) => sum + Math.max(0, inside(arc, b) - 5), 0);
+        // On the whole route, nor does it hide more than a quarter of a
+        // boat's way long enough to be read there (3.5rem: the Yangtze from
+        // Chongqing to the Three Gorges, under Chengdu's on a tablet).
+        const rivers =
+          hereAt < 0
+            ? sails
+                .filter((way) => way.length * 3 * s * (cw / W) >= 3.5 * rem)
+                .map((way) => way.map(([x, y]) => px({ x, y })))
+            : [];
+        const onRivers = (b: Box) =>
+          rivers.reduce((sum, way) => {
+            const more = inside(way, b) - way.length / 4;
+            return sum + (more > 0 ? more + 2 : 0);
+          }, 0);
         // The names placed so far, each kept 2px clear; among them the name
         // of the place the map is on (`plate`).
         const named: Box[] = [];
@@ -724,6 +818,7 @@ export function RouteLive({
             onRings(b) +
             outside(b) +
             astray(b) +
+            (quiet(i) ? 0 : (onFlights(b) + onRivers(b)) * 40) +
             over.reduce((sum, o) => sum + overlap(b, o), 0) +
             named.reduce(
               (sum, o) => sum + overlap(b, { l: o.l - 2, t: o.t - 2, r: o.r + 2, b: o.b + 2 }),
@@ -776,8 +871,22 @@ export function RouteLive({
           // below name it (Livingstone beside Victoria Falls, Cape Peninsula
           // beside Cape Town on a phone). On the smallest maps, once the map
           // is on a stay, so does any other place ("Greater Kruger" behind
-          // the pill at Victoria Falls on a phone held sideways).
-          if (!clear(best) && i !== hereAt && (markers[i].minor || (hereAt >= 0 && fw < 340))) {
+          // the pill at Victoria Falls on a phone held sideways). And so does a
+          // place along the way whose name had to step out while its own dot
+          // lies under a larger one: nothing would stand beside that name
+          // (Three Gorges Dam, under Yichang, on the whole of China).
+          const buried =
+            quiet(i) &&
+            !!best.ny &&
+            (best.side === 't' || best.side === 'b') &&
+            rings.some(
+              (ring, j) =>
+                j !== i && !quiet(j) && overlap(dots[i], ring) > overlap(dots[i], dots[i]) / 2,
+            );
+          if (
+            buried ||
+            (!clear(best) && i !== hereAt && (markers[i].minor || (hereAt >= 0 && fw < 340)))
+          ) {
             next[i] = { ...next[i], hide: true };
             continue;
           }
@@ -868,6 +977,36 @@ export function RouteLive({
           boats.push(best.box);
           return { x: Math.round(best.x), y: Math.round(best.y) };
         });
+        /* The flights' aircraft, each on its own arc: halfway along it where it
+           is clear there of the places, their names, what sits on the map, its
+           edge and the other flights, else at the nearest point to halfway that
+           is (with the camera close to one end of a long flight, its middle is
+           off the map: Greater Kruger). An aircraft that would be cut by the
+           frame, or lie on the credit, wherever it flew, is not shown: the arc
+           says the flight there. */
+        const wing = lengthOf(layer.querySelector('.jr-plane svg') ?? layer, 'width') * 0.42;
+        const planes: Box[] = [];
+        planesAt = flights.map(({ d }, j) => {
+          const others = arcs.filter((_, k) => k !== j).flat();
+          let best = { t: HALFWAY, c: Infinity, box: map };
+          for (const t of ALONG) {
+            const p = flyAt(d, t);
+            const b = box(p, wing);
+            const on = (all: Box[]) => all.reduce((sum, o) => sum + overlap(b, o), 0);
+            const c =
+              on(dots) * 8 +
+              on(rings) +
+              outside(box(p, wing + 0.625 * rem)) * 4 +
+              on([...over, ...named, ...boats, ...planes]) * 4 +
+              inside(others, b) * 30 +
+              Math.abs(t - HALFWAY) * 400;
+            if (c < best.c) best = { t, c, box: b };
+          }
+          if (outside(best.box) + over.reduce((sum, o) => sum + overlap(best.box, o), 0) > 1)
+            return { t: best.t, hide: true };
+          planes.push(best.box);
+          return { t: best.t };
+        });
       }
       const key = (a: Name[]) =>
         a.map((x) => `${x.side}${x.nx}/${x.ny ?? 0}${x.hide ? 'h' : ''}`).join();
@@ -875,6 +1014,9 @@ export function RouteLive({
       const spot = (a: { x: number; y: number; hide?: boolean }[]) =>
         a.map((p) => `${p.x}/${p.y}${p.hide ? 'h' : ''}`).join();
       setSpots((was) => (spot(was) === spot(boatsAt) ? was : boatsAt));
+      const air = (a: { t: number; hide?: boolean }[]) =>
+        a.map((p) => `${p.t}${p.hide ? 'h' : ''}`).join();
+      setFlown((was) => (air(was) === air(planesAt) ? was : planesAt));
     };
     place();
     const ro = new ResizeObserver(place);
@@ -887,7 +1029,7 @@ export function RouteLive({
       ro.disconnect();
       small.removeEventListener('change', place);
     };
-  }, [markers, marks, lines, steps, W, H, s, tx, ty, hereAt, active, crowded, cut]);
+  }, [markers, marks, flights, sails, lines, steps, W, H, s, tx, ty, hereAt, active, crowded, cut]);
 
   return (
     <section className="jy jr" id="itinerary" aria-labelledby="jr-h">
@@ -1001,6 +1143,30 @@ export function RouteLive({
                     </svg>
                   </span>
                 ))}
+                {/* A flight's aircraft, on its arc and turned the way it flies,
+                    quiet until its leg is drawn, then in the route's blue. */}
+                {flights.map((f, j) => {
+                  const p = flightAt(f.d, flown[j]?.t ?? HALFWAY);
+                  return (
+                    <span
+                      key={f.d}
+                      className={`jr-plane${f.leg < drawn ? ' on' : ''}`}
+                      aria-hidden
+                      data-hide={flown[j]?.hide || undefined}
+                      style={
+                        {
+                          left: `${(p.x / W) * 100}%`,
+                          top: `${(p.y / H) * 100}%`,
+                          '--turn': `${p.turn}deg`,
+                        } as CSSProperties
+                      }
+                    >
+                      <svg viewBox={PLANE_BOX}>
+                        <path d={PLANE} />
+                      </svg>
+                    </span>
+                  );
+                })}
                 {markers.map((m, i) => {
                   const k = steps.findIndex((x) => x.at === i);
                   const nx = names[i]?.nx;
@@ -1065,6 +1231,9 @@ export function RouteLive({
                 // On a phone the days being read stay open: they may be all
                 // the screen shows.
                 if (!playing && !window.matchMedia(PHONE).matches) setOpen(-1);
+                // The mouse that pressed it rests on the map: the tour starts
+                // all the same, and pauses the next time a mouse comes over it.
+                setHeld(false);
                 setPlaying(!playing);
               }}
               aria-label={playing ? 'Pause the route' : 'Play the route'}
@@ -1096,9 +1265,7 @@ export function RouteLive({
             <span className="jr-key">
               {legend.map((l) => (
                 <span key={l.mode}>
-                  <svg aria-hidden viewBox="0 0 28 6" width="28" height="6">
-                    <path className={`is-${l.mode}`} d={l.d ?? 'M1 3 H27'} />
-                  </svg>
+                  <WaySample mode={l.mode} />
                   {/* Where a boat's way is too short to see at the map's
                       scale it is marked with the small boat: the key shows
                       that mark beside the boat's line. */}
@@ -1144,7 +1311,20 @@ export function RouteLive({
             >
               {x.part && (
                 <div className="jr-part">
-                  <h3>{x.part.title}</h3>
+                  {/* The chapter's name on a line of its own where the
+                      data asks for it (JyItinerary's `chapterTitle`). */}
+                  <h3>
+                    {x.part.title.split('\n').flatMap((words, i) =>
+                      i
+                        ? [
+                            ' ',
+                            <span key={i} className="jr-cname">
+                              {words}
+                            </span>,
+                          ]
+                        : words,
+                    )}
+                  </h3>
                   {x.part.sub && (
                     <p className="sub">
                       <Tied>{x.part.sub}</Tied>
@@ -1250,7 +1430,7 @@ export function RouteLive({
                   <div>
                     <div className="in">
                       {x.program?.length ? (
-                        <JourneyDays days={x.program} level={chapters ? 5 : 4} />
+                        <JourneyDays days={x.program} level={chapters ? 5 : 4} anchors />
                       ) : (
                         <div className="jr-do">
                           <p className="lb">What you’ll do</p>

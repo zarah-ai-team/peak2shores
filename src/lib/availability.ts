@@ -1,7 +1,8 @@
 /**
  * Journey availability and booking status, after Marc's "Journey Availability &
  * Booking Status" notes in his website review of 23 November 2026, as he
- * standardized them in his review of 9 December 2026.
+ * standardized them in his review of 9 December 2026 and explained them for
+ * the Journeys page in his review of 26 December 2026 (`statusGuide`).
  *
  * Three statuses, in the order a departure moves through them:
  * Booking Now -> Guaranteed -> Sold Out. Limited Availability is not a status
@@ -56,28 +57,63 @@ export const groupSizeLabel = `${MIN_GUESTS}–${MAX_GUESTS} guests`;
 export const BOOKING_DEPOSIT = 'USD 500';
 
 /**
- * The booking concept in Marc's sentences (his review of 9 December 2026),
- * held once: the Booking & Payment card of every journey, the words beside a
- * departure's status and the guide on the Journeys page all read them here,
- * so they can never differ. `guaranteed`, when a departure is confirmed, is
- * the client's wording of 21 December 2026, the same in Pricing & Journey
- * Details, the Booking Now explanation and the booking pop-up. The status
- * itself follows the guest count only: see statusFromGuests for the open
- * point about the sentence's supplier arrangements.
+ * The booking concept in Marc's sentences (his review of 9 December 2026;
+ * `guaranteed`, when a departure is confirmed, in his wording of 26 December
+ * 2026), held once: the words beside a departure's status, the table on the
+ * Journeys page with the deposit under it, and its questions all read them
+ * here. The cards of a journey's own page share `terms`; what else they say
+ * of it is worded for them (data/journeyRateTypes.ts). The status itself
+ * follows the guest count only (see statusFromGuests). "Private Journey" has
+ * its capitals everywhere, as the name of a product. In `terms` a word joiner
+ * and no-break spaces keep "journey-specific" and "Terms & Conditions" whole.
  */
 export const booking = {
   deposit: `Secure your place with a booking deposit of ${BOOKING_DEPOSIT} per person.`,
   refund:
-    'Should Peaks2Shores not proceed with the scheduled departure, your booking deposit will be fully refunded or, at your preference, applied as a credit toward a personalized private journey.',
+    'Should Peaks2Shores not proceed with the scheduled departure, your booking deposit will be fully refunded or, at your preference, applied as a credit toward a personalized Private Journey.',
   terms:
-    'All further details regarding deposits, payment schedules, cancellation policies and other booking conditions are outlined in our journey-specific Terms & Conditions.',
-  guaranteed: `Departures are guaranteed once ${MIN_GUESTS} paying guests have booked and supplier arrangements are secured.`,
+    'All further details regarding deposits, payment schedules, cancellation policies and other booking conditions are outlined in our journey-\u2060specific Terms\u00a0&\u00a0Conditions.',
+  guaranteed: `Departures are guaranteed once a minimum of ${MIN_GUESTS} paying guests have booked and all services are secured.`,
 } as const;
+
+/**
+ * The three statuses as the Journeys page explains them, in Marc's words (his
+ * review of 26 December 2026): what each means, what is good to know about it,
+ * and what a traveler can do then, in its opening words (`act`) and the
+ * sentence after them (`next`). The page's table, a phone's cards and the
+ * question on when a journey is guaranteed all read them here.
+ */
+export const statusGuide: Record<
+  DepartureStatus,
+  { means: string; know: string; act: string; next: string }
+> = {
+  'booking-now': {
+    means: `Reservations are open to secure your place for ${BOOKING_DEPOSIT}.`,
+    know: booking.guaranteed,
+    act: 'Request your place.',
+    next: 'Your initial booking request is entirely without obligation.',
+  },
+  guaranteed: {
+    means: 'The minimum group size has been reached, and your departure is officially confirmed.',
+    know: 'Only a few places remain and detailed information incl. deposit payments will be communicated.',
+    act: 'Confirm your place.',
+    next: 'Submit your booking request and start looking forward to your journey.',
+  },
+  'sold-out': {
+    means: `The max. guest number of ${MAX_GUESTS} travelers has been reached.`,
+    know: 'In case of multiple departure dates, a journey is displayed as Sold Out only when all its scheduled departures are fully booked.',
+    act: 'Explore another departure.',
+    next: 'Alternatively, let us create a personalized experience through our Private Travel offering.',
+  },
+};
 
 type StatusWords = {
   /** The visual label, set in capitals by the design: "Booking Now". */
   label: string;
-  /** What the status means, in the legend's words (Marc's review of 9 December 2026). */
+  /**
+   * What the status means, in the legend's short words (Marc's review of 9
+   * December 2026); in full on the Journeys page (`statusGuide`).
+   */
   meaning: string;
   /**
    * What follows from it for a traveller: when a departure is guaranteed and
@@ -107,8 +143,7 @@ const statusWords: Record<DepartureStatus, StatusWords> = {
   'sold-out': {
     label: 'Sold Out',
     meaning: `All ${MAX_GUESTS} guest places have been reserved.`,
-    detail:
-      'Explore another available departure or let us create a personalized experience through our Private Travel collection.',
+    detail: `${statusGuide['sold-out'].act} ${statusGuide['sold-out'].next}`,
     cta: 'Explore other journeys',
     altCta: 'Discover private travel',
   },
@@ -141,17 +176,12 @@ export const limitedAvailability = {
 /**
  * A departure's status from its confirmed guest count.
  *
- * Open point, for the owner to decide (review of 21 December 2026):
- * `booking.guaranteed` says a departure is guaranteed once MIN_GUESTS paying
- * guests have booked and supplier arrangements are secured, but the status
- * turns Guaranteed at MIN_GUESTS confirmed guests alone: nothing in the data
- * records the suppliers. So a date with 10 or more confirmed guests whose
- * suppliers are not yet secured shows Guaranteed on the page whose sentence
- * says it is not yet. Holding the count back is no way round it, because the
- * same count sets Limited Availability and Sold Out. If the two must match,
- * the change is a by-hand `guaranteed` flag on the departure (false keeps it
- * at Booking Now whatever the count). Until then the count alone decides, as
- * here.
+ * The count alone decides, from MIN_GUESTS confirmed guests on, although
+ * `booking.guaranteed` also asks for all services to be secured: nothing in
+ * the data records those. Should a date have to wait for them, the way is a
+ * by-hand `guaranteed` flag on the departure (false keeping it at Booking Now
+ * whatever the count) and not a count held back, because the same count sets
+ * Limited Availability and Sold Out.
  */
 export function statusFromGuests(confirmed: number): DepartureStatus {
   if (confirmed >= MAX_GUESTS) return 'sold-out';

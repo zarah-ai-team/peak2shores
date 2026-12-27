@@ -415,7 +415,7 @@ block is named below.
 5. **Itinerary** (signature): existing `ItineraryRail` sticky left 3 cols (day list, marker), days right 9 cols. Each day: `kicker` "Day 0n · where", `.h4` title, Frame `3/2` (odd) / `4/5` at 6 cols beside text (even) — vary, `prose-body`, MetaItems Stay / Free time. Panorama break after the middle day: `g1` 21/9 full-bleed.
 6. **Where you stay**: each hotel a split spread, alternating; Frame `4/5` 6 cols, text: place kicker, `.h3` name, nights, why, MetaItems detail/nearby. Ivory.
 7. **On pacing**: `charcoal` ground; `pacing.media` 16/9 full-bleed top, then `.h2` headline cols 1–6, body cols 7–11, stats as `.numeral` values with kicker labels in a 3-col row.
-8. **Practicalities**: ivory, two columns: "Included" `FactList labelWidth=200`, "Not included" paragraph + booking terms link (`/booking-terms`).
+8. **Practicalities**: ivory, two columns: "Included" `FactList labelWidth=200`, "Not included" paragraph + link to the Booking Terms & Conditions (`/booking-terms`).
 9. **From Marc**: stone ground; `.quote` marc.quote cols 1–8, note + role cols 9–12, small Tick.
 10. **Gallery**: 12-col mosaic, gap 8px: `span:'wide'` → 8 cols, `'single'` → 4 cols; `height:'tall'` → ratio 4/5 (single) or 16/10 (wide), `'short'` → 1/1 (single) or 16/9 (wide). Mobile: 2-col, wide spans 2.
 11. **Guests**: render only quotes with `verified: true` (none today → section absent).
@@ -486,9 +486,11 @@ links as full-width rows (`.h5` serif + arrow, 1px rules, 64px min height), one 
 journey Frame 4/5 at top. Ivory. No footer changes.
 
 ### 5.9 Legal (`privacy`, `terms`, `cookies`, `booking-terms`) and `/credits`
-`LegalPage`: `.page-title` at h2 size, draft notice (when `site.legalDraft`) as a panel band
-with Tick. Body: 2 columns desktop — sticky TOC cols 1–3 (`kicker-sm` links), text cols 5–11
-`.measure`, `h2` → `.h5`, paragraphs `.prose-body`. Credits: ledger table, `prose-body-sm`.
+`LegalPage`: `.page-title` at h2 size; titles, addresses and effective dates in `lib/data/legal.ts`.
+Body: 2 columns desktop — sticky cols 1–3 with the date, "Print or save as PDF" and the TOC
+(`kicker-sm` links), introduction and text cols 5–11 `.measure`, `h2` → `.h5`, paragraphs
+`.prose-body`, then the related documents. Print style in `legal-page.css`. Credits: ledger table,
+`prose-body-sm`.
 
 ### 5.10 404 / error
 404: ivory, `.h1` existing copy cols 1–9, `rule` links to Journeys and Home, small Frame

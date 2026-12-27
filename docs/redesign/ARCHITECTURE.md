@@ -242,9 +242,9 @@ src/lib/site.ts                  site settings + primary/cta/footer nav (unchang
   `/journal/[slug]` route. When one is added: `generateStaticParams` from
   `getPublishedArticles()`, `getArticleBySlug()` → `notFound()` on null,
   `revalidate = 3600`, add to the sitemap.
-- **Legal pages:** `site.legalDraft` (true) → `robots: noindex` via
-  `legalRobots` in `components/ui/LegalPage.tsx`, and excluded from the
-  sitemap. Flip to false once Marc approves the wording.
+- **Legal pages:** titles, addresses and effective dates in `lib/data/legal.ts`.
+  The privacy policy and both terms are indexed and in the sitemap; the cookie
+  policy and the credits are `noindex`.
 - **Timing:** static pages regenerate at most hourly (ISR). A release appears
   within an hour of `publishAt`; a deploy shows it immediately.
 - `includeDrafts: true` exists for a future preview route only. Such a route
@@ -261,7 +261,7 @@ src/lib/site.ts                  site settings + primary/cta/footer nav (unchang
       which sets canonical, OG and Twitter. `path` must start with `/`.
 - [x] Share image via `src/app/opengraph-image.jpg` / `twitter-image.jpg` (file convention).
 - [x] Organization + WebSite JSON-LD on every page; journeys add TouristTrip + BreadcrumbList; all via `jsonLd()`.
-- [x] Sitemap: live journeys only, no drafts, legal pages only once `legalDraft` is false.
+- [x] Sitemap: live journeys only, no drafts; of the legal pages the privacy policy and both terms.
 - [x] Robots: closed on previews/branch deploys (Netlify `CONTEXT`, Vercel `VERCEL_ENV`);
       search and AI-search agents always allowed; training crawlers follow `site.allowAiTraining`.
 - [x] Previews also send `X-Robots-Tag: noindex, nofollow` (next.config.mjs).
@@ -283,7 +283,7 @@ src/lib/site.ts                  site settings + primary/cta/footer nav (unchang
   `SoldOut` for sold-out/waitlist). `BreadcrumbList` could start with Home.
 - **Journey OG image** is the hero (`getMedia(...).src`) — keep that when the
   page moves to the provider; it only resolves once the photo file exists.
-- Keep `legalRobots` on all four legal pages and `noindex` on `/links` and
+- Keep `noindex` on `/cookies`, `/credits`, `/links`, `/accept-terms` and
   `not-found`. `pageMetadata` now takes `noindex: true` for this.
 - Any new route: `pageMetadata({ path })` with a leading slash; add it to
   `src/app/sitemap.ts` (ask Agent 6) only if it is indexable.
@@ -293,7 +293,7 @@ src/lib/site.ts                  site settings + primary/cta/footer nav (unchang
 
 ## 6. Forms API and delivery
 
-`POST /api/enquiry` and `POST /api/subscribe` keep every guard from
+`POST /api/enquiry`, `POST /api/subscribe` and `POST /api/acceptance` keep every guard from
 `src/lib/api.ts`: same-origin (Sec-Fetch-Site, else Origin vs Host), JSON
 only (415), 16KB cap (413 — now measured in bytes), field caps, honeypot
 (`website`), 5/min/IP rate limit per route (429). What a button was about (the

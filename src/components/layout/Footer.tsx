@@ -77,7 +77,12 @@ export function Footer({ nav }: { nav: Pick<Navigation, 'footer' | 'legal'> }) {
           <RevealItem className="col-span-full md:col-span-8 lg:col-span-3 lg:col-start-10">
             <p className="kicker-sm m-0 mb-4">{site.locations}</p>
             <p className="prose-body-sm m-0 flex flex-col items-start">
-              <a href={`mailto:${site.email}`} className={`py-1.5 ${link} ${tap}`}>
+              {/* With doubled text on a phone the address takes two lines instead
+                  of widening the page. */}
+              <a
+                href={`mailto:${site.email}`}
+                className={`py-1.5 [overflow-wrap:anywhere] ${link} ${tap}`}
+              >
                 {site.email}
               </a>
               {site.phone && site.phoneHref && (

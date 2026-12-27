@@ -86,6 +86,8 @@ export const hotel: HotelRecord = {
       width: 2560,
       height: 1707,
       tab: 'spa',
+      // The water stays in a low window's wide frame.
+      pos: '50% 65%',
       source: 'https://the-omnia.com/en/relax',
     },
     {

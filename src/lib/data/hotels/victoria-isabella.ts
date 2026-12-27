@@ -18,16 +18,14 @@ export const hotel: HotelRecord = {
   tabs: [
     {
       id: 'hotel',
-      // Marc's description (his brief of 1 December 2026), word for word.
-      text: 'Experience one of China’s most spectacular natural landscapes aboard the Victoria Isabella, a premium river cruise ship offering comfortable accommodations, panoramic river views and a relaxed atmosphere. Our three-night downstream journey through the legendary Three Gorges offers a wonderful contrast to the energy of China’s cities, with opportunities to discover dramatic landscapes, riverside communities and the fascinating history of the Yangtze.',
+      // Marc's description (his review of 26 December 2026), word for word.
+      text: 'Discover the extraordinary landscapes of the Yangtze aboard the Victoria Isabella, combining contemporary comforts with the timeless appeal of river cruising. Our Executive Cabins feature private balconies, offering a wonderful opportunity to enjoy the ever-changing scenery from the privacy of your own accommodation.',
     },
     {
       id: 'rooms',
-      /* The first sentence is the client's (the copy document of 5 December
-         2026, page 87), with the ship by her name rather than as the newest
-         of the fleet, which would not stay true (Marc's review of 26 December
-         2026). The second is Marc's category (his brief: "Victoria Isabella |
-         Executive Cabin", to be "specifically highlighted"). */
+      /* The first sentence is the client's, with the ship by her name rather
+         than as the newest of the fleet, which would not stay true. The
+         second names the category our guests travel in. */
       text: 'Every cabin on the Victoria Isabella has its own private balcony overlooking the river. Our guests travel in an Executive Cabin. Cabins have a private bathroom with bathtub and shower.',
     },
     {
@@ -43,25 +41,22 @@ export const hotel: HotelRecord = {
       text: 'The ship sails downstream from Chongqing through the Qutang, Wu and Xiling Gorges to the Three Gorges Dam, with excursions ashore along the way.',
     },
   ],
-  /* The cruise line's own photographs of the ship, from the client's China
-     library (Ishika's email of 13 December 2026), in place of the stand-in.
-     She has given no credit line for them yet ("Liberty China will confirm
-     the credit lines for the Waldorf Astoria and the Victoria Isabella"), so
-     they carry the ship's name until she does. The library names the two
-     cabins "Cabin" and "Cabin with twin beds", not by category, so neither is
-     called an Executive Cabin here. It holds no photograph of a massage or
-     fitness room and none of the Three Gorges, so Spa & Wellness and Nearby
-     have no photograph and do not show. Its sixth photograph, a lounge
-     corner, is left out: the screen on its wall lists two excursions with
-     what they cost. */
-  photos: shots('© Victoria Isabella', 'https://www.victoriacruises.com/', [
+  /* The cruise line's own photographs of the ship. The card is a close view of
+     her on the river, and The Rooms opens on a cabin with its balcony (Marc's
+     review of 26 December 2026); both are cut from larger photographs. Their
+     own names give the cabins no category, so the alt texts give none. None
+     shows a massage or fitness room or the gorges, so Spa & Wellness and
+     Nearby have no photograph and do not show. */
+  photos: shots('Photo: © Victoria Isabella', 'https://www.victoriacruises.com/', [
     {
-      src: '/images/hotels/victoria-isabella/01-ship-on-the-yangtze.jpg',
-      alt: 'The Victoria Isabella on the Yangtze: a river cruise ship with a dark blue hull and white decks, seen from the water under a pale blue sky, hills in the haze behind',
+      src: '/images/hotels/victoria-isabella/06-ship-on-the-river.jpg',
+      alt: 'The Victoria Isabella on the Yangtze, seen close from ahead: a dark blue bow with a yellow line, white decks lined with balconies and the windows of the bridge, hills in the haze behind',
       width: 2560,
-      height: 1631,
+      height: 1707,
       tab: 'hotel',
       card: true,
+      // On a phone the frame is narrower: the cut keeps the bow.
+      pos: '100% 50%',
     },
     {
       src: '/images/hotels/victoria-isabella/02-atrium-lobby.jpg',
@@ -71,10 +66,10 @@ export const hotel: HotelRecord = {
       tab: 'hotel',
     },
     {
-      src: '/images/hotels/victoria-isabella/03-cabin-with-twin-beds.jpg',
-      alt: 'A cabin with twin beds: blue bed runners, a sofa, a desk and a glass door to a balcony with a chair, the river beyond',
+      src: '/images/hotels/victoria-isabella/07-cabin-with-balcony.jpg',
+      alt: 'A cabin with its balcony: a glass door onto a chair outside and the river, white curtains, a teal sofa, a desk with flowers and two beds with blue runners',
       width: 2560,
-      height: 1703,
+      height: 1707,
       tab: 'rooms',
     },
     {

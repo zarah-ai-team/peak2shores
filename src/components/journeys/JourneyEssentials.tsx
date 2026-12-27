@@ -1,3 +1,4 @@
+import { LEGAL } from '@/lib/data/legal';
 import { flyerLinks } from '@/lib/flyerLinks';
 import { FlyerForm } from './FlyerForm';
 import { RateIcon, type RateIconName } from './RateIcon';
@@ -38,7 +39,7 @@ const topics: { t: string; d: string; icon: RateIconName }[] = [
     icon: 'hotel',
   },
   {
-    t: 'Booking terms',
+    t: LEGAL.bookingTerms.title,
     d: 'Deposits, payments, changes and cancellation.',
     icon: 'card',
   },

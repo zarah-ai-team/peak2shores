@@ -1,80 +1,44 @@
+import Link from 'next/link';
 import { AvailabilityTag, StatusMark } from '@/components/ui/AvailabilityTag';
 import { SlideRow } from '@/components/ui/SlideRow';
 import {
   availability,
   booking,
-  limitedAvailability,
   MAX_GUESTS,
   MIN_GUESTS,
   STATUSES,
+  statusGuide,
   type DepartureStatus,
 } from '@/lib/availability';
 import './availability.css';
 
-/** The board's three rows, each titled once, at its left. */
-const ROWS = {
-  means: 'What it means',
-  know: 'Good to know',
-  act: 'What you can do',
-};
+/** What is said of each status, a row each, titled once at its left. */
+const ROWS = [
+  { part: 'means', title: 'What it means' },
+  { part: 'know', title: 'Good to know' },
+  { part: 'act', title: 'What you can do' },
+] as const;
 
-/**
- * Under each status's meaning (Marc's, in lib/availability.ts): one thing to
- * know about it, and what a traveler can do then, opening on the booking
- * buttons' own words. The deposit is in none of the three: it is the same for
- * every date, so it stands once, under them all.
- */
-const STAGE: Record<DepartureStatus, { know: string; act: string; note: string }> = {
-  'booking-now': {
-    know: booking.guaranteed,
-    act: `${availability['booking-now'].cta}.`,
-    note: 'Sending a request commits you to nothing.',
-  },
-  guaranteed: {
-    know: `When only a few places remain, the date also shows ${limitedAvailability.label}.`,
-    act: `${availability.guaranteed.cta}.`,
-    note: 'It starts with the same request.',
-  },
-  'sold-out': {
-    know: 'A journey shows Sold Out only once every one of its dates is full.',
-    act: 'Choose another date.',
-    note: availability['sold-out'].detail,
-  },
-};
-
-/**
- * What a traveler can do at each status, as a phone's cards say it: the
- * booking buttons' own words, for Booking Now with the line the request form
- * itself opens with.
- */
-const NEXT: Record<DepartureStatus, { act: string; note?: string }> = {
-  'booking-now': { act: availability['booking-now'].cta, note: STAGE['booking-now'].note },
-  guaranteed: { act: availability.guaranteed.cta },
-  'sold-out': {
-    act: `Choose another date, ${lower(availability['sold-out'].cta)}, or ${lower(availability['sold-out'].altCta)}`,
-  },
-};
-function lower(words = '') {
-  return words.toLowerCase();
-}
+/** The page the last sentence of Sold Out leads on to, by the name it has there. */
+const PRIVATE_TRAVEL = { name: 'Private Travel', href: '/experiences/private' };
 
 /**
  * Understanding Journey Availability, on the Journeys page after the journeys
  * themselves and before The Peaks2Shores Experience (Marc's review of 23
  * November 2026, section 3C; Ishika's placement), in the words of his review
- * of 9 December 2026: three statuses, their meanings, the booking deposit, when a
- * departure is guaranteed, and never how many guests have booked.
+ * of 26 December 2026: a table of the three statuses, what each means, what
+ * is good to know about it and what a traveler can do then; and the booking
+ * deposit under it, once for them all. Never how many guests have booked.
  *
- * One board since the user's note of 26 December 2026 ("cluttered and
- * scattered"): the three statuses side by side in the order a departure moves
- * through them, joined by a line and all drawn as the label on the journey
- * cards above them (one had a blue ground there and the next none); the rows
- * under them titled once, at the left; and the booking deposit said once, at
- * the foot, where it had stood in two of the three panels. On a tablet and a
- * phone held sideways the statuses stand one under another.
+ * One board since the user's note of 26 December 2026: the statuses side by
+ * side in the order a departure moves through them, joined by a line and all
+ * drawn as the label on the journey cards above them, the rows under them
+ * titled once, and the deposit on navy at the foot. It is a real table, so a
+ * screen reader gives each text with its status and its row.
  *
- * A phone held upright has the client's layout of 24 December 2026 instead
- * (PhoneGuide): the styles show one or the other.
+ * Where the screen is too narrow for three columns, or a reader's letters too
+ * large for it, each status is a card with all three rows (Cards). The styles
+ * show one or the other.
  */
 export function AvailabilityGuide() {
   return (
@@ -86,77 +50,104 @@ export function AvailabilityGuide() {
             <h2 id="avg-h">Understanding Journey Availability</h2>
           </div>
           <p className="avg-intro">
-            Each departure welcomes a minimum of {MIN_GUESTS} and a maximum of {MAX_GUESTS} guests.{' '}
-            <span className="avg-wide">
-              As bookings are confirmed, its status moves through three stages, shown on every
-              journey and beside each date. To begin, open a journey and choose Details beside your
-              date.
-            </span>
-            <span className="avg-phone">
-              Every date shows its own status, which changes as bookings are confirmed.
-            </span>
+            Our Small Luxury Group Journeys are thoughtfully designed for an intimate group of{' '}
+            {MIN_GUESTS} to {MAX_GUESTS} guests. To help you plan your journey with confidence, each
+            scheduled departure displays one of three availability statuses, explained below. Simply
+            select your preferred journey and departure date to begin.
           </p>
         </div>
 
-        <div className="avg-board avg-wide">
-          {/* For the eye alone: each status names its own rows below. */}
-          <div className="avg-rows" aria-hidden>
-            <span>{ROWS.means}</span>
-            <span>{ROWS.know}</span>
-            <span>{ROWS.act}</span>
-          </div>
-          <ol className="avg-steps" role="list">
-            {STATUSES.map((status) => (
-              <li key={status} data-s={status}>
-                <h3>
-                  <span className="avg-chip">
-                    <StatusMark status={status} />
-                    {availability[status].label}
-                  </span>
-                </h3>
-                <dl>
-                  <div className="avg-means">
-                    <dt>{ROWS.means}</dt>
-                    <dd>{availability[status].meaning}</dd>
-                  </div>
-                  <div className="avg-know">
-                    <dt>{ROWS.know}</dt>
-                    <dd>{STAGE[status].know}</dd>
-                  </div>
-                  <div className="avg-act">
-                    <dt>{ROWS.act}</dt>
-                    <dd>
-                      <b>{STAGE[status].act}</b> {STAGE[status].note}
-                    </dd>
-                  </div>
-                </dl>
-              </li>
-            ))}
-          </ol>
+        <div className="avg-board">
+          <table className="avg-table">
+            <caption className="sr-only">The three availability statuses</caption>
+            <thead>
+              <tr>
+                <td />
+                {STATUSES.map((status) => (
+                  <th key={status} scope="col">
+                    <span className="avg-step">
+                      <Chip status={status} />
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map(({ part, title }) => (
+                /* `data-fab-clear`: the floating "Connect with our team" steps
+                   aside rather than cover the links of the last row. */
+                <tr
+                  key={part}
+                  className={`avg-${part}`}
+                  data-fab-clear={part === 'act' ? '' : undefined}
+                >
+                  <th scope="row">{title}</th>
+                  {STATUSES.map((status) => (
+                    <td key={status}>
+                      <Words status={status} part={part} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <Cards />
           <div className="avg-deposit">
-            <h3>Booking deposit</h3>
-            <p>
-              <b>{booking.deposit}</b>
-              <span>{booking.refund}</span>
-            </p>
+            <p className="avg-dlab">Booking deposit</p>
+            <h3>{booking.deposit}</h3>
+            <p>{booking.refund}</p>
+            <p>{booking.terms}</p>
           </div>
         </div>
-        <PhoneGuide />
       </div>
     </section>
   );
 }
 
-/**
- * The section on a phone held upright (the client's layout of 24 December
- * 2026): where a status is seen, each place with the status on its own line
- * as it looks there; then the three statuses as cards that slide sideways,
- * one at a time, each with its meaning, what follows from it (the deposit
- * and its refund among it) and what the traveler can do.
- */
-function PhoneGuide() {
+/** A status as a journey card shows it on its photograph (collection-card.css). */
+function Chip({ status, hidden }: { status: DepartureStatus; hidden?: boolean }) {
   return (
-    <div className="avg-phone">
+    <span className="avg-chip" data-s={status} aria-hidden={hidden}>
+      <StatusMark status={status} />
+      {availability[status].label}
+    </span>
+  );
+}
+
+/**
+ * A status's words in one of the rows. In the last its opening words are the
+ * way there: the journeys above, where a departure is chosen and requested;
+ * and Private Travel, where a sentence names it, leads to its page.
+ */
+function Words({ status, part }: { status: DepartureStatus; part: (typeof ROWS)[number]['part'] }) {
+  const words = statusGuide[status];
+  if (part !== 'act') return words[part];
+  const [before, after] = words.next.split(PRIVATE_TRAVEL.name);
+  return (
+    <>
+      <a className="avg-go" href="#collection">
+        {words.act}
+      </a>{' '}
+      {before}
+      {after !== undefined && (
+        <>
+          <Link href={PRIVATE_TRAVEL.href}>{PRIVATE_TRAVEL.name}</Link>
+          {after}
+        </>
+      )}
+    </>
+  );
+}
+
+/**
+ * The section on a narrow screen, in the client's phone layout of 24 December
+ * 2026: where a status is seen, each place with the status on its own line as
+ * it looks there; then the three statuses as cards with the table's three
+ * rows, which on a phone held upright slide sideways, one at a time.
+ */
+function Cards() {
+  return (
+    <div className="avg-cards">
       <div className="avg-where">
         <h3 className="avg-k" id="avg-where">
           Where you’ll see it
@@ -164,11 +155,7 @@ function PhoneGuide() {
         <ul role="list" aria-labelledby="avg-where">
           <li>
             <b>On each journey</b>
-            {/* As on a journey card's photograph (collection-card.css). */}
-            <span className="avg-chip" aria-hidden>
-              <StatusMark status="booking-now" />
-              {availability['booking-now'].label}
-            </span>
+            <Chip status="booking-now" hidden />
             <p>
               A journey shows Guaranteed as soon as one of its dates is guaranteed, and Sold Out
               only once every date is full.
@@ -194,29 +181,20 @@ function PhoneGuide() {
               <h3>
                 <AvailabilityTag status={status} />
               </h3>
-              <p className="avg-sec">{availability[status].meaning}</p>
-              <p>{availability[status].detail}</p>
-              {status === 'guaranteed' && (
-                <div className="avg-few">
-                  {/* One label after its mark, as the client drew it: a second
-                      line of it stands under its words, not under the mark. */}
-                  <span className="kicker-sm flex items-center gap-2 font-semibold text-ink">
-                    <StatusMark status="guaranteed" className="text-acqua-deep" />
-                    <span>
-                      {availability.guaranteed.label} · {limitedAvailability.label}
-                    </span>
-                  </span>
-                  <p>
-                    When only a few places remain, a guaranteed date also shows{' '}
-                    {limitedAvailability.label}.
-                  </p>
-                </div>
-              )}
-              <div className="avg-do">
-                <p className="avg-k">{ROWS.act}</p>
-                <b>{NEXT[status].act}</b>
-                {NEXT[status].note && <p>{NEXT[status].note}</p>}
-              </div>
+              <dl>
+                {ROWS.map(({ part, title }) => (
+                  <div
+                    key={part}
+                    className={`avg-${part}`}
+                    data-fab-clear={part === 'act' ? '' : undefined}
+                  >
+                    <dt className="avg-k">{title}</dt>
+                    <dd>
+                      <Words status={status} part={part} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </li>
           ))}
         </ol>

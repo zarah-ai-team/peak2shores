@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 /**
- * Shared guards for the two form endpoints.
+ * Shared guards for the form endpoints.
  *
  * These are a marketing site's forms, not an API: the only legitimate caller
  * is the site's own page. So a request must come from this origin, must be
@@ -21,7 +21,7 @@ import { NextResponse } from 'next/server';
  * there), or back `tooManyRequests` with a shared store.
  */
 
-/** Largest body either form can legitimately produce, with room to spare. */
+/** Largest body any form can legitimately produce, with room to spare. */
 const MAX_BODY_BYTES = 16 * 1024;
 
 const WINDOW_MS = 60_000;

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { LEGAL } from '@/lib/data/legal';
 import {
   saveConsent,
   trackers,
@@ -131,7 +132,7 @@ export function ConsentBanner() {
             With your consent, we use cookies from {asked.join(' and ')} to understand how our site
             is used and to measure our advertising; they are set only if you accept. We keep a small
             note of how you reached us either way, so we know where a request comes from.{' '}
-            <Link href="/cookies">Cookie notice</Link>
+            <Link href={LEGAL.cookies.href}>{LEGAL.cookies.title}</Link>
           </p>
           <div className="p2s-cb-b">
             <button type="button" className="p2s-cb-btn" onClick={() => choose('granted')}>

@@ -46,6 +46,7 @@ export type {
   Journey,
   JourneyDetail,
   JourneyFlyer,
+  JourneyPillar,
   JourneyStatus,
   JourneySummary,
   Party,
@@ -76,7 +77,8 @@ export type { Experience };
 /**
  * One of a journey's signature experiences, as the Experiences page shows it
  * under its pillar: the title and photograph of the journey's own page
- * (`signature.items` of its record), and the journey it belongs to.
+ * (`signature.items` of its record), and the journey it belongs to. A card
+ * the page writes itself (`PillarCard` in data/copy) has the same shape.
  */
 export type SignatureExperience = {
   pillar: JourneyPillar;

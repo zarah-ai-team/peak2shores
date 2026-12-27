@@ -6,9 +6,12 @@
  * bundle; keep it that way.
  *
  * Every form posts to the site's own routes, which hand one flat JSON payload
- * (`FormPayload`) to a webhook (the client's list of 21 December 2026, B4):
+ * (`FormPayload`; `AcceptancePayload` for the booking conditions) to a webhook
+ * (the client's list of 21 December 2026, B4):
  *
- *   ENQUIRY_WEBHOOK_URL    requests: the request pop-up and the /plan form
+ *   ENQUIRY_WEBHOOK_URL    requests: the request pop-up and the /plan form; and
+ *                          the acceptance of the booking conditions
+ *                          (/accept-terms)
  *   SUBSCRIBE_WEBHOOK_URL  The Circle, journey flyers and "Notify me"
  *   WEBHOOK_SECRET         a shared secret the webhook checks (the older name
  *                          FORMS_WEBHOOK_SECRET is still read)
@@ -17,7 +20,8 @@
  * Google Apps Script web app deployed from welcome@peaks2shores.com
  * (docs/integrations/requests-setup.md): it adds a row to its tab of one
  * Google Sheet, emails the guest from welcome@ and tells welcome@. Any other
- * endpoint that takes a JSON POST (Zapier, Make, n8n) works the same way.
+ * endpoint that takes a JSON POST (Zapier, Make, n8n) works the same way; for an
+ * acceptance it must answer { "ok": true } once the record is kept.
  *
  * The secret travels as the `X-Peaks2Shores-Secret` header and, because an
  * Apps Script web app cannot read request headers, as `secret` in the body.
@@ -45,7 +49,8 @@ export type Utm = {
 /**
  * What every form sends on, whichever kind: the contract with the webhook
  * (docs/integrations/requests-apps-script.gs reads exactly these names).
- * Fields a form does not have are left out.
+ * Fields a form does not have are left out. (The acceptance of the booking
+ * conditions has its own, `AcceptancePayload`.)
  */
 export type FormPayload = {
   kind: FormKind;
@@ -96,6 +101,39 @@ export type FormPayload = {
   sentAt: string;
 };
 
+/**
+ * A guest's acceptance of the booking conditions, given on /accept-terms before
+ * the team sends the secure payment link (Marc's review of 26 December 2026).
+ * A record of its own: it holds what was accepted, by whom and when, and not
+ * where the visit came from. The server sets the sentence, the version and the
+ * time, whatever the browser sends.
+ */
+export type AcceptancePayload = {
+  kind: 'acceptance';
+  form: 'accept-terms';
+  name: string;
+  email: string;
+  /** The booking reference, from the team's link or as the guest typed it. */
+  reference: string;
+  /**
+   * The Service-Specific Terms & Conditions, by the name and version in the
+   * team's link; left out when the link named none.
+   */
+  serviceTerms?: string;
+  /** The Booking Terms & Conditions in force: their version, that date in words, their page. */
+  bookingTermsVersion: string;
+  bookingTermsEffective: string;
+  bookingTermsUrl: string;
+  /** The page it was given on: its path, and its full address without the query. */
+  page: string;
+  pageUrl: string;
+  /** The sentence the guest accepted. */
+  consent: string;
+  /** When: as an ISO timestamp, and in words, in the company's own time. */
+  sentAt: string;
+  acceptedOn: string;
+};
+
 /** Which webhook a submission goes to. */
 export type DeliveryRoute = 'enquiry' | 'subscription';
 
@@ -142,7 +180,7 @@ function endpointFor(route: DeliveryRoute): URL | null {
 }
 
 /** The shared secret; `FORMS_WEBHOOK_SECRET` was its name before 21 December 2026. */
-function secret() {
+export function webhookSecret() {
   return process.env.WEBHOOK_SECRET || process.env.FORMS_WEBHOOK_SECRET || '';
 }
 
@@ -153,8 +191,11 @@ function secret() {
  * page and status 200, so an HTML answer counts as a failure, as does a JSON
  * answer with `ok: false`.
  */
-async function post(url: URL, payload: FormPayload): Promise<{ guestEmailed: boolean }> {
-  const key = secret();
+async function post(
+  url: URL,
+  payload: FormPayload | AcceptancePayload,
+): Promise<{ guestEmailed: boolean }> {
+  const key = webhookSecret();
   const body = JSON.stringify(key ? { ...payload, secret: key } : payload);
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (key) {
@@ -173,18 +214,20 @@ async function post(url: URL, payload: FormPayload): Promise<{ guestEmailed: boo
   if (!res.ok) throw new Error(`webhook responded ${res.status}`);
   const type = res.headers.get('content-type') ?? '';
   if (type.includes('text/html')) throw new Error('webhook answered with a page, not a result');
-  let answer: unknown = null;
-  if (type.includes('json')) answer = await res.json().catch(() => null);
-  if (answer && typeof answer === 'object' && 'ok' in answer && answer.ok === false) {
-    const why = 'error' in answer && typeof answer.error === 'string' ? answer.error : 'refused';
+  let read: unknown = null;
+  if (type.includes('json')) read = await res.json().catch(() => null);
+  const answer: { ok?: unknown; error?: unknown; guestEmailed?: unknown } =
+    read && typeof read === 'object' ? read : {};
+  if (answer.ok === false) {
+    const why = typeof answer.error === 'string' ? answer.error : 'refused';
     throw new Error(`webhook refused: ${why.slice(0, 80)}`);
   }
-  const guestEmailed =
-    !!answer &&
-    typeof answer === 'object' &&
-    'guestEmailed' in answer &&
-    answer.guestEmailed === true;
-  return { guestEmailed };
+  // Another endpoint may answer a form in its own way. A guest who accepts the
+  // conditions is told that this is on record, so the webhook must say so.
+  if (payload.kind === 'acceptance' && answer.ok !== true) {
+    throw new Error('webhook did not confirm the record');
+  }
+  return { guestEmailed: answer.guestEmailed === true };
 }
 
 /** Whether submissions to this webhook currently go anywhere. */
@@ -196,7 +239,10 @@ export function isDeliveryConfigured(route: DeliveryRoute) {
  * Send a submission on. Never throws; never logs personal data — only the
  * route, the kind and the outcome.
  */
-export async function deliver(route: DeliveryRoute, payload: FormPayload): Promise<DeliveryResult> {
+export async function deliver(
+  route: DeliveryRoute,
+  payload: FormPayload | AcceptancePayload,
+): Promise<DeliveryResult> {
   const url = endpointFor(route);
   if (!url) {
     console.warn(
@@ -204,7 +250,7 @@ export async function deliver(route: DeliveryRoute, payload: FormPayload): Promi
     );
     return { delivered: false, reason: 'not-configured' };
   }
-  if (!secret()) {
+  if (!webhookSecret()) {
     console.warn('[peaks2shores] WEBHOOK_SECRET is not set: the webhook may refuse the request');
   }
   try {

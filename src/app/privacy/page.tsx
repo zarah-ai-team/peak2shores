@@ -1,23 +1,22 @@
-import { LegalPage, legalRobotsFor } from '@/components/ui/LegalPage';
+import { LegalPage } from '@/components/ui/LegalPage';
+import { LEGAL } from '@/lib/data/legal';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 
-export const metadata = {
-  ...pageMetadata({
-    title: 'Privacy policy',
-    description: `How ${site.name} collects, uses and protects personal information, and the rights of travelers in California and other US states.`,
-    path: '/privacy',
-  }),
-  robots: legalRobotsFor(false),
-};
+export const metadata = pageMetadata({
+  title: LEGAL.privacy.title,
+  description: `How ${site.name} collects, uses and protects personal information, and the rights of travelers in California and other US states.`,
+  path: LEGAL.privacy.href,
+});
 
 export default function PrivacyPage() {
   return (
     <LegalPage
-      title="Privacy policy"
-      intro="What we collect when you inquire, travel or read with us, why, and the choices you have."
-      updated="October 2026"
-      draft={false}
+      page="privacy"
+      intro={[
+        'What we collect when you inquire, travel or read with us, why, and the choices you have.',
+      ]}
+      updated="December 2026"
       sections={[
         {
           heading: 'Who we are',
@@ -45,7 +44,7 @@ export default function PrivacyPage() {
           heading: 'Cookies, analytics and advertising',
           body: [
             'We use a small number of cookies of our own, and may use tools such as Google Analytics, Google Ads and the Meta Pixel to measure visits and the performance of our advertising. These tools may set their own cookies and receive information about your visit.',
-            'You can decline non-essential cookies, change your choice at any time, or clear cookies in your browser settings. The cookie notice lists each cookie and what it does.',
+            'You can decline non-essential cookies, change your choice at any time, or clear cookies in your browser settings. The Cookie Policy lists each cookie and what it does.',
           ],
         },
         {

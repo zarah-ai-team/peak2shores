@@ -537,7 +537,7 @@ export function JourneySlider({
               Join the circle <Arrow />
             </Link>
             <Link className="btn btn-line" href={PRIVATE_TRAVEL_HREF}>
-              Plan a private journey
+              Plan a Private Journey
             </Link>
           </div>
         </div>

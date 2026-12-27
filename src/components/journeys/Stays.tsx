@@ -29,9 +29,9 @@ import './stays.css';
  * the write-ups come from src/lib/data/hotels.ts. A hotel still to be
  * confirmed is no longer marked on the page.
  *
- * The client's review of December 2026: one opening sentence on every journey
- * (`staysOpening`: Marc's ruling of 7 December makes it the standard line on
- * every page, so a journey's own `staysIntro` is no longer read); the
+ * The client's review of December 2026: one opening sentence on the journeys
+ * (`staysOpening`, the standard line of Marc's ruling of 7 December, unless he
+ * gives a journey its own: `staysIntro`, China Reimagined's); the
  * accommodation disclaimer below the cards, in small type (`staysDisclaimer`,
  * or the journey's `hotelsNote`); each card's button reads "Discover Your Stay";
  * and the cards never leave one alone on a row: three across, six as three
@@ -228,7 +228,7 @@ export function Stays({ journey, note }: { journey: Journey; note?: string }) {
           <p className="lab">Stays</p>
           <h2 id="jy-stay-h">Where you’ll stay</h2>
         </div>
-        <p className="say">{staysOpening}</p>
+        <p className="say">{journey.flyer?.staysIntro ?? staysOpening}</p>
       </div>
       <ul className="jst-grid" data-n={cards.length}>
         {cards.map((card) => (
