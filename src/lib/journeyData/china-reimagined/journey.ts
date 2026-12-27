@@ -13,7 +13,9 @@ import { chinaDepartures } from './dates';
  * renumbered); The St. Regis Chengdu; the optional day in Suzhou is shown;
  * the Victoria Isabella is named in the hotels' note. Where the document is
  * silent (the Beijing hotel's full name), Marc's own brief of 1 December 2026
- * fills in. No rate yet.
+ * fills in. No rate yet. The overview's words, Marc's note, the overview's
+ * five pictures, the names on the hero's timeline and the "&" in its dates
+ * are Marc's own review of 26 December 2026, word for word.
  *
  * PICTURES: all from the client's own library (her Drive of 17 December
  * 2026): Marc's destination imagery, the China office's photographs of the
@@ -173,9 +175,10 @@ export const journey: Journey = {
   days: 15,
   /* The four 2027 departures (dates.ts), each from the day of arrival in
      Beijing. The long line is worded as the client's hero words it (page
-     82), with the ruled dates. */
+     82), with the ruled dates and Marc's "&" before the last (26 December
+     2026). */
   departure: 'April, May, September & October 2027',
-  departureWindow: 'April 11, May 16, September 12 or October 17, 2027',
+  departureWindow: 'April 11, May 16, September 12 & October 17, 2027',
   departureISO: chinaDepartures[0].start,
   departureMonths: chinaDepartures.map((d) => d.start.slice(0, 7)),
   departures: chinaDepartures,
@@ -202,13 +205,15 @@ export const journey: Journey = {
     tagline: 'Where Ancient Wonders Meet Modern Marvels',
     /* The hero's timeline as the client sets it out (page 82): the six
        stays and, lighter, along the way, the Great Wall, Chongqing and the
-       Three Gorges Dam. The nights and the lines under the names are worked
-       out from the stays and the route. A place's picture fills the hero
-       while the place is pointed at, so only large pictures stand here.
-       Xi'an's is Tang Paradise at night (the library has no Terracotta
-       Warriors); the cruise's is the ship herself (its one picture of the
-       gorges is 1200 pixels wide). The Three Gorges Dam has none: the
-       library has no picture of the dam, and the hero keeps its own. */
+       Three Gorges, named as Marc names them (his review of 26 December
+       2026: a capital "C" for "Cruise", no "Dam"; the map and the
+       itinerary keep the dam's name). The nights and the lines under the
+       names are worked out from the stays and the route. A place's picture
+       fills the hero while the place is pointed at, so only large pictures
+       stand here. Xi'an's is Tang Paradise at night (the library has no
+       Terracotta Warriors); the cruise's is the ship herself. The Three
+       Gorges have none: the library's one picture of them is 1200 pixels
+       wide, too small for the hero, which keeps its own. */
     heroTimeline: [
       { place: 'Beijing', photo: 'dr-china-beijing-temple-of-heaven' },
       { place: 'The Great Wall', photo: GREAT_WALL },
@@ -216,41 +221,42 @@ export const journey: Journey = {
       { place: 'Chengdu', photo: 'dr-china-chengdu-panda-base-panda-in-tree' },
       { place: 'Chongqing', photo: 'dr-china-chongqing-hongyadong-night' },
       {
-        place: 'Yangtze River cruise',
+        place: 'Yangtze River Cruise',
         stop: 'Yangtze River',
         photo: 'dr-china-yangtze-victoria-isabella-ship',
       },
-      // PICTURE WANTED (`photo`): the Three Gorges Dam.
-      { place: 'Three Gorges Dam' },
+      // PICTURE WANTED (`photo`): the Three Gorges, large.
+      { place: 'Three Gorges', stop: 'Three Gorges Dam' },
       // PICTURE WANTED (`photo`): Yichang. The hotel's own view of the river
       // waits until the client releases its library (see the Wyndham record).
       { place: 'Yichang' },
       { place: 'Shanghai', photo: 'dr-china-shanghai-yuyuan-bazaar-dusk' },
     ],
     introTitle: 'Where Ancient Wonders Meet Modern Marvels',
-    // The client's four paragraphs (page 83).
+    // Marc's four paragraphs (his review of 26 December 2026), word for word.
     intro: [
-      'Few destinations hold such a sweep of history, culture and ambition as China. Over more than two weeks, discover its great icons not in a rush, but with time to understand them, from the imperial splendor of Beijing and the Great Wall to the Terracotta Warriors of Xi’an.',
-      'Travel south by first-class bullet train to Chengdu, home of the giant pandas and the fiery flavors of Sichuan, before sailing through the dramatic Three Gorges of the Yangtze aboard the newest ship in the Victoria fleet, where every cabin has its own balcony.',
-      'Our journey concludes in Shanghai, where centuries-old gardens and lanes sit beside one of the world’s most spectacular skylines, and a farewell above the Bund brings our discoveries to a memorable close.',
-      'Thoughtfully paced, with signature experiences, exceptional hotels and meaningful time at leisure, this journey invites you to experience China with curiosity and ease.',
+      'Discover the extraordinary beauty and cultural richness of China, where ancient imperial treasures, centuries-old traditions, dramatic natural landscapes and the remarkable energy of modern cities come together in a fascinating world of contrasts.',
+      'From the imperial grandeur of Beijing and the timeless majesty of the Great Wall to the extraordinary Terracotta Warriors of Xi’an, the spectacular Three Gorges of the Yangtze River and the cosmopolitan sophistication of Shanghai, experience a country where past and present are beautifully intertwined.',
+      'Encounter Chengdu’s beloved giant pandas, discover the rich culinary traditions of Sichuan, immerse yourself in the ancient art of Chinese calligraphy and connect with the people and traditions that bring this remarkable country to life.',
+      'Complemented by exceptional five-star accommodations, a scenic Yangtze River cruise, first-class rail journeys and thoughtfully incorporated leisure time, this personally curated journey invites you to discover China beyond the ordinary.',
     ],
-    /* The client's four (page 83): the Great Wall, the Terracotta Warriors,
-       a giant panda, and the Three Gorges or Shanghai. The library has no
-       Terracotta Warriors: Xi'an's Tang Paradise stands in their place
-       (PICTURE WANTED). The two pandas come last, for the collage's wide,
-       low frame; Shanghai's skyline at dusk, a picture 1600 pixels wide,
-       takes one of the two small frames. */
+    /* Marc's composition (26 December 2026): the Great Wall large, and beside
+       it four pictures of one size: Xi'an and Shanghai above, the giant
+       pandas and the Yangtze below. The library has no Terracotta Warriors:
+       Xi'an's Tang Paradise stands in their place (PICTURE WANTED). */
     introPhotos: [
       GREAT_WALL,
       'dr-china-xian-tang-paradise-night',
       'dr-china-shanghai-lujiazui-skyline-dusk',
       'dr-china-chengdu-giant-pandas-resting',
+      'dr-china-yangtze-gorge-green-river-boats',
     ],
-    // Marc's note, the client's draft "from his own words" (page 83).
+    // Marc's note, in his words (26 December 2026).
     marcNote: {
-      quote:
-        'I genuinely believe we have created something very special: ancient wonders, fascinating traditions and modern marvels, balanced with time to slow down and truly enjoy them.',
+      quote: [
+        'What particularly fascinates me about China is its extraordinary diversity and the remarkable coexistence of ancient traditions and modern innovation. Within one journey, we can immerse ourselves in thousands of years of history, discover fascinating cultural and culinary traditions, experience the natural beauty of the Yangtze River and marvel at the energy of modern Shanghai.',
+        'Yet, equally special are those more personal moments — learning an ancient art, sharing an authentic local meal or simply taking the time to observe everyday life and appreciate a culture so different from our own.',
+      ],
     },
     /* Three chapters (pages 84-86), headed as on every journey, each with
        the client's capitals line under it. The stays' own lines are their
@@ -266,7 +272,7 @@ export const journey: Journey = {
        Chapter Three the skyline of Lujiazui across the Huangpu at night.
        Each stay has a small picture of its own beside its row; Shanghai's,
        its chapter's one stay, is its chapter's (a stay's picture is not
-       shown while it is its chapter's too; /destinations shows it). */
+       shown while it is its chapter's too). */
     parts: [
       {
         title: 'Chapter One – Imperial China',
@@ -402,9 +408,11 @@ export const journey: Journey = {
                 optional: 'At extra cost: White Emperor City or the Peak of the Three Gorges.',
               },
             ],
-            // A gorge of the Yangtze, Marc's: 1200 pixels wide, so only in this
-            // small frame. PICTURE WANTED: the Qutang or the Wu Gorge, large.
-            media: 'dr-china-yangtze-gorge-green-river-boats',
+            // Chongqing at night, where the ship is boarded on the evening of Day
+            // 8: the library's one picture of the gorges stands in the overview
+            // (Marc, 26 December 2026), and the ship under the Signature
+            // Experiences. PICTURE WANTED: the Qutang or the Wu Gorge, large.
+            media: 'dr-china-chongqing-hongyadong-night',
           },
           {
             place: 'Yichang',
@@ -470,7 +478,7 @@ export const journey: Journey = {
                 meals: 'Breakfast',
               },
             ],
-            // Its chapter's picture, so not shown beside the row; /destinations shows it.
+            // Its chapter's picture, so not shown beside the row.
             media: 'dr-china-shanghai-huangpu-night-skyline',
           },
         ],

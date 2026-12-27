@@ -29,12 +29,26 @@ export function sitePath(value: unknown) {
   return path && /^\/(?!\/)[\w\-./]*$/.test(path) ? path : undefined;
 }
 
-/** An http(s) address's origin (`https://example.com`), or undefined. */
-function webOrigin(value: string | null | undefined) {
+/**
+ * An address's origin (`https://example.com`) where it is one the site answers
+ * at, or undefined: its domain (`home`), the address it is reviewed at,
+ * Vercel's own names for a deployment, or, where the site runs on this
+ * computer (`local`), a server on it. A new address of the site is added here.
+ */
+function ownOrigin(value: string | null, home: string, local: boolean) {
   if (!value) return undefined;
   try {
-    const url = new URL(value);
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : undefined;
+    const { protocol, host, hostname, origin } = new URL(value);
+    const domain = new URL(home).host;
+    const own = [
+      domain,
+      `www.${domain}`,
+      'peak2shores-theta.vercel.app',
+      process.env.VERCEL_URL,
+      process.env.VERCEL_BRANCH_URL,
+    ];
+    if (!own.includes(host) && !(local && hostname === 'localhost')) return undefined;
+    return protocol === 'https:' || protocol === 'http:' ? origin : undefined;
   } catch {
     return undefined;
   }
@@ -42,16 +56,19 @@ function webOrigin(value: string | null | undefined) {
 
 /**
  * The address the visitor sent the form from, for the "Page" link in the
- * team's email: the site answers at more than one address, and the link
- * should open the page that was on screen. It is the Origin the browser sent
- * when that names the host the request reached (so a forged Origin is not
- * taken), else the address the request reached, else the site's own.
+ * team's email and the flyer's in the guest's: the site answers at more than
+ * one address, and a link should open the one that was on screen. It is the
+ * Origin the browser sent, else the address the request reached. Both can be
+ * forged, and the guest's email comes from welcome@, so any address but the
+ * site's own gives way to `home`.
  */
-export function requestOrigin(request: Request, fallback: string) {
-  const origin = webOrigin(request.headers.get('origin'));
-  const host = request.headers.get('host');
-  if (origin && host && new URL(origin).host === host) return origin;
-  return webOrigin(request.url) ?? fallback;
+export function requestOrigin(request: Request, home: string) {
+  const local = new URL(request.url).hostname === 'localhost';
+  return (
+    ownOrigin(request.headers.get('origin'), home, local) ??
+    ownOrigin(request.url, home, local) ??
+    home
+  );
 }
 
 /* -- Where the visit came from --------------------------------------------- */

@@ -55,16 +55,29 @@ export function SoonCards({ places }: { places: SoonCard[] }) {
       return;
     }
     list.dataset.anim = 'wait';
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        list.dataset.anim = 'in';
-        seen.disconnect();
-      },
-      { threshold: shareInView(list, 0.15), rootMargin: '0px 0px -6% 0px' },
-    );
-    seen.observe(list);
-    return () => seen.disconnect();
+    // How much of the row must show hangs on its length and on the screen's
+    // height, so it is worked out again when the device is turned or the
+    // window changes size.
+    let seen: IntersectionObserver | undefined;
+    const watch = () => {
+      seen?.disconnect();
+      seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          list.dataset.anim = 'in';
+          stop();
+        },
+        { threshold: shareInView(list, 0.15), rootMargin: '0px 0px -6% 0px' },
+      );
+      seen.observe(list);
+    };
+    const stop = () => {
+      seen?.disconnect();
+      window.removeEventListener('resize', watch);
+    };
+    watch();
+    window.addEventListener('resize', watch);
+    return stop;
   }, []);
 
   return (

@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type PointerEvent,
   type ReactNode,
   type RefObject,
 } from 'react';
@@ -65,6 +66,10 @@ function holdPage() {
   };
 }
 
+/** How far, or how fast, a sheet's head is pulled down for the sheet to go. */
+const PULL_FAR = 90;
+const PULL_FAST = 0.5; // px a millisecond
+
 export type DialogProps = {
   open: boolean;
   /**
@@ -82,6 +87,14 @@ export type DialogProps = {
   returnFocus?: RefObject<HTMLElement | null>;
   /** The close button's name for a screen reader. */
   closeLabel?: string;
+  /** `sheet`: a phone's short choice, over the foot of the page (see Dialog). `panel` when absent. */
+  variant?: 'panel' | 'sheet';
+  /** A sheet: how much of the page's top stays lit above it, in px (its pinned menu). */
+  lit?: number;
+  /** A sheet: a control beside the title, before the close button. */
+  aside?: ReactNode;
+  /** A sheet: its one button, in sight under the body however long that is. */
+  foot?: ReactNode;
   children: ReactNode;
 };
 
@@ -101,6 +114,11 @@ export type DialogProps = {
  * The panel rises and fades in, and fades out a little faster. For readers who
  * ask for reduced motion nothing moves: the site's stylesheet ends every
  * transition at once, so the dialog simply appears and goes.
+ *
+ * A `sheet` is the same dialog for a short choice on a phone (the journeys'
+ * filters): it slides up from the foot of the screen, white, no taller than
+ * what it holds, with the page in sight and dimmed above it. It goes by its
+ * close button, a press on the page, or its head pulled down.
  */
 export function Dialog({
   open,
@@ -110,8 +128,13 @@ export function Dialog({
   initialFocus,
   returnFocus,
   closeLabel = 'Close',
+  variant = 'panel',
+  lit = 0,
+  aside,
+  foot,
   children,
 }: DialogProps) {
+  const sheet = variant === 'sheet';
   const [host, setHost] = useState<HTMLElement | null>(null);
   const ref = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -227,7 +250,57 @@ export function Dialog({
     next.focus();
   };
 
+  /** A sheet's head goes down with the finger, and the sheet with it. */
+  const onPull = (down: PointerEvent<HTMLDivElement>) => {
+    const panel = down.currentTarget.parentElement;
+    if (!panel || !down.isPrimary || (down.target as Element).closest('button')) return;
+    const head = down.currentTarget;
+    const from = down.clientY;
+    const since = down.timeStamp;
+    head.setPointerCapture(down.pointerId);
+    const move = (event: globalThis.PointerEvent) => {
+      panel.style.transitionDuration = '0s';
+      panel.style.translate = `0 ${Math.max(0, event.clientY - from)}px`;
+    };
+    const end = (event: globalThis.PointerEvent) => {
+      head.removeEventListener('pointermove', move);
+      head.removeEventListener('pointerup', end);
+      head.removeEventListener('pointercancel', end);
+      panel.style.transitionDuration = '';
+      panel.style.translate = '';
+      const by = event.clientY - from;
+      const fast = by > 24 && by / (event.timeStamp - since) > PULL_FAST;
+      if (event.type === 'pointerup' && (by > PULL_FAR || fast)) latest.current.onClose();
+    };
+    head.addEventListener('pointermove', move);
+    head.addEventListener('pointerup', end);
+    head.addEventListener('pointercancel', end);
+  };
+
   if (!host) return null;
+
+  const close = (
+    <button
+      type="button"
+      onClick={() => latest.current.onClose()}
+      aria-label={closeLabel}
+      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-panel ${sheet ? '-mr-3' : ''}`}
+    >
+      <svg
+        aria-hidden
+        focusable="false"
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      >
+        <path d="M3.5 3.5l11 11M14.5 3.5l-11 11" />
+      </svg>
+    </button>
+  );
 
   return createPortal(
     <dialog
@@ -245,52 +318,74 @@ export function Dialog({
       onKeyDown={onKeyDown}
       className="group/dialog fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden overscroll-contain border-0 bg-transparent p-0 text-ink backdrop:bg-transparent"
     >
-      {/* The page, dimmed in see-through navy. A press on it closes. */}
+      {/* The page: a press on it closes. It is dimmed in see-through navy, but
+          for the strip a sheet leaves lit at its top. */}
       <div
         aria-hidden
         onClick={() => latest.current.onClose()}
-        className="absolute inset-0 touch-none bg-[rgb(10_34_50/0.62)] opacity-0 transition-opacity duration-300 ease-editorial group-data-[state=leave]/dialog:duration-200 group-data-[state=open]/dialog:opacity-100"
-      />
-      <div className="pointer-events-none absolute inset-0 flex items-stretch justify-center card:items-center card:p-6">
-        {/* Under forced colours (Windows high contrast) the dimmed page is not
-            drawn, so the panel takes a 1px edge in the system's text colour. */}
+        className="absolute inset-0 touch-none"
+      >
         <div
-          data-tone="light"
-          className="pointer-events-auto relative flex h-full w-full translate-y-6 flex-col overflow-hidden bg-ivory opacity-0 shadow-[0_2rem_4rem_-1.5rem_rgb(10_34_50/0.5)] transition-[opacity,translate] duration-500 ease-reveal group-data-[state=leave]/dialog:duration-200 group-data-[state=leave]/dialog:ease-exit group-data-[state=open]/dialog:translate-y-0 group-data-[state=open]/dialog:opacity-100 motion-reduce:translate-y-0 forced-colors:border forced-colors:border-[color:CanvasText] card:h-auto card:max-h-full card:w-[min(44rem,100%)] card:rounded-[1.25rem]"
-        >
-          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line pt-[max(0.75rem,env(safe-area-inset-top))] pr-3 pb-3 pl-5 sm:pr-5 sm:pl-8 card:pt-5 card:pb-4">
-            <h2 ref={titleRef} id={titleId} tabIndex={-1} className="h3 pt-2 outline-none">
-              {title}
-            </h2>
-            <button
-              type="button"
-              onClick={() => latest.current.onClose()}
-              aria-label={closeLabel}
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-panel"
-            >
-              <svg
-                aria-hidden
-                focusable="false"
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              >
-                <path d="M3.5 3.5l11 11M14.5 3.5l-11 11" />
-              </svg>
-            </button>
-          </div>
+          style={lit ? { top: lit } : undefined}
+          className={`absolute inset-0 opacity-0 transition-opacity duration-300 ease-editorial group-data-[state=leave]/dialog:duration-200 group-data-[state=open]/dialog:opacity-100 ${sheet ? 'bg-[rgb(20_29_36/0.47)]' : 'bg-[rgb(10_34_50/0.62)]'}`}
+        />
+      </div>
+      {sheet ? (
+        <div className="pointer-events-none absolute inset-0 flex items-end">
           <div
-            ref={bodyRef}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8 card:pt-7 card:pb-8"
+            data-tone="light"
+            style={{ maxHeight: `calc(100% - ${lit}px - 1rem)` }}
+            className="pointer-events-auto relative flex w-full translate-y-full flex-col overflow-hidden rounded-t-[1.5rem] bg-white transition-[translate] duration-500 ease-reveal group-data-[state=leave]/dialog:duration-200 group-data-[state=leave]/dialog:ease-exit group-data-[state=open]/dialog:translate-y-0 forced-colors:border forced-colors:border-[color:CanvasText]"
           >
-            {children}
+            <div
+              onPointerDown={onPull}
+              className="shrink-0 touch-none px-5 pt-2.5 pb-1 select-none"
+            >
+              <span aria-hidden className="mx-auto block h-1 w-10 rounded-full bg-line" />
+              <div className="mt-1 flex items-center gap-2">
+                <h2
+                  ref={titleRef}
+                  id={titleId}
+                  tabIndex={-1}
+                  className="h4 mr-auto text-[1.5rem] text-acqua-text outline-none"
+                >
+                  {title}
+                </h2>
+                {aside}
+                {close}
+              </div>
+            </div>
+            <div ref={bodyRef} className="min-h-0 overflow-y-auto overscroll-contain px-5">
+              {children}
+            </div>
+            <div className="shrink-0 px-5 pt-6 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+              {foot}
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="pointer-events-none absolute inset-0 flex items-stretch justify-center card:items-center card:p-6">
+          {/* Under forced colours (Windows high contrast) the dimmed page is not
+              drawn, so the panel takes a 1px edge in the system's text colour. */}
+          <div
+            data-tone="light"
+            className="pointer-events-auto relative flex h-full w-full translate-y-6 flex-col overflow-hidden bg-ivory opacity-0 shadow-[0_2rem_4rem_-1.5rem_rgb(10_34_50/0.5)] transition-[opacity,translate] duration-500 ease-reveal group-data-[state=leave]/dialog:duration-200 group-data-[state=leave]/dialog:ease-exit group-data-[state=open]/dialog:translate-y-0 group-data-[state=open]/dialog:opacity-100 motion-reduce:translate-y-0 forced-colors:border forced-colors:border-[color:CanvasText] card:h-auto card:max-h-full card:w-[min(44rem,100%)] card:rounded-[1.25rem]"
+          >
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line pt-[max(0.75rem,env(safe-area-inset-top))] pr-3 pb-3 pl-5 sm:pr-5 sm:pl-8 card:pt-5 card:pb-4">
+              <h2 ref={titleRef} id={titleId} tabIndex={-1} className="h3 pt-2 outline-none">
+                {title}
+              </h2>
+              {close}
+            </div>
+            <div
+              ref={bodyRef}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8 card:pt-7 card:pb-8"
+            >
+              {children}
+            </div>
+          </div>
+        </div>
+      )}
     </dialog>,
     host,
   );

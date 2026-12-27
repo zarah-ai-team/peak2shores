@@ -111,13 +111,23 @@ export function SmoothScroll() {
     const drop = () => {
       goal.current = null;
     };
+    // A glide ended for good where the page stands (a country's details
+    // opening on Destinations).
+    const halt = () => {
+      drop();
+      if (l.isStopped) return;
+      l.stop();
+      l.start();
+    };
     window.addEventListener('p2s:scroll-lock', lock);
     window.addEventListener('p2s:scroll-unlock', unlock);
+    window.addEventListener('p2s:scroll-halt', halt);
     window.addEventListener('wheel', drop, { passive: true });
     window.addEventListener('touchstart', drop, { passive: true });
     return () => {
       window.removeEventListener('p2s:scroll-lock', lock);
       window.removeEventListener('p2s:scroll-unlock', unlock);
+      window.removeEventListener('p2s:scroll-halt', halt);
       window.removeEventListener('wheel', drop);
       window.removeEventListener('touchstart', drop);
       l.destroy();

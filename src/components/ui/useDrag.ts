@@ -47,6 +47,8 @@ export function useDragScroll(ref: RefObject<HTMLElement | null>) {
     };
     const move = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
+      // Let go outside the row before it had moved: that press is over.
+      if (!(e.buttons & 1)) return up(e);
       const dx = e.clientX - startX;
       if (!moved) {
         if (Math.abs(dx) < SLOP) return;

@@ -37,9 +37,9 @@ export const journey: Journey = {
    * By road throughout, except the water taxi from the hotel to Piazzale Roma
    * and the speedboat day from Split (paragraphs 1640-1641). The shape points
    * keep the roads on land and along the coast, and the boats on the water.
-   * Two shape points carry a town's name ("Rovinj", "Split"): /destinations
-   * finds a stay's country by its first route point whose name begins the
-   * stay's place, and knows "Rovinj" and "Split" but not "Rovinj / Istria".
+   * Two shape points carry a town's name ("Rovinj", "Split"), by which a stay
+   * there ("Rovinj / Istria") can be matched to its country; no page needs
+   * that at present.
    */
   route: [
     { name: 'Venice', coords: [12.333, 45.445] },
@@ -159,6 +159,10 @@ export const journey: Journey = {
   /* The card's Itinerary by region, not by every stop (Marc's review of
      December 2026: Hvar has its place on the journey's own page). */
   cardRoute: [{ stops: ['Venice', 'Rovinj / Istria', 'Split / Dalmatian Coast', 'Dubrovnik'] }],
+  cardCountries: [
+    { country: 'Italy', places: ['Venice'] },
+    { country: 'Croatia', places: ['Rovinj / Istria', 'Split / Dalmatian Coast', 'Dubrovnik'] },
+  ],
   days: 12,
   departure: 'May 2027',
   departureWindow: 'May 27 – June 7, 2027',
@@ -267,7 +271,7 @@ export const journey: Journey = {
      * 1643-1738), headed as on every journey (ruling R25): "Chapter One –
      * Venice", his chapter title as the capitals line under it, his
      * introduction, and the picture he links for the chapter, large (ruling
-     * R28; it is the stay's photograph too, which /destinations shows). The
+     * R28; it is the stay's photograph too). The
      * stay's own line is his nights and featured hotel, worded as his Sicily
      * review words them ("2 nights at Grand Hotel et des Palmes"). Each day
      * keeps his date line under its title, names its night's hotel, which
@@ -405,7 +409,7 @@ export const journey: Journey = {
         // The Dubrovnik Cable Car's own press picture of the cabin above the
         // Old Town and Lokrum (the client's library of 13 December 2026; it
         // asks for no credit), in place of the rooftops from his Drive, which
-        // stay the stay's photograph for /destinations.
+        // stay the stay's photograph (no page draws it at present).
         photos: ['dr-croatia-dubrovnik-cable-car-old-town-lokrum'],
         stays: [
           {

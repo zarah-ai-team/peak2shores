@@ -36,7 +36,7 @@ export const cardPhotos: CardPhoto[] = [
   // Lake Garda: the card keeps the photograph it had. Marc's review of
   // December 2026 keeps all five of the card's pictures but the second
   // (paragraphs 1069 and 1080); his panorama of Sirmione leads Lake Garda
-  // on the journey's own page and on Destinations instead (paragraph 1121).
+  // on the journey's own page instead (paragraph 1121).
   {
     src: '/images/ie-garda.jpg',
     alt: 'The Sirmione peninsula reaching into turquoise water on Lake Garda, seen from above',

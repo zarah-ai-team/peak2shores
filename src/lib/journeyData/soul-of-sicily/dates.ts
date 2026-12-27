@@ -48,9 +48,9 @@ export function rangeWithYear(range: DayRange): string {
 
 /**
  * The departures in one line, the year once where they share it: "May 22 –
- * 29 or October 16 – 23, 2027". With `hold`, a range after the first keeps
+ * 29 & October 16 – 23, 2027". With `hold`, a range after the first keeps
  * its month with its day (a no-break space), so a line too narrow for both
- * breaks before the month rather than after it ("or" over "October 16").
+ * breaks before the month rather than after it ("&" over "October 16").
  */
 export function rangesLine(ranges: readonly DayRange[], hold = false): string {
   const oneYear = new Set(ranges.flatMap((r) => [yearOf(r.start), yearOf(r.end)])).size === 1;
@@ -59,7 +59,7 @@ export function rangesLine(ranges: readonly DayRange[], hold = false): string {
     return hold && i > 0 ? words.replace(' ', '\u00a0') : words;
   });
   const line =
-    parts.length > 1 ? `${parts.slice(0, -1).join(', ')} or ${parts[parts.length - 1]}` : parts[0];
+    parts.length > 1 ? `${parts.slice(0, -1).join(', ')} & ${parts[parts.length - 1]}` : parts[0];
   return oneYear ? `${line}, ${yearOf(ranges[0].start)}` : line;
 }
 

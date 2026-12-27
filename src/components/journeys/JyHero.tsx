@@ -6,6 +6,7 @@ import { availabilityText } from '@/lib/availability';
 import type { Journey } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
 import { scheduledDepartures } from '@/lib/data/journeyRates';
+import { flyerFileName, flyerLinks } from '@/lib/flyerLinks';
 import { fromPriceLabel } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 import type { RouteStop } from '@/lib/journeyTypes';
@@ -32,20 +33,21 @@ const tied = (range: string) =>
 
 /**
  * The departure with each date range kept whole while the line allows it, so
- * two departures break at "or": "May 22 – 29 or" over "October 16 – 23, 2027",
+ * two departures break at "&": "May 22 – 29 &" over "October 16 – 23, 2027",
  * never after the second range's dash. A range too wide for its column on its
  * own still wraps inside itself, after its dash (`tied`; jy-top.css). After a
- * list of dates ("April 11, May 16, September 12") the "or" may leave the last
- * one, so nothing is cut off where a reader's text is much larger.
+ * list of dates ("April 11, May 16, September 12") the "&" may leave the last
+ * one, so nothing is cut off where a reader's text is much larger. ("&" in
+ * place of "or" since Marc's review of 26 December 2026.)
  */
 function DepartureWindow({ text }: { text: string }) {
-  const ranges = text.split(/\s+or\s+/).map(tied);
+  const ranges = text.split(/\s+&\s+/).map(tied);
   if (ranges.length < 2) return ranges[0];
   return ranges.map((range, i) => (
     <Fragment key={i}>
       {i > 0 && ' '}
       <span className="dw">
-        {i < ranges.length - 1 ? `${range}${range.includes('–') ? '\u00a0' : ' '}or` : range}
+        {i < ranges.length - 1 ? `${range}${range.includes('–') ? '\u00a0' : ' '}&` : range}
       </span>
     </Fragment>
   ));
@@ -158,6 +160,24 @@ function placesOf(j: Journey): HeroPlace[] {
   });
 }
 
+/**
+ * "Download the flyer", at the foot of the hero (the user's request of 26
+ * December 2026): the PDF comes down at once, under the journey's own name.
+ */
+function FlyerButton({ href, title }: { href: string; title: string }) {
+  return (
+    <a className="btn jy-fly" href={href} download={flyerFileName(title)}>
+      <svg viewBox="0 0 24 24" aria-hidden>
+        <path d="M12 4v11.5M6.75 10.5 12 15.75l5.25-5.25M5 20h14" />
+      </svg>
+      <span>
+        Download the flyer<span className="sr-only"> for {title}</span>
+      </span>
+      <small>PDF</small>
+    </a>
+  );
+}
+
 /** The longest line a timeline worked out from the route says under a place. */
 const LONGEST_WORKED_OUT_LINE = 'Journey begins'.length;
 
@@ -175,6 +195,8 @@ export function JyHero({ journey }: { journey: Journey }) {
   // journey that has run keeps its page, marked as departed.
   const status = journeyAvailabilityOf(journey);
   const past = journey.status === 'past';
+  // A journey whose flyer is not in place yet has no button for it.
+  const flyer = flyerLinks[journey.slug];
   /* Length in days alone, no nights; the countries with a round bullet
      between them, as in the label above (the client's review of 9 December
      2026). The labels follow their facts, as the overview's figures do:
@@ -211,7 +233,11 @@ export function JyHero({ journey }: { journey: Journey }) {
       data-long={long || undefined}
       aria-labelledby="jy-h1"
     >
-      <HeroStage media={media} places={places}>
+      <HeroStage
+        media={media}
+        places={places}
+        action={flyer && <FlyerButton href={flyer} title={titleOf(journey)} />}
+      >
         {/* "Journeys", a slash, then the countries only, never a region or
             a town, as the client sets them out: "South Africa ● Zimbabwe ●
             Botswana ● Zambia" (his review of 9 December 2026). The slash

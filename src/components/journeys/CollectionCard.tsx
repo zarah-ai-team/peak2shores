@@ -14,15 +14,14 @@ import { Arrow } from '@/components/ui/Button';
 import { Tied } from '@/components/ui/Tied';
 import { useSwipe } from '@/components/ui/useDrag';
 import { availability, limitedAvailability } from '@/lib/availability';
-import type { CardRouteLine, CollectionCardData } from '@/lib/journeyCards';
+import type { CardCountry, CardRouteLine, CollectionCardData } from '@/lib/journeyCards';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
-// The three blues stay defined on every page that shows a journey card
-// (the dates and rates read the azure), though the card itself is navy now.
-import './card-tones.css';
 import './collection-card.css';
 
 /** The card's button, on every journey card of the site (Marc's review of December 2026). */
 const CTA = 'Explore the Journey';
+/** The same on a phone's Collection, beside the days (the client's layout of 24 December 2026). */
+const CTA_SHORT = 'View Journey';
 
 /** The dash after a country, as Marc writes the lines: "Switzerland – Lucerne". */
 const DASH = '–';
@@ -39,19 +38,47 @@ function Lead({ name }: { name: string }) {
 }
 
 /**
+ * A place, or its pair ("Agrigento / Valley of the Temples"), with the bullet
+ * after it where another follows. The bullet is drawn (collection-card.css),
+ * so it is one size on every screen, and it is kept from a screen reader,
+ * which hears a comma after the place instead. It breaks only after the
+ * slash, never inside a name ("Lake Garda").
+ */
+function Place({ name, more }: { name: string; more: boolean }) {
+  const names = name.split(' / ');
+  return names.map((part, k) => {
+    const last = k === names.length - 1;
+    return (
+      <Fragment key={part}>
+        <span className="nb">
+          <span className={last && more ? 'more' : undefined}>{part}</span>
+          {!last && ' /'}
+          {last && more && (
+            <>
+              {' '}
+              <i className="sep" aria-hidden>
+                ●
+              </i>
+            </>
+          )}
+        </span>
+        {!last && ' '}
+      </Fragment>
+    );
+  });
+}
+
+/**
  * One row of the Itinerary, as Marc sets it out (his review of December
  * 2026): "Switzerland – Lucerne ● Grindelwald ● Montreux ● Zermatt". The
  * places stand in order with a round bullet between them and the same space
- * on both sides of it. The bullet is drawn (collection-card.css), so it is
- * one size on every screen, and it is kept from a screen reader, which hears
- * a comma after each place instead.
+ * on both sides of it (Place).
  *
  * A row breaks only between two places, after the bullet: each place is one
  * piece with the bullet that follows it and with its own country ("Zambia –
  * Livingstone ●") or its pair ("Agrigento / Valley of the Temples ●"), and a
  * piece goes to the next line whole. Only a piece wider than the card
- * itself (the narrowest phone) breaks inside, after the dash or the slash,
- * never inside a name ("Lake Garda").
+ * itself (the narrowest phone) breaks inside, after the dash or the slash.
  */
 function RouteLine({ line }: { line: CardRouteLine }) {
   return (
@@ -61,37 +88,49 @@ function RouteLine({ line }: { line: CardRouteLine }) {
         // A stop may name its own country: "Zambia – Livingstone".
         const at = stop.indexOf(` ${DASH} `);
         const country = at > 0 ? stop.slice(0, at) : null;
-        const names = (at > 0 ? stop.slice(at + 3) : stop).split(' / ');
-        const more = i < line.stops.length - 1;
         return (
           <Fragment key={stop}>
             <span className="stop">
               {country && <Lead name={country} />}
-              {names.map((name, k) => {
-                const last = k === names.length - 1;
-                return (
-                  <Fragment key={name}>
-                    <span className="nb">
-                      <span className={last && more ? 'more' : undefined}>{name}</span>
-                      {!last && ' /'}
-                      {last && more && (
-                        <>
-                          {' '}
-                          <i className="sep" aria-hidden>
-                            ●
-                          </i>
-                        </>
-                      )}
-                    </span>
-                    {!last && ' '}
-                  </Fragment>
-                );
-              })}
+              <Place name={at > 0 ? stop.slice(at + 3) : stop} more={i < line.stops.length - 1} />
             </span>{' '}
           </Fragment>
         );
       })}
     </span>
+  );
+}
+
+/**
+ * The Itinerary on a phone's Collection: a row to each country, its name at
+ * the left and its places beside it (the client's layout of 24 December
+ * 2026). The styles show it in place of the lines above, never both.
+ *
+ * A pair longer than the column ("Agrigento / Valley of the Temples") is no
+ * single piece there: it starts on the line before and breaks after its
+ * slash, where it would otherwise leave "Agrigento /" on a line of its own.
+ */
+function RouteRows({ rows }: { rows: CardCountry[] }) {
+  return (
+    <div className="pcr">
+      <p className="pcr-k">Itinerary</p>
+      <dl>
+        {rows.map(({ country, places }) => (
+          <div key={country}>
+            <dt>{country}</dt>
+            <dd>
+              {places.map((place, i) => (
+                <Fragment key={place}>
+                  <span className={place.length > 30 ? undefined : 'stop'}>
+                    <Place name={place} more={i < places.length - 1} />
+                  </span>{' '}
+                </Fragment>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -119,10 +158,13 @@ const PHOTO_EASE = 13;
 /**
  * How the words give way where a card would not fit its screen, a step at a
  * time (`data-tight` on the list, or on the card's own place in it:
- * collection-card.css): 1, the description is held to three lines (a phone
- * held upright never has it); 2, the line about combining journeys goes; 3,
- * the description goes; 4, the tagline goes. The name, the itinerary, the
- * days and the button always stay.
+ * collection-card.css): 1, the description is held to three lines; 2, the
+ * line about combining journeys goes; 3, the description goes; 4, the tagline
+ * goes. The Collection on a phone held upright, which has neither the
+ * description nor the tagline, draws its parts closer together at 1 and 3
+ * instead, and at 4 sets the name a little smaller and lets the photograph
+ * give way further. The name, the itinerary, the days and the button always
+ * stay.
  */
 const TIGHTEST = 4;
 
@@ -304,6 +346,11 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
  * sets a rate (`price`); it then reads "From $12,400 per person" over a
  * hairline, above the button, with nothing to change here.
  *
+ * On a phone held upright The Collection's cards are set out as the client
+ * drew them on 24 December 2026: the name centered under the photograph, the
+ * Itinerary as rows (RouteRows), and the days and a smaller "View Journey" on
+ * one line under a hairline. The styles choose; both are in the page.
+ *
  * `compact` is the card of the row under a journey's page (More to discover):
  * the lead photograph with the status label on it, the name, its italic
  * subtitle (the tagline), the itinerary, the days and the button, with no
@@ -357,8 +404,6 @@ export function CollectionCard({
   const imgs = compact ? c.imgs.slice(0, 1) : c.imgs;
   // "Guaranteed | Limited Availability" (the client's list of 21 December 2026).
   const limited = !c.soon && c.availability.status === 'guaranteed' && !!c.availability.limited;
-  // One label on every card, The Collection's and More to discover's alike.
-  const cta = c.soon ? 'Register your interest' : CTA;
   // The Collection shows two cards to a row on a phone held sideways
   // (collection.css). The compact row is laid out by More to discover's own
   // stylesheet (more-to-discover.css): below 761px one card and the edge of
@@ -386,16 +431,13 @@ export function CollectionCard({
     // look at it, so a swipe is answered at once.
     if (i > 0 && i + 1 < imgs.length) heat(i + 1);
   };
+  const step = (dir: 1 | -1) => pick((wanted.current + dir + imgs.length) % imgs.length, dir);
   /* A sideways swipe on a touch screen, where the card has more than one
      photograph: leftward for the next, rightward for the one before. It is
      heard anywhere on the card: the labels, the dots and the words stand over
      so much of a phone's photograph that a swipe on it alone was often lost. */
   const swipes = touch && imgs.length > 1;
-  useSwipe(
-    swipes ? self : nowhere,
-    (dir) => pick((wanted.current + dir + imgs.length) % imgs.length, dir),
-    { fromControls: true },
-  );
+  useSwipe(swipes ? self : nowhere, step, { fromControls: true });
 
   // A card drawn again (Back to the page, a filter cleared) takes the fit it
   // had at once, as it is drawn (refit, above). One taken out by a filter
@@ -519,6 +561,19 @@ export function CollectionCard({
                 <i />
               </button>
             ))}
+            {/* On a phone's Collection the dots stand too close together for a
+                finger: there these two take their place, each one half of the
+                strip (collection-card.css). */}
+            {!compact &&
+              ([-1, 1] as const).map((dir) => (
+                <button
+                  key={dir}
+                  type="button"
+                  className="turn"
+                  aria-label={`${dir < 0 ? 'Previous' : 'Next'} photograph, ${want + 1} of ${imgs.length} shown`}
+                  onClick={() => step(dir)}
+                />
+              ))}
           </div>
         )}
         <h3 id={`pc-${c.slug}`}>
@@ -537,6 +592,7 @@ export function CollectionCard({
             ))}
           </p>
         )}
+        {!compact && c.countries.length > 0 && <RouteRows rows={c.countries} />}
         {/* Combining this journey with another: one quiet line under the
             itinerary, the partner's name a link to its page. On a touch
             screen the link's own box is taller than its words (a 44px
@@ -559,11 +615,23 @@ export function CollectionCard({
           </div>
           {c.price && <p className="pprice">{c.price}</p>}
           <Link className="pbtn" href={href} data-fab-clear>
-            {cta}
+            {/* One label on every card, The Collection's and More to
+                discover's alike, but for the shorter one on a phone's
+                Collection. */}
+            {c.soon ? (
+              'Register your interest'
+            ) : compact ? (
+              CTA
+            ) : (
+              <>
+                <span className="cta-long">{CTA}</span>
+                <span className="cta-short">{CTA_SHORT}</span>
+              </>
+            )}
             <span className="sr-only">
               {c.soon ? ' in ' : ': '}
               {c.title}
-            </span>{' '}
+            </span>
             <Arrow />
           </Link>
         </div>

@@ -9,16 +9,19 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from 'react';
+import { availability, STATUSES, type DepartureStatus } from '@/lib/availability';
 import type { CollectionCardData } from '@/lib/journeyCards';
 import { useKeptState } from '@/lib/keptState';
 import { CollectionCard } from './CollectionCard';
+import { FilterSheet, type Filter } from './FilterSheet';
 import { preloadHeroCarousel, useIdleHeroCarousel } from './HeroCarouselLazy';
 import { ShownSlugs } from './shownSlugs';
 import './collection.css';
-// The filters' dropdowns are styled with the rest of the Journeys page.
+// The filters are styled with the rest of the Journeys page.
 import './journeys-index.css';
 
-type Show = 'all' | 'now' | 'soon';
+/** The Availability filter: any, a booking status, or still to come. */
+type Show = 'all' | DepartureStatus | 'soon';
 
 /** The Collection's two views: the journey cards, or the journeys on the globe. */
 type View = 'cards' | 'map';
@@ -27,19 +30,11 @@ const views: [View, string][] = [
   ['map', 'Map'],
 ];
 
-/** One column of cards, and the filters in a sliding row (journeys-index.css). */
+/** One column of cards, the globe under the filters (journeys-index.css). */
 const PHONE = '(max-width: 760px)';
 
-/* The journeys open for reservations (booking now or guaranteed, in Marc's
-   wording: lib/availability.ts), or still to come. Offered while The
-   Collection holds some of each: today's journeys to come have a section of
-   their own under it (UpcomingJourneys), where a "Coming soon" that counts
-   none would tell a visitor there are none. */
-const shows: [Show, string][] = [
-  ['all', 'All'],
-  ['now', 'Reservations open'],
-  ['soon', 'Coming soon'],
-];
+/** The status a card shows, as the Availability filter names it. */
+const showOf = (c: CollectionCardData): Show => (c.soon ? 'soon' : c.availability.status);
 
 /**
  * The filters show from this many journeys. Fewer are seen at a glance, and
@@ -75,10 +70,11 @@ const toggle = (v: string[], x: string) => (v.includes(x) ? v.filter((y) => y !=
  * Availability), each option counting its journeys and greyed when it has
  * none, a Clear link while any filter is on, and the count at the row's end.
  * Every option is read from the journeys themselves, and a filter with
- * nothing to choose is left out. On a phone held upright the menus are one row
- * that slides sideways, with no panel round them, so the first journey's
- * photograph is on the screen with its heading. Then the journeys as tall
- * product cards
+ * nothing to choose is left out. On a phone held upright the five stand
+ * behind one Filters button beside the count, which opens them as a sheet
+ * (FilterSheet; the client's layout of 24 December 2026), Availability
+ * always among them, so the first journey's photograph is on the screen with
+ * its heading. Then the journeys as tall product cards
  * (CollectionCard), in the order they arrive (Marc's own), every one on the
  * same navy (Marc's review of December 2026, in place of the cobalt, blue and
  * azure the cards took in turn). The filters stand above both views and hold
@@ -116,6 +112,17 @@ export function JourneyCollection({
   useIdleHeroCarousel();
   const tabs = useRef<HTMLDivElement>(null);
   const fbar = useRef<HTMLDivElement>(null);
+  /* The phone's sheet of filters: open or not, and how much of the page's top
+     stays lit above it. */
+  const [sheet, setSheet] = useState({ open: false, lit: 0 });
+  const openSheet = () => {
+    // The page's menu bar, while it is pinned at the top or all but there (it
+    // is sticky: its style names the place it is pinned at).
+    const bar = document.querySelector('[data-journey-tabs]');
+    const { top, bottom } = bar?.getBoundingClientRect() ?? { top: 0, bottom: 0 };
+    const pinned = !!bar && top - parseFloat(getComputedStyle(bar).top) < 24;
+    setSheet({ open: true, lit: pinned ? Math.round(bottom) : 0 });
+  };
   const show = (next: View) => {
     setView(next);
     if (next === 'map') setMapOpened(true);
@@ -152,7 +159,7 @@ export function JourneyCollection({
       whens: [...months].sort(([a], [b]) => a.localeCompare(b)),
       undated: cards.some((c) => c.when.length === 0),
       insps: uniq(cards.flatMap((c) => c.inspire)).sort(),
-      soon: cards.some((c) => c.soon),
+      shows: new Set(cards.map(showOf)),
     };
   }, [cards]);
 
@@ -163,7 +170,7 @@ export function JourneyCollection({
     const fits = lengths.find(([l]) => l === x.len)?.[1];
     return (
       (x.dest === 'All' || c.dest.includes(x.dest)) &&
-      (x.show === 'all' || (x.show === 'soon') === Boolean(c.soon)) &&
+      (x.show === 'all' || showOf(c) === x.show) &&
       (x.len === 'All' || (!!c.days && !!fits?.(c.days))) &&
       (x.when === 'All' ||
         (x.when === 'tba' ? c.when.length === 0 : c.when.some((m) => m.ym === x.when))) &&
@@ -180,17 +187,31 @@ export function JourneyCollection({
   const shownKey = shown.map((c) => c.slug).join(' ');
   const shownSlugs = useMemo(() => (shownKey ? shownKey.split(' ') : []), [shownKey]);
 
-  const anyOn =
-    f.dest !== 'All' ||
-    f.show !== 'all' ||
-    f.len !== 'All' ||
-    f.when !== 'All' ||
-    f.insp.length > 0;
+  /** How many of the five filters are on. */
+  const onCount = [
+    f.dest !== 'All',
+    f.show !== 'all',
+    f.len !== 'All',
+    f.when !== 'All',
+    f.insp.length > 0,
+  ].filter(Boolean).length;
+  /** The first of the filters' buttons in sight: a phone's one, or the first menu's. */
+  const firstButton = () =>
+    Array.from(fbar.current?.querySelectorAll<HTMLButtonElement>('.fopen, .fbtn') ?? []).find(
+      (b) => b.offsetParent,
+    );
   /* Clear (and "Clear them") goes once nothing is chosen, which would drop
-     focus on it to the page: it moves to the first filter first. */
+     focus on it to the page: it moves to the first button first. */
   const clearAll = () => {
     setF(none);
-    fbar.current?.querySelector<HTMLButtonElement>('.fbtn')?.focus();
+    firstButton()?.focus();
+  };
+  /* The sheet gives focus back to the Filters button, or, on a phone turned
+     sideways meanwhile, to the first of the menus that stand in its place. */
+  const back = useRef<HTMLButtonElement | null>(null);
+  const closeSheet = () => {
+    back.current = firstButton() ?? null;
+    setSheet((s) => ({ ...s, open: false }));
   };
 
   /** A single-choice menu: "All", then the options. */
@@ -215,6 +236,65 @@ export function JourneyCollection({
       count: count({ [key]: f[key].includes(o) ? f[key] : [...f[key], o] }),
       on: f[key].includes(o),
     }));
+  /** The Availability menu: Marc's three statuses, and "Coming soon" where a journey is. */
+  const statuses: [Show, string][] = [
+    ['all', 'All'],
+    ...STATUSES.map((s): [Show, string] => [s, availability[s].label]),
+    ...(opts.shows.has('soon') ? [['soon', 'Coming soon'] as [Show, string]] : []),
+  ];
+
+  const byDest: Filter = {
+    label: 'Destination',
+    value: f.dest,
+    options: one('dest', opts.dests),
+    onPick: (dest) => set({ dest }),
+  };
+  const byLength: Filter = {
+    label: 'Length',
+    value: f.len,
+    options: one('len', opts.lens),
+    onPick: (len) => set({ len }),
+  };
+  const byMonth: Filter = {
+    label: 'Month',
+    value: departures.find(([key]) => key === f.when)?.[1] ?? 'All',
+    options: departures.map(([key, label]) => ({
+      key,
+      label,
+      count: count({ when: key }),
+      on: key === f.when,
+    })),
+    onPick: (when) => set({ when }),
+  };
+  const byInterest: Filter = {
+    label: 'What inspires you',
+    multi: true,
+    value: chosen(f.insp),
+    options: many('insp', opts.insps),
+    onPick: (x) => set({ insp: toggle(f.insp, x) }),
+  };
+  const byStatus: Filter = {
+    label: 'Availability',
+    value: statuses.find(([k]) => k === f.show)?.[1] ?? 'All',
+    options: statuses.map(([k, label]) => ({
+      key: k,
+      label,
+      count: count({ show: k }),
+      on: k === f.show,
+    })),
+    onPick: (k) => set({ show: k as Show }),
+  };
+  /* The filters with something to choose from. The laptop's row has
+     Availability once the journeys differ in it; the phone's sheet always
+     (the client's drawing). */
+  const filters = [
+    byDest,
+    ...(opts.lens.length > 0 ? [byLength] : []),
+    ...(opts.whens.length > 0 ? [byMonth] : []),
+    ...(opts.insps.length > 0 ? [byInterest] : []),
+    byStatus,
+  ];
+  const menus = opts.shows.size > 1 ? filters : filters.filter((x) => x !== byStatus);
 
   return (
     <div className="jx">
@@ -269,58 +349,41 @@ export function JourneyCollection({
                 journeys-index.css), where the button would sit on them;
                 elsewhere it is not shown, and the button stays. */}
             <span className="fbar-clear" data-fab-clear aria-hidden />
+            {/* A phone's one button for them all; the styles show it, or the
+                menus. */}
+            <button
+              type="button"
+              className="fopen"
+              aria-haspopup="dialog"
+              aria-expanded={sheet.open}
+              onClick={openSheet}
+            >
+              Filters
+              {onCount > 0 && (
+                <b>
+                  <span aria-hidden>· {onCount}</span>
+                  <span className="sr-only"> ({onCount} on)</span>
+                </b>
+              )}
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <FilterSheet
+              open={sheet.open}
+              onClose={closeSheet}
+              returnFocus={back}
+              lit={sheet.lit}
+              filters={filters}
+              shown={shown.length}
+              onClear={onCount > 0 ? () => setF(none) : undefined}
+            />
             <div className="frow">
-              <Menu
-                label="Destination"
-                value={f.dest}
-                options={one('dest', opts.dests)}
-                onPick={(dest) => set({ dest })}
-              />
-              {opts.lens.length > 0 && (
-                <Menu
-                  label="Length"
-                  value={f.len}
-                  options={one('len', opts.lens)}
-                  onPick={(len) => set({ len })}
-                />
-              )}
-              {opts.whens.length > 0 && (
-                <Menu
-                  label="Month"
-                  value={departures.find(([key]) => key === f.when)?.[1] ?? 'All'}
-                  options={departures.map(([key, label]) => ({
-                    key,
-                    label,
-                    count: count({ when: key }),
-                    on: key === f.when,
-                  }))}
-                  onPick={(when) => set({ when })}
-                />
-              )}
-              {opts.insps.length > 0 && (
-                <Menu
-                  label="What inspires you"
-                  multi
-                  value={chosen(f.insp)}
-                  options={many('insp', opts.insps)}
-                  onPick={(x) => set({ insp: toggle(f.insp, x) })}
-                />
-              )}
-              {opts.soon && (
-                <Menu
-                  label="Availability"
-                  value={shows.find(([k]) => k === f.show)?.[1] ?? 'All'}
-                  options={shows.map(([k, t]) => ({
-                    key: k,
-                    label: t,
-                    count: count({ show: k }),
-                    on: k === f.show,
-                  }))}
-                  onPick={(k) => set({ show: k as Show })}
-                />
-              )}
+              {menus.map((menu) => (
+                <Menu key={menu.label} {...menu} />
+              ))}
             </div>
-            {anyOn && (
+            {onCount > 0 && (
               <button type="button" className="fclear" onClick={clearAll}>
                 Clear
               </button>
@@ -384,22 +447,8 @@ export function JourneyCollection({
   );
 }
 
-type Option = { key: string; label: string; count: number; on: boolean };
-
 /** A filter as a dropdown: its name, what is chosen, and the options with their counts. */
-function Menu({
-  label,
-  value,
-  options,
-  onPick,
-  multi = false,
-}: {
-  label: string;
-  value: string;
-  options: Option[];
-  onPick: (key: string) => void;
-  multi?: boolean;
-}) {
+function Menu({ label, value, options, onPick, multi = false }: Filter) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -409,10 +458,6 @@ function Menu({
      page: it goes back to the menu's own button. */
   useEffect(() => {
     if (!open) return;
-    // In the sliding row of a phone, a menu cut by the screen's edge slides in
-    // whole as it opens.
-    if (window.matchMedia(PHONE).matches)
-      trigger.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     // On a touch screen a list opening past the foot of the screen (a phone
     // held sideways) is brought into view with its button: the page moves up
     // just enough to show the list's last option, and never so far that the

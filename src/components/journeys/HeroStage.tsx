@@ -61,11 +61,14 @@ const plus = (set: ReadonlySet<number>, k: number) => (set.has(k) ? set : new Se
 export function HeroStage({
   media,
   places,
+  action,
   children,
 }: {
   /** The journey's own photograph; `pos` is where its crop centres, `posNarrow` where it does on a phone. */
   media: { src?: string; alt?: string; pos?: string; posNarrow?: string };
   places: HeroPlace[];
+  /** What a visitor can take away (the journey's flyer): above the route's end, at its side or under it, by the screen (jy-top.css). */
+  action?: ReactNode;
   /** The breadcrumb, title and lead line, above the route. */
   children: ReactNode;
 }) {
@@ -133,53 +136,56 @@ export function HeroStage({
           does for the facts below them, rather than lie over a stop. */}
       <div className="hero-c" data-fab-clear>
         {children}
-        {places.length > 1 && (
+        {(places.length > 1 || action) && (
           <div className="hfoot">
             {/* `data-n`: how many places, so the row turns into a list down
                 the screen wherever its columns would be too narrow for the
                 names (journey-editorial.css). */}
-            <ol
-              className="hroute"
-              aria-label="The route"
-              data-n={places.length}
-              style={{ '--n': places.length } as CSSProperties}
-              onPointerLeave={(e) => {
-                if (e.pointerType === 'mouse') setOn(-1);
-              }}
-            >
-              {places.map((p, k) => (
-                <li key={p.name} className={on === k ? `${p.kind} on` : p.kind}>
-                  {/* A mouse shows the place it points at, the keyboard the
-                      place it reaches; a tap's own mouse events and focus are
-                      left out, or they would show the place just before the
-                      tap's click turned it off again. */}
-                  <button
-                    type="button"
-                    aria-pressed={on === k}
-                    aria-label={`${p.name}, ${p.stay}: show a photograph of ${p.name}`}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType === 'mouse') show(k);
-                    }}
-                    onPointerDown={(e) => {
-                      pressedBy.current = e.pointerType;
-                    }}
-                    onFocus={(e) => {
-                      if (byKeyboard(e.currentTarget)) show(k);
-                    }}
-                    onBlur={() => setOn(-1)}
-                    onClick={(e) => {
-                      const mouse = e.detail > 0 && pressedBy.current === 'mouse';
-                      setAsked((s) => plus(s, k));
-                      setOn((cur) => (cur === k && !mouse ? -1 : k));
-                    }}
-                  >
-                    <span className="dot" aria-hidden />
-                    <span className="nm">{p.name}</span>
-                    <span className="ns">{p.stay}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
+            {places.length > 1 && (
+              <ol
+                className="hroute"
+                aria-label="The route"
+                data-n={places.length}
+                style={{ '--n': places.length } as CSSProperties}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === 'mouse') setOn(-1);
+                }}
+              >
+                {places.map((p, k) => (
+                  <li key={p.name} className={on === k ? `${p.kind} on` : p.kind}>
+                    {/* A mouse shows the place it points at, the keyboard the
+                        place it reaches; a tap's own mouse events and focus are
+                        left out, or they would show the place just before the
+                        tap's click turned it off again. */}
+                    <button
+                      type="button"
+                      aria-pressed={on === k}
+                      aria-label={`${p.name}, ${p.stay}${p.img ? `: show a photograph of ${p.name}` : ''}`}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType === 'mouse') show(k);
+                      }}
+                      onPointerDown={(e) => {
+                        pressedBy.current = e.pointerType;
+                      }}
+                      onFocus={(e) => {
+                        if (byKeyboard(e.currentTarget)) show(k);
+                      }}
+                      onBlur={() => setOn(-1)}
+                      onClick={(e) => {
+                        const mouse = e.detail > 0 && pressedBy.current === 'mouse';
+                        setAsked((s) => plus(s, k));
+                        setOn((cur) => (cur === k && !mouse ? -1 : k));
+                      }}
+                    >
+                      <span className="dot" aria-hidden />
+                      <span className="nm">{p.name}</span>
+                      <span className="ns">{p.stay}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {action}
           </div>
         )}
       </div>

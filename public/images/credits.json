@@ -7700,5 +7700,23 @@
     "bytes": 449763,
     "fileWidth": 2560,
     "fileHeight": 1001
+  },
+  "jy-peru-machu-picchu-sunrise": {
+    "slot": "jy-peru-machu-picchu-sunrise",
+    "source": "unsplash",
+    "title": "The sun shines on the ruins of a mountain",
+    "description": "The sun shines on the ruins of a mountain",
+    "location": "Machu Picchu, Peru",
+    "pageUrl": "https://unsplash.com/photos/the-sun-shines-on-the-ruins-of-a-mountain-kxkhsVY8-vU",
+    "downloadUrl": "https://images.unsplash.com/photo-1723134084358-20a2dc177ff1?w=3840&q=85&fm=jpg",
+    "author": "Ed Wingate",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "width": 4016,
+    "height": 2718,
+    "file": "journeys/jy-peru-machu-picchu-sunrise.jpg",
+    "bytes": 1081244,
+    "fileWidth": 2560,
+    "fileHeight": 1733
   }
 }

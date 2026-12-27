@@ -382,8 +382,8 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  /* The azure of the journey cards (card-tones.css), not the light blue
-     (the owner's note of 30 November 2026), with a white icon. */
+  /* The site's azure (card-tones.css), not the light blue (the owner's note
+     of 30 November 2026), with a white icon. */
   background: var(--card-azure);
   color: #fff;
 }
@@ -840,6 +840,11 @@
 }
 .jy .ess-fly .ess-fly-e:empty {
   margin: 0;
+}
+/* The flyer itself, once the email is in: a button's width, however wide the
+   band is (a phone held sideways). */
+.jy .ess-fly .ess-fly-dl {
+  max-width: 24rem;
 }
 .jy .ess-fly .ess-fly-n {
   margin: 0.75rem 0 0;

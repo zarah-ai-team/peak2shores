@@ -143,7 +143,7 @@ export const journey: Journey = {
   },
   days: 10,
   departure: 'May & October 2027',
-  departureWindow: 'May 8 – 17 or October\u00a02 – 11, 2027',
+  departureWindow: 'May 8 – 17 & October\u00a02 – 11, 2027',
   departureISO: '2027-05-08',
   departureMonths: ['2027-05', '2027-10'],
   departures: [
@@ -484,7 +484,7 @@ export const journey: Journey = {
       {
         id: 'rome-extension',
         label: 'Optional Rome Extension (3 nights, with Pompeii)',
-        detail: 'May 17 – 20 or October 11 – 14, 2027',
+        detail: 'May 17 – 20 & October 11 – 14, 2027',
       },
       {
         id: 'soul-of-sicily',

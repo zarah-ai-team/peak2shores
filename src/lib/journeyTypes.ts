@@ -641,6 +641,12 @@ export type Journey = {
   route?: RouteStop[];
   /** The card's own itinerary lines; a line's `lead` is a country shown before its stops. */
   cardRoute?: { lead?: string; stops: string[] }[];
+  /**
+   * The same places by country, as the card lists them on a phone. Only for a
+   * journey through several countries whose `cardRoute` does not name them;
+   * the others are read from it (journeyCards.ts).
+   */
+  cardCountries?: { country: string; places: string[] }[];
   /** A short line on the card: the partner journey's title, a link, between `before` and `after`. */
   cardCombine?: { before: string; slug: string; after?: string };
   days: number;

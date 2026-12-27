@@ -86,6 +86,13 @@ export const planFaq: FaqItem[] = [
  * the availability statuses (his review of 23 November 2026, sections 3D and
  * 4). The rest of her list waits for Marc's picks and his answers to the
  * [bracketed] parts.
+ *
+ * Three more, on more general matters, since Marc's review of 24 December
+ * 2026: asking for a place, flights, and insurance and documents. They follow
+ * what the journeys' own pages say (journeyRateTypes.ts, availability.ts, and
+ * every journey's What's Included): a change there belongs here too. The list
+ * keeps to the journeys themselves: no question on a guest's own situation,
+ * such as traveling alone (the user's note of 27 December 2026).
  */
 export const journeysFaq: FaqItem[] = [
   {
@@ -98,6 +105,10 @@ export const journeysFaq: FaqItem[] = [
     answer: `Each departure shows one of three statuses. ${STATUS_MEANINGS} When only a few places remain, a guaranteed departure also shows ${limitedAvailability.label}. Each journey’s page shows the status of every departure beside its dates; the journey itself shows Guaranteed as soon as one of them is guaranteed, and Sold Out only once every one is full.`,
   },
   {
+    question: 'How do I request my place?',
+    answer: `Choose your departure on the journey’s page and send us your request, or write to ${site.email}. It commits you to nothing: our team will be in touch to answer your questions and guide you through the next steps. Your place is then secured with a booking deposit.`,
+  },
+  {
     question: 'What is the pace like?',
     answer:
       'Thoughtfully balanced. Each journey blends enriching discoveries and memorable experiences with time to slow down, explore independently and simply enjoy being there.',
@@ -106,6 +117,16 @@ export const journeysFaq: FaqItem[] = [
     question: 'What’s included?',
     answer:
       'Every detail is thoughtfully considered. Depending on the journey, inclusions may feature exceptional accommodations, private transfers, expert local guides, distinctive culinary experiences and carefully curated activities. Full details are outlined on each journey page.',
+  },
+  {
+    question: 'Are international flights included?',
+    answer:
+      'No. International flights are not included; we’re happy to advise on the best connections. Any flight that is part of the journey itself is listed under What’s Included on its page.',
+  },
+  {
+    question: 'What should I know about insurance, passports and visas?',
+    answer:
+      'We strongly recommend travel and medical insurance for every guest. Passport, visa and entry requirements depend on your nationality and on the countries you visit, so please check the official sources for your own situation well before you travel. Insurance and any passport, visa and entry fees are not included in the price of a journey.',
   },
   {
     question: 'Can you arrange a private or customized journey?',

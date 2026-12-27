@@ -174,8 +174,8 @@
 }
 
 /* -- 1a. Hero: the facts --------------------------------------------------------
-   A fact that runs to two lines has even lines. Two departures break at "or",
-   each date range whole ("May 22 – 29 or" over "October 16 – 23, 2027"), a
+   A fact that runs to two lines has even lines. Two departures break at "&",
+   each date range whole ("May 22 – 29 &" over "October 16 – 23, 2027"), a
    range wrapping inside itself only where its column is too narrow for it
    (JyHero's DepartureWindow). */
 .jy.hero .facts dd {
@@ -191,7 +191,7 @@
    two departures, a price once there is one) stands on one line beside the
    short ones instead of running to three or four lines in a sixth of the
    row. Where the row is too narrow for every fact on one line, the longest
-   wrap (between countries, at "or"), and nothing is cut off. */
+   wrap (between countries, at "&"), and nothing is cut off. */
 @media (min-width: 1100.02px) {
   .jy.hero .facts {
     grid-template-columns: repeat(6, auto);
@@ -315,6 +315,115 @@
   }
 }
 
+/* -- 1c. Hero: the flyer ---------------------------------------------------------
+   "Download the flyer" (the user's request of 26 December 2026: a download
+   button at the foot of the hero), on every journey whose flyer is in place
+   (lib/flyerLinks). Solid white, as the photograph behind it may be a bright
+   sky or a dark rock. Where the route runs in a row it stands over the
+   route's end, level with the tagline, so the hero is no taller for it; where
+   the route runs down the screen it stands beside the list's foot, or, on a
+   phone and a narrow tablet, under the list and as wide. */
+.jy.hero .hfoot {
+  position: relative;
+}
+.jy.hero .jy-fly {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 1.375rem);
+  border: 1px solid #fff;
+  background: #fff;
+  color: var(--deep);
+  font-weight: 600;
+  transition:
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.jy.hero .jy-fly svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jy.hero .jy-fly small {
+  padding-left: 0.75rem;
+  border-left: 1px solid rgb(14 47 66 / 0.3);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+}
+@media (hover: hover) {
+  .jy.hero .jy-fly:hover {
+    border-color: var(--color-brand-deep);
+    background: var(--color-brand-deep);
+    color: #fff;
+  }
+  .jy.hero .jy-fly:hover small {
+    border-left-color: rgb(255 255 255 / 0.5);
+  }
+}
+/* White on navy, so the ring shows on a bright sky as on dark water. */
+.jy.hero .jy-fly:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--deep);
+}
+/* Down the screen: beside the list's foot, which leaves it room. */
+@container hroute (max-width: 51.99rem) {
+  .jy.hero .hroute:has(+ .jy-fly) {
+    max-width: min(28rem, 100% - 21rem);
+  }
+  .jy.hero .jy-fly {
+    bottom: 0;
+  }
+}
+/* Under the list, on its own line. */
+@container hroute (max-width: 42.99rem) {
+  .jy.hero .hroute:has(+ .jy-fly) {
+    max-width: 28rem;
+  }
+  .jy.hero .jy-fly {
+    position: static;
+    display: flex;
+    max-width: 28rem;
+    margin-top: 1.25rem;
+  }
+}
+@media (pointer: coarse), (max-width: 1023.98px) {
+  .jy.hero .jy-fly {
+    min-height: max(44px, var(--pill-h));
+  }
+}
+/* The narrowest phones: the words still on one line. */
+@media (max-width: 339.98px) {
+  .jy.hero .jy-fly {
+    padding-inline: 0.875rem;
+  }
+}
+/* A phone with the reader's text set much larger: "PDF" under the words, all
+   of it inside the pill. */
+@media (max-width: 13em) {
+  .jy.hero .jy-fly {
+    flex-wrap: wrap;
+    gap: 0.375rem 0.75rem;
+    padding-inline: 1rem;
+  }
+  .jy.hero .jy-fly small {
+    flex: 0 0 100%;
+    padding: 0;
+    border: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jy.hero .jy-fly {
+    transition: none;
+  }
+}
+
 /* -- 2. Overview ("The journey") -------------------------------------------------
    Two columns on a laptop: the label, the headline, the introduction and the
    line on combining the journey on the left; the figures, Marc's note and the
@@ -402,20 +511,24 @@
    columns (the client's wireframe of December 2026): one collage with even
    gaps and straight outer edges, as tall as a third of its width. Four: one
    large on the left, half the width and the collage's full height; on the
-   right two side by side above one wide. Three: the large one, and two
-   upright beside it. Six: the large one, three above and a wide and a small
-   one below. Two share the width; one alone spans it. The frames with no
-   ratio of their own take their height from the collage.
+   right two side by side above one wide. Five (China, Marc's composition of
+   26 December 2026): the large one, and four of one size beside it, two over
+   two. Three: the large one, and two upright beside it. Six: the large one,
+   three above and a wide and a small one below. Two share the width; one
+   alone spans it. The frames with no ratio of their own take their height
+   from the collage.
 
    In one column (800px and below) the pictures keep the even grid they had
    from 618px (a tablet held upright, a phone held sideways): four across,
-   three or six three across, two side by side, one alone at 2:1.
+   three or six three across, two side by side, one alone at 2:1; five keep
+   the laptop's collage, every frame at 4:3.
 
    On a phone (the client's note of December 2026: beautiful photographs, too
    little of them seen) they are a collage of its own: a large one across the
    page, two side by side under it, and of four or six another across the page
-   (six end with two more). About one screen of photographs, all of them in
-   view without a swipe. */
+   (six end with two more); of five, two more side by side, so the four stay
+   one size. About one screen of photographs, all of them in view without a
+   swipe. */
 .jy.intro .ov-pics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -476,8 +589,13 @@
   }
 }
 @media (min-width: 618px) and (max-width: 800px) {
-  .jy.intro .ov-pics[data-n='4'] {
+  .jy.intro .ov-pics:is([data-n='4'], [data-n='5']) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .jy.intro .ov-pics[data-n='5'] li:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
   }
   .jy.intro .ov-pics[data-n='3'] li {
     aspect-ratio: 4 / 3;

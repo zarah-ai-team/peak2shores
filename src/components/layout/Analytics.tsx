@@ -12,8 +12,9 @@ import { captureFirstTouch, captureVisitTouch } from '@/lib/attribution';
  *   the site's own note, kept whatever the cookie banner's answer, and the
  *   banner and /cookies say so (`p2s_src`, `p2s:visit`); it goes nowhere but
  *   with a form the guest sends.
- * - Counts every one-tap phone, WhatsApp and email link anywhere on the site,
- *   so no link has to remember to report itself.
+ * - Counts every one-tap phone, WhatsApp and email link and every journey
+ *   flyer opened anywhere on the site, so no link has to remember to report
+ *   itself.
  *
  * Google Analytics, the Meta pixel and a Tag Manager container are loaded by
  * components/consent/Trackers, only after the visitor accepts the cookie
@@ -36,7 +37,7 @@ export function Analytics() {
       else if (href.startsWith('mailto:')) track('email_tap', { link_url: linkUrl });
       else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) {
         track('whatsapp_tap', { link_url: linkUrl });
-      }
+      } else if (/\/flyers\/[^/]+\.pdf$/.test(linkUrl)) track('flyer_tap', { link_url: linkUrl });
     };
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });

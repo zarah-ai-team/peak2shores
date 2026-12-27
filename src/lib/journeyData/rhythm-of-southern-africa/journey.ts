@@ -263,7 +263,7 @@ export const journey: Journey = {
               'Relax by the pool, or with an optional spa treatment, between safari experiences.',
             ],
             // The lion is the chapter's picture now, and so the stay's in the
-            // itinerary (ruling R28); this one stays for /destinations.
+            // itinerary (ruling R28); no page draws this one at present.
             media: 'sa-sundowners',
             days: [
               {

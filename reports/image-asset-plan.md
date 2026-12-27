@@ -217,7 +217,7 @@ One file is not from the Drive: `hotels/nh-collection-taormina/01-infinity-pool-
 | `drive/cruise-ship-mediterranean-coast.jpg` | Cruise ship off a rocky Mediterranean coast framed by pine trees | Drive, "Mediterranean 1_Extended copia-Summer_2025- 12.jpg" (11664 x 8333); review: CRUISES, para 26 | Cruises ("Hero") | — |
 | `drive/cruise-ship-pool-deck-sunset.jpg` | Pool deck of a luxury cruise ship at sunset, with sun loungers, cabanas and a bar open to the sea | Drive, "Silversea Nova.avif" (6000 x 2866); review: CRUISES, para 114 | Cruises ("Extraordinary places to call home. At sea.") | — |
 | `drive/cruise-ship-restaurant-guests.jpg` | Guests sharing a Mediterranean lunch by a round sea-view window aboard a luxury cruise ship | Drive, "Explora_Med_Yacht_Club_2883_MASTER.jpg" (8006 x 5340); review: CRUISES, para 62 | Cruises ("Private Charters") | That the people shown agree |
-| `drive/egypt-aswan-nile-terrace.jpg` | Feluccas sailing on the Nile at Aswan, seen from a terrace garden | Drive, "Nile Aswanshutterstock_1594210441.jpg" (7952 x 5304); review: CRUISES, para 59 | Cruises ("Premium & Luxury River Cruises"); Journeys page and Destinations (Egypt, an upcoming journey) | — |
+| `drive/egypt-aswan-nile-terrace.jpg` | Feluccas sailing on the Nile at Aswan, seen from a terrace garden | Drive, "Nile Aswanshutterstock_1594210441.jpg" (7952 x 5304); review: CRUISES, para 59 | Cruises ("Premium & Luxury River Cruises") | — |
 | `drive/egypt-hurghada-mosque.jpg` | El Mina mosque and fishing boats in Hurghada harbour in golden light | Drive, "Hurghada shutterstock_1774742075.jpg" (3645 x 2430); review: CRUISES, para 137 | Cruises ("Hurghada, Egypt & the Nile") | — |
 | `drive/egypt-nile-cruise-ship.jpg` | Boutique Nile cruise ship sailing past green fields and desert cliffs | Drive, "Nile Historia-Nile-Cruise-1_Jacada Travel.jpg" (2560 x 1440); review: CRUISES, para 59 | Cruises ("Premium & Luxury River Cruises") | Legible lettering in the picture ("HISTORIA"): that it may be shown |
 | `drive/egypt-temple-columns-guest.jpg` | Traveller in a cream dress and sun hat among the giant carved columns of an Egyptian temple | Drive, "Shore Excursion Egypt.jpg" (6240 x 4160); review: CRUISES, para 152; PRIVATE TRAVEL, para 450 | Cruises ("Egypt & the Nile"); Private Travel ("Personal Care") | That the people shown agree |
@@ -284,7 +284,7 @@ One file is not from the Drive: `hotels/nh-collection-taormina/01-infinity-pool-
 | `drive/south-africa-safari-young-lion-grass.jpg` | Young lion resting in dry grass under a tree, looking at the camera | Drive, "IMG_2797.HEIC" (1910 x 2696); review: JOURNEYS general + SOUTHERN AFRICA, para 560 | The Rhythm of Southern Africa ("Overview") | A larger original (this one is 1910 px wide) |
 | `drive/zambia-elephant-encounter-group.jpg` | Twelve travellers standing beside a large tusked elephant on a dry riverbank | Drive, "0bb85a4d-38fe-42f8-b3bc-001f6023d43f.jpg" (1600 x 1200); review: JOURNEYS general + SOUTHERN AFRICA, para 560 | The Rhythm of Southern Africa ("Overview") | A larger original (this one is 1600 px wide) |
 | `drive/zambia-elephant-encounter-guest.jpg` | Traveller standing beside a large tusked elephant on a riverbank | Drive, "IMG_2650.HEIC" (3024 x 4032); review: JOURNEYS general + SOUTHERN AFRICA, para 588 | The Rhythm of Southern Africa ("Signature Experiences: Zambia – An Extraordinary Elephant Encounter") | That the people shown agree |
-| `drive/zimbabwe-victoria-falls-aerial.jpg` | Victoria Falls seen from above, the Zambezi dropping into the gorge beside the Victoria Falls Bridge | Drive, "Victoria Falls shutterstock_2485334425.jpg" (3840 x 2160); review: JOURNEYS general + SOUTHERN AFRICA, para 608 | The Rhythm of Southern Africa ("Chapter Three – Victoria Falls") | — |
+| `drive/zimbabwe-victoria-falls-aerial.jpg` | Victoria Falls seen from above, the Zambezi dropping into the gorge beside the Victoria Falls Bridge | Drive, "Victoria Falls shutterstock_2485334425.jpg" (3840 x 2160); review: JOURNEYS general + SOUTHERN AFRICA, para 608 | The Rhythm of Southern Africa ("Chapter Three – Victoria Falls"); Destinations (the journey's card) | — |
 
 **Swiss Elegance**
 
@@ -327,7 +327,7 @@ One file is not from the Drive: `hotels/nh-collection-taormina/01-infinity-pool-
 | `drive/italy-amalfi-paper-museum-workshop.jpg` | Papermaker lifting a mould from a vat as four visitors watch in a stone paper mill in Amalfi | Drive, "Amalfi Paper Museum AI shutterstock_4255961511.jpg" (1024 x 1024); review: DOLCE VITA, para 2053 | La Dolce Vita in Southern Italy ("Signature Experiences: Beyond the Icons of the Amalfi Coast") | Looks AI-generated: that it may be used, and its licence; A larger original (this one is 1024 px wide); Legible lettering in the picture ("MUSEO DELLA CARTA AMALFI"): that it may be shown |
 | `drive/italy-capri-boat-tour.jpg` | Small boats gathered below the cliffs near the Blue Grotto on Capri | Drive, "Capri Boat Tour shutterstock_2697299393.jpg" (7674 x 5118); review: DOLCE VITA, para 2055 | La Dolce Vita in Southern Italy ("Signature Experiences: Capri from the Sea") | — |
 | `drive/italy-capri-marina-grande.jpg` | Colourful waterfront and boats at Marina Grande on Capri, below limestone cliffs | Drive, "Italy Capri shutterstock_2374988879.jpg" (7800 x 5203); review: DOLCE VITA, para 2109 | La Dolce Vita in Southern Italy ("Chapter Two – Sorrento, the Amalfi Coast & Capri") | — |
-| `drive/italy-capri-punta-tragara-aerial.jpg` | Hotel Punta Tragara on its cliff above the Faraglioni rocks, Capri | Drive, "Capri Punta Tragara.jpg" (1600 x 1199); review: DOLCE VITA, para 2241; SICILY, para 2594 | La Dolce Vita in Southern Italy ("Hilton Sorrento Palace"); The Soul of Sicily ("Experience La Dolce Vita in Southern Italy") | — |
+| `drive/italy-capri-punta-tragara-aerial.jpg` | Hotel Punta Tragara on its cliff above the Faraglioni rocks, Capri | Drive, "Capri Punta Tragara.jpg" (1600 x 1199); review: DOLCE VITA, para 2241; SICILY, para 2594 | La Dolce Vita in Southern Italy ("Hilton Sorrento Palace"); The Soul of Sicily ("Experience La Dolce Vita in Southern Italy"); Home (the slide of La Dolce Vita) | A larger original (this one is 1600 px wide) |
 | `drive/italy-lecce-papier-mache-workshop.jpg` | Visitors sharing pastries and coffee with an artisan in a Lecce papier-mache workshop | Drive, "Lecce workshop AI shutterstock_4255956777.jpg" (1024 x 1024); review: DOLCE VITA, para 2051 | La Dolce Vita in Southern Italy ("Signature Experiences: Lecce Through the Eyes of Its Artisans") | Looks AI-generated: that it may be used, and its licence; A larger original (this one is 1024 px wide) |
 | `drive/italy-lecce-rooftop-bar.jpg` | Rooftop bar in Lecce with the baroque facade of Santa Croce at sunset | Drive, "Lecce Patricia Palace.jpeg" (1000 x 1500); review: DOLCE VITA, para 2235 | La Dolce Vita in Southern Italy ("Borgo Egnazia") | A larger original (this one is 1000 px wide) |
 | `drive/italy-pompeii-ruins.jpg` | The ruins of Pompeii under a bright blue sky, seen from above the old city walls | Drive, "Pompeii shutterstock_1033620628.jpg" (4929 x 3286); review: DOLCE VITA, para 2169 | La Dolce Vita in Southern Italy ("The Eternal City") | — |
@@ -340,7 +340,7 @@ One file is not from the Drive: `hotels/nh-collection-taormina/01-infinity-pool-
 
 | File | Shows | Known origin | Where it is shown | To confirm with the client |
 | --- | --- | --- | --- | --- |
-| `drive/italy-amalfi-coast-village-aerial.jpg` | The village of Atrani on the Amalfi Coast, pastel houses and a domed church above a small beach | Drive, "Amalfi shutterstock_2499811807.jpg" (6545 x 3481); review: SICILY, para 2593 | The Soul of Sicily ("Experience La Dolce Vita in Southern Italy"); Experiences (the opening) | — |
+| `drive/italy-amalfi-coast-village-aerial.jpg` | The village of Atrani on the Amalfi Coast, pastel houses and a domed church above a small beach | Drive, "Amalfi shutterstock_2499811807.jpg" (6545 x 3481); review: SICILY, para 2593 | La Dolce Vita in Southern Italy (the overview); The Soul of Sicily ("Experience La Dolce Vita in Southern Italy"); Experiences (the opening) | — |
 | `drive/italy-palermo-cathedral-aerial.jpg` | Palermo Cathedral and the city's terracotta rooftops from above, with Monte Pellegrino and the sea behind | Drive, "Palermo shutterstock_2738988669.jpg" (4570 x 3066); review: SICILY, para 2467 | The Soul of Sicily ("Chapter One – Palermo"); Destinations ("ITALY") | — |
 | `hotels/nh-collection-taormina/01-infinity-pool-bright.jpg` | — | — | The Soul of Sicily ("Villa Athena Resort") | — |
 
@@ -348,6 +348,7 @@ One file is not from the Drive: `hotels/nh-collection-taormina/01-infinity-pool-
 
 | File | Shows | Known origin | Why it is not shown |
 | --- | --- | --- | --- |
+| `drive/italy-amalfi-coast-village-aerial.jpg` | Atrani on the Amalfi Coast from the air, in color | Its row above | Experiences, the opening, in place of the film `video/home/reel-positano.mp4` |
 | `drive/antarctica-expedition-ship-ice.jpg` | Expedition ship among snow-covered polar shores at low sun | Drive, "Seabourn Pursuit_shutterstock_2439036611.jpg" (6000 x 4000); review: CRUISES, para 59 | His link under River Cruises is captioned 'European River Cruise' but opens this Antarctic picture of the Seabourn Pursuit: kept out until Marc says which picture he meant |
 | `drive/croatia-dubrovnik-panorama-restaurant.jpg` | Restaurant terrace on Mount Srd looking down on Dubrovnik old town and the sea | Drive, "Dubrovnik Panorama Restaurant.jpg" (1280 x 685); review: ADRIATIC, para 1630 | The same photograph is already on the site at twice the size (`journeys/jy-dubrovnik-mount-srd.jpg`, 2560 px), and that copy is shown |
 | `drive/hungary-budapest-river-cruise-ship-night.jpg` | River cruise ship passing the floodlit Hungarian Parliament in Budapest at night | Drive, "Amadeus Imperial Budapest.jpg" (1024 x 1024); review: CRUISES, para 88 | Held for Marc (the Christmas Markets feature): it looks AI-generated, shows the ship's name and is only 1024 px; the Salzburg picture is shown alone |
@@ -367,23 +368,19 @@ One file is not from the Drive: `hotels/nh-collection-taormina/01-infinity-pool-
 - Swiss Elegance: Chapter One's picture is Lake Lucerne from the Rigi (`drive/switzerland-rigi-lake-view.jpg`); the Stresa stay shows Isola Bella at night (`hotels/villa-aminta-stresa/06-isola-bella-at-night.jpg`). Chapter Two has no large picture until Marc sends a wide Lake Maggiore or Milan photograph.
 - The chapter pictures of The Adriatic Collection, The Soul of Sicily and The Rhythm of Southern Africa, and the four photographs under each journey's introduction, where his review gave none: see "Where it is shown" above.
 - Dolce Vita's box for The Soul of Sicily: four Sicily pictures from the Sicily page.
-- /destinations, the Lake Garda card: Marc's Sirmione panorama (para 1121).
 
 ## The round of 26 December 2026
 
-The user's list of 26 December 2026. Four files are new, each marked so; the others were on the site already.
+The user's list of 26 December 2026. Three files are new, each marked so; the others were on the site already.
 
 | File | Shows | Known origin | Where it is shown |
 | --- | --- | --- | --- |
-| `drive/italy-amalfi-coast-village-aerial.jpg` | Atrani on the Amalfi Coast from the air, in color | Its row above | Experiences, the opening, in place of the film `video/home/reel-positano.mp4` |
 | `hotels/palm-river-hotel-victoria-falls/20-victoria-falls-golden-light.jpg` (new) | Victoria Falls across the gorge in low golden sun | The Palm River Hotel's own (`credits.json`), credited in the page's one line: its `19-victoria-falls.jpg` with stronger colors | Experiences (Adventure, large), in place of `drive/zimbabwe-victoria-falls-aerial.jpg` |
 | `drive/switzerland-lauterbrunnen-valley-staubbach-falls.jpg` | The Lauterbrunnen Valley and the Staubbach Falls in summer | Jungfrau Railways' own (`credits.json`), credited in the page's one line | Experiences, behind the closing words, in place of `journeys/jy-dolce-ravello-view.jpg` |
 | `hotels/the-omnia-zermatt/11-lodge-by-day.jpg` (new) | The Omnia's lodge by day, the Matterhorn behind | The hotel's photograph, sent with the list (`credits.json`) | Home, the turned side of The Omnia's card, in place of `06-zermatt-at-night.jpg` |
 | `drive/south-africa-cape-town-aerial-table-mountain.jpg` | Cape Town and Table Mountain from the air | Its row above | Destinations, the slide of Southern Africa, in place of `drive/south-africa-safari-game-drive-sunset.jpg` |
 | `drive/thailand-bangkok-wat-arun-sunset.jpg` (new) | Wat Arun beside the Chao Phraya river at sunset | Drive, "Bangkok Wat Arun Temple shutterstock_2451060545.jpg" | Journeys page and Destinations: Thailand, an upcoming journey |
 | `journal/india/02-jal-mahal-water-palace.jpg` | The Jal Mahal in Jaipur | The approved Journal concept (the client's list of 21 December 2026) | The same: India |
-| `drive/egypt-aswan-nile-terrace.jpg` | The Nile at Aswan | Its row above | The same: Egypt |
-| `journeys/peru-andes-ridges.jpg` (new) | Mountain ridges in blue light | Drawn for the site, not a photograph | The same: Peru, until Marc's photograph of Machu Picchu is in |
 
 The other upcoming journeys keep the photographs they have under "More to come" on the Destinations page.
 
@@ -392,3 +389,19 @@ The other upcoming journeys keep the photographs they have under "More to come" 
 **Private Villas, rebuilt on the sections of the other ways to travel.** Free stock (Unsplash, each in `credits.json`): `home/way-villas-serengeti-pool.jpg` (the opening, as before), `ce-1.jpg`, `cp-3.jpg`, `d4.jpg`, `ex-3.jpg`, `g3.jpg`, `jn-3.jpg`, `ma-6.jpg`. Marc's Drive: `drive/croatia-hvar-sailing.jpg`, `drive/france-riviera-seaside-villa.jpg`, `drive/switzerland-zermatt-chalets.jpg`. On the page before as well: `home/way-villas-como.jpg`. No page shows `home/way-villas-pool.jpg` and `home/way-villas-sunset-pool.jpg` any more.
 
 **Our Story** keeps the photographs it had, except the two inside the large lettering "Peaks. 2. Shores." (`story/name-peaks-monch.webp`, `story/name-shores.webp`), which is gone, and the one of the principle "Connected": Marc and a puppeteer in Jaipur (`story/connected-jaipur-puppeteer.jpg`, 1019 x 1274, cut from the Journey Book's `journey-book/img/jaipur.jpg`) in place of a cheesemaker alone in his dairy (`drive/switzerland-alpine-cheesemaker.jpg`, now on no page).
+
+## Marc's document of 26 December 2026
+
+From his Drive, and his own choices, but for those marked "ours". Two files are new, each marked so; the others were on the site already.
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `drive/egypt-cairo-pyramid-camel.jpg` (new) | A traveler on a camel before a pyramid at Giza | Drive, "Cairo Pyramid Camel shutterstock_2115357761.jpg" | Journeys page and Destinations: Egypt, an upcoming journey, in place of `drive/egypt-aswan-nile-terrace.jpg` |
+| `journeys/jy-peru-machu-picchu-sunrise.jpg` (new) | Machu Picchu in the first sun, with Huayna Picchu behind it | Free stock (Unsplash), recorded in `credits.json`; its shadows opened and its colors raised a little | The same: Peru, in place of `journeys/peru-andes-ridges.jpg` (a drawing, deleted). Ours, for the light the other upcoming journeys are in; the photograph on the Drive for it, "Peru shutterstock_2735611831.jpg", is not used |
+| `drive/italy-capri-punta-tragara-aerial.jpg` | Hotel Punta Tragara and the Faraglioni from the air | Its row above | Home, the slide of La Dolce Vita, in place of `journeys/jy-dolce-capri-faraglioni-arch-boat.jpg` (now on no page) |
+| `drive/zimbabwe-victoria-falls-aerial.jpg` | Victoria Falls and its bridge from the air | Its row above | Destinations, the card of The Rhythm of Southern Africa (ours, from the journey's own photographs) |
+| `drive/china-yangtze-gorge-green-river-boats.jpg` | Boats in a green gorge of the Yangtze | Drive (the China photographs of 17 December 2026) | China Reimagined, the fifth picture of the overview; as before, the card of the Yichang hotel there, the journey's card and the Journal. The cruise's stay shows `drive/china-chongqing-hongyadong-night.jpg` instead (ours) |
+
+The Destinations page shows journey cards alone since then: where a row above says Destinations ("ITALY"), ("SWITZERLAND") or ("CROATIA"), the photograph is no longer there. `drive/croatia-dubrovnik-rooftops.jpg` and `drive/zimbabwe-victoria-falls-bridge.jpg` are now on no page.
+
+**The flyers.** `public/flyers/<slug>.pdf` are the client's PDFs, unchanged, five of them so far. The photographs inside them are the client's own choice.

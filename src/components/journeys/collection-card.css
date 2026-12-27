@@ -382,6 +382,10 @@
   border-radius: 4px;
   background: #fff;
 }
+/* The strip's two halves as buttons: a phone's Collection alone (below). */
+.pc .dots .turn {
+  display: none;
+}
 /* A finger gets the full 44px target; the dots stay the same size, the
    waiting ones a little brighter: on a touch screen they are what says that
    the photographs turn, and over a pale one they were hard to see (now 3:1
@@ -487,7 +491,7 @@
    is one piece (`stop`) with its bullet and with its own country or its
    pair, and goes to the next line whole. Only a piece wider than the card
    itself breaks inside, after the dash or the slash, never inside a name
-   (`nb`). */
+   (`nb`, in the phone's rows as well). */
 .pc .pit-l {
   display: block;
   text-wrap: balance;
@@ -499,7 +503,7 @@
   display: inline-block;
   max-width: 100%;
 }
-.pc .pit .nb {
+.pc .nb {
   white-space: nowrap;
 }
 /* The country a row or a place stands under, a shade firmer than its places. */
@@ -514,7 +518,7 @@
    line). A space stands on each side of it, and its own margins add the
    same again, so the space before and after is equal. In the water-blue of
    the label above (7.9:1 on the navy). */
-.pc .pit .sep {
+.pc .sep {
   display: inline-block;
   width: var(--pc-dot);
   height: var(--pc-dot);
@@ -527,7 +531,7 @@
 /* A screen reader does not hear the bullet; it hears a comma after the
    place instead, so "Cape Town, Cape Peninsula" are two places to the ear
    as well. Not seen, and not part of the line's own text. */
-.pc .pit .more::after {
+.pc .more::after {
   content: ',';
   position: absolute;
   width: 1px;
@@ -535,6 +539,12 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+/* The same places as rows, and the button's shorter words: The Collection's
+   on a phone held upright alone (below). */
+.pc .pcr,
+.pc .cta-short {
+  display: none;
 }
 /* Combining this journey with another (Marc's review of December 2026: "a
    subtle, elegantly designed feature beneath the itinerary"): one quiet line
@@ -635,7 +645,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
+  gap: 1.25rem;
   min-height: var(--pill-h);
   border-radius: 999px;
   background: #fff;
@@ -788,6 +798,250 @@
     .pc .pbtn svg {
       display: none;
     }
+  }
+}
+/* The Collection on a phone held upright, as the client drew its cards on 24
+   December 2026: the photograph's dots close together at the middle of its
+   foot, and the name centered under them; under a hairline the Itinerary as
+   rows, each country at the left with its places beside it; then, under a
+   hairline across the whole card, the days at the left and a smaller button at
+   the right, on one line. The tagline and the description are read on the
+   journey's page. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .pc:not(.compact) {
+    --pc-side: 1.375rem;
+    --pc-hair: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .pc:not(.compact) .pcm {
+    flex-basis: min(71cqi, max(var(--pc-least), var(--pc-room) - var(--pc-words, 0px)));
+  }
+  .pc:not(.compact) .pcb {
+    --pc-lap: 2.375rem;
+    padding: 0 var(--pc-side) 1.125rem;
+  }
+  /* The dots stand as close as drawn, too close for a finger: here they only
+     say which photograph is shown, and each half of the strip they stand in,
+     a finger's 44px tall, is a button, back and on (CollectionCard). */
+  .pc:not(.compact) .dots {
+    position: relative;
+    align-self: center;
+    margin-bottom: 0;
+    padding-inline: 2rem;
+  }
+  .pc:not(.compact) .dots button {
+    visibility: hidden;
+    width: 0.8125rem;
+    height: 2.75rem;
+  }
+  .pc:not(.compact) .dots button.on {
+    width: 1.5rem;
+  }
+  .pc:not(.compact) .dots i {
+    visibility: visible;
+    width: 0.3125rem;
+    height: 0.3125rem;
+  }
+  .pc:not(.compact) .dots .on i {
+    width: 1rem;
+  }
+  .pc:not(.compact) .dots .turn {
+    visibility: visible;
+    display: block;
+    position: absolute;
+    inset: 0 50% 0 0;
+    width: auto;
+    height: auto;
+  }
+  .pc:not(.compact) .dots .turn + .turn {
+    inset: 0 0 0 50%;
+  }
+  .pc:not(.compact) .pcb h3 {
+    margin-top: 0.3125rem;
+    font-size: min(1.875rem, 8.55cqi);
+    line-height: 1.08;
+    text-align: center;
+  }
+  .pc:not(.compact) .tl,
+  .pc:not(.compact) .pit {
+    display: none;
+  }
+  .pc .pcr {
+    display: block;
+    margin-top: 1.375rem;
+    padding-top: 0.875rem;
+    border-top: var(--pc-hair);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: rgb(255 255 255 / 0.82);
+  }
+  .pc .pcr-k {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pc-sky);
+  }
+  .pc .pcr dl,
+  .pc .pcr dd {
+    margin: 0;
+  }
+  /* The places start on one line down the card, 108px in as drawn; on a card
+     narrower than the drawing's (350px) the countries' column gives up the
+     difference first, down to its longest name. */
+  .pc .pcr dl {
+    display: grid;
+    grid-template-columns:
+      minmax(max-content, min(6.75rem, 100cqi - 15.125rem))
+      minmax(0, 1fr);
+  }
+  .pc .pcr dl > div {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    margin-top: 0.5625rem;
+  }
+  .pc .pcr dt {
+    padding-right: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  /* A place goes to the next line whole, as in the lines of the wider card. */
+  .pc .pcr .stop {
+    display: inline-block;
+    max-width: 100%;
+  }
+  /* A small dot in the words' own white between two places here, as drawn. */
+  .pc .pcr .sep {
+    --pc-dot: 0.1875rem;
+    margin: 0 0.0625rem;
+    background: currentColor;
+  }
+  .pc:not(.compact) .pcx {
+    margin-top: 0.9375rem;
+    padding-top: 0.8125rem;
+    border-top: var(--pc-hair);
+  }
+  .pc:not(.compact) .pfoot {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.375rem calc(-1 * var(--pc-side)) 0;
+    padding: 1rem var(--pc-side) 0;
+    border-top: var(--pc-hair);
+  }
+  /* A price, once there is one, has the first line of the foot to itself. */
+  .pc:not(.compact) .pfoot:has(.pprice) {
+    flex-wrap: wrap;
+  }
+  .pc:not(.compact) .pprice {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pc:not(.compact) .ptags span {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+  }
+  .pc:not(.compact) .pbtn {
+    flex: none;
+    gap: 0;
+    min-height: 2.375rem;
+    padding-inline: 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .pc:not(.compact) .pbtn svg {
+    display: block;
+    margin-left: 0.6875rem;
+  }
+  .pc:not(.soon) .cta-long {
+    display: none;
+  }
+  .pc:not(.soon) .cta-short {
+    display: inline;
+  }
+  /* Where the card is taller than its screen, its parts draw closer
+     together: a little at first, then, the line about combining journeys gone,
+     a little more; and last, the name is set smaller and the photograph
+     lower. */
+  [data-tight] .pc:not(.compact) .pcr {
+    margin-top: 1rem;
+    padding-top: 0.6875rem;
+  }
+  [data-tight] .pc:not(.compact) .pcr dl > div {
+    margin-top: 0.4375rem;
+  }
+  [data-tight] .pc:not(.compact) .pfoot {
+    margin-top: 1rem;
+    padding-top: 0.875rem;
+  }
+  [data-tight] .pc:not(.compact) .pcb {
+    padding-bottom: 0.9375rem;
+  }
+  [data-tight='3'] .pc:not(.compact) .pcr,
+  [data-tight='4'] .pc:not(.compact) .pcr {
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    line-height: 1.35;
+  }
+  [data-tight='3'] .pc:not(.compact) .pcr dl > div,
+  [data-tight='4'] .pc:not(.compact) .pcr dl > div {
+    margin-top: 0.25rem;
+  }
+  [data-tight='3'] .pc:not(.compact) .pfoot,
+  [data-tight='4'] .pc:not(.compact) .pfoot {
+    margin-top: 0.75rem;
+    padding-top: 0.625rem;
+  }
+  [data-tight='3'] .pc:not(.compact) .pcb,
+  [data-tight='4'] .pc:not(.compact) .pcb {
+    padding-bottom: 0.625rem;
+  }
+  [data-tight='4'] .pc:not(.compact) .pcm {
+    --pc-least: 53cqi;
+  }
+  [data-tight='4'] .pc:not(.compact) .pcb h3 {
+    font-size: min(1.5625rem, 8.55cqi);
+  }
+  /* The narrowest phones (280px): each country over its places, and the foot
+     without the arrow. */
+  @container pc (width < 17rem) {
+    .pc .pcr dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pc:not(.compact) .pfoot {
+      gap: 0.5rem;
+    }
+    .pc:not(.compact) .ptags span {
+      padding-inline: 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .pc:not(.compact) .pbtn {
+      padding-inline: 0.875rem;
+      font-size: 0.8125rem;
+    }
+    .pc:not(.compact) .pbtn svg {
+      display: none;
+    }
+  }
+}
+/* There with the reader's text set much larger (an em here is that text's
+   size), the days and the button no longer share a line: the button stands
+   whole under the days. */
+@media (max-width: 15.5em) {
+  .pc:not(.compact) .pfoot {
+    flex-wrap: wrap;
+  }
+  .pc:not(.compact) .pbtn {
+    flex-shrink: 1;
+    text-align: center;
+  }
+  /* And the longest places wrap, rather than run past the card's edge. */
+  .pc .nb {
+    white-space: normal;
   }
 }
 /* A phone held sideways (a short screen): there a photograph over the words

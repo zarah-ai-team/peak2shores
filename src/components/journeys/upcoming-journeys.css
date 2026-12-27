@@ -368,7 +368,11 @@
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--jup-gut);
   }
+  /* One card is read at a time here, so each sets its own rows: shared ones
+     would leave a gap under a short name for the sake of a long one out of
+     sight. */
   .jup-cards > li {
+    grid-template-rows: auto auto auto 1fr auto;
     scroll-snap-align: start;
   }
   /* A finger swipes the row and needs no bar under it. */
@@ -425,6 +429,7 @@
     grid-row: span 4;
   }
   .jup-cards > .jup-card {
+    grid-template-rows: auto auto 1fr auto;
     grid-template-columns: 42% minmax(0, 1fr);
   }
   .jup-pic {
@@ -448,5 +453,16 @@
   .jup-ask .jup-go {
     align-self: flex-start;
     margin-top: auto;
+  }
+}
+
+/* -- A phone held upright ------------------------------------------------- */
+/* The heading close under its label and at the size of its neighbors', which
+   the client's layout of 24 December 2026 drew closer (JourneyCollection,
+   availability.css). */
+@media (max-width: 600px) and (orientation: portrait) {
+  .jup-head h2 {
+    margin-top: 0.4375rem;
+    font-size: min(1.9375rem, 8.8vw);
   }
 }

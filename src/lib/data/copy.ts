@@ -464,14 +464,15 @@ export type HorizonJourney = {
   slug: string;
   /** The destination, as the Destinations page names it. */
   place: string;
-  /** The journey's name in the Journey Book; none while the journey has no name yet. */
+  /** The journey's name, the Journey Book's or Marc's; none while the journey has no name yet. */
   title?: string;
-  /** Its line in the Journey Book, or a short one of our own. */
+  /** Its line in the Journey Book, Marc's own, or a short one of ours. */
   line: string;
   /**
    * Its photograph: the Journey Book's (public/journey-book/img), one from
-   * Marc's Drive (public/images/drive) where he chose it, or one of the
-   * Journal's (public/images/journal); a drawing where there is none yet.
+   * Marc's Drive (public/images/drive) where he chose it, one of the Journal's
+   * (public/images/journal), or a free stock one (public/images/journeys,
+   * recorded in credits.json).
    */
   photo: { src: string; alt: string; pos?: string };
   /**
@@ -487,7 +488,7 @@ export type HorizonJourney = {
  * The journeys in the making: first the Journey Book's, in its order ("Our
  * curated collection", pages 21-28), each with the Journey Book's own
  * photograph; then Thailand, India, Egypt and Peru (the user's list of 26
- * December 2026), which have no name yet. One list for every page: "More to
+ * December 2026), named by Marc but for India. One list for every page: "More to
  * come" on /destinations (Ishika's notes of 24 and 28 Nov 2026), "Upcoming
  * Journeys" on /journeys, and the safaris among them on /experiences/safari;
  * each until its journey (`journey`) is in the catalog.
@@ -557,12 +558,15 @@ export const horizon: HorizonJourney[] = [
     },
   },
   // The next four are not in the Journey Book (the user's note of 26 December
-  // 2026). Egypt's line is Marc's from the Cruises page (ways/cruises.ts),
-  // shortened.
+  // 2026). The names and lines of Thailand, Egypt and Peru are Marc's (his
+  // review of 24 December 2026), and so are Thailand's and Egypt's
+  // photographs; Peru's is a free stock one, chosen for the light the others
+  // are in (the user's note of 27 December 2026). India's line is ours.
   {
     slug: 'thailand',
     place: 'Thailand',
-    line: 'Riverside temples, vivid markets and quiet island shores.',
+    title: 'Golden Temples & Turquoise Shores',
+    line: 'From the vibrant energy of Bangkok to the cultural treasures of northern Thailand and idyllic tropical island retreats.',
     photo: {
       src: '/images/drive/thailand-bangkok-wat-arun-sunset.jpg',
       alt: 'Wat Arun, the Temple of Dawn, lit in gold beside the Chao Phraya river in Bangkok at sunset',
@@ -582,22 +586,23 @@ export const horizon: HorizonJourney[] = [
   {
     slug: 'egypt',
     place: 'Egypt',
-    line: 'The extraordinary legacy of ancient Egypt, with an elegant voyage along the legendary Nile.',
+    title: 'Ancient Splendors & the Magic of the Nile',
+    line: 'From Cairo’s legendary pyramids to the magnificent temples of Luxor and the timeless beauty of the Nile.',
     photo: {
-      src: '/images/drive/egypt-aswan-nile-terrace.jpg',
-      alt: 'Sailing boats on the deep blue Nile at Aswan, seen from a terrace among palm trees',
-      pos: '45% 50%',
+      src: '/images/drive/egypt-cairo-pyramid-camel.jpg',
+      alt: 'A traveler on a camel with an embroidered saddle before one of the pyramids of Giza, under a blue sky',
+      pos: '62% 50%',
     },
   },
   {
     slug: 'peru',
     place: 'Peru',
-    line: 'Inca citadels, the Sacred Valley and the peaks of the Andes.',
+    title: 'From the Andes to the Heart of the Inca Empire',
+    line: 'Discover Lima’s celebrated culinary heritage, the enchanting Sacred Valley and the mystical wonders of Machu Picchu.',
     photo: {
-      // Drawn for the site: it stands in for Marc's photograph of Machu Picchu.
-      src: '/images/journeys/peru-andes-ridges.jpg',
-      alt: 'Mountain ridges one behind another in soft blue light',
-      pos: '50% 50%',
+      src: '/images/journeys/jy-peru-machu-picchu-sunrise.jpg',
+      alt: 'The first sun on the terraces of Machu Picchu and the peak of Huayna Picchu, the blue ridges of the Andes behind them',
+      pos: '24% 50%',
     },
   },
 ];

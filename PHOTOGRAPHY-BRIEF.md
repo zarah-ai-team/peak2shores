@@ -209,7 +209,7 @@ photography of a partner hotel that we are licensed to use.
 | `dv-hero` | Hero · La Dolce Vita in Southern Italy | Marc’s first choice: Capri’s Faraglioni and turquoise water, ideally with a traditional boat. Wide. | ✅ brand asset (final) |
 | `dv-list` | La Dolce Vita in Southern Italy | Polignano a Mare above the Adriatic. Upright. | ✅ brand asset (final) |
 | `dv-card` | Card · La Dolce Vita in Southern Italy | Positano on the Amalfi Coast. Wide. | ✅ brand asset (final) |
-| `home-jr-dolce-vita` | Home slider · La Dolce Vita in Southern Italy | Capri from the water: a small boat beneath the arch of the Faraglioni. Wide. | ✅ brand asset (final) |
+| `home-jr-dolce-vita` | Home slider · La Dolce Vita in Southern Italy | Marc’s choice of 24 Dec 2026: Hotel Punta Tragara and the Faraglioni from the air. | ✅ brand asset (final) |
 | `dv-fasano` | La Dolce Vita in Southern Italy · Fasano & the Valle d’Itria | The trulli of Alberobello. | ✅ brand asset (final) |
 | `dv-monopoli` | La Dolce Vita in Southern Italy · Monopoli & Polignano a Mare | Monopoli’s old town and harbor from above. | ✅ brand asset (final) |
 | `dv-lecce` | La Dolce Vita in Southern Italy · Lecce | Lecce’s Piazza del Duomo. | ✅ brand asset (final) |

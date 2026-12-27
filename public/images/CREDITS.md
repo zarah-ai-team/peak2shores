@@ -9,7 +9,7 @@ calm light, no crowds, the right destination) and its provenance read from the
 source page itself. None of it was shot for Peaks2Shores; see
 `PHOTOGRAPHY-BRIEF.md` for what a commissioned shoot should replace first.
 
-- **126** frames from Unsplash under the
+- **127** frames from Unsplash under the
   [Unsplash License](https://unsplash.com/license): free for commercial use, no
   attribution required (credited here and on `/credits` anyway). The licence
   does not allow selling the photos unaltered or compiling them into a
@@ -156,6 +156,7 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `jy-montreux-chillon` | journeys/jy-montreux-chillon.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon(Chillon_Castle)_on_the_Lake_Geneva_Shore_(Ank_Kumar)_05.jpg) | Ank Kumar | CC BY-SA 4.0 |
 | `jy-motor-valley-ferrari` | journeys/jy-motor-valley-ferrari.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Ferrari-Museum_Maranello_8.JPG) | Wistula | CC BY-SA 3.0 |
 | `jy-palermo-quattro-canti` | journeys/jy-palermo-quattro-canti.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Palermo_0613_2013.jpg) | Bengt Nyman | CC BY 2.0 |
+| `jy-peru-machu-picchu-sunrise` | journeys/jy-peru-machu-picchu-sunrise.jpg | [Unsplash](https://unsplash.com/photos/the-sun-shines-on-the-ruins-of-a-mountain-kxkhsVY8-vU) | Ed Wingate | Unsplash License |
 | `jy-rovinj` | journeys/jy-rovinj.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Rovinj-drone-2022.jpg) | Tom Salmon | CC BY-SA 4.0 |
 | `jy-taormina-teatro-antico` | journeys/jy-taormina-teatro-antico.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Teatro_Antico_di_Taormina_(44895386195).jpg) | Radek Kucharski | CC BY 2.0 |
 | `ma-1` | ma-1.jpg | [Unsplash](https://unsplash.com/photos/a-view-of-the-mountains-from-a-high-point-of-view-hiabrcnKUJ0) | Muzykalne Podróże | Unsplash License |

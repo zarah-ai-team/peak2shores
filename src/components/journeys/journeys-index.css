@@ -85,8 +85,11 @@
   color: var(--sky);
   text-wrap: balance;
 }
+/* Each phrase goes to the next line whole; only one wider than the column, with
+   the reader's text set much larger, breaks inside. */
 .jxh-line span {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
 }
 .jxh-say {
   max-width: 32rem;
@@ -116,6 +119,61 @@
   }
   .jxh-text {
     padding: 2.25rem var(--gut) 2.75rem;
+  }
+}
+/* A phone held upright, as the client drew it on 24 December 2026: the
+   photograph at its full height, from the pergola's beams down, fading into
+   the navy below the guests' faces, and the words centered on the fade. The
+   square photograph is drawn a little wider than the screen; the label stands
+   at 77% of its height, where the navy carries every letter. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .jxh {
+    --jxh-shot: min(123.5vw, 36rem);
+    position: relative;
+    display: block;
+  }
+  .jxh-photo {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--jxh-shot);
+    aspect-ratio: auto;
+  }
+  .jxh-photo img {
+    object-position: 51% 0;
+  }
+  .jxh-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      rgb(14 47 66 / 0) 49%,
+      rgb(14 47 66 / 0.16) 55%,
+      rgb(14 47 66 / 0.39) 61%,
+      rgb(14 47 66 / 0.57) 67%,
+      rgb(14 47 66 / 0.78) 73%,
+      rgb(14 47 66 / 0.92) 82%,
+      var(--deep)
+    );
+  }
+  .jxh-text {
+    position: relative;
+    z-index: 1;
+    align-items: center;
+    padding: calc(var(--jxh-shot) * 0.77) var(--gut) 3.25rem;
+    text-align: center;
+  }
+  .jxh h1 {
+    margin: 0.25rem 0 1rem;
+    font-size: min(2.5rem, 12.2vw);
+    line-height: 1.05;
+  }
+  /* The two first phrases on one line, the third on the next. */
+  .jxh-line {
+    font-size: clamp(1rem, 4.87vw, 1.1875rem);
+    line-height: 1.32;
+  }
+  .jxh-say {
+    margin-top: 1.25rem;
   }
 }
 /* A phone held sideways keeps the half and half, the words on the navy at
@@ -817,6 +875,57 @@
     border-left: 0;
   }
 }
+/* A phone held upright, as the client drew it on 24 December 2026: a compact
+   list, one touch to a line, its number at the left and its icon at the right
+   end of its name, the words under the name. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .xpd {
+    gap: 1.625rem;
+    padding-block: 2.5rem;
+  }
+  .xpd-head h2 {
+    margin: 0.4375rem 0 1rem;
+  }
+  .xpd-head p:not(.xpd-lab) {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .xpd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xpd-grid li:nth-child(n) {
+    display: grid;
+    grid-template-columns: 3.625rem minmax(0, 1fr) 1.25rem;
+    padding: 1.125rem 0;
+    border-left: 0;
+  }
+  .xpd-top {
+    display: contents;
+  }
+  .xpd-grid .no {
+    grid-area: 1 / 1;
+    font-size: 1.78125rem;
+    line-height: 1.5rem;
+  }
+  .xpd-grid .ico {
+    grid-area: 1 / 3;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+  }
+  .xpd-grid h3 {
+    grid-area: 1 / 2;
+    margin: 0;
+    padding-right: 0.5rem;
+    font-size: 1.25rem;
+  }
+  .xpd-grid p {
+    grid-column: 2 / -1;
+    margin-top: 0.4375rem;
+    font-size: 0.875rem;
+    line-height: 1.56;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .xpd-grid li::before,
   .xpd-grid .ico {
@@ -839,10 +948,13 @@
   border: 1px solid var(--rule);
   box-shadow: 0 1.125rem 2.75rem rgb(20 29 36 / 0.06);
 }
-/* The menus stand in the panel's own row; on a phone held upright they are a
-   row of their own that slides sideways (Tablet and phone, below). */
+/* The menus stand in the panel's own row; on a phone held upright one button
+   opens them all as a sheet instead (Tablet and phone, below). */
 .jx .frow {
   display: contents;
+}
+.jx .fopen {
+  display: none;
 }
 /* The mark the floating "Connect with our team" steps aside for
    (`data-fab-clear`, JourneyCollection): over the whole panel on a short
@@ -1007,6 +1119,167 @@
   margin-left: auto;
   font-size: 0.8125rem;
   color: var(--muted);
+}
+/* The filters as a phone's sheet (FilterSheet). It stands at the end of the
+   page, outside `.jx`, so its colors are the site's own. Each filter is a row
+   56px tall between hairlines, its options under it as pills, 48px apart. */
+.jx-fs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-ui);
+  color: #141d24;
+}
+.jx-fs > li {
+  border-top: 1px solid var(--color-line);
+}
+.jx-fs-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.4375rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.jx-fs-row span {
+  flex: none;
+  max-width: 60%;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.jx-fs-row b {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-align: right;
+  color: #5a646d;
+}
+.jx-fs-row svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: rotate 0.3s var(--ease-reveal);
+}
+.jx-fs-row[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+.jx-fs-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-reveal);
+}
+.jx-fs-row[aria-expanded='true'] + .jx-fs-more {
+  grid-template-rows: 1fr;
+}
+/* Closed, the pills are cut off whole: every space between them is theirs
+   (the margins), none the group's own. */
+.jx-fs-more > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  min-height: 0;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+  overflow: hidden;
+}
+.jx-fs-more > div::after {
+  content: '';
+  flex-basis: 100%;
+  height: 0.75rem;
+}
+.jx-fs-more button {
+  position: relative;
+  min-height: 2.5rem;
+  margin-block: 0.25rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: #fff;
+  font-size: 0.875rem;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+/* A finger's 44px. */
+.jx-fs-more button::after {
+  content: '';
+  position: absolute;
+  inset: -0.1875rem 0;
+}
+.jx-fs-more i {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  font-style: normal;
+  color: #5a646d;
+}
+.jx-fs-more .on {
+  border-color: var(--color-brand-deep);
+  background: var(--color-brand-deep);
+  color: #fff;
+}
+.jx-fs-more .on i {
+  color: inherit;
+}
+.jx-fs-more button:disabled,
+.jx-fs-more button:disabled i {
+  color: rgb(20 29 36 / 0.35);
+  cursor: default;
+}
+.jx-fs-clear {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--color-acqua-text);
+  cursor: pointer;
+}
+.jx-fs-show {
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.5rem var(--pill-px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-brand-deep);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+}
+/* Forced colors (Windows high contrast) take away the fill that marks a
+   choice and the button's shape. */
+@media (forced-colors: active) {
+  .jx-fs-more .on {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .jx-fs-show {
+    border: 1px solid ButtonText;
+  }
 }
 /* -- 5. Bespoke Private Travel: one slim navy banner ----------------------------- */
 .jxb {
@@ -1207,67 +1480,113 @@
     padding-top: 1rem;
   }
 }
-/* A phone held upright: the filters in one row that slides sideways, as the
-   page's own menu above it does, the edge of the next one showing that there
-   are more. One under another, the five took half the screen, and the first
-   journey began below it (the client's note of 24 November 2026, true again
-   since there are seven journeys). There is no panel round them; a list opens
-   under the row as wide as the page, and the count and Clear stay in sight
-   below it, however far the row has been slid. */
+/* A phone held upright, as the client drew it on 24 December 2026: the
+   Cards / Map switch on the heading's line, then between two hairlines one
+   button for the five filters and, beside it, how many journeys they let
+   through. The first journey's photograph stays on the screen with its
+   heading (the client's note of 24 November 2026). */
 @media (max-width: 600px) and (orientation: portrait) {
+  [data-journey-tabs] + .jx .col {
+    padding-top: 2.5rem;
+  }
   .jx .colh {
-    margin-bottom: 1.25rem;
+    gap: 0.75rem 0.5rem;
+    margin-bottom: 1.4375rem;
+  }
+  .jx .colh h2 {
+    margin-top: 0.4375rem;
+    font-size: min(1.9375rem, 8.4vw - 0.1rem);
+  }
+  /* 38px tall, each view with a finger's 44px over it. */
+  .jx .colh .colview {
+    margin-bottom: -0.375rem;
+    padding: 0.1875rem;
+  }
+  .jx .colh .colview button {
+    position: relative;
+    min-width: 0;
+    min-height: 1.875rem;
+    padding: 0 0.65rem;
+    letter-spacing: 0.12em;
+  }
+  .jx .colh .colview button::after {
+    content: '';
+    position: absolute;
+    inset: -0.4375rem 0;
   }
   .jx .fbar {
-    gap: 0.25rem 1rem;
-    padding: 0;
-    margin-bottom: 1.25rem;
-    border: 0;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    min-height: 4.1875rem;
+    margin-bottom: 1.4375rem;
+    padding: 0.5rem 0;
+    border-width: 1px 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
   }
-  .jx .frow {
-    display: flex;
-    flex: 0 0 calc(100% + 2 * var(--gut));
-    gap: 0.5rem;
-    margin-inline: calc(-1 * var(--gut));
-    /* Room above and below for the ring of the keyboard's focus. */
-    padding: 0.375rem var(--gut);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding-inline: var(--gut);
-    scrollbar-width: none;
-  }
-  .jx .frow::-webkit-scrollbar {
+  .jx .frow,
+  .jx .fclear {
     display: none;
   }
-  .jx .fmenu {
-    position: static;
+  .jx .fopen {
+    position: relative;
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.375rem;
+    padding: 0 1.1875rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: #fff;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
   }
-  .jx .fbtn {
-    width: auto;
-    padding-inline: 1rem;
-    white-space: nowrap;
+  .jx .fopen::after {
+    content: '';
+    position: absolute;
+    inset: -0.25rem 0;
   }
-  /* Placed by the filters, not by its own button, so the row does not cut it
-     off. */
-  .jx .flist {
-    left: 0;
-    top: 3.5rem;
+  .jx .fopen b {
+    margin-left: -0.25rem;
+    font-weight: 600;
+    color: var(--lake);
+  }
+  .jx .fopen svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
   }
   .jx .fend {
-    flex: 1 1 auto;
-  }
-  /* At the end of the count's line, which grows no taller for it. */
-  .jx .fclear {
-    order: 1;
-    margin-block: -0.75rem;
-    padding-right: 0;
+    justify-content: flex-end;
+    text-align: right;
   }
   .jx .colmap-hint {
     margin-bottom: 1rem;
+  }
+}
+/* With the reader's text set much larger, the number of journeys stands under
+   the Filters button. */
+@media (max-width: 15.5em) {
+  .jx .fbar {
+    flex-wrap: wrap;
+  }
+}
+/* 320px: the switch keeps to the heading's line. */
+@media (max-width: 350px) and (orientation: portrait) {
+  .jx .colh h2 {
+    font-size: calc(7.9vw - 0.1rem);
+  }
+  .jx .colh .colview button {
+    padding-inline: 0.4375rem;
   }
 }
 /* The caption names the journey on a phone too, at the map's foot, away from

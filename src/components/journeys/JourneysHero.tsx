@@ -20,8 +20,10 @@ const HERO_MEDIA: MediaKey = 'jx-hero';
  * The words are the ones the page has carried since 3 November: the
  * "Journeys" label, the name, Marc's line and the short intro. The photograph
  * is Marc's choice, guests at a long table above the Valpolicella vineyards
- * (Shutterstock), shown nowhere else on the page. On a phone the photograph
- * comes first, then the words.
+ * (Shutterstock), shown nowhere else on the page. On a phone held upright the
+ * photograph stands at its full height and fades into the navy, the words
+ * centered on the fade below the guests' faces (the client's layout of 24
+ * December 2026).
  */
 export function JourneysHero() {
   const photo = getMedia(HERO_MEDIA);
@@ -51,8 +53,9 @@ export function JourneysHero() {
             half, so `sizes` asks for 50% of the screen. From 761 to 1100px
             wide the half is narrow for the hero's height, and the photograph
             is drawn as wide as the hero is tall: at most 576px (the hero is
-            at most 36rem tall), so `sizes` asks for that. The file is
-            1024px, so a 2x screen gets it at full size. */}
+            at most 36rem tall), so `sizes` asks for that. On a phone held
+            upright it is drawn 1.235 times as wide as the screen. The file
+            is 1024px, so a 2x screen gets it at full size. */}
         {photo.src && (
           <Image
             src={photo.src}
@@ -62,7 +65,7 @@ export function JourneysHero() {
             // The page's largest paint: fetched ahead of everything.
             fetchPriority="high"
             quality={85}
-            sizes="(max-width: 760px) 100vw, (max-width: 1100px) 576px, 50vw"
+            sizes="(max-width: 600px) and (orientation: portrait) 124vw, (max-width: 760px) 100vw, (max-width: 1100px) 576px, 50vw"
           />
         )}
       </div>

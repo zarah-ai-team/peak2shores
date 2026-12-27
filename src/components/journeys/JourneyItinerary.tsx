@@ -264,7 +264,7 @@ export function JyItinerary({
      large photographs and the stay is the chapter's one overnight stay, or
      its one stay: the chapter's photograph is the stay's too (ruling R28;
      the client's review of 9 December 2026, paragraph 600). The stay keeps
-     its photograph in the data, which /destinations shows. */
+     its photograph in the data, though no page draws it at present. */
   const ownPhoto = (stay: FlyerStay, p: number, src: string | undefined) => {
     const big = partPhotos[p];
     if (!src || big.some((x) => x.src === src)) return false;

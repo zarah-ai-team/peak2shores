@@ -11,6 +11,9 @@ export type { CardPhoto } from '@/lib/journeyTypes';
 /** One row of a card's Itinerary: its places in order, after the country they lie in (`lead`). */
 export type CardRouteLine = { lead?: string; stops: string[] };
 
+/** One country of a card's Itinerary as a phone lists it, beside its places in order. */
+export type CardCountry = { country: string; places: string[] };
+
 /**
  * One journey as a card, the same on the Journeys page (The Collection) and
  * under a journey's own page (More to discover). Plain data, built on the
@@ -36,6 +39,8 @@ export type CollectionCardData = {
    * once, as one line.
    */
   route: CardRouteLine[];
+  /** The same places by country, for the card on a phone (the client's layout of 24 December 2026). */
+  countries: CardCountry[];
   /** The one pill on the card: its length in days, never its nights ("13 days"). */
   duration: string;
   /**
@@ -121,6 +126,27 @@ function cardRoute(j: Journey): CardRouteLine[] {
 }
 
 /**
+ * The Itinerary's places by country: as the journey sets them out
+ * (`cardCountries`), or read from its lines, where a stop names its own
+ * country ("Zambia – Livingstone"), its line does (`lead`), or the journey
+ * has only the one.
+ */
+function cardCountries(j: Journey, route: CardRouteLine[]): CardCountry[] {
+  if (j.cardCountries) return j.cardCountries;
+  const rows: CardCountry[] = [];
+  for (const { lead, stops } of route) {
+    for (const stop of stops) {
+      const [own, place] = stop.includes(' – ') ? stop.split(' – ', 2) : [undefined, stop];
+      const country = own ?? lead ?? placesLabel(j.country);
+      const last = rows.at(-1);
+      if (last?.country === country) last.places.push(place);
+      else rows.push({ country, places: [place] });
+    }
+  }
+  return rows;
+}
+
+/**
  * The line about combining the journey with another, its partner named as
  * the partner's own card names it. No line when the partner has no page a
  * visitor can open (not in the catalog, or not released yet).
@@ -143,6 +169,7 @@ export function toCollectionCard(j: Journey): CollectionCardData {
   const book = flipbook[j.slug];
   const availability = journeyAvailabilityOf(j);
   const duration = `${j.days} days`;
+  const route = cardRoute(j);
   return {
     slug: j.slug,
     title: cardTitle(j),
@@ -156,7 +183,8 @@ export function toCollectionCard(j: Journey): CollectionCardData {
     inspire: j.inspire,
     days: j.days,
     when: departureMonths(j),
-    route: cardRoute(j),
+    route,
+    countries: cardCountries(j, route),
     duration,
     facts: [duration, ...(j.departure && j.departure !== DATE_ON_REQUEST ? [j.departure] : [])],
     // Only a rate Marc has set: no placeholder stands in for one.

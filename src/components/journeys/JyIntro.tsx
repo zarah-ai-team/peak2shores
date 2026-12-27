@@ -28,20 +28,21 @@ const LONG_TITLE = 44;
  */
 const WHOLE_BESIDE_NOTE = 3;
 
-/** The overview's pictures: one alone, two, three or four in one tidy group, or six. */
-const picsOf = (keys: readonly MediaKey[]) => {
-  const all = keys.map((k) => getMedia(k)).filter((m) => m.src);
-  return all.slice(0, all.length >= 6 ? 6 : 4);
-};
+/** The overview's pictures, one to six in one tidy group. */
+const picsOf = (keys: readonly MediaKey[]) =>
+  keys
+    .map((k) => getMedia(k))
+    .filter((m) => m.src)
+    .slice(0, 6);
 
 /**
  * A picture's frame on a phone (up to 617px, jy-top.css), where the group is
  * a collage of its own: the first across the page at 4:3 and, of four or six,
- * the fourth at 3:2; the others two side by side, square, or upright where
- * there are two or three in all.
+ * the fourth at 3:2; the others two side by side, square (of five, the four
+ * after the first), or upright where there are two or three in all.
  */
 const phoneFrame = (n: number, i: number): FrameStep => {
-  const across = n !== 2 && (i === 0 || (n > 3 && i === 3));
+  const across = n !== 2 && (i === 0 || ((n === 4 || n === 6) && i === 3));
   if (across) return ['(max-width: 617px)', '94vw', i === 0 ? 4 / 3 : 3 / 2];
   return ['(max-width: 617px)', '46vw', n < 4 ? 4 / 5 : 1];
 };
@@ -51,10 +52,11 @@ const phoneFrame = (n: number, i: number): FrameStep => {
  * (jy-top.css). The group runs the page's width, all but the gutters. On a
  * phone it is a collage of its own (phoneFrame). From 618px to 800px it is an
  * even grid: one alone spans it, two stand two across, three or six three
- * across, and four four across. From 801px it is the wide collage: one alone
- * spans the page and two share it; of three, four or six the first takes the
- * left half, and the others a quarter each (the fourth of four the half under
- * the two beside it), or a sixth each of six (the fifth a third).
+ * across, and four four across; five are the wide collage already. From 801px
+ * it is the wide collage: one alone spans the page and two share it; of three
+ * to six the first takes the left half, and the others a quarter each (the
+ * fourth of four the half under the two beside it), or a sixth each of six
+ * (the fifth a third).
  */
 const sizesOf = (src: string, n: number, i: number) => {
   const phone = coverSizes(src, [phoneFrame(n, i)]);
@@ -63,7 +65,7 @@ const sizesOf = (src: string, n: number, i: number) => {
       ? '(max-width: 800px) 94vw'
       : n === 3 || n === 6
         ? '(max-width: 800px) 31vw'
-        : n === 4
+        : n === 4 || (n === 5 && i > 0)
           ? '(max-width: 800px) 23vw'
           : '(max-width: 800px) 46vw';
   const collage =

@@ -42,6 +42,10 @@ export const metadata = pageMetadata({
  *    Then Understanding Journey Availability: one board with the three
  *    statuses, Booking Now, Guaranteed and Sold Out, in Marc's words (his
  *    review of 9 December 2026).
+ *    On a phone held upright (the client's layout of 24 December 2026) the
+ *    filters are one button with a sheet (FilterSheet), each card lists its
+ *    itinerary by country, and the three statuses are cards of their own,
+ *    swiped sideways.
  * 4. The details that make the difference.
  * 5. Bespoke Private Travel: one slim navy banner with one button.
  * 6. Good to know: the questions. No button of its own since the chat notes

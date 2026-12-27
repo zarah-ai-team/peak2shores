@@ -100,7 +100,14 @@ in §2.1, §2.2 and §2.6 is kept as the record of the earlier system; the value
   - *The home film's controls* are thin lines and a pause sign at the foot left, with no box behind
     them; each answers to 44px.
   - *Reading a stay.* The map rides above the itinerary (19 Nov) and gives way while a stay is open.
-  - *Finding a journey.* The filters are one row that slides; Map view brings the globe into view.
+  - *Finding a journey.* On a phone held upright one Filters button opens them in a sheet from the
+    foot of the screen; held sideways they stand in their panel, as on a tablet. Map view brings the
+    globe into view.
+  - *Journeys and Destinations (the client's phone layouts, 24 Dec).* On Journeys the opening's words
+    stand centered where its photograph fades into the navy, the availability statuses are three
+    cards side by side, moved by hand, and the details that make the difference a numbered list. On
+    Destinations, as on every screen, a country's details are its journeys' cards alone; on a phone
+    held upright its name and a small Close share the line above them.
   - *Lettering.* No label is under 12px, but for the opening's two buttons, which share a row (10.5
     to 12px), and every page holds at 150% text: nothing cut, nothing wider than the screen.
   - *The contact button* appears once it knows its place, and steps aside for the footer, the Circle

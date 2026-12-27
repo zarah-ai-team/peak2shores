@@ -1248,5 +1248,14 @@
     "orientation": "landscape",
     "width": 2560,
     "height": 1440
+  },
+  {
+    "file": "/images/drive/egypt-cairo-pyramid-camel.jpg",
+    "destination": "egypt",
+    "topic": "Cairo",
+    "subject": "A traveler on a camel with an embroidered saddle before one of the pyramids of Giza, under a blue sky",
+    "orientation": "landscape",
+    "width": 2560,
+    "height": 1707
   }
 ]

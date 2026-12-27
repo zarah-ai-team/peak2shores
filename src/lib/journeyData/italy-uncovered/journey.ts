@@ -316,7 +316,7 @@ export const journey: Journey = {
             doing: [],
             // His panorama of Sirmione, the picture for everything to do with
             // the lake (paragraph 1121): the chapter's in the itinerary (ruling
-            // R28), and the Lake Garda card's on /destinations.
+            // R28).
             media: 'dr-italy-sirmione-lake-garda-aerial',
             days: [
               {

@@ -127,11 +127,11 @@
   columns: 3;
   column-gap: clamp(1.5rem, 3vw, 3rem);
 }
-.jy .dpi-gr > section {
+.jy .dpi-gr > div {
   break-inside: avoid;
   padding-bottom: 1.75rem;
 }
-.jy .dpi-gr > section.dpi-long {
+.jy .dpi-gr > div.dpi-long {
   break-inside: auto;
 }
 .jy .dpi-gr li {

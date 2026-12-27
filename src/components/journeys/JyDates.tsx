@@ -335,14 +335,18 @@ export function JyDates({ journey }: { journey: Journey }) {
               {isGrouped(rates.included) ? (
                 <div className="dpi-gr">
                   {rates.included.map((g) => (
-                    /* A long group may run on into the next column (jy-rates.css). */
-                    <section
+                    /* A long group may run on into the next column (jy-rates.css).
+                       A div, not a section: what stands in a section arrives as it is
+                       scrolled to (globals.css), and the browser places a list broken
+                       over columns as if they stood one below the other, so the later
+                       columns would wait, blank, while the first is read. */
+                    <div
                       key={g.title}
                       className={g.items.length > LONG_GROUP ? 'dpi-long' : undefined}
                     >
                       <h4>{g.title}</h4>
                       <Lines items={g.items} />
-                    </section>
+                    </div>
                   ))}
                 </div>
               ) : (

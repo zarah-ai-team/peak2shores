@@ -13,7 +13,6 @@ import {
   type SyntheticEvent,
 } from 'react';
 import { Chevron } from '@/components/home/HomeMedia';
-import { cardTone } from '@/components/journeys/cardTones';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { Tied } from '@/components/ui/Tied';
 import { useDragScroll } from '@/components/ui/useDrag';
@@ -35,15 +34,17 @@ const CIRCLE_HREF = '/#circle';
  *    the details never open by themselves.
  * 3. Details, only from the pill. The page holds still, the name shrinks to a
  *    heading at top left, the photograph darkens and drifts, the country's
- *    line and its journeys come in on the left and a row of photographs (the
- *    places the journeys stay, then the journeys) slides in from the right.
- *    The row moves in every way a reader may try (the user's note of 26
- *    December 2026): by the wheel or a trackpad, by a mouse that takes hold
- *    of it, by a swipe, by the arrow keys and by the two buttons under it
- *    (`cardRow`). Close (or Escape) puts the scene back and lets the page
- *    scroll again. Under a finger the page is never held: a stroke up or
- *    down closes the details and goes on, as does leaving for another
- *    country from the site's menu.
+ *    line and its journeys come in on the left and the same journeys as cards
+ *    slide in from the right: one alone in the middle of the space beside the
+ *    words, several as a row (the review of 24 December 2026; until then the
+ *    places the journeys stay had cards of their own before them). The row
+ *    moves in every way a reader may try (the user's note of 26 December
+ *    2026): by the wheel or a trackpad, by a mouse that takes hold of it, by
+ *    a swipe, by the arrow keys and by the two buttons under it (`cardRow`).
+ *    Close (or Escape) puts the scene back and lets the page scroll again.
+ *    Under a finger, and where a single card leaves nothing for the wheel to
+ *    move, the page is never held: scrolling closes the details and goes on,
+ *    as does leaving for another country from the site's menu.
  *
  * Layout is CSS (destinations.css): one tall article per country holding a
  * pinned stage, so the next stage scrolls up with the one it replaces. The
@@ -128,9 +129,11 @@ export function PlaceStory({
       data-fab-away
       data-pin-header
     >
-      {/* Over the whole story and still while the countries change. */}
+      {/* Over the whole story and still while the countries change. The frame
+          about the button takes the focus where scrolling has closed the
+          details (`close`). */}
       <div className="dz-ui">
-        <div className="dz-ui-in">
+        <div className="dz-ui-in" tabIndex={-1}>
           {soon ? (
             <Link
               className="btn btn-light dz-see"
@@ -208,10 +211,14 @@ const stageSizes = ({ width, height }: StoryScene) => {
   return `(min-resolution: 2.5dppx) and ${cover(DENSE)}, ${cover(1)}, 100vw`;
 };
 
-/** A card's photograph. On a phone it fills the height its card's words leave
-    it, so a wide photograph is drawn a little wider than the card. */
-const CARD_SIZES =
+/** A card's photograph: in a row, and alone (destinations.css). On a phone it
+    fills the height its card's words leave it, so a wide photograph is drawn a
+    little wider than the card; both name one width there, so a journey that
+    stands in a row and alone (Swiss Elegance) loads its photograph once. */
+const ROW_SIZES =
   '(max-width: 639px) 90vw, (max-width: 899px) 47vw, (max-aspect-ratio: 4/5) 47vw, (min-width: 2800px) 16vw, (min-width: 2100px) 22vw, 28vw';
+const ONE_SIZES =
+  '(max-width: 699px) 90vw, (max-width: 1023px) 46vw, (max-aspect-ratio: 4/5) 47vw, (min-width: 1800px) 36rem, 32vw';
 
 /** The flow layout of destinations.css, for a page without JavaScript. */
 const STATIC = [
@@ -220,10 +227,10 @@ const STATIC = [
   '.dz-ui+.dz-place,.dz-story[data-lead] .dz-ui+.dz-place{margin-top:0}',
   '.dz-stage{position:relative;top:auto;height:auto;margin-top:0}',
   '.dz-scene{position:relative;height:var(--dz-hs);overflow:hidden;overflow:clip}',
-  '.dz-detail{position:relative;height:auto;padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:clamp(3rem,6vw,5.5rem);pointer-events:auto}',
+  '.dz-detail,.dz-detail[data-one]{position:relative;height:auto;padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:clamp(3rem,6vw,5.5rem);pointer-events:auto}',
   '.dz-h,.dz-copy-body,.dz-cards{opacity:1}',
   '.dz-scroll{padding-bottom:.75rem;scrollbar-width:thin;scrollbar-color:#fff transparent}',
-  '.dz-card-img{max-height:none}',
+  '.dz-card-img,.dz-detail[data-one] .dz-card-img{max-height:none}',
   '.hc .dz-shut{display:none}',
   '.dz-story{--dz-hroom:100vw}',
   '.dz-tl{display:block}',
@@ -254,6 +261,8 @@ const Place = memo(function Place({
   opens: boolean;
 }) {
   const { scene, soon } = place;
+  /** A single journey: its card stands alone, with nothing to move. */
+  const one = place.journeys.length === 1;
   const titleId = `${place.slug}-title`;
   const cardsId = `${place.slug}-cards`;
   /** The row of cards: a mouse draws it along, as a finger does. */
@@ -279,6 +288,8 @@ const Place = memo(function Place({
       ? Math.max(...name.lines.map(capsEm))
       : capsEm(place.country)
     ).toFixed(3),
+    // The heading's: on a phone it keeps to one line, level with Close.
+    '--dz-hem': capsEm(place.country).toFixed(3),
   } as CSSProperties;
 
   return (
@@ -361,7 +372,7 @@ const Place = memo(function Place({
         )}
 
         {!soon && (
-          <div className="dz-detail">
+          <div className="dz-detail" data-one={one ? '' : undefined}>
             <button
               type="button"
               className="dz-shut"
@@ -408,12 +419,12 @@ const Place = memo(function Place({
                           {/* Its route, its days and, where Marc has set
                               them, its dates and its rate: one still to come
                               is left out with its bullet (destinations.css
-                              draws one after every fact but the last). */}
+                              draws one before every fact but the first). */}
                           <span className="dz-j-facts">
                             {[
                               journey.region,
                               `${journey.days} days`,
-                              journey.departureWindow,
+                              journey.departureWindow && held(journey.departureWindow),
                               journey.price,
                             ]
                               .filter(given)
@@ -437,35 +448,14 @@ const Place = memo(function Place({
             </div>
 
             <div className="dz-cards">
-              <div ref={scroller} id={cardsId} className="dz-scroll">
-                <ol className="dz-row" aria-label={`${place.country}: where the journeys stay`}>
-                  {/* The stays take cobalt, blue and azure in turn (cardTone).
-                    The journeys that follow are on the one navy of every
-                    journey card (Marc's review of December 2026). */}
-                  {place.stays.map((stay, i) => (
-                    <li key={stay.name} className="dz-card" data-tone={cardTone(i)}>
-                      <figure>
-                        <span className="dz-card-img">
-                          <Image
-                            src={stay.photo.src}
-                            alt={stay.photo.alt}
-                            fill
-                            sizes={CARD_SIZES}
-                            loading={cardLoading}
-                          />
-                        </span>
-                        <figcaption className="dz-card-cap">
-                          <span className="dz-card-k">
-                            {stay.nights} · {stay.journey}
-                          </span>
-                          <span className="dz-card-t">{stay.name}</span>
-                          <span className="dz-card-f">{stay.tagline}</span>
-                        </figcaption>
-                      </figure>
-                    </li>
-                  ))}
+              {/* One card has nowhere to go: no hand to take hold of it with. */}
+              <div ref={one ? undefined : scroller} id={cardsId} className="dz-scroll">
+                <ol
+                  className="dz-row"
+                  aria-label={`Journeys to ${place.country}, with photographs`}
+                >
                   {place.journeys.map((journey) => (
-                    <li key={journey.slug} className="dz-card dz-card-j">
+                    <li key={journey.slug} className="dz-card">
                       <Link href={`/journeys/${journey.slug}`} className="dz-card-a">
                         {journey.photo && (
                           <span className="dz-card-img">
@@ -473,7 +463,7 @@ const Place = memo(function Place({
                               src={journey.photo.src}
                               alt=""
                               fill
-                              sizes={CARD_SIZES}
+                              sizes={one ? ONE_SIZES : ROW_SIZES}
                               loading={cardLoading}
                             />
                           </span>
@@ -495,26 +485,22 @@ const Place = memo(function Place({
                               journey.price,
                             ]
                               .filter(given)
-                              .map((fact, i) => (
-                                <Fragment key={fact}>
-                                  {i > 0 && (
-                                    <>
-                                      {' '}
-                                      <Dot />{' '}
-                                    </>
-                                  )}
-                                  {fact}
-                                </Fragment>
+                              .map((fact) => (
+                                <span key={fact}>{fact}</span>
                               ))}
                           </span>
+                        </span>
+                        {/* The bottom line of every card: its booking status and
+                            the button. The whole card is the link, so the
+                            button is drawn, not one of its own. */}
+                        <span className="dz-card-foot">
                           <StatusTag
                             status={journey.tag.status}
                             limited={journey.tag.limited}
                             tone="dark"
-                            className="dz-j-tag"
                           />
                           <span className="dz-card-go">
-                            Explore the Journey <Arrow />
+                            View Journey <Arrow />
                           </span>
                         </span>
                       </Link>
@@ -527,28 +513,30 @@ const Place = memo(function Place({
                   the button that way is marked as disabled, neither taken away
                   nor switched off (`disabled`), which would drop the focus of
                   a reader on the keyboard. */}
-              <div className="dz-foot">
-                <span className="dz-bar" aria-hidden>
-                  <i />
-                </span>
-                <button
-                  type="button"
-                  className="dz-step"
-                  aria-label={`Previous places in ${place.country}`}
-                  aria-controls={cardsId}
-                  aria-disabled
-                >
-                  <Chevron dir="left" />
-                </button>
-                <button
-                  type="button"
-                  className="dz-step"
-                  aria-label={`Next places in ${place.country}`}
-                  aria-controls={cardsId}
-                >
-                  <Chevron dir="right" />
-                </button>
-              </div>
+              {!one && (
+                <div className="dz-foot">
+                  <span className="dz-bar" aria-hidden>
+                    <i />
+                  </span>
+                  <button
+                    type="button"
+                    className="dz-step"
+                    aria-label={`Previous journeys to ${place.country}`}
+                    aria-controls={cardsId}
+                    aria-disabled
+                  >
+                    <Chevron dir="left" />
+                  </button>
+                  <button
+                    type="button"
+                    className="dz-step"
+                    aria-label={`Next journeys to ${place.country}`}
+                    aria-controls={cardsId}
+                  >
+                    <Chevron dir="right" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -629,15 +617,14 @@ function Arrow() {
 }
 
 /**
- * The round bullet between the parts of a journey card's line, as on every
- * journey card (Marc's review of December 2026): drawn at one size
- * (destinations.css), a space on each side of it, and kept from a screen
- * reader.
+ * The small dot between the parts of a journey card's line (the review of 24
+ * December 2026): drawn at one size (destinations.css), a space on each side
+ * of it, and kept from a screen reader.
  */
 function Dot() {
   return (
     <i className="dz-dot" aria-hidden>
-      ●
+      ·
     </i>
   );
 }
@@ -651,11 +638,15 @@ const given = (fact: string | undefined): fact is string =>
   !!fact && !/\bon request\b|\bto be announced\b/i.test(fact);
 
 /**
- * Dates that hold together, "July 10 – 21," never parted at the dash (a word
- * joiner after it, as a browser may break there) or from their month.
+ * Dates that hold together, "July 10 – 21, 2027" never parted at the dash (a
+ * word joiner after it, as a browser may break there), from their month or
+ * from their year.
  */
 const held = (when: string) =>
-  when.replace(/ ([–—]) /g, '\u00a0$1\u2060\u00a0').replace(/([A-Za-z]+) (\d)/g, '$1\u00a0$2');
+  when
+    .replace(/ ([–—]) /g, '\u00a0$1\u2060\u00a0')
+    .replace(/([A-Za-z]+) (\d)/g, '$1\u00a0$2')
+    .replace(/(\d), (\d{4})/g, '$1,\u00a0$2');
 
 /* -------------------------------------------------------------------------- */
 
@@ -683,6 +674,7 @@ type Parts = {
   name: HTMLElement | null;
   lines: HTMLElement[];
   head: HTMLElement | null;
+  headLines: HTMLElement[];
   body: HTMLElement | null;
   detail: HTMLElement | null;
   cards: HTMLElement | null;
@@ -699,8 +691,8 @@ type Geo = {
   height: number;
   rise: number;
   shrink: { dx: number; dy: number; s: number };
-  /** Each line of the name: how far it stands in from the name's left edge. */
-  indent: number[];
+  /** Each line of the name: its way to its place in the heading, at the name's own size. */
+  ways: { x: number; y: number }[];
   slide: number;
 };
 
@@ -819,10 +811,7 @@ function cardRow(cards: HTMLElement): CardRow | null {
     const from = goal ?? el.scrollLeft;
     const view = el.clientWidth;
     const end = room();
-    // In the order they stand: on a phone the journeys come first.
-    const all = Array.from(row.children as HTMLCollectionOf<HTMLElement>, place).sort(
-      (a, b) => a.start - b.start,
-    );
+    const all = Array.from(row.children as HTMLCollectionOf<HTMLElement>, place);
     let to: number;
     if (dir > 0) {
       const next = all.find((card) => card.start > from + 1 && card.edge > from + view + 1);
@@ -921,6 +910,7 @@ function drive(
         name: q('.dz-name > span'),
         lines: Array.from(article.querySelectorAll<HTMLElement>('.dz-name .dz-ln')),
         head: q('.dz-h'),
+        headLines: Array.from(article.querySelectorAll<HTMLElement>('.dz-h .dz-ln')),
         body: q('.dz-copy-body'),
         detail: q('.dz-detail'),
         cards: q('.dz-cards'),
@@ -929,7 +919,7 @@ function drive(
       };
     },
   );
-  /** Each country's row of cards; none for a place still to come. */
+  /** Each country's row of cards; none for a single one, nor for a place still to come. */
   const rows = parts.map((p) => p.cards && cardRow(p.cards));
   /** The site's menu open over the page (SiteMenu). */
   const menuOpen = () => document.documentElement.hasAttribute('data-nav-open');
@@ -966,14 +956,19 @@ function drive(
     el.style.setProperty(prop, value);
   };
 
-  /** The size of the face, from the face itself, once it has loaded. */
+  const fontSize = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize) || 0;
+
+  /** The name's width and the heading's in em, from the face itself, once it has loaded. */
   const fitNames = () => {
-    for (const p of parts) {
-      if (!p.name) continue;
-      const size = parseFloat(getComputedStyle(p.name).fontSize);
-      if (!size || !p.name.offsetWidth) continue;
-      p.article.style.setProperty('--dz-em', (p.name.offsetWidth / size).toFixed(4));
-    }
+    for (const p of parts)
+      for (const [el, unit] of [
+        [p.name, '--dz-em'],
+        [p.head, '--dz-hem'],
+      ] as const) {
+        const size = el ? fontSize(el) : 0;
+        if (!el || !size || !el.offsetWidth) continue;
+        p.article.style.setProperty(unit, (el.offsetWidth / size).toFixed(4));
+      }
   };
 
   const docTop = (el: HTMLElement) => {
@@ -1017,7 +1012,9 @@ function drive(
 
       const nameBox = p.name ? inStage(p.name, p.stage) : { x: 0, y: 0, w: 1, h: 1 };
       const headBox = p.head ? inStage(p.head, p.stage) : nameBox;
-      const s = nameBox.h ? headBox.h / nameBox.h : 1;
+      // By the letters, not the boxes: on a phone a name on two lines shrinks
+      // to a heading on one.
+      const s = (p.name && p.head && fontSize(p.head) / fontSize(p.name)) || 1;
       const cardsBox = p.cards ? inStage(p.cards, p.stage) : { x: 0, y: 0, w: 0, h: 0 };
 
       // The country's last moment before the next (SmoothScroll rests a
@@ -1032,7 +1029,14 @@ function drive(
         height,
         rise: Math.max(nameBox.h * 1.3, height * 0.2),
         shrink: { dx: headBox.x - nameBox.x, dy: headBox.y - nameBox.y, s },
-        indent: p.lines.map((line) => (nameBox.w - line.offsetWidth) / 2),
+        ways: p.lines.map((line, k) => {
+          const from = inStage(line, p.stage);
+          const to = p.headLines[k] ? inStage(p.headLines[k], p.stage) : headBox;
+          return {
+            x: (to.x - headBox.x) / s - (from.x - nameBox.x),
+            y: (to.y - headBox.y) / s - (from.y - nameBox.y),
+          };
+        }),
         slide: Math.min(vw * 0.5, Math.max(0, vw - cardsBox.x) * 0.6),
       };
     });
@@ -1129,21 +1133,18 @@ function drive(
     let now = -1;
 
     // The reader has left with the details open, for another country (the
-    // site's menu) or by a stroke of the finger: they close behind them.
+    // site's menu) or by scrolling on: they close behind them.
     if (opened !== null) {
       const { pin, release } = geo[opened];
-      if (y < pin - 2 || y > release + 2 || (finger.matches && Math.abs(y - openedAt) > 40))
-        close();
+      if (y < pin - 2 || y > release + 2 || (!holds(opened) && Math.abs(y - openedAt) > 40))
+        close(true);
     }
 
     if (tween) {
       const t = clamp((performance.now() - tween.t0) / tween.ms);
       amount[tween.i] = tween.from + (tween.to - tween.from) * t;
-      if (t >= 1) {
-        const { i, to } = tween;
-        tween = null;
-        if (!to) parts[i].article.removeAttribute('data-open');
-      } else schedule();
+      if (t >= 1) arrived();
+      else schedule();
     }
 
     geo.forEach((g, i) => {
@@ -1168,13 +1169,19 @@ function drive(
         'transform',
         `translate3d(${(g.shrink.dx * ds).toFixed(2)}px, ${(lift + g.shrink.dy * ds).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`,
       );
-      // A name on two lines is centered and the heading set left, so on the
-      // way the shorter line moves to the left as well: "Africa" stood twice,
-      // side by side, for a moment as the heading took over. On one line the
-      // two are plain text, which a transform does not move.
-      p.lines.forEach((line, k) =>
-        set(line, 'transform', `translate3d(${(-g.indent[k] * ds).toFixed(2)}px, 0, 0)`),
-      );
+      // A name on two lines is centered and the heading set left, on a phone
+      // on one line, so on the way each line goes to its own place in it:
+      // "Africa" stood twice, side by side, for a moment as the heading took
+      // over. A line that joins the one above first moves out past its end,
+      // then rises beside it, so the two never cross. On one line the two are
+      // plain text, which a transform does not move.
+      p.lines.forEach((line, k) => {
+        const way = g.ways[k];
+        const joins = way.y < -1;
+        const x = way.x * (joins ? span(ds, 0, 0.55) : ds);
+        const up = way.y * (joins ? span(ds, 0.5, 1) : ds);
+        set(line, 'transform', `translate3d(${x.toFixed(2)}px, ${up.toFixed(2)}px, 0)`);
+      });
       const nameIn = span(r, 0, 0.3);
       const swap = span(d, 0.47, 0.56);
       set(p.name, 'opacity', shown(Math.min(nameIn, 1 - swap)));
@@ -1209,8 +1216,7 @@ function drive(
       set(p.detail, 'pointer-events', d > 0.6 ? 'auto' : 'none');
 
       // The pill: in as a country arrives, out as its details open.
-      const arrived = span(s, g.pin - g.height * 0.35, g.pin);
-      pillOn = Math.max(pillOn, arrived);
+      pillOn = Math.max(pillOn, span(s, g.pin - g.height * 0.35, g.pin));
     });
     // Out as any country's details open: a country passed before it has
     // arrived for good, and kept the pill on over the details of the next.
@@ -1257,6 +1263,14 @@ function drive(
     });
   };
 
+  /**
+   * Whether the page holds still under a country's open details, for the wheel
+   * to move its row. Not under a finger, which has the row for its sideways
+   * strokes and the page for the others; and not where a single card leaves
+   * the wheel nothing to move. There, scrolling closes the details (render).
+   */
+  const holds = (i: number) => !!rows[i] && !finger.matches;
+
   let held = false;
   const lockPage = (on: boolean) => {
     if (on === held) return;
@@ -1271,7 +1285,19 @@ function drive(
     window.dispatchEvent(new Event(on ? 'p2s:scroll-lock' : 'p2s:scroll-unlock'));
   };
 
+  /** The end of a way in or out: the details stand open, or are gone. */
+  const arrived = () => {
+    if (!tween) return;
+    const { i, to } = tween;
+    tween = null;
+    amount[i] = to;
+    if (!to) parts[i].article.removeAttribute('data-open');
+  };
+
   const tweenTo = (i: number, to: number) => {
+    // One country's details move at a time: another's, still on their way out
+    // for a reader who went on fast, are gone at once.
+    if (tween && tween.i !== i) arrived();
     const from = amount[i];
     const ms = (to ? OPENING : CLOSING) * Math.abs(to - from);
     tween = { i, from, to, t0: performance.now(), ms: Math.max(1, ms) };
@@ -1280,6 +1306,8 @@ function drive(
 
   const open = (i: number) => {
     if (!running || opened !== null || !geo[i]) return;
+    // A glide still under way ends here, or it would carry the reader off.
+    window.dispatchEvent(new Event('p2s:scroll-halt'));
     const g = geo[i];
     // The stage pinned in full before the page holds still.
     const y = window.scrollY;
@@ -1290,24 +1318,26 @@ function drive(
     parts[i].article.setAttribute('data-open', '');
     rows[i]?.reset();
     reach();
-    // A wheel moves the row while the page holds still. A finger has the row
-    // for its sideways strokes and the page for the others (render).
-    if (!finger.matches)
+    if (holds(i))
       requestAnimationFrame(() => {
         if (opened === i) lockPage(true);
       });
     tweenTo(i, 1);
   };
 
-  const close = () => {
+  /** `passed`: not by the reader's hand, but because the page has moved on. */
+  const close = (passed = false) => {
     if (opened === null) return;
     const i = opened;
     opened = null;
     // Focus inside the details goes back to the pill before they leave reach.
-    // It is hidden while they are open, and could not take it.
+    // It is hidden while they are open, and could not take it. Where the page
+    // has moved on, the frame about the pill has the focus instead: on the
+    // pill, the next press of the space bar, which reads on, would open the
+    // details again and bring the reader back. Tab still finds the pill next.
     if (parts[i].detail?.contains(document.activeElement)) {
       set(pill, 'visibility', 'visible');
-      pill?.focus({ preventScroll: true });
+      (passed ? pill?.parentElement : pill)?.focus({ preventScroll: true });
     }
     reach();
     lockPage(false);
@@ -1417,7 +1447,7 @@ function drive(
     idle = window.setTimeout(settle, 160);
   };
 
-  // With the details open, the wheel moves their row of photographs sideways,
+  // With the details open, the wheel moves their row of cards sideways,
   // wherever on the screen the pointer is. Not with Ctrl, which is how a pinch
   // on a trackpad arrives: that zooms the page. And not while the site's menu
   // is open over them: it scrolls by the wheel itself.
@@ -1425,12 +1455,27 @@ function drive(
     lastWheel = performance.now();
     if (event.deltaY) heading = Math.sign(event.deltaY);
     if (!running || opened === null || event.ctrlKey || menuOpen()) return;
+    const row = rows[opened];
+    if (!row) return;
     event.preventDefault();
-    rows[opened]?.wheel(event);
+    row.wheel(event);
   };
 
   const onClick = (event: Event) => {
     if ((event.target as HTMLElement).closest('[data-shut]')) close();
+  };
+  // Open details stand still on the screen, so the browser's own scroll to
+  // what takes focus in them only carried the page on, and in the end shut
+  // them: the page goes back before that is drawn. Safari scrolls after the
+  // focus event, the others before it.
+  const onFocusIn = (event: FocusEvent) => {
+    if (opened === null || !parts[opened].detail?.contains(event.target as Node)) return;
+    const stay = () => {
+      if (opened !== null && window.scrollY !== openedAt)
+        window.scrollTo({ top: openedAt, behavior: 'instant' });
+    };
+    stay();
+    requestAnimationFrame(stay);
   };
   // The keys: Escape closes the open details, and the left and right arrows
   // move their row as its buttons do, wherever in the story the reader is. In
@@ -1459,6 +1504,7 @@ function drive(
   window.addEventListener('resize', onResize);
   document.addEventListener('keydown', onKey);
   story.addEventListener('click', onClick);
+  story.addEventListener('focusin', onFocusIn);
   flow.addEventListener('change', start);
   const sizes = new ResizeObserver(onResize);
   sizes.observe(story);
@@ -1483,6 +1529,7 @@ function drive(
       window.removeEventListener('resize', onResize);
       document.removeEventListener('keydown', onKey);
       story.removeEventListener('click', onClick);
+      story.removeEventListener('focusin', onFocusIn);
       for (const row of rows) row?.destroy();
       flow.removeEventListener('change', start);
       sizes.disconnect();

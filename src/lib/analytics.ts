@@ -24,7 +24,8 @@ export type TrackedEvent =
   | 'call_booked'
   | 'phone_tap'
   | 'whatsapp_tap'
-  | 'email_tap';
+  | 'email_tap'
+  | 'flyer_tap';
 
 type Params = Record<string, unknown>;
 
@@ -41,6 +42,8 @@ type TrackerWindow = Window & {
  */
 const GA4_EVENTS: Partial<Record<TrackedEvent, { name: string; params?: Params }>> = {
   enquiry_sent: { name: 'generate_lead', params: { lead_type: 'request' } },
+  // A flyer asked for with an email, the form's; `flyer_tap` is the PDF itself
+  // taken, from the journey's hero or after the form.
   flyer_download: { name: 'flyer_download' },
   newsletter_signup: { name: 'sign_up', params: { method: 'The Circle' } },
   interest_registered: { name: 'notify_me' },
@@ -48,6 +51,7 @@ const GA4_EVENTS: Partial<Record<TrackedEvent, { name: string; params?: Params }
   whatsapp_tap: { name: 'whatsapp_click' },
   phone_tap: { name: 'phone_click' },
   email_tap: { name: 'email_click' },
+  flyer_tap: { name: 'flyer_click' },
 };
 
 /**

@@ -24,9 +24,11 @@ export const hotel: HotelRecord = {
     {
       id: 'rooms',
       /* The first sentence is the client's (the copy document of 5 December
-         2026, page 87). The second is Marc's category (his brief: "Victoria
-         Isabella | Executive Cabin", to be "specifically highlighted"). */
-      text: 'The newest ship in the Victoria fleet, where every cabin has its own private balcony overlooking the river. Our guests travel in an Executive Cabin. Cabins have a private bathroom with bathtub and shower.',
+         2026, page 87), with the ship by her name rather than as the newest
+         of the fleet, which would not stay true (Marc's review of 26 December
+         2026). The second is Marc's category (his brief: "Victoria Isabella |
+         Executive Cabin", to be "specifically highlighted"). */
+      text: 'Every cabin on the Victoria Isabella has its own private balcony overlooking the river. Our guests travel in an Executive Cabin. Cabins have a private bathroom with bathtub and shower.',
     },
     {
       id: 'dining',

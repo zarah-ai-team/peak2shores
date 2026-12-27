@@ -82,7 +82,7 @@ export const journey: Journey = {
   days: 8,
   /* The dates are entered once, as the departures of its Dates & Prices
      (rates.ts), and read from there (dates.ts): "May & October 2027", "May
-     22 – 29 or October 16 – 23, 2027", the months and the departures. */
+     22 – 29 & October 16 – 23, 2027", the months and the departures. */
   departure: monthsLine(sicilyDepartures),
   departureWindow: rangesLine(sicilyDepartures, true),
   departureISO: sicilyDepartures[0].start,

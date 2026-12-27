@@ -6,8 +6,10 @@
  * moves through them, joined by a line, three ruled rows under them titled
  * once at the left, and the booking deposit on navy at its foot, once for
  * them all (the user's note of 26 December 2026). Below 900px the statuses
- * stand one under another. No guest counts and nothing drawn from them
- * (Marc's review of 9 December 2026). House blues and ink only.
+ * stand one under another. A phone held upright has the client's layout of 24
+ * December 2026 in the board's place (`.avg-phone`, at the end). No guest
+ * counts and nothing drawn from them (Marc's review of 9 December 2026).
+ * House blues and ink only.
  */
 .avg {
   --ink: #141d24;
@@ -60,6 +62,10 @@
   line-height: 1.6;
   color: var(--muted);
   text-wrap: pretty;
+}
+
+.avg-phone {
+  display: none;
 }
 
 /* -- The board ------------------------------------------------------------ */
@@ -357,5 +363,181 @@
     grid-column: 2 / -1;
     margin: 0;
     padding-right: var(--pad);
+  }
+}
+
+/* -- A phone held upright --------------------------------------------------- */
+/* Where a status is seen, in a white box with a line round it, the status at
+   the right end of each place's line; then the three statuses as pale blue
+   cards in a row that slides from edge to edge of the screen, the next one
+   showing at its end. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .avg .avg-wide {
+    display: none;
+  }
+  .avg .avg-phone {
+    display: block;
+  }
+  .avg-intro .avg-phone {
+    display: inline;
+  }
+  .avg-head {
+    gap: 1.125rem;
+  }
+  .avg-head h2 {
+    margin-top: 0.4375rem;
+    font-size: min(1.9375rem, 8.8vw);
+  }
+  .avg-k {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-stone-text);
+  }
+  .avg-where {
+    margin-top: 1.875rem;
+    padding: 1.1875rem 1.1875rem 1.375rem;
+    border: 1px solid var(--rule);
+    border-radius: 1.0625rem;
+    background: #fff;
+  }
+  .avg-where ul,
+  .avg-slides ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .avg-where li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem 0.5rem;
+    padding-top: 1.125rem;
+  }
+  .avg-where li + li {
+    margin-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .avg-where b {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.75;
+  }
+  .avg-where .avg-chip {
+    gap: 0.4375rem;
+    padding: 0.4375rem 0.75rem;
+  }
+  .avg-where p {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.90625rem;
+    line-height: 1.55;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  /* Positioned, so that the words for screen readers alone (absolute, in each
+     status) are cut off at the row's edge with their cards: outside it they
+     made the whole page wider than the screen. */
+  .avg-slides {
+    position: relative;
+    margin: 1.5rem calc(-1 * var(--gut)) 0;
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .avg-slides::-webkit-scrollbar {
+    display: none;
+  }
+  /* As wide as its cards, so the row keeps its room after the last one. */
+  .avg-slides ol {
+    display: flex;
+    gap: 0.75rem;
+    width: max-content;
+  }
+  .avg-slides li {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: min(77.5vw, 100vw - 2 * var(--gut));
+    padding: 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 1.25rem;
+    background: var(--color-panel);
+    scroll-snap-align: start;
+  }
+  .avg-slides h3 {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1;
+  }
+  .avg-slides h3 .kicker-sm {
+    font-size: 0.8125rem;
+  }
+  .avg-slides p {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.56;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .avg-slides .avg-sec {
+    margin-top: 0.375rem;
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    font-style: italic;
+    line-height: 1.32;
+    color: var(--lake);
+  }
+  .avg-slides [data-s='sold-out'] .avg-sec {
+    color: var(--muted);
+  }
+  .avg-few {
+    margin-top: 1.25rem;
+  }
+  .avg-few p {
+    margin-top: 0.375rem;
+  }
+  /* At the foot of its card, a space above its line in the longest one too. */
+  .avg-slides li > :has(+ .avg-do) {
+    margin-bottom: 1rem;
+  }
+  .avg-do {
+    margin-top: auto;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--rule);
+  }
+  .avg-slides .avg-k {
+    margin: 0 0 0.125rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--color-stone-text);
+  }
+  .avg-do b {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .avg-slides .avg-do p:last-child {
+    margin-top: 0.125rem;
+    line-height: 1.3;
+  }
+}
+
+/* On paper: the navy under the white words, and the board's pale ground. */
+@media print {
+  .avg-board,
+  .avg-chip,
+  .avg-deposit {
+    print-color-adjust: exact;
   }
 }

@@ -8,19 +8,6 @@ import type { JourneyBookingTag } from '@/components/pages/journeyStatus';
 
 export type StoryPhoto = { src: string; alt: string };
 
-/** A place the journeys sleep in, in this country, as the flyers name it. */
-export type StoryStay = {
-  /** 'Stresa & Lake Maggiore' */
-  name: string;
-  /** '2 nights' */
-  nights: string;
-  /** The journey's short name: 'Swiss Elegance'. */
-  journey: string;
-  /** The flyer's line for the stay: 'Where lakeside elegance meets Alpine beauty.' */
-  tagline: string;
-  photo: StoryPhoto;
-};
-
 export type StoryJourney = {
   slug: string;
   title: string;
@@ -75,7 +62,6 @@ export type StoryPlace = {
   country: string;
   tagline?: string;
   scene: StoryScene;
-  stays: StoryStay[];
   journeys: StoryJourney[];
   /**
    * Other addresses that land on this place: the catalog's own countries

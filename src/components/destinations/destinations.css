@@ -32,8 +32,8 @@
      reaches the scroll padding (the header and 1.5rem) just as the name
      settles: that is where /destinations#italy lands. */
   --dz-x: calc(var(--dz-h) * var(--dz-rest) + 1.5rem);
-  /* The details: the column of words, the row of photographs after it. The
-     row shows this many whole cards and half of the next, which says that
+  /* The details: the column of words, the journeys' cards after it. A row of
+     them shows this many whole cards and half of the next, which says that
      there are more: a card cut off by a hair's breadth at the screen's edge
      looked like a mistake (the user's note of 26 December 2026). */
   --dz-side: var(--gut);
@@ -47,6 +47,8 @@
      in the details of a phone: clear of Close beside it. */
   --dz-room: min(74vw, 100vw - 2 * var(--dz-side) - 4rem);
   --dz-hroom: calc(100vw - 2 * var(--dz-side) - 7.5rem);
+  /* The small dot between two facts. */
+  --dz-pt: 0.15625rem;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -57,6 +59,12 @@
   .dz-story {
     --dz-h: calc(100lvh - var(--nav-h-compact));
     --dz-hs: calc(100svh - var(--nav-h-compact));
+  }
+}
+/* Beside the words of a small window, two and a half would be slivers. */
+@media (min-width: 900px) and (max-width: 1023.98px) and (min-aspect-ratio: 4/5) {
+  .dz-story {
+    --dz-n: 1;
   }
 }
 @media (min-width: 2100px) {
@@ -79,7 +87,7 @@ html:has(.dz-story) {
   scroll-behavior: auto;
 }
 /* A country's details open: the page holds still under them (SmoothScroll
-   stops as well), and the wheel moves the row of photographs instead. Not
+   stops as well), and the wheel moves the row of cards instead. Not
    under a finger: a stroke up or down closes them and goes on (PlaceStory). */
 html[data-dz-open] {
   overflow: hidden;
@@ -340,8 +348,8 @@ html[data-dz-open] .dz-scroll {
   );
 }
 
-/* The details: the heading where the name lands, the words, the journeys,
-   and the row of photographs bleeding off the right edge. */
+/* The details: the heading where the name lands, the words and the journeys
+   at the left, in the middle of the height; the journeys' cards beside them. */
 .dz-detail {
   position: absolute;
   left: 0;
@@ -352,7 +360,7 @@ html[data-dz-open] .dz-scroll {
   display: grid;
   grid-template-columns: var(--dz-colw) minmax(0, 1fr);
   column-gap: var(--dz-colgap);
-  align-items: start;
+  align-items: center;
   /* In the middle of the stage; on a low window, where the row would then
      reach up to Close, just under it (`safe`: into the margin below). */
   align-content: center;
@@ -369,6 +377,10 @@ html[data-dz-open] .dz-scroll {
   margin: 0;
   font-size: clamp(2.125rem, 3.1vw, 3.75rem);
   opacity: 0.001;
+}
+/* Measured as boxes of their own, as the name's lines are (PlaceStory). */
+.dz-h .dz-ln {
+  display: inline-block;
 }
 .dz-h:focus {
   outline: none;
@@ -421,6 +433,7 @@ html[data-dz-open] .dz-scroll {
   font-family: var(--serif);
   font-size: clamp(1.125rem, 1.15vw, 1.3125rem);
   line-height: 1.2;
+  text-wrap: balance;
   transition: color 0.3s var(--ease);
 }
 /* Hover colours only where there is a pointer to hover with: after a tap on
@@ -430,25 +443,37 @@ html[data-dz-open] .dz-scroll {
     color: var(--sky);
   }
 }
-.dz-j-facts {
+.dz-j-facts,
+.dz-card-f {
+  --dz-sep: calc(var(--dz-pt) + 0.875rem);
   display: flex;
   flex-wrap: wrap;
   gap: 0.125rem 0;
+  margin-left: calc(var(--dz-sep) * -1);
+  clip-path: inset(0 0 0 var(--dz-sep));
+}
+.dz-j-facts {
   font-family: var(--sans);
   font-size: 0.8125rem;
   line-height: 1.45;
   color: #dbe5eb;
 }
-/* The separator trails the fact before it, so a wrapped line never opens
-   with one: the round bullet of the journey cards (Marc's review of December
-   2026), drawn at one size with the same space before and after it. A fact
-   that is left out (a rate not yet set) takes its bullet with it. */
-.dz-j-facts > span:not(:last-child)::after {
+/* The separator, in the list and on the cards beside it: the small dot of the
+   cards (.dz-dot), with the same space before and after it. It stands in the room before its fact, and
+   where the fact opens a line that room lies outside the column and is cut
+   off, dot and all, so a line neither ends nor opens with one. A fact that is
+   left out (a rate not yet set) takes its dot with it. */
+.dz-j-facts > span,
+.dz-card-f > span {
+  padding-left: var(--dz-sep);
+}
+.dz-j-facts > span:not(:first-child)::before,
+.dz-card-f > span:not(:first-child)::before {
   content: '';
   display: inline-block;
-  width: 0.3125rem;
-  height: 0.3125rem;
-  margin: 0 0.5rem;
+  width: var(--dz-pt);
+  height: var(--dz-pt);
+  margin: 0 0.4375rem 0 calc(0.4375rem - var(--dz-sep));
   border-radius: 50%;
   background: currentColor;
   vertical-align: middle;
@@ -485,10 +510,10 @@ html[data-dz-open] .dz-scroll {
   }
 }
 
-/* The row of photographs: a sideways scroller bleeding off the right edge,
-   clipped at its left, so no card ever passes under the words. At its end the
-   last cards stand whole, the first of them at the row's start, with room
-   after them. */
+/* The journeys' cards. Several are a row, a sideways scroller bleeding off
+   the right edge, clipped at its left, so no card ever passes under the
+   words. At its end the last cards stand whole, the first of them at the
+   row's start, with room after them. */
 .dz-cards {
   position: relative;
   min-width: 0;
@@ -521,21 +546,36 @@ html[data-dz-open] .dz-scroll {
     0 0;
   list-style: none;
 }
+/* A journey's card, on the one navy of every journey card on the site (Marc's
+   review of December 2026: "in the same color (dark navy blue)"): the
+   photograph, the words, and one bottom line with the booking status at its
+   left and the button at its right (the review of 24 December 2026). On the
+   navy the water-blue label reads at 7.9:1, the name in white at 13.8:1 and
+   the line under it at 10.7:1. A hairline keeps the card's edge where the
+   darkened photograph behind the row is as deep as the navy. */
 .dz-card {
+  --card-pad: 1.125rem;
   flex: none;
   width: var(--dz-cw);
   overflow: hidden;
-  border-radius: 0.625rem;
-  /* The stays take cobalt, blue and azure in turn (card-tones.css,
-     `data-tone` from PlaceStory); their words follow each one below. The
-     journey cards are navy (.dz-card-j, below). */
-  background: var(--card-cobalt);
+  border-radius: 1rem;
+  background: var(--color-navy);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  container: dz-card / inline-size;
 }
-.dz-card figure {
-  margin: 0;
+.dz-card-a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #fff;
+  text-decoration: none;
+}
+.hc .dz-card-a {
+  color: #fff;
 }
 .dz-card-img {
   position: relative;
+  flex: none;
   display: block;
   /* Said outright: the greatest height below would otherwise narrow the
      photograph as well, through its ratio. */
@@ -543,7 +583,7 @@ html[data-dz-open] .dz-scroll {
   aspect-ratio: 3 / 2;
   /* On a low, wide window the photographs give way, all by as much, so the
      words under them and the foot of the row stand inside the stage. */
-  max-height: calc(var(--dz-hs) * 0.6 - 10.5rem);
+  max-height: calc(var(--dz-hs) * 0.6 - 12rem);
   overflow: hidden;
   background: var(--deep);
 }
@@ -551,9 +591,10 @@ html[data-dz-open] .dz-scroll {
   object-fit: cover;
 }
 .dz-card-cap {
-  display: grid;
-  gap: 0.375rem;
-  padding: 0.875rem 1rem 1.0625rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem var(--card-pad) 1.125rem;
 }
 .dz-card-k {
   font-family: var(--sans);
@@ -562,111 +603,138 @@ html[data-dz-open] .dz-scroll {
   line-height: 1.35;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  text-wrap: balance;
   color: var(--sky);
 }
 .dz-card-t {
+  margin-top: 0.4375rem;
   font-family: var(--serif);
-  font-size: clamp(1.125rem, 1.2vw, 1.375rem);
-  line-height: 1.2;
+  font-size: clamp(1.25rem, 1.5vw, 1.625rem);
+  line-height: 1.14;
   text-wrap: pretty;
   color: #fff;
 }
 .dz-card-f {
+  margin-top: 0.75rem;
   font-family: var(--sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: #dbe5eb;
   text-wrap: pretty;
 }
-/* On a laptop the cards are wide enough for larger words. A low window keeps
-   the smaller ones: Italy's longest card would not fit the stage there. */
-@media (min-width: 1100px) and (min-height: 40em) {
-  .dz-card-f {
-    font-size: 0.9375rem;
-  }
-}
-.dz-card-a {
-  display: block;
-  height: 100%;
-  color: #fff;
-  text-decoration: none;
-}
-.hc .dz-card-a {
-  color: #fff;
-}
-.dz-card-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-@media (hover: hover) {
-  .dz-card-a:hover .dz-card-t {
-    color: var(--sky);
-  }
-}
-/* A white ring, as on the journey cards: the page's acqua ring is under 3:1
-   on the azure card. */
-.dz-card-a:focus-visible {
-  outline-color: #fff;
-  outline-offset: -0.25rem;
-  border-radius: 0.625rem;
-}
-/* All three cards: ice-blue labels (5.7:1 on the cobalt, 5.2:1 on the blue,
-   4.5:1 on the azure). The blue card's lines in white at 90% (5.2:1), the
-   azure card's at 95% (4.9:1). */
-.dz-card[data-tone='blue'] {
-  background: var(--card-blue);
-}
-.dz-card[data-tone='azure'] {
-  background: var(--card-azure);
-}
-.dz-card[data-tone='cobalt'] .dz-card-k,
-.dz-card[data-tone='blue'] .dz-card-k,
-.dz-card[data-tone='azure'] .dz-card-k {
-  color: var(--card-blue-label);
-}
-.dz-card[data-tone='blue'] .dz-card-f {
-  color: rgb(255 255 255 / 0.9);
-}
-.dz-card[data-tone='azure'] .dz-card-f {
-  color: rgb(255 255 255 / 0.95);
-}
-@media (hover: hover) {
-  .dz-card[data-tone='cobalt'] .dz-card-a:hover .dz-card-t,
-  .dz-card[data-tone='blue'] .dz-card-a:hover .dz-card-t,
-  .dz-card[data-tone='azure'] .dz-card-a:hover .dz-card-t {
-    color: var(--card-blue-label);
-  }
-}
-/* The journey cards: the one navy of every journey card on the site (Marc's
-   review of December 2026: the cards "in the same color (dark navy blue)"),
-   not one of the three blues the stays take in turn. On it the water-blue
-   label reads at 7.9:1, the name in white at 13.8:1 and the line under it
-   at 10.7:1. A hairline keeps the card's edge where the darkened photograph
-   behind the row is as deep as the navy. */
-.dz-card-j {
-  background: var(--color-navy);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
-}
-/* The round bullet between the parts of a journey card's line, as on the
-   journey cards: drawn, so it is one size on every screen, with a space on
-   each side of it. */
+/* The small dot between the parts of a line: drawn, so it is one size on
+   every screen, with a space on each side of it. */
 .dz-dot {
   display: inline-block;
-  width: 0.3125rem;
-  height: 0.3125rem;
-  margin: 0 0.125rem;
+  width: var(--dz-pt);
+  height: var(--dz-pt);
+  margin: 0 0.0625rem;
   border-radius: 50%;
   background: currentColor;
   font-size: 0;
   vertical-align: middle;
+}
+/* The bottom line of every card. A status too long to share it (Guaranteed
+   with Limited Availability, on a narrow card) has the line above the button. */
+.dz-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 0.75rem;
+  padding: 0.75rem var(--card-pad);
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.dz-card-foot .kicker-sm {
+  font-weight: 500;
+}
+.dz-card-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.dz-card-go .dz-arrow {
+  width: 0.875rem;
+  height: auto;
+}
+@media (hover: hover) {
+  .dz-card-a:hover .dz-card-go {
+    border-color: var(--color-brand-deep);
+    background: var(--color-brand-deep);
+    color: #fff;
+  }
+}
+/* A white ring, as on the journey cards. */
+.dz-card-a:focus-visible {
+  outline-color: #fff;
+  outline-offset: -0.25rem;
+  border-radius: 1rem;
+}
+/* A country of one journey: its card alone, larger, in the middle of the
+   space beside the words, with a soft shadow in place of the hairline (the
+   review of 24 December 2026). */
+.dz-detail[data-one] {
+  --dz-cw: clamp(20rem, 32vw, 36rem);
+}
+.dz-detail[data-one] .dz-cards {
+  margin-left: calc(-1 * var(--dz-colgap));
+}
+.dz-detail[data-one] .dz-scroll {
+  overflow: visible;
+}
+.dz-detail[data-one] .dz-row {
+  justify-content: center;
+  width: auto;
+  padding: 0;
+}
+.dz-detail[data-one] .dz-card {
+  --card-pad: clamp(1.125rem, 1.6vw, 1.75rem);
+  box-shadow: 0 1.25rem 3rem rgb(5 16 24 / 0.44);
+}
+.dz-detail[data-one] .dz-card-img {
+  aspect-ratio: 17 / 10;
+  max-height: calc(var(--dz-hs) - 21.5rem);
+}
+/* Never wider than the room beside the words, where the reader's text is set
+   larger. */
+@media (min-width: 700px) {
+  .dz-detail[data-one] .dz-card {
+    max-width: calc(100% - var(--dz-side));
+  }
+}
+.dz-detail[data-one] .dz-card-cap {
+  padding-block: 1.25rem 1.375rem;
+}
+.dz-detail[data-one] .dz-card-t {
+  margin-top: 0.5rem;
+  font-size: clamp(1.5rem, 1.95vw, 2.125rem);
+  line-height: 1.12;
+}
+.dz-detail[data-one] .dz-card-f {
+  font-size: 0.9375rem;
+}
+.dz-detail[data-one] .dz-card-foot {
+  padding-block: 0.8125rem;
+}
+.dz-detail[data-one] .dz-card-go {
+  min-height: 2.625rem;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
 }
 /* Under the row: how far it has travelled, and a button each way (the user's
    note of 26 December 2026), the site's solid white disc arrows. They stand at
@@ -753,7 +821,7 @@ html[data-dz-open] .dz-scroll {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  min-height: 2.75rem;
+  min-height: 2.625rem;
   padding: 0 1.125rem;
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 999px;
@@ -770,6 +838,14 @@ html[data-dz-open] .dz-scroll {
     opacity 0.4s var(--ease),
     background-color 0.3s var(--ease),
     border-color 0.3s var(--ease);
+}
+/* A finger's 44px, however low the pill. */
+.dz-shut::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  transform: translateY(-50%);
 }
 .dz-place[data-open] .dz-shut {
   opacity: 1;
@@ -813,7 +889,12 @@ html[data-dz-open] .dz-scroll {
   position: relative;
   height: 100%;
 }
-.hc .dz-see {
+/* The focus of a reader who scrolled on, on its way to the pill (PlaceStory):
+   there is nothing here to press, so no ring round the whole stage. */
+.dz-ui-in:focus {
+  outline: none;
+}
+.hc .btn.dz-see {
   position: absolute;
   left: 50%;
   bottom: clamp(1.75rem, 6.5vh, 3.75rem);
@@ -904,7 +985,7 @@ html[data-dz-open] .dz-scroll {
    "Coming soon" on a pill at its top and the words over a shade at its foot:
    the place's name in the serif, its journey in small capitals, its line,
    and "Notify me" (its link covers the card). Their own class, `.dz-sc`:
-   the open places' stay and journey cards above are `.dz-card`, untouched.
+   the open places' journey cards above are `.dz-card`, untouched.
    A card keeps its shape and grows only where its words need more room (a
    narrow phone); the cards of a row stand the same height. */
 .dz-soon {
@@ -970,9 +1051,7 @@ html[data-dz-open] .dz-scroll {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background:
-    linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%),
-    linear-gradient(0deg, rgb(10 34 50 / 0.92) 0%, rgb(10 34 50 / 0.66) 40%, rgb(10 34 50 / 0) 70%);
+  background: linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%);
 }
 .dz-sc .chip {
   position: absolute;
@@ -1000,7 +1079,27 @@ html[data-dz-open] .dz-scroll {
   background: var(--sky);
 }
 .dz-sc .body {
-  padding: clamp(1.25rem, 1.6vw, 1.75rem);
+  --pad: clamp(1.25rem, 1.6vw, 1.75rem);
+  padding: var(--pad);
+}
+/* Over the photograph (everywhere but on a phone) the shade belongs to the
+   words: it begins a step above the place's name and is at its full strength
+   behind the journey's small line, so a longer name or line, or larger
+   letters, take it up with them and the photograph above stays bright. The
+   room it needs above the name adds nothing to the card's height. */
+@media (min-width: 640.02px) {
+  .dz-sc .body {
+    --rise: 3.25rem;
+    margin-top: calc(var(--rise) * -1);
+    padding-top: calc(var(--pad) + var(--rise));
+    border-radius: 0 0 1rem 1rem;
+    background: linear-gradient(
+      0deg,
+      rgb(10 34 50 / 0.92) 0%,
+      rgb(10 34 50 / 0.75) calc(100% - var(--rise) - var(--pad) - 2.25rem),
+      rgb(10 34 50 / 0) 100%
+    );
+  }
 }
 .dz-sc h3 {
   margin: 0;
@@ -1134,8 +1233,10 @@ html[data-dz-open] .dz-scroll {
   }
 }
 /* However many cards there are, each keeps a quarter of the row on a laptop
-   and a half on a tablet, as when there were four, and a row that is not
-   full stands centred under the heading. A phone keeps its swiped row
+   and a half on an upright tablet, as when there were four, and a row that is
+   not full stands centred under the heading. A tablet held sideways and a
+   narrow window have three across: a quarter there is so narrow that the
+   words would cover most of the photograph. A phone keeps its swiped row
    below. */
 @media (min-width: 640.02px) {
   .dz-soon {
@@ -1145,6 +1246,11 @@ html[data-dz-open] .dz-scroll {
   }
   .dz-soon > li {
     flex: 0 0 calc((100% - 3 * clamp(1rem, 1.6vw, 1.75rem)) / 4);
+  }
+}
+@media (min-width: 640.02px) and (max-width: 1239.98px) {
+  .dz-soon > li {
+    flex-basis: calc((100% - 2 * clamp(1rem, 1.6vw, 1.75rem)) / 3);
   }
 }
 @media (min-width: 640.02px) and (max-width: 1099.98px) {
@@ -1218,16 +1324,6 @@ html[data-dz-open] .dz-scroll {
   }
 }
 
-/* Held sideways, a phone keeps the words over the photograph: a deeper shade
-   behind the route's small line. */
-@media (min-width: 640.02px) and (orientation: landscape) and (max-height: 500px) {
-  .dz-sc .shade {
-    background:
-      linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%),
-      linear-gradient(0deg, rgb(10 34 50 / 0.92) 0%, rgb(10 34 50 / 0.8) 40%, rgb(10 34 50 / 0) 74%);
-  }
-}
-
 /* -- 04 Closing ---------------------------------------------------------- */
 /* Under the page's own class, so these win over the shared band's rules in
    home.css (.hc-circle h2, .hc .ctarow) whichever stylesheet loads last. */
@@ -1259,8 +1355,8 @@ html[data-dz-open] .dz-scroll {
 
 /* -- Smaller screens ----------------------------------------------------- */
 /* A tablet held upright and anything narrower: the words above, the row of
-   photographs beneath them, from edge to edge of the screen, its cards coming
-   to rest at the gutter. */
+   cards beneath them, from edge to edge of the screen, its cards coming to
+   rest at the gutter. */
 @media (max-width: 899px), (max-aspect-ratio: 4/5) {
   .dz-story {
     --dz-cw: min(70vw, 21rem);
@@ -1289,7 +1385,7 @@ html[data-dz-open] .dz-scroll {
   /* As tall as leaves room for Italy's list of journeys above the row, the
      longest, on a tablet with its browser's bars around the page. */
   .dz-card-img {
-    max-height: calc(var(--dz-hs) - 44rem);
+    max-height: calc(var(--dz-hs) - 46rem);
   }
   .dz-foot {
     margin-top: 1rem;
@@ -1309,11 +1405,13 @@ html[data-dz-open] .dz-scroll {
   }
 }
 @media (max-width: 600px) {
-  /* On a phone the journeys are the first cards of the row; the words keep to
-     the country's name and its line. The name takes the width, and the
-     progress line, which it would cross, is left out. */
+  /* On a phone the words are the country's name alone, on one line and level
+     with Close; its journeys are the cards under it (the review of 24 December
+     2026). The progress line, which the name would cross, is left out. */
   .dz-js,
-  .dz-rail {
+  .dz-tl,
+  .dz-rail,
+  .dz-place[data-lines] .dz-h .dz-br {
     display: none;
   }
   .dz .dz-close .in > p {
@@ -1323,10 +1421,7 @@ html[data-dz-open] .dz-scroll {
     --dz-room: calc(100vw - 2 * var(--dz-side));
   }
   .dz-h {
-    font-size: min(2.25rem, calc(var(--dz-hroom) / var(--dz-em)));
-  }
-  .dz-tl {
-    font-size: 1.1875rem;
+    font-size: min(1.75rem, calc(var(--dz-hroom) / var(--dz-hem)));
   }
   .dz-next h2 {
     font-size: 2.125rem;
@@ -1334,14 +1429,14 @@ html[data-dz-open] .dz-scroll {
 }
 /* A phone held upright, and any narrow window too low for the list of
    journeys and the row together. The words start at the top, level with Close,
-   and the row has the rest of the screen: on a phone one card across it and
-   the edge of the next, coming to rest at the margin, the journeys before the
-   stays, since they are what leads on. The cards are as tall as the one with
-   the most words, and in the others the photograph takes what is left. */
+   and the cards have the rest of the screen, one across it and, of a row, the
+   edge of the next, coming to rest at the margin. The cards are as tall as the
+   one with the most words, and in the others the photograph takes what is
+   left. */
 @media (max-width: 600px) and (orientation: portrait),
   (max-width: 899px) and (min-height: 31.251em) and (max-height: 56.25em) and (prefers-reduced-motion: no-preference) {
   .dz-story {
-    --dz-cw: min(80vw, 21rem);
+    --dz-cw: min(84vw, 23rem);
   }
   .dz-js {
     display: none;
@@ -1374,27 +1469,40 @@ html[data-dz-open] .dz-scroll {
     width: 44px;
     height: 44px;
   }
-  .dz-card-j {
-    order: -1;
-  }
-  .dz-card > figure,
-  .dz-card-a {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-  .dz-card-img {
+  .dz-card-img,
+  .dz-detail[data-one] .dz-card-img {
     flex: 1 1 calc(var(--dz-cw) * 2 / 3);
     min-height: 4rem;
     max-height: none;
     aspect-ratio: auto;
   }
+  .dz-card-t {
+    font-size: 1.4375rem;
+  }
 }
-/* From 360px the cards leave a little more of the next one in sight, and the
-   line and the buttons under Italy's, the tallest, their place on the screen. */
-@media (min-width: 360px) and (max-width: 600px) and (orientation: portrait) {
-  .dz-story {
-    --dz-cw: min(76vw, 21rem);
+/* A phone held upright: under the header one line with the name and a smaller
+   Close, both on its middle, 30px down, and the cards 18px below it. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .dz-detail {
+    row-gap: clamp(1.75rem, 5.6vh, 2.375rem);
+    padding-top: 1.25rem;
+    padding-bottom: 1rem;
+  }
+  /* A name set smaller to clear Close keeps to the line's middle. */
+  .dz-copy {
+    display: grid;
+    align-content: center;
+    min-height: 1.25rem;
+  }
+  .hc .dz-shut {
+    top: 0.8125rem;
+    gap: 0.5rem;
+    min-height: 2.125rem;
+    padding: 0 0.875rem;
+  }
+  .dz-shut svg {
+    width: 0.6875rem;
+    height: 0.6875rem;
   }
 }
 /* From 640px two whole cards stand across the screen and a quarter of the
@@ -1422,51 +1530,132 @@ html[data-dz-open] .dz-scroll {
 /* A tablet held sideways (1024 × 768), or a window as narrow: the cards beside
    the words are at their narrowest and their own words run longest, so their
    photographs give way sooner. */
-@media (min-width: 900px) and (max-width: 1099px) and (min-aspect-ratio: 4/5) {
+@media (min-width: 1024px) and (max-width: 1099px) and (min-aspect-ratio: 4/5) {
   .dz-card-img {
-    max-height: calc(var(--dz-hs) * 0.6 - 14rem);
+    max-height: calc(var(--dz-hs) * 0.6 - 15rem);
   }
 }
 /* A short phone held upright (320 × 568), or a window as low: slimmer margins,
-   and the words and the row a little closer, so that Italy's details, the
-   longest, clear the header and the bottom edge. Since Italy gained The Soul
-   of Sicily (27 Nov 2026) its row fills the stage, and the country's line ran
-   under Close: on this screen the heading stands alone above the row, beside
-   Close. So it does on the narrowest phones (280 pixels), where the cards'
-   words run longest. */
+   so that Italy's row, the tallest, and the foot under it clear the bottom
+   edge, and the name alone beside Close. So it is on the narrowest phones (280
+   pixels), where the cards' words run longest. */
 @media (prefers-reduced-motion: no-preference) and (max-width: 899px) and (min-height: 31.251em) and (max-height: 40em),
   (prefers-reduced-motion: no-preference) and (max-width: 19.99em) and (min-height: 31.251em) and (max-height: 47.5em) {
   .dz-detail {
     row-gap: 1.5rem;
-    padding-top: 1.125rem;
     padding-bottom: 0.75rem;
-  }
-  .hc .dz-shut {
-    top: 0.75rem;
   }
   .dz-tl {
     display: none;
   }
-  .dz-h {
-    font-size: min(2rem, calc(var(--dz-hroom) / var(--dz-em)));
-  }
-  /* A name set smaller to clear Close (Switzerland) takes as much height as
-     the others, or the row would come up to the button. */
-  .dz-copy {
-    display: grid;
-    align-content: center;
-    min-height: 1.4375rem;
-  }
   .dz-foot {
     margin-top: 0.75rem;
+  }
+}
+/* A country of one journey, on a phone or a narrow window: its card as wide as
+   the page's margins allow. */
+@media (max-width: 699.98px) {
+  .dz-detail[data-one] {
+    --dz-cw: calc(100vw - 2 * var(--dz-side));
+  }
+  .dz-detail[data-one] .dz-cards {
+    margin-left: 0;
+  }
+  .dz-detail[data-one] .dz-card {
+    width: 100%;
+  }
+  .dz-detail[data-one] .dz-row {
+    justify-content: flex-start;
+    padding-inline: var(--dz-side);
+  }
+  .dz-detail[data-one] .dz-card-cap {
+    padding-block: 1rem 1.125rem;
+  }
+  .dz-detail[data-one] .dz-card-f {
+    font-size: 0.875rem;
+  }
+  .dz-detail[data-one] .dz-card-foot {
+    padding-block: 0.75rem;
+  }
+  .dz-detail[data-one] .dz-card-go {
+    min-height: 2.25rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+  }
+}
+/* On a tablet held upright, and a window as narrow, it stands beside the words
+   as on a laptop, both in the middle of the height. With the reader's text set
+   larger the words keep to 42% of the width, the country's name on its one
+   line there. */
+@media (min-width: 700px) and (max-width: 899px), (min-width: 700px) and (max-aspect-ratio: 4/5) {
+  .dz-detail[data-one] {
+    --dz-cw: clamp(19rem, 44vw, 30rem);
+    grid-template-columns: min(clamp(15rem, 30vw, 22rem), 42vw) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-content: center;
+    padding: 0 0 0 var(--dz-side);
+  }
+  .dz-detail[data-one] .dz-h {
+    font-size: min(clamp(2.125rem, 3.1vw, 3.75rem), calc(42vw / var(--dz-hem)));
+  }
+  .dz-detail[data-one] .dz-copy {
+    padding-right: 0;
+  }
+  .dz-detail[data-one] .dz-tl,
+  .dz-detail[data-one] .dz-js {
+    display: block;
+  }
+  .dz-detail[data-one] .dz-cards {
+    align-self: center;
+  }
+  .dz-detail[data-one] .dz-scroll {
+    margin-left: 0;
+  }
+  /* In a low window the photograph ends under Close. */
+  .dz-detail[data-one] .dz-card-img {
+    flex: none;
+    min-height: 0;
+    max-height: calc(var(--dz-hs) - 24.25rem);
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* On a narrow card (the row on a phone under 390 pixels, a small tablet or a
+   small laptop) the status and the button still share the bottom line: the
+   button without its arrow, the status set closer. */
+@container dz-card (width < 20.4rem) {
+  .dz-card-foot {
+    column-gap: 0.5rem;
+  }
+  .dz-card-go,
+  .dz-detail[data-one] .dz-card-go {
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+  .dz-card-go .dz-arrow {
+    display: none;
+  }
+  .dz-card-foot .kicker-sm {
+    letter-spacing: 0.04em;
+  }
+}
+/* The narrowest, beside the words of a tablet held sideways (1024 pixels) and
+   on the smallest phones: slimmer margins as well. */
+@container dz-card (width < 17rem) {
+  .dz-card-cap,
+  .dz-card-foot {
+    --card-pad: 1rem;
+  }
+  .dz-card-go {
+    padding: 0 0.625rem;
   }
 }
 
 /* -- In the flow: reduced motion, and a very short screen ---------------- */
 /* Nothing pinned and nothing moving by itself: each country is its photograph
    with its name (the land still in front of it), then its details, in the
-   flow, its row of photographs moved by hand, by the arrow keys or by the
-   buttons under it. For readers who ask for less motion, and on a screen too
+   flow, its row of cards moved by hand, by the arrow keys or by the buttons
+   under it. For readers who ask for less motion, and on a screen too
    short for a country's details to stand in the stage, down to the buttons
    under the row: a phone held sideways, a very small one, a low window
    (PlaceStory reads the same query). The heights are in em, 500, 600 and 640
@@ -1517,7 +1706,8 @@ html[data-dz-open] .dz-scroll {
     overflow: hidden;
     overflow: clip;
   }
-  .dz-detail {
+  .dz-detail,
+  .dz-detail[data-one] {
     position: relative;
     height: auto;
     padding-top: clamp(2.5rem, 5vw, 4.5rem);
@@ -1529,7 +1719,8 @@ html[data-dz-open] .dz-scroll {
   .dz-cards {
     opacity: 1;
   }
-  .dz-card-img {
+  .dz-card-img,
+  .dz-detail[data-one] .dz-card-img {
     max-height: none;
   }
   .hc .btn.dz-hear {

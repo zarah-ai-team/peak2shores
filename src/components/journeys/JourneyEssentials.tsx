@@ -50,7 +50,8 @@ const topics: { t: string; d: string; icon: RateIconName }[] = [
  * below, hairlines between), and beneath it the band "Download the journey
  * flyer", which gives the journey's PDF flyer for an email (FlyerForm), in
  * place of "The PDF guide – coming soon" (the client's list of 21 December
- * 2026, B3; its "Coming soon" label went with A4). Until a journey's flyer
+ * 2026, B3; its "Coming soon" label went with A4); the hero offers the same
+ * PDF without one (JyHero, 26 December 2026). Until a journey's flyer
  * is listed in lib/flyerLinks (the list /api/subscribe reads too), the band
  * takes the email and promises the flyer once it is ready. Scoped to `.jy`;
  * the styles are journey-rates.css's.

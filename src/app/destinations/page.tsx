@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import '@/components/home/home.css';
-import '@/components/journeys/card-tones.css';
 import '@/components/destinations/destinations.css';
 import { PlaceStory } from '@/components/destinations/PlaceStory';
 import { SoonCards, type SoonCard } from '@/components/destinations/SoonCards';
@@ -12,7 +11,6 @@ import {
   type StoryPlace,
   type StoryScene,
 } from '@/components/destinations/story';
-import { placePhotos } from '@/components/journeys/placePhotos';
 import { journeyBookingTag } from '@/components/pages/journeyStatus';
 import { placesToCome } from '@/lib/comingPlaces';
 import {
@@ -50,7 +48,7 @@ export const revalidate = 3600;
  *
  * 1. Open for booking now: the countries the journeys go to, starting with
  *    the first country on the first screen (the owner's note of 18 Nov 2026).
- *    "See details" opens each one's journeys and the places they stay.
+ *    "See details" opens each one's journeys, a card to each.
  * 2. More to come: a short heading with one line under it, then the
  *    destinations of the journeys in the making as a row of cards (the
  *    user's note of 10 December 2026: the story for the destinations open
@@ -80,8 +78,7 @@ export default async function DestinationsPage() {
 
       {/* Open for booking now: the countries as one story, opening the page
           on the first of them. Each photograph slides up with the last, the
-          country's name rising from behind its land; then its journeys and
-          the places they stay. */}
+          country's name rising from behind its land; then its journeys. */}
       <h2 className="sr-only">Open for booking now</h2>
       <PlaceStory places={open} lead />
 
@@ -147,9 +144,7 @@ export default async function DestinationsPage() {
 
 /** A destination of the page: one or more of the catalog's countries, and its journeys. */
 type OpenPlace = Destination & {
-  /** The catalog's countries it gathers. */
-  countries: string[];
-  /** Their own addresses, other than the place's (the site menu links to them). */
+  /** The countries' own addresses, other than the place's (the site menu links to them). */
   aliases: string[];
 };
 
@@ -160,13 +155,11 @@ function openPlaces(catalog: Destination[]): OpenPlace[] {
     const group = destinationGroupOf(dest.country) ?? {
       slug: dest.slug,
       country: dest.country,
-      countries: [dest.country],
     };
     const place = places.get(group.slug) ?? {
       ...dest,
       slug: group.slug,
       country: group.country,
-      countries: group.countries,
       regions: [],
       journeys: [],
       aliases: [],
@@ -178,13 +171,21 @@ function openPlaces(catalog: Destination[]): OpenPlace[] {
     places.set(group.slug, place);
   }
   const rank = destinationRank;
+  /** Whether a journey goes to more than one of the page's destinations. */
+  const shared = ({ slug }: { slug: string }) =>
+    [...places.values()].filter((place) => place.journeys.some((j) => j.slug === slug)).length > 1;
   return [...places.values()]
     .filter((place) => place.journeys.length > 0)
     .sort((a, b) => rank(a.slug) - rank(b.slug))
     .map((place) => ({
       ...place,
-      // Each country's journeys in Marc's order, as on the Journeys page.
-      journeys: [...place.journeys].sort((a, b) => journeyRank(a.slug) - journeyRank(b.slug)),
+      // The country's own journeys first, then the ones it shares with another
+      // (Italy opens on Italy Uncovered, not on Lucerne to Milan), each in
+      // Marc's order, as on the Journeys page.
+      journeys: [...place.journeys].sort(
+        (a, b) =>
+          Number(shared(a)) - Number(shared(b)) || journeyRank(a.slug) - journeyRank(b.slug),
+      ),
     }));
 }
 
@@ -199,56 +200,19 @@ const TAGLINE: Record<string, string> = {
   // remarkable countries while enjoying the comfort and elegance of three
   // exceptional retreats").
   'southern-africa': 'Four countries, three exceptional retreats.',
-  // The client's own sentence about the country, word for word: the first of
-  // the journey's introduction in the copy document of 5 December 2026 (page
-  // 83). A draft, like all of China's text, until Marc signs it off.
-  china: 'Few destinations hold such a sweep of history, culture and ambition as China.',
+  // Marc's words for the country, from his introduction to the journey (his
+  // review of 26 December 2026).
+  china: 'A country where past and present are beautifully intertwined.',
 };
 
 /**
- * Which country each stop of a journey that crosses a border lies in. A
- * journey whose countries all lie in one destination (Italy Uncovered; The
- * Rhythm of Southern Africa) needs no entry: all its stops are there. This
- * only decides under which country a place is shown; its name, nights and
- * photograph come from the catalog.
+ * Another photograph for a journey's card here, where it stands alone and
+ * large: Victoria Falls from the air, in blue and green, for the gray curtain
+ * of spray on the journey's own card.
  */
-const STOP_COUNTRY: Record<string, string> = {
-  Lucerne: 'Switzerland',
-  Grindelwald: 'Switzerland',
-  Montreux: 'Switzerland',
-  Zermatt: 'Switzerland',
-  Stresa: 'Italy',
-  Milan: 'Italy',
-  Venice: 'Italy',
-  Rovinj: 'Croatia',
-  Split: 'Croatia',
-  Hvar: 'Croatia',
-  Dubrovnik: 'Croatia',
+const CARD_PHOTO: Partial<Record<string, MediaKey>> = {
+  'rhythm-of-southern-africa': 'dr-zimbabwe-victoria-falls-aerial',
 };
-
-/**
- * A place whose photograph Marc has named for everything to do with it, shown
- * ahead of its stay's own: Lake Garda takes his panorama of Sirmione (his
- * review of December 2026, paragraph 1121: "the hero picture for all Lake
- * Garda related campaigns"). Keyed by the route's name for the place.
- * Lecce keeps its own Piazza del Duomo: its stay's photograph is Polignano a
- * Mare, a town on the way there, which would mislabel the card.
- */
-const LEAD_PHOTO: Record<string, MediaKey> = {
-  'Lake Garda': 'dr-italy-sirmione-lake-garda-aerial',
-  Lecce: 'dv-lecce',
-  'Greater Kruger': 'sa-kapama',
-};
-
-/**
- * Journeys whose place cards carry Marc's line for the chapter (the part's
- * `subtitle`) rather than the stay's own line. The Adriatic Collection's stay
- * lines became "3 nights at <hotel>" when its chapter heads were set as the
- * other journeys' are, which only repeats the nights printed above the place's
- * name; its four places each have a chapter to themselves, so the chapter's
- * line is the place's, as the cards read before.
- */
-const CHAPTER_LINE = new Set(['adriatic-collection']);
 
 /** A journey's short name, as in the site menu: its title up to the first comma or colon. */
 const shortName = (title: string) => title.split(/[,:]/)[0].trim();
@@ -284,9 +248,9 @@ function sceneFor(place: Destination): StoryScene {
 
 /**
  * One destination for the story, from the catalog: the journeys that go
- * there, and the places they sleep in that lie there (in route order, with
- * their nights and the stay's own photograph, or the route's photograph of
- * the place), each photograph shown once in the country's view.
+ * there, each with a photograph shown once in the country's view. The journeys
+ * alone, since the review of 24 December 2026: the places they stay had cards
+ * of their own before them, and each is on its journey's page.
  */
 function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
   const scene = sceneFor(place);
@@ -296,44 +260,6 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
     if (photo) used.add(photo.src);
     return photo;
   };
-
-  const stays: StoryPlace['stays'] = [];
-  const seen = new Set<string>();
-  for (const summary of place.journeys) {
-    const journey = catalog.find((j) => j.slug === summary.slug);
-    if (!journey) continue;
-    // Every stop counts where all the journey's countries lie here.
-    const within = journey.country
-      .split(/\s*&\s*/)
-      .every((country) => place.countries.includes(country));
-    for (const stay of (journey.flyer?.parts ?? []).flatMap((part) => part.stays)) {
-      if (!stay.nights) continue;
-      const stop = journey.route?.find(
-        (s) => stay.place === s.name || stay.place.startsWith(`${s.name} `),
-      )?.name;
-      const country = within ? place.country : stop ? STOP_COUNTRY[stop] : undefined;
-      const key = stop ?? stay.place;
-      if (!country || !place.countries.includes(country) || seen.has(key)) continue;
-      const photo = fresh(
-        photoOf(LEAD_PHOTO[key]),
-        photoOf(stay.media),
-        stop ? placePhotos[stop] : undefined,
-      );
-      if (!photo) continue;
-      seen.add(key);
-      // The chapter's line, where the stay is the whole of its chapter.
-      const chapter = CHAPTER_LINE.has(journey.slug)
-        ? journey.flyer?.parts.find((part) => part.stays.length === 1 && part.stays[0] === stay)
-        : undefined;
-      stays.push({
-        name: stay.place,
-        nights: `${stay.nights} ${stay.nights === 1 ? 'night' : 'nights'}`,
-        journey: shortName(journey.title),
-        tagline: chapter?.subtitle ?? stay.tagline,
-        photo,
-      });
-    }
-  }
 
   const journeys = place.journeys.map((journey) => ({
     slug: journey.slug,
@@ -346,6 +272,7 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
     price: fromPriceLine(journey),
     tag: journeyBookingTag(journey.status, journeyAvailabilityOf(journey)),
     photo: fresh(
+      photoOf(CARD_PHOTO[journey.slug]),
       photoOf(journey.cardMedia),
       photoOf(journey.listMedia),
       photoOf(journey.promoMedia),
@@ -361,7 +288,6 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
     country: place.country,
     tagline: TAGLINE[place.slug],
     scene,
-    stays,
     journeys,
     ...(place.aliases.length ? { aliases: place.aliases } : {}),
   };
@@ -381,8 +307,13 @@ const SOON_FRAME: FrameStep[] = [
   [null, '76vw', 1],
 ];
 
-/** The dancer in Seville: on a laptop or a tablet the name would lie across her face. */
-const RAISED = new Set(['andalusia-morocco']);
+/**
+ * On a laptop the words would lie over what these three photographs are about,
+ * most of all on a small one: the place's name on the dancer's chin and neck in
+ * Seville, the journey's on the rider's saddle before the pyramid and on the
+ * foot of the sunlit peak above Machu Picchu.
+ */
+const RAISED = new Set(['andalusia-morocco', 'egypt', 'peru']);
 
 /** A destination still to come (`horizon`): its name, its journey's name once it has one, its line and its photograph. */
 function soonCard(place: HorizonJourney): SoonCard {
