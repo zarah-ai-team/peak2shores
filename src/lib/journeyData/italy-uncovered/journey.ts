@@ -22,7 +22,7 @@ export const journey: Journey = {
   title: 'Italy Uncovered',
   lead: 'From Bologna to Venice',
   blurb:
-    'From the celebrated culinary traditions of Emilia-Romagna and Italy’s legendary automotive heritage to the enchanting shores of Lake Garda, the romantic charm of Verona and the timeless allure of Venice.',
+    'From the celebrated culinary traditions of Emilia-\u2060Romagna and Italy’s legendary automotive heritage to the enchanting shores of Lake Garda, the romantic charm of Verona and the timeless allure of Venice.',
   country: 'Italy',
   mainCountry: 'Italy',
   // "More journeys to discover", the three the client's copy document names
@@ -181,7 +181,7 @@ export const journey: Journey = {
     ],
     introTitle: 'Discovering Italy Through Its Flavors, Craftsmanship & Timeless Beauty',
     intro: [
-      'Discover a different side of Italy, from the extraordinary culinary traditions and legendary automotive heritage of Emilia-Romagna to the picturesque shores of Lake Garda, the celebrated vineyards of Valpolicella and the timeless romance of Venice.',
+      'Discover a different side of Italy, from the extraordinary culinary traditions and legendary automotive heritage of Emilia-\u2060Romagna to the picturesque shores of Lake Garda, the celebrated vineyards of Valpolicella and the timeless romance of Venice.',
       'Meet passionate local producers and artisans, discover the extraordinary world of Ferrari and Pagani, savor exceptional regional cuisine and wines, and embrace the effortless elegance of Italian lakeside living.',
       'Thoughtfully paced and complemented by three exceptional luxury stays, this journey celebrates the art of living well — the very essence of la dolce vita.',
     ],
@@ -272,7 +272,7 @@ export const journey: Journey = {
             place: 'Bologna & Emilia-Romagna',
             nights: 3,
             tagline:
-              'Spend three nights in the historic heart of Bologna, discovering the extraordinary culinary heritage of Emilia-Romagna, meeting passionate local producers and artisans, and exploring the legendary automotive traditions that have earned this region worldwide recognition.',
+              'Spend three nights in the historic heart of Bologna, discovering the extraordinary culinary heritage of Emilia-\u2060Romagna, meeting passionate local producers and artisans, and exploring the legendary automotive traditions that have earned this region worldwide recognition.',
             doing: [],
             media: 'ie-bologna',
             days: [
@@ -295,7 +295,7 @@ export const journey: Journey = {
               {
                 n: 3,
                 title: 'The Extraordinary Flavors of Italy’s Food Valley',
-                text: 'Journey into the heart of one of Italy’s most celebrated gastronomic regions, discovering the passion, patience and centuries-old traditions behind its world-renowned culinary treasures.\n\nVisit local producers of authentic Parmigiano Reggiano and Prosciutto di Parma, gaining a deeper appreciation of the craftsmanship and dedication behind these celebrated Italian specialties.\n\nDiscover the extraordinary world of traditional balsamic vinegar, where generations of family traditions and years of careful aging create one of Italy’s most treasured culinary ingredients.\n\nEnjoy an authentic lunch with a family-owned balsamic vinegar producer before continuing our discoveries of Emilia-Romagna’s remarkable Food Valley.\n\nReturn to Bologna for the remainder of the day and evening at leisure.',
+                text: 'Journey into the heart of one of Italy’s most celebrated gastronomic regions, discovering the passion, patience and centuries-old traditions behind its world-renowned culinary treasures.\n\nVisit local producers of authentic Parmigiano Reggiano and Prosciutto di Parma, gaining a deeper appreciation of the craftsmanship and dedication behind these celebrated Italian specialties.\n\nDiscover the extraordinary world of traditional balsamic vinegar, where generations of family traditions and years of careful aging create one of Italy’s most treasured culinary ingredients.\n\nEnjoy an authentic lunch with a family-owned balsamic vinegar producer before continuing our discoveries of Emilia-\u2060Romagna’s remarkable Food Valley.\n\nReturn to Bologna for the remainder of the day and evening at leisure.',
                 overnight: 'Grand Hotel Majestic già Baglioni',
                 meals: 'Breakfast & Lunch',
               },
@@ -410,7 +410,7 @@ export const journey: Journey = {
         {
           title: 'Italy Beyond the Expected',
           icon: 'compass',
-          text: 'Discover a different side of Italy, from the extraordinary culinary heritage of Emilia-Romagna and the automotive legends of Motor Valley to the celebrated vineyards of Valpolicella and the authentic traditions of Venice.',
+          text: 'Discover a different side of Italy, from the extraordinary culinary heritage of Emilia-\u2060Romagna and the automotive legends of Motor Valley to the celebrated vineyards of Valpolicella and the authentic traditions of Venice.',
         },
         {
           title: 'A Celebration of Italian Passion & Craftsmanship',
@@ -436,8 +436,8 @@ export const journey: Journey = {
      * Marc's label, description and button; its title and tagline are its
      * own record's, and the combined length is counted from both records
      * (21 days). The four pictures are the Swiss Elegance page's own for the
-     * same four places, Zermatt the one with the Matterhorn he links
-     * (paragraph 1339), set as the tall picture of the composition.
+     * same four places, in the order of the route above them, Zermatt the one
+     * with the Matterhorn he links (paragraph 1339).
      */
     extension: {
       tab: 'Swiss Elegance',
@@ -447,7 +447,7 @@ export const journey: Journey = {
       tag: '+12 nights',
       title: 'Swiss Elegance, Italian Lakes & Milanese Flair',
       sub: 'Where Storybook Villages Meet Italy’s Stunning Contrasts',
-      text: 'Begin your discoveries amid Switzerland’s majestic Alpine peaks, pristine lakes and charming villages before embracing the timeless elegance of the Italian Lakes and the cosmopolitan flair of Milan.\n\nContinue seamlessly into Emilia-Romagna, Lake Garda and Venice, creating an extraordinary 21-day journey through Switzerland and northern Italy.',
+      text: 'Begin your discoveries amid Switzerland’s majestic Alpine peaks, pristine lakes and charming villages before embracing the timeless elegance of the Italian Lakes and the cosmopolitan flair of Milan.\n\nContinue seamlessly into Emilia-\u2060Romagna, Lake Garda and Venice, creating an extraordinary 21-day journey through Switzerland and northern Italy.',
       route: [
         { place: 'Lucerne', nights: 3 },
         { place: 'Grindelwald', nights: 2 },
@@ -461,13 +461,13 @@ export const journey: Journey = {
       slug: 'swiss-elegance',
       cta: 'Explore Swiss Elegance, Italian Lakes & Milanese Flair',
       photos: [
+        { media: 'dr-switzerland-lake-lucerne-passenger-ship', label: 'Lucerne', pos: '45% 58%' },
+        { media: 'se-grindelwald', label: 'Grindelwald' },
         {
           media: 'dr-switzerland-zermatt-guests-matterhorn-flag',
           label: 'Zermatt',
           pos: '45% 20%',
         },
-        { media: 'dr-switzerland-lake-lucerne-passenger-ship', label: 'Lucerne', pos: '45% 58%' },
-        { media: 'se-grindelwald', label: 'Grindelwald' },
         { media: 'se-stresa', label: 'Lake Maggiore' },
       ],
       /* The way from Milan to Bologna, with the stop and lunch in Modena, as

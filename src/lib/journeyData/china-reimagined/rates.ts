@@ -54,7 +54,7 @@ export const rates: JourneyRates = {
     { icon: 'gratuity', text: 'Gratuities for guides, drivers and the Journey Director.' },
     {
       icon: 'guide',
-      text: 'A dedicated English-speaking Peaks2Shores Journey Director accompanying the group throughout, complemented by expert local guides in each destination.',
+      text: 'A dedicated English-\u2060speaking Peaks2Shores Journey Director accompanying the group throughout, complemented by expert local guides in each destination.',
     },
   ],
   excluded: [

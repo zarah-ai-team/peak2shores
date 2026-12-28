@@ -142,6 +142,7 @@
   font-weight: 400;
   font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
   line-height: 1.25;
+  text-wrap: balance;
 }
 /* The card's button: plain text in the heading, stretched over the whole card,
    so the photograph, the place and the line below open the pop-up too. Its
@@ -506,6 +507,25 @@
   line-height: 1.65;
   color: var(--color-body);
 }
+/* Only the chosen tab's words are seen and read. Where the pop-up stands in
+   the middle of the screen, the other tabs' lie unseen in the same place, so
+   the longest sets the height for all: the photograph and the tabs keep still
+   while a guest goes from one to the next. */
+.hpop-panel p[aria-hidden] {
+  display: none;
+}
+@media (min-width: 40rem) and (min-height: 31.25rem) {
+  .hpop-panel[role] {
+    display: grid;
+  }
+  .hpop-panel[role] p {
+    grid-area: 1 / 1;
+  }
+  .hpop-panel p[aria-hidden] {
+    display: block;
+    visibility: hidden;
+  }
+}
 /* A hotel with one description: its words under the photograph, no tabs. */
 .hpop-only {
   padding-top: 1.375rem;
@@ -574,6 +594,13 @@
     padding-bottom: 2rem;
     background: var(--color-ivory);
   }
+  /* The credit keeps beside the button, on two lines where it is long, so the
+     foot is one height under every tab. */
+  .hpop-site + .hpop-credit {
+    flex: 1 1 0;
+    text-align: right;
+    text-wrap: balance;
+  }
 }
 /* On a low window its parts stand closer too, which leaves room for the longest
    of the hotels' texts. A wide screen's letters are larger, so it counts as low
@@ -581,7 +608,7 @@
 @media (min-width: 40rem) and (min-height: 31.25rem) and (max-height: 55rem),
   (min-width: 100rem) and (min-height: 31.25rem) and (max-height: 62.5rem) {
   .hpop-frame {
-    min-height: 12.5rem;
+    min-height: 11rem;
     max-height: calc(100svh - 32.25rem);
   }
   .hpop-tabs {

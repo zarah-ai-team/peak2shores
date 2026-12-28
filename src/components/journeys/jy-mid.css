@@ -14,17 +14,23 @@
 
 /* How the band is arranged (the client's wireframe of December 2026,
    "Combine / extend"). With two to four pictures (`data-pics='row'`) it is
-   one column, read from the top: the label, the title, the tagline and the
-   text; the route with the two journeys' days; the tables and notes where
-   the journey has them; the pictures in one row across the band; the button
-   under them. With a single frame (`data-pics='frame'`: one picture, or the
-   carousel) the frame stands beside the words on a laptop, the words over
-   its middle, as the base rule sets it (journey-editorial.css). */
+   read from the top: the label, the title, the tagline and the text; the
+   route with the two journeys' days; the tables and notes where the journey
+   has them; the pictures in one row across the band; the button under them.
+   With a single frame (`data-pics='frame'`: one picture, or the carousel)
+   the frame stands beside the words on a laptop, in two halves, as the
+   tables under them, and as tall as the words are. */
 section.jy.ext {
   row-gap: clamp(2.25rem, 4vw, 3.5rem);
 }
 section.jy.ext:not([data-pics='frame']) {
   grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 60em) {
+  section.jy.ext[data-pics='frame'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
 }
 /* Two navy bands that meet (the paired journey's box and "Your journey, your
    way" on La Dolce Vita, in either order): a hairline marks where the one
@@ -46,9 +52,9 @@ section.jy.ext:not([data-pics='frame']) {
 .jy.ext .xtx .tx {
   max-width: none;
 }
-/* Across the top of the band, the title and the text have the band's width
-   to run in: a long title takes two lines, not three, and a paragraph two
-   or three, not five. */
+/* Below 960px, where the title and the text stand one above the other, they
+   have the band's width to run in: a long title takes two lines, not three,
+   and a paragraph two or three, not five. */
 section.jy.ext[data-pics='row'] h2 {
   max-width: 28ch;
 }
@@ -57,29 +63,164 @@ section.jy.ext[data-pics='row'] .xtx {
 }
 /* The button now follows the pictures: where the facts close the words,
    they keep no room for it. The tables and notes, where the journey has
-   them, follow the facts (or the route, or the text) at the same distance
-   as the button did. */
+   them, follow the facts (or the route, or the text); how far below them is
+   set further down, for a phone and for wider screens. */
 section.jy.ext[data-pics='row'] .xfacts:last-child {
   margin-bottom: 0;
+}
+/* From a tablet up the band has a column for each of its pictures, and what
+   leads to them stands on their edges: the route along the whole band, the
+   days it adds up to on a line of their own, as on a phone, and a note under
+   both. In em, as the rules after them, so that with much larger letters the
+   parts stand one under another. */
+@media (min-width: 47.51em) {
+  section.jy.ext[data-pics='row'] .ext-c {
+    --route-top: 2.25rem;
+    --frames: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--frames), minmax(0, 1fr));
+    column-gap: var(--tile-gap);
+    align-items: baseline;
+  }
+  section.jy.ext[data-n='3'] .ext-c {
+    --frames: 3;
+  }
+  section.jy.ext[data-n='4'] .ext-c {
+    --frames: 4;
+  }
+  section.jy.ext[data-pics='row'] .ext-c > * {
+    grid-column: 1 / -1;
+  }
+  section.jy.ext[data-pics='row'] .xroute {
+    margin-top: var(--route-top);
+  }
+  /* Where the pictures name every stop (`data-named`, PartnerBanner), each
+     stands over its own, "Lake Garda" over Lake Garda. */
+  section.jy.ext[data-pics='row'] .xroute[data-named] {
+    grid-template-columns: repeat(var(--frames), minmax(0, 1fr));
+    column-gap: var(--tile-gap);
+  }
+  .jy .xroute[data-named]::before {
+    display: block;
+  }
+  .jy .xroute[data-named] li {
+    grid-column: var(--at);
+  }
+  section.jy.ext[data-pics='row'] .xfacts {
+    margin-bottom: 0;
+  }
+  section.jy.ext[data-pics='row'] .xmore {
+    margin-top: 1.25rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+  section.jy.ext[data-pics='row'] .xmore .xnote {
+    margin-top: 0;
+  }
+  section.jy.ext[data-pics='row'] .xmore:has(.xtables) {
+    margin-top: var(--route-top);
+  }
+}
+/* On a laptop, and on a tablet held sideways (from 960px), the words stand
+   on the frames' edges too: the label, the title and the tagline over the
+   first, the text beside them from the third (with three pictures or two,
+   from the second), its first line level with the label. Set over one another
+   they left the right half of the band empty. */
+@media (min-width: 60em) {
+  .jy.ext .xtx .tx {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  section.jy.ext[data-pics='row'] .ext-c {
+    --route-top: clamp(2.25rem, 3.4vw, 3.25rem);
+  }
+  section.jy.ext[data-pics='row'] .xhd {
+    grid-column: 1;
+    margin-right: clamp(1.5rem, 3.2vw, 3.5rem);
+  }
+  section.jy.ext[data-pics='row'] .xtx {
+    grid-column: 2 / -1;
+    max-width: 42rem;
+  }
+  section.jy.ext[data-n='4'] .xhd {
+    grid-column: 1 / span 2;
+  }
+  section.jy.ext[data-n='4'] .xtx {
+    grid-column: 3 / -1;
+  }
+  /* Over three frames each paragraph has a frame's width to itself. */
+  section.jy.ext[data-n='3'] .xtx {
+    grid-template-columns: subgrid;
+    column-gap: var(--tile-gap);
+    max-width: none;
+  }
+  section.jy.ext[data-n='3'] .xtx .tx:not(:last-child) {
+    margin-right: clamp(1.5rem, 3.2vw, 3.5rem);
+  }
+  section.jy.ext[data-pics='row'] .sub {
+    margin-bottom: 0;
+  }
+  /* The days close the route: at the far end of its line, their label on the
+     line of the names and their figure on that of the nights, clear of the
+     last stop, whose frame they share. */
+  section.jy.ext[data-pics='row'] .xroute {
+    grid-row: 2;
+    align-self: last baseline;
+  }
+  section.jy.ext[data-pics='row'] .xroute + .xfacts {
+    grid-area: 2 / -2 / auto / -1;
+    align-self: last baseline;
+    justify-self: end;
+    max-width: calc(100% - 5.5rem);
+    margin-top: var(--route-top);
+    padding: 0;
+    border: 0;
+  }
+  section.jy.ext[data-pics='row'] .xfacts dd {
+    margin-top: 0.125rem;
+    line-height: 1.225;
+  }
+  /* More stops than frames run the whole band, evenly spaced: of six over
+     four frames the first and the fourth stand on their edges. The days then
+     stand under the line, on the last frame's edge, beside the note. */
+  section.jy.ext[data-pics='row'] .xroute:not([data-named]) + .xfacts {
+    grid-row: 3;
+    align-self: baseline;
+    justify-self: start;
+    max-width: none;
+    margin-top: 1.75rem;
+  }
+  section.jy.ext[data-pics='row'] .xroute:not([data-named]) ~ .xmore {
+    grid-area: 3 / 1 / auto / -2;
+    margin-top: 1.75rem;
+  }
 }
 .jy.ext .xroute + .xmore,
 .jy.ext .xtx + .xmore {
   margin-top: 2rem;
 }
-/* A route of many stops (Swiss Elegance has six) shares the width evenly,
-   each name free to wrap under its dot. */
-.jy .xroute[data-n] li {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.jy .xroute[data-n] li:last-child {
-  flex: 0 1 auto;
-}
-.jy .xroute[data-n] b {
+/* A name too long for its column wraps under its dot. */
+.jy .xroute b {
   text-wrap: balance;
 }
+/* Beside a single frame the stops stand closer to one another than over a
+   row of them: more room between two long names ("Fasano & the Valle
+   d’Itria", "Lecce"), as much as the column of a small laptop has. */
+@media (min-width: 800.02px) {
+  .jy.ext[data-pics='frame'] .xroute {
+    --stop-gap: 2rem;
+  }
+}
+@media (min-width: 60em) and (max-width: 1279.98px) {
+  .jy.ext[data-pics='frame'] .xroute {
+    --stop-gap: 1rem;
+  }
+  .jy.ext[data-pics='frame'] .xroute b {
+    font-size: 0.9375rem;
+  }
+}
 /* Five or six stops: the names a size smaller. Beside a single frame on a
-   small laptop (1101-1279px), where the column is too narrow for six names
+   small laptop (960-1279px), where the column is too narrow for six names
    in one row ("Grindelwald" ran into "Montreux"), three across in two rows,
    as on a phone; across the band (`data-pics='row'`) the six keep one row. */
 @media (min-width: 800.02px) {
@@ -88,25 +229,16 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
     font-size: 0.9375rem;
   }
 }
-@media (min-width: 1100.02px) and (max-width: 1279.98px) {
-  .jy.ext[data-pics='frame'] .xroute[data-n='5'],
-  .jy.ext[data-pics='frame'] .xroute[data-n='6'] {
-    display: grid;
+@media (min-width: 60em) and (max-width: 1279.98px) {
+  .jy.ext[data-pics='frame'] .xroute:is([data-n='5'], [data-n='6']) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem 0.75rem;
+    margin-bottom: -0.75rem;
   }
-  .jy.ext[data-pics='frame'] .xroute[data-n='5']::before,
-  .jy.ext[data-pics='frame'] .xroute[data-n='6']::before {
+  .jy.ext[data-pics='frame'] .xroute:is([data-n='5'], [data-n='6'])::before {
     display: none;
   }
-  .jy.ext[data-pics='frame'] .xroute[data-n='5'] li:last-child,
-  .jy.ext[data-pics='frame'] .xroute[data-n='6'] li:last-child {
-    text-align: left;
-  }
-  .jy.ext[data-pics='frame'] .xroute[data-n='5'] li:last-child::before,
-  .jy.ext[data-pics='frame'] .xroute[data-n='6'] li:last-child::before {
-    left: 0;
-    right: auto;
+  .jy.ext[data-pics='frame'] .xroute:is([data-n='5'], [data-n='6']) li {
+    padding-bottom: 0.75rem;
   }
 }
 /* A banner with a route and no facts keeps the same room above its button. */
@@ -143,8 +275,10 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   overflow-wrap: anywhere;
 }
 
-/* One picture alone: a single frame of a set height beside the words, with
-   the corners the banner's pictures have always had. */
+/* One picture alone: a single frame, with the corners the banner's pictures
+   have always had. The height set here gives way further down: from 960px the
+   frame is as tall as the words beside it, and under them half as tall as the
+   screen is wide. */
 .jy .xone {
   position: relative;
   align-self: center;
@@ -313,7 +447,7 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 0.75rem;
+  gap: var(--tile-gap);
   height: clamp(15rem, 24vw, 22rem);
   margin: 0;
   padding: 0;
@@ -398,6 +532,9 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   font-weight: 400;
   line-height: 1.4;
 }
+.jy .xtable tbody th {
+  text-wrap: balance;
+}
 .jy .xtable tbody td {
   color: #d5e0e7;
   white-space: nowrap;
@@ -406,10 +543,11 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   border-bottom: 1px solid var(--line);
 }
 .jy.ext .xnote {
-  max-width: 52rem;
+  max-width: 56rem;
   margin: 0.75rem 0 0;
   font-size: 0.9375rem;
   line-height: 1.65;
+  text-wrap: balance;
   color: #d5e0e7;
 }
 .jy.ext .xtables + .xnote {
@@ -434,15 +572,48 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   }
 }
 
+/* On a laptop the frame is as tall as the words beside it, from the label to
+   the route, and never lower than its set height. */
+@media (min-width: 60em) {
+  .jy .xone,
+  .jy .xcar {
+    align-self: stretch;
+  }
+  .jy .xcar {
+    display: flex;
+    flex-direction: column;
+  }
+  .jy .xcar-frame {
+    flex: 1;
+  }
+  .jy .xone,
+  .jy .xcar-frame {
+    height: auto;
+    min-height: clamp(22rem, 36vw, 32rem);
+  }
+}
 /* A tablet: the words, then a single frame the width of the page. One
    picture alone in the frame (a single picture, or the carousel's) would be
    cut to a strip at its laptop height there, losing its sky and its
    foreground, so that frame is taller: half the screen's width, 20rem at
-   the least. The row of pictures stays a row, as on a laptop. */
-@media (max-width: 1100px) {
+   the least. The row of pictures stays a row, as on a laptop. The words run
+   as wide as the other bands'. */
+@media (max-width: 59.99em) {
   .jy .xone,
   .jy .xcar-frame {
     height: clamp(20rem, 50vw, 32rem);
+  }
+  section.jy.ext[data-pics='frame'] .xtx {
+    max-width: 46rem;
+  }
+}
+/* A tablet held upright: side by side the tables are too narrow for every
+   name to keep one line, so each row is two lines tall, and the rows of the
+   one stay level with the other's. */
+@media (min-width: 47.51em) and (max-width: 59.99em) {
+  .jy .xtable tbody :is(th, td) {
+    height: 4.5rem;
+    vertical-align: middle;
   }
 }
 /* Below 801px the route is a grid of stops, three across
@@ -458,6 +629,12 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   }
   .jy .xroute[data-n='2'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* The tables stand one under another. */
+@media (max-width: 47.5em) {
+  .jy .xtables {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* Four pictures in one row would each be a sliver from here down (under
@@ -476,8 +653,8 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
 /* A phone: still one row of equal pictures, swiped sideways to the screen's
    edges, one and the edge of the next (as the Rome extension's row,
    addon.css): shown all at once, two, three or four stood 110 to 170px wide,
-   their names in 9 and 10px letters. The tables stand one under another, a
-   long cell free to wrap. */
+   their names in 9 and 10px letters. In the tables a long cell is free to
+   wrap. */
 @media (max-width: 600px) {
   .jy .xroute[data-n='4'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -507,9 +684,6 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
     aspect-ratio: 4 / 3;
     scroll-snap-align: start;
   }
-  .jy .xtables {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .jy .xtable tbody th,
   .jy .xtable tbody td {
     font-size: 1rem;
@@ -520,6 +694,17 @@ section.jy.ext[data-pics='row'] .xfacts:last-child {
   .jy .xtable th,
   .jy .xtable td {
     padding-right: 0.75rem;
+  }
+}
+/* Between a phone and a tablet the tables, one under another, keep their
+   columns on common lines: the names in the first half, the days and the
+   dates from the middle. */
+@media (min-width: 600.02px) and (max-width: 47.5em) {
+  .jy .xtable {
+    table-layout: fixed;
+  }
+  .jy .xtable thead th:first-child {
+    width: 50%;
   }
 }
 /* Much larger words (globals.css): the route two by two, and a table wider

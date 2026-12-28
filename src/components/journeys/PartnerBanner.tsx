@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
@@ -23,12 +24,12 @@ import './jy-mid.css';
  *
  * The band is arranged as the client's wireframe of December 2026 has it
  * ("Combine / extend"): the label, the title, the tagline and the text
- * across the top; the route with the two journeys' days together; the
- * tables and notes where the journey has them; then the pictures in one row
- * of equal frames across the band, and the button under them. Two, three or
- * four pictures make a row of two, three or four frames: the row never
- * holds an empty one. Until then the pictures stood beside the words as a
- * composition, one tall picture with the others stacked.
+ * across the top, from 960px side by side; the route and, beside it, the
+ * two journeys' days together; the tables and notes where the journey has
+ * them; then the pictures in one row of equal frames across the band, and
+ * the button under them. Two, three or four pictures make a row of two,
+ * three or four frames: the row never holds an empty one, and the words and
+ * the route's stops above it begin on the frames' own edges (jy-mid.css).
  *
  * `layout` (the journey's `photosLayout`) is read for one thing: 'carousel'
  * shows the pictures one at a time in a single frame beside the words
@@ -148,13 +149,13 @@ function rowFrame(n: number): FrameStep[] {
 }
 
 /**
- * The single frame beside the words (jy-mid.css: 36vw tall on a laptop,
- * half the screen's width on a tablet, 20rem on a phone): one picture, or
- * the carousel's. A landscape photograph is cut to the frame's height, so
- * it is drawn about one and a half times as wide as the frame is tall,
- * wider than the frame itself on a phone (480px).
+ * The single frame (jy-mid.css: beside the words and as tall as they are from
+ * 960px, half the screen's width tall on a tablet, 20rem on a phone): one
+ * picture, or the carousel's. A landscape photograph is cut to the frame's
+ * height, so it is drawn about one and a half times as wide as the frame is
+ * tall, wider than the frame itself on a phone (480px).
  */
-const WIDE = '(min-width: 1101px) 54vw, (min-width: 481px) 100vw, 30rem';
+const WIDE = '(min-width: 1281px) 54vw, (min-width: 1000px) 46rem, (min-width: 481px) 100vw, 30rem';
 
 export function PartnerBanner({
   id,
@@ -201,6 +202,14 @@ export function PartnerBanner({
   /* How the pictures stand, for jy-mid.css: 'row', or one 'frame'. */
   const pics = photos.length === 0 ? undefined : row ? 'row' : 'frame';
   const frame = row ? rowFrame(photos.length) : [];
+  /* Where the pictures name every stop, in the route's order, from the first
+     picture to the last, each stop stands over its own from a tablet up. */
+  const over = route.map((r) => photos.findIndex((p) => p.label && r.place.startsWith(p.label)));
+  const named =
+    row &&
+    over[0] === 0 &&
+    over.at(-1) === photos.length - 1 &&
+    over.every((at, i) => i === 0 || at > over[i - 1]);
   const button = (
     <div className="xctas">
       <Link className="btn btn-blue" href={href}>
@@ -232,7 +241,7 @@ export function PartnerBanner({
                     {r.map((cell, i) =>
                       i === 0 ? (
                         <th key={`${i}-${cell}`} scope="row">
-                          {cell}
+                          <Tied>{cell}</Tied>
                         </th>
                       ) : (
                         <td key={`${i}-${cell}`}>{unbroken(cell)}</td>
@@ -255,13 +264,21 @@ export function PartnerBanner({
   );
 
   return (
-    <section className="jy ext" id={id} aria-labelledby={`${id}-h`} data-pics={pics}>
+    <section
+      className="jy ext"
+      id={id}
+      aria-labelledby={`${id}-h`}
+      data-pics={pics}
+      data-n={row ? photos.length : undefined}
+    >
       <div className="ext-c">
-        <p className="lab">{label}</p>
-        <h2 id={`${id}-h`}>
-          <Tied>{title}</Tied>
-        </h2>
-        {tagline && <p className="sub">{tagline}</p>}
+        <div className="xhd">
+          <p className="lab">{label}</p>
+          <h2 id={`${id}-h`}>
+            <Tied>{title}</Tied>
+          </h2>
+          {tagline && <p className="sub">{tagline}</p>}
+        </div>
         <div className="xtx">
           {text.map((p) => (
             <p key={p} className="tx">
@@ -270,9 +287,17 @@ export function PartnerBanner({
           ))}
         </div>
         {route.length > 0 && (
-          <ol className="xroute" data-n={route.length}>
-            {route.map((r) => (
-              <li key={r.place}>
+          <ol
+            className="xroute"
+            data-n={route.length}
+            data-named={named || undefined}
+            style={{ '--stops': route.length } as CSSProperties}
+          >
+            {route.map((r, i) => (
+              <li
+                key={r.place}
+                style={named ? ({ '--at': over[i] + 1 } as CSSProperties) : undefined}
+              >
                 {/* A word joiner after a hyphen: "Emilia-Romagna" never breaks there. */}
                 <b>{r.place.replace(/-/g, '-⁠')}</b>
                 <span>{nights(r.nights)}</span>

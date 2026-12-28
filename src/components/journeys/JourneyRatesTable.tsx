@@ -127,9 +127,7 @@ export function JourneyRatesTable({
           <tr>
             <th scope="col">{COLUMNS.begins}</th>
             <th scope="col">{COLUMNS.ends}</th>
-            <th scope="col" className="num">
-              {COLUMNS.price}
-            </th>
+            <th scope="col">{COLUMNS.price}</th>
             <th scope="col">{COLUMNS.availability}</th>
             <th scope="col">
               <span className="sr-only">Details</span>
@@ -158,7 +156,7 @@ export function JourneyRatesTable({
                     <small>{r.ends.day}</small>
                     {r.ends.place && <small className="rt-pl">{r.ends.place}</small>}
                   </td>
-                  <td className="num rt-p" data-k={COLUMNS.price}>
+                  <td className="rt-p" data-k={COLUMNS.price}>
                     {r.price}
                   </td>
                   <td className="rt-av" data-k={COLUMNS.availability}>

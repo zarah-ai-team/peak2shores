@@ -3,8 +3,10 @@
  * Vita in Southern Italy), after the itinerary: a lighter blue band (the
  * house stone, never sand), so it reads as a choice apart from the journey.
  * Its heading set as the page's others, its photographs in a row, then its
- * days on a white sheet in the itinerary's style (`.jr-days`, itinerary.css)
- * beside its hotel, what it adds and its dates. Scoped to `.jy.jao`.
+ * days on a white sheet in the itinerary's style (`.jr-days`, itinerary.css),
+ * its hotel, what it adds and its dates. On a laptop every part keeps two
+ * halves: the introduction, the third photograph, every second day and the
+ * hotel's words all begin on the page's middle line. Scoped to `.jy.jao`.
  */
 
 .jy.jao {
@@ -19,12 +21,10 @@
   color: var(--lake);
 }
 .jao-head {
-  max-width: 52rem;
   margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
 }
 .jy.jao h2 {
   max-width: 20ch;
-  font-size: clamp(2.125rem, 3.6vw, 3.5rem);
   text-wrap: balance;
 }
 .jy.jao .sub {
@@ -48,6 +48,21 @@
   line-height: 1.75;
   color: #2f3c46;
 }
+/* On a laptop the introduction stands beside the heading, its first line level
+   with the label, rather than leave the right half of the page empty. From
+   960px, a tablet held sideways too; in em, so that with much larger letters
+   the parts stand one under another. */
+@media (min-width: 60em) {
+  .jao-head {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--tile-gap);
+    align-items: baseline;
+  }
+  .jao-intro {
+    margin-top: 0;
+  }
+}
 
 /* -- The photographs, in a row of equal pictures ----------------------------- */
 .jao-rail {
@@ -63,7 +78,7 @@
 .jao-ph {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: var(--tile-gap);
   height: clamp(15rem, 24vw, 22rem);
   margin: 0;
   padding: 0;
@@ -107,12 +122,11 @@
   text-wrap: balance;
 }
 
-/* -- The days, beside the hotel and the facts -------------------------------- */
+/* -- The days, then the hotel and the facts ----------------------------------- */
 .jao-body {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 4vw, 3.5rem);
 }
 .jao-days {
   padding: clamp(1.5rem, 3.2vw, 2.75rem);
@@ -123,22 +137,63 @@
 .jao-days .jr-days > li:first-child {
   padding-top: 0;
 }
+/* On a laptop the days stand two by two, each first one's line ending short
+   of the next; beside the hotel, as they were, they left the lower right of
+   the page empty. */
+@media (min-width: 60em) {
+  .jao-days .jr-days {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--tile-gap);
+  }
+  .jao-days .jr-days > li:nth-child(odd) {
+    margin-right: clamp(1.5rem, 3.2vw, 3.5rem);
+  }
+  .jao-days .jr-days > li:nth-child(2) {
+    padding-top: 0;
+  }
+  /* Two beside one another share their lines: the titles, the taglines and
+     the words each start level, and what each includes stands at its foot. */
+  @supports (grid-template-rows: subgrid) {
+    .jao-days .jr-days > li {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+    .jao-days .dh {
+      grid-row: 1;
+    }
+    .jao-days .ds {
+      grid-row: 2;
+    }
+    .jao-days .jr-dw {
+      grid-row: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 42rem;
+    }
+    .jao-days .jr-inc {
+      grid-row: 4;
+      align-self: end;
+    }
+    .jao-days p.jr-optl {
+      grid-row: 5;
+    }
+  }
+  /* The last row, of two days or one, has no line under it. */
+  .jao-days .jr-days > li:nth-child(odd):nth-last-child(-n + 2),
+  .jao-days .jr-days > li:nth-child(odd):nth-last-child(-n + 2) + li {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
 .jao-aside {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-}
-/* Pinned beside the days on a laptop tall enough to show it whole. */
-@media (min-width: 1101px) and (min-height: 760px) {
-  .jao-aside {
-    position: sticky;
-    top: calc(var(--nav-h-compact) + 5rem);
-  }
-}
-@media (min-width: 1101px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .jao-aside {
-    transition: top 0.45s var(--ease-editorial);
-  }
 }
 .jao-hotel {
   overflow: hidden;
@@ -156,6 +211,40 @@
 }
 .jao-hotel .tx {
   padding: 1.25rem 1.5rem 1.375rem;
+}
+/* On a laptop the hotel's photograph takes the first half, as tall as the
+   words, the facts and the button beside it, which stand on the band's own
+   ground from the middle line. */
+@media (min-width: 60em) {
+  .jao-aside[data-photo] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--tile-gap);
+  }
+  .jao-aside[data-photo] > * {
+    grid-column: 2;
+  }
+  .jao-aside[data-photo] .jao-hotel {
+    display: contents;
+  }
+  .jao-aside[data-photo] .ph {
+    grid-row: 1 / -1;
+    margin-right: clamp(1.5rem, 3.2vw, 3.5rem);
+    aspect-ratio: auto;
+    overflow: hidden;
+    border-radius: 1.25rem;
+  }
+  .jao-aside[data-photo] .tx {
+    grid-column: 2;
+    max-width: 42rem;
+    padding: 0;
+  }
+  /* The facts on the pictures' last two columns. */
+  .jao-aside[data-photo] .jao-facts > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--tile-gap);
+  }
 }
 .jao-hotel .k {
   margin: 0;
@@ -261,6 +350,7 @@
   font-family: var(--serif);
   font-size: 1.125rem;
   line-height: 1.4;
+  text-wrap: balance;
 }
 .jao-facts ul {
   display: grid;
@@ -286,14 +376,16 @@
   margin: 0;
 }
 
-/* A tablet: the days the width of the page, then the hotel beside the facts. */
-@media (max-width: 1100px) {
+/* A tablet: the days the width of the page, then the hotel beside the facts,
+   the button right under them. */
+@media (max-width: 59.99em) {
   .jao-body {
-    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
   }
   .jao-aside {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     align-items: start;
     gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
   }
@@ -310,6 +402,15 @@
 @media (min-width: 601px) and (max-width: 800px) {
   .jao-aside .jao-cta {
     grid-column: 1 / -1;
+  }
+}
+/* On a tablet with a reader's much larger letters it takes two lines. */
+@media (max-width: 47.5em) {
+  .jy .jao-cta .btn {
+    padding-block: 0.625rem;
+    line-height: 1.35;
+    white-space: normal;
+    text-align: center;
   }
 }
 /* A phone: the photographs in a row swiped sideways, one and the edge of the

@@ -113,10 +113,10 @@ export type JourneyRates = {
   /** Its own lines that close the card, after the shared statements on the group. */
   detailsAfter?: RateItem[];
   /**
-   * A small sub-heading over `detailsAfter`, where those lines are a topic of
-   * their own: "Ferrari Driving Experience – Eligibility" (Italy Uncovered).
+   * A topic under a heading of its own, in a card of its own: "Ferrari
+   * Driving Experience – Eligibility" (Italy Uncovered).
    */
-  detailsAfterTitle?: string;
+  topic?: { title: string; icon: RateIconName; items: RateItem[] };
 };
 
 /* -- The shared texts ------------------------------------------------------------ */

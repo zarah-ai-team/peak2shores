@@ -599,9 +599,8 @@ export function JourneyTabs({
   // A menu with a full name to show, and eight tabs or more: on the
   // narrowest laptops (1280px to 1343px) its tabs sit a little closer than
   // `data-many` sets them (journey-tabs.css), nine closer than eight, so the
-  // full name fits beside the booking block; the current tab's line is drawn
-  // in by as much, to stay the width of its name. From 1344px the usual
-  // spacing has the room. Spacing only.
+  // full name fits beside the booking block. From 1344px the usual spacing has
+  // the room. Spacing only.
   const closer = !tabs.some((tab) => tab.long) ? 0 : tabs.length > 8 ? 2 : tabs.length > 7 ? 1 : 0;
 
   return (
@@ -617,12 +616,20 @@ export function JourneyTabs({
             ref={listRef}
             data-edge={edge ?? undefined}
             data-many={tabs.length > 7 ? '' : undefined}
-            className={`jt-tabs relative -mx-1 m-0 flex min-w-0 list-none scroll-px-10 gap-1 overflow-x-auto p-0 [scrollbar-width:none] ${
+            className={`jt-tabs relative m-0 flex min-w-0 list-none scroll-px-10 gap-1 overflow-x-auto p-0 [--tab-in:0.375rem] [scrollbar-width:none] ${
               // On a journey's page the tabs sit closer below 1280px: there
               // they share the bar with the booking block, or (on a tablet)
               // are too many for its width.
-              glance ? 'xl:gap-4' : 'md:gap-4'
-            } ${closer === 2 ? 'xl:max-[84rem]:!gap-[0.0625rem]' : ''}`}
+              glance
+                ? 'md:[--tab-in:0.625rem] xl:gap-4 xl:[--tab-in:0.75rem]'
+                : 'md:gap-4 md:[--tab-in:0.75rem]'
+            } ${
+              closer === 2
+                ? 'xl:max-[84rem]:!gap-[0.0625rem] xl:max-[84rem]:![--tab-in:0.375rem]'
+                : closer === 1
+                  ? 'xl:max-[84rem]:![--tab-in:0.4375rem]'
+                  : ''
+            }`}
           >
             {tabs.map((tab) => {
               const on = tab.id === current;
@@ -638,15 +645,7 @@ export function JourneyTabs({
                   <a
                     href={`#${tab.id}`}
                     aria-current={on ? 'location' : undefined}
-                    className={`nav-label relative flex min-h-14 items-center px-1.5 transition-colors focus-visible:-outline-offset-2 duration-300 max-md:!text-[0.6875rem] max-md:!leading-[0.75rem] max-md:!tracking-[0.1em] max-[37.5rem]:!text-[0.75rem] max-[37.5rem]:!tracking-[0.06em] after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:transition-transform after:duration-300 ${
-                      glance ? 'md:px-2.5 xl:px-3' : 'md:px-3'
-                    } ${
-                      closer === 2
-                        ? 'xl:max-[84rem]:!px-[0.375rem] xl:max-[84rem]:after:!inset-x-[0.375rem]'
-                        : closer === 1
-                          ? 'xl:max-[84rem]:!px-[0.4375rem] xl:max-[84rem]:after:!inset-x-[0.4375rem]'
-                          : ''
-                    } ${
+                    className={`nav-label relative flex min-h-14 items-center transition-colors focus-visible:-outline-offset-2 duration-300 max-md:!text-[0.6875rem] max-md:!leading-[0.75rem] max-md:!tracking-[0.1em] max-[37.5rem]:!text-[0.75rem] max-[37.5rem]:!tracking-[0.06em] after:absolute after:bottom-0 after:h-0.5 after:transition-transform after:duration-300 ${
                       on
                         ? 'text-ink after:scale-x-100 after:bg-acqua-deep'
                         : 'text-muted after:scale-x-0 after:bg-acqua-deep hover:text-ink'

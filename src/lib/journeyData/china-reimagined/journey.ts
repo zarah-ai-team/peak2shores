@@ -279,7 +279,7 @@ export const journey: Journey = {
               {
                 n: 1,
                 title: 'Welcome to Beijing',
-                text: 'Welcome to China and its fascinating capital, where centuries of imperial history meet the energy of a modern metropolis. A personalized airport welcome and dedicated luggage arrangements ensure a seamless introduction to our journey.\n\nSettle into the elegant surroundings of The Ritz-Carlton and take some time to relax after your travels. This evening, come together with your fellow travelers for a welcome dinner as we celebrate the beginning of our discoveries across China.',
+                text: 'Welcome to China and its fascinating capital, where centuries of imperial history meet the energy of a modern metropolis. A personalized airport welcome and dedicated luggage arrangements ensure a seamless introduction to our journey.\n\nSettle into the elegant surroundings of The Ritz-\u2060Carlton and take some time to relax after your travels. This evening, come together with your fellow travelers for a welcome dinner as we celebrate the beginning of our discoveries across China.',
                 overnight: 'The Ritz-Carlton Beijing, Financial Street',
                 meals: 'Dinner',
               },
@@ -311,7 +311,7 @@ export const journey: Journey = {
               {
                 n: 4,
                 title: 'Beijing’s Imperial Gardens & the Ancient Silk Road',
-                text: 'Discover the tranquil beauty of Beijing’s magnificent Summer Palace, where ornate pavilions, beautifully landscaped gardens and the shimmering waters of Kunming Lake reflect the elegance of China’s imperial past.\n\nExperience China’s remarkable high-speed rail network in first-class comfort as we journey to Xi’an, an ancient imperial capital and historic gateway to the legendary Silk Road. Settle into the elegant surroundings of The Ritz-Carlton before enjoying dinner.',
+                text: 'Discover the tranquil beauty of Beijing’s magnificent Summer Palace, where ornate pavilions, beautifully landscaped gardens and the shimmering waters of Kunming Lake reflect the elegance of China’s imperial past.\n\nExperience China’s remarkable high-speed rail network in first-class comfort as we journey to Xi’an, an ancient imperial capital and historic gateway to the legendary Silk Road. Settle into the elegant surroundings of The Ritz-\u2060Carlton before enjoying dinner.',
                 overnight: 'The Ritz-Carlton, Xi’an',
                 meals: 'Breakfast & Dinner',
               },
@@ -595,7 +595,7 @@ export const journey: Journey = {
         {
           title: 'Small Groups. Personal Attention.',
           icon: 'group',
-          text: 'With just 10–18 guests, a dedicated English-speaking Journey Director accompanying you throughout and expert local guides, enjoy a more intimate, personal and enriching way to discover China.',
+          text: 'With just 10–18 guests, a dedicated English-\u2060speaking Journey Director accompanying you throughout and expert local guides, enjoy a more intimate, personal and enriching way to discover China.',
         },
       ],
     },

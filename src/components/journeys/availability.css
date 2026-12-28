@@ -23,6 +23,8 @@
   --sans: var(--font-ui);
   --gut: clamp(1.25rem, 3.39vw, 4rem);
   --pad: min(clamp(1.25rem, 2.2vw, 2rem), 6vw);
+  /* The board's first column, the rows' titles. */
+  --first: clamp(7rem, 15vw, 14rem);
   padding: 0 var(--gut) clamp(4rem, 6.5vw, 6.5rem);
   background: var(--color-ivory);
   color: var(--ink);
@@ -52,8 +54,9 @@
   margin: 0.875rem 0 0;
   font-family: var(--serif);
   font-weight: var(--title-weight);
-  /* The cap keeps "Understanding" whole on a phone with a reader's large letters. */
-  font-size: min(clamp(1.625rem, 2.6vw, 2.625rem), 12.2vw);
+  /* The size of the headings above and below it. The cap keeps
+     "Understanding" whole on a phone with a reader's large letters. */
+  font-size: min(clamp(2.125rem, 2.86vw, 3.375rem), 12.2vw);
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -66,15 +69,20 @@
   color: var(--muted);
   text-wrap: pretty;
 }
+/* Beside the heading the text begins over the board's second status. */
 @media (min-width: 900px) {
   .avg-head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
+    grid-template-columns: calc(var(--first) + (100% - var(--first)) / 3) minmax(0, 1fr);
+    column-gap: 0;
     align-items: end;
   }
+  .avg-head > :first-child {
+    padding-right: 2rem;
+  }
   .avg-intro {
-    max-width: none;
+    max-width: 46rem;
     padding-bottom: 0.25rem;
+    text-wrap: balance;
   }
 }
 
@@ -113,10 +121,14 @@
 .avg-chip[data-s='sold-out'] svg {
   color: var(--color-on-dark-muted);
 }
-/* What a status means is the line read first; what to know and what to do are
-   set as text. */
+/* One typeface on the whole board, and the same one on a laptop and a phone
+   (Marc's note of 28 December 2026). What a status means is the line read
+   first, by its ink and its weight; what to know and what to do are set as
+   text. */
 .avg-means :is(td, dd) {
-  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
   text-wrap: balance;
 }
 .avg-board :is(.avg-know, .avg-act) :is(td, dd) {
@@ -160,16 +172,16 @@
   font-size: max(var(--type-label), 12px);
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-acqua);
 }
 .avg-deposit h3 {
   margin: 0.625rem 0 0;
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 1.3;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
   text-wrap: balance;
 }
 .avg-deposit p {
@@ -188,9 +200,9 @@
   margin: 0;
   font-family: var(--sans);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-stone-text);
 }
@@ -226,7 +238,7 @@
 .avg-where p {
   flex-basis: 100%;
   margin: 0;
-  font-size: 0.90625rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
@@ -265,17 +277,12 @@
 .avg-slides dd {
   max-width: 40rem;
   margin-top: 0.1875rem;
-  font-size: 0.875rem;
-  line-height: 1.56;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 .avg-slides .avg-means dd {
-  font-size: 1.1875rem;
-  font-style: italic;
-  line-height: 1.32;
-  color: var(--lake);
-}
-.avg-slides [data-s='sold-out'] .avg-means dd {
-  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
 }
 /* What to do stands at the foot of its card, over a line. */
 .avg-slides .avg-act {
@@ -330,15 +337,28 @@
   .avg-slides::-webkit-scrollbar {
     display: none;
   }
-  /* As wide as its cards, so the row keeps its room after the last one. */
+  /* As wide as its cards, so the row keeps its room after the last one. The
+     cards share their rows, so each part begins on one line from card to card,
+     as it does in the table. */
   .avg-slides ol {
-    display: flex;
+    grid-auto-flow: column;
+    grid-auto-columns: min(77.5vw, 100vw - 2 * var(--gut));
+    gap: 0 0.75rem;
     width: max-content;
   }
   .avg-slides li {
-    flex: none;
-    width: min(77.5vw, 100vw - 2 * var(--gut));
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
     scroll-snap-align: start;
+  }
+  .avg-slides dl {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .avg-slides .avg-act {
+    margin-top: 0;
   }
 }
 
@@ -348,7 +368,6 @@
     display: none;
   }
   .avg-board {
-    --first: clamp(7rem, 15vw, 14rem);
     --cell: clamp(1.125rem, 1.5vw, 1.375rem);
     --side: clamp(1rem, 2.4vw, 2.25rem);
     /* Invisible on screen; drawn by forced colours, so the board keeps its edge. */
@@ -392,8 +411,8 @@
     line-height: 1.55;
   }
   .avg-table .avg-means td {
-    font-size: 1.1875rem;
-    line-height: 1.3;
+    font-size: 1rem;
+    line-height: 1.45;
   }
   /* The line from one status to the next, with its arrow. */
   .avg-step {
@@ -440,7 +459,6 @@
     grid-column: 2 / -1;
     margin: 0;
     padding-right: var(--side);
-    font-size: 1.1875rem;
   }
   .avg-deposit p:not(.avg-dlab) {
     margin-top: 0.625rem;

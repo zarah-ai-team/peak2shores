@@ -106,15 +106,14 @@ export default async function JourneysPage() {
         </div>
       </section>
 
-      {/* On a phone and a tablet the questions start on the page's own
-          gutter, in line with every section above them (a laptop keeps the
-          site container's). */}
+      {/* The questions start on the page's own gutter, in line with every
+          section above them, not on the site container's. */}
       <Faq
         groups={journeysFaq}
         label="Good to know"
         title="Frequently asked questions"
         intro="Everything you need to know as you begin planning your extraordinary journey with us."
-        className="pt-section-sm max-lg:px-[clamp(1.25rem,3.39vw,4rem)] pointer-coarse:px-[clamp(1.25rem,3.39vw,4rem)]"
+        className="max-w-none px-[clamp(1.25rem,3.39vw,4rem)] pt-section-sm"
       />
     </>
   );

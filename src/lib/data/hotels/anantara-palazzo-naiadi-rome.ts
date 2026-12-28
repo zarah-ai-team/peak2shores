@@ -110,6 +110,7 @@ export const hotel: HotelRecord = {
         alt: 'Guests riding Vespas, one with a sidecar, along a tree-lined street in Rome',
         width: 2560,
         height: 1707,
+        pos: '50% 25%',
         tab: 'nearby',
       },
     ]),

@@ -786,7 +786,10 @@
   gap: 0.25rem;
   text-shadow: 0 1px 0.5rem rgb(8 20 28 / 0.6);
 }
+/* Room for a name of two lines on each, so the statuses and the names stand
+   level across the three. */
 .hc-jr .card .t {
+  min-height: 2.3em;
   font-family: var(--serif);
   font-size: clamp(1rem, 1.25vw, 1.1875rem);
   line-height: 1.15;

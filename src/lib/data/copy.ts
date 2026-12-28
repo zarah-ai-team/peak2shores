@@ -482,7 +482,7 @@ export type HorizonJourney = {
   place: string;
   /** The journey's name, the Journey Book's or Marc's; none while the journey has no name yet. */
   title?: string;
-  /** Its line in the Journey Book, Marc's own, or a short one of ours. */
+  /** Its line in the Journey Book, or Marc's own. */
   line: string;
   /**
    * Its photograph: the Journey Book's (public/journey-book/img), one from
@@ -510,18 +510,19 @@ export type HorizonJourney = {
  * Andalusia & Morocco, Australia & New Zealand, Southern Italy and China are
  * the Journey Book's ("Our curated collection", pages 21-28), with its own
  * photographs, and Kenya & Tanzania with another. Egypt, Peru, Thailand and
- * India are not in it (the user's list of 26 December 2026): the names and
- * lines of the first three are Marc's (his review of 24 December 2026), and
- * so are Egypt's and Thailand's photographs; Peru's is a free stock one,
- * chosen for the light the others are in (the user's note of 27 December
- * 2026). India's line is ours.
+ * India are not in it (the user's list of 26 December 2026): Egypt's and
+ * Thailand's photographs are Marc's; Peru's is a free stock one, chosen for
+ * the light the others are in (the user's note of 27 December 2026).
+ *
+ * The names and lines of the first seven are Marc's, all of a length, so their
+ * cards stand alike (his note of 28 December 2026).
  */
 export const horizon: HorizonJourney[] = [
   {
     slug: 'egypt',
     place: 'Egypt',
     title: 'Ancient Splendors & the Magic of the Nile',
-    line: 'From Cairo’s legendary pyramids to the magnificent temples of Luxor and the timeless beauty of the Nile.',
+    line: 'From Cairo’s legendary pyramids to the magnificent temples of Luxor and Aswan, discover the timeless wonders of Egypt along the Nile.',
     photo: {
       src: '/images/drive/egypt-cairo-pyramid-camel.jpg',
       alt: 'A traveler on a camel with an embroidered saddle before one of the pyramids of Giza, under a blue sky',
@@ -532,7 +533,7 @@ export const horizon: HorizonJourney[] = [
     slug: 'andalusia-morocco',
     place: 'Andalusia & Morocco',
     title: 'Andalusian Grace & Moroccan Mystique',
-    line: 'Where royal heritage meets the romance of discovery.',
+    line: 'From Andalusia’s magnificent Moorish palaces and passionate flamenco traditions to Morocco’s enchanting medinas and majestic Atlas Mountains, discover two beautifully intertwined cultures.',
     photo: {
       src: '/journey-book/img/andalusia.jpg',
       alt: 'A flamenco dancer in red at Plaza de España in Seville',
@@ -543,8 +544,7 @@ export const horizon: HorizonJourney[] = [
     slug: 'kenya-tanzania',
     place: 'Kenya & Tanzania',
     title: 'From Savannah to the Indian Ocean',
-    // The line from the Safari page's review (para 363), here at its source.
-    line: 'An extraordinary exploration of East Africa’s wilderness and Indian Ocean shores.',
+    line: 'Discover extraordinary wildlife across East Africa’s legendary savannahs, immerse yourself in authentic cultural encounters and unwind along the idyllic Indian Ocean shores.',
     // Not the Journey Book's villa: the Safari page shows that villa a
     // section above this card. Tsavo, Kenya, from Marc's Drive (R073).
     photo: {
@@ -557,7 +557,7 @@ export const horizon: HorizonJourney[] = [
     slug: 'peru',
     place: 'Peru',
     title: 'From the Andes to the Heart of the Inca Empire',
-    line: 'Discover Lima’s celebrated culinary heritage, the enchanting Sacred Valley and the mystical wonders of Machu Picchu.',
+    line: 'Discover Lima’s celebrated culinary heritage, the enchanting landscapes of the Sacred Valley and the mystical wonders of Machu Picchu.',
     photo: {
       src: '/images/journeys/jy-peru-machu-picchu-sunrise.jpg',
       alt: 'The first sun on the terraces of Machu Picchu and the peak of Huayna Picchu, the blue ridges of the Andes behind them',
@@ -568,7 +568,7 @@ export const horizon: HorizonJourney[] = [
     slug: 'australia',
     place: 'Australia & New Zealand',
     title: 'The Down Under & Aotearoa Collective',
-    line: 'Australia & New Zealand, a world apart.',
+    line: 'From Australia’s vibrant cities and spectacular coastlines to New Zealand’s majestic mountains, pristine lakes and celebrated wine regions, discover a world apart.',
     photo: {
       src: '/journey-book/img/sydney.jpg',
       alt: 'Sydney Harbour with the Opera House, the city skyline and the Harbour Bridge',
@@ -579,7 +579,7 @@ export const horizon: HorizonJourney[] = [
     slug: 'thailand',
     place: 'Thailand',
     title: 'Golden Temples & Turquoise Shores',
-    line: 'From the vibrant energy of Bangkok to the cultural treasures of northern Thailand and idyllic tropical island retreats.',
+    line: 'From the vibrant energy of Bangkok to the cultural treasures of northern Thailand and the natural beauty of idyllic tropical island retreats.',
     photo: {
       src: '/images/drive/thailand-bangkok-wat-arun-sunset.jpg',
       alt: 'Wat Arun, the Temple of Dawn, lit in gold beside the Chao Phraya river in Bangkok at sunset',
@@ -589,11 +589,12 @@ export const horizon: HorizonJourney[] = [
   {
     slug: 'india',
     place: 'India',
-    line: 'Palaces, living crafts and the colors of Rajasthan.',
+    title: 'Royal Heritage & Timeless Traditions',
+    line: 'Discover magnificent palaces, vibrant bazaars, centuries-old traditions and the extraordinary colors of Rajasthan, where India’s royal heritage comes beautifully to life.',
     photo: {
       src: '/images/journal/india/02-jal-mahal-water-palace.jpg',
       alt: 'Jal Mahal, the golden water palace in Jaipur, in its lake below green hills at sunset',
-      pos: '20% 50%',
+      pos: '10% 50%',
     },
   },
   // The Rhythm of Southern Africa is no longer in the making: it has its page

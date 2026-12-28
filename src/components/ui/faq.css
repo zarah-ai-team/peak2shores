@@ -26,6 +26,16 @@
     grid-column: 1 / -1;
   }
 }
+/* As large as the page's other headings (journeys-index.css). */
+.faq-grouped h2 {
+  font-size: min(clamp(2.125rem, 2.86vw, 3.375rem), 12.2vw);
+  letter-spacing: -0.012em;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .faq-grouped h2 {
+    font-size: min(1.9375rem, 8.8vw);
+  }
+}
 .faq-grouped .kicker {
   font-size: max(var(--type-kicker), 12px);
 }

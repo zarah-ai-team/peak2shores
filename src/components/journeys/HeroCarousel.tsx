@@ -25,6 +25,7 @@ import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { AvailabilityTag } from '@/components/ui/AvailabilityTag';
+import { Tied } from '@/components/ui/Tied';
 import type { DepartureAvailability } from '@/lib/availability';
 import { useKeptState } from '@/lib/keptState';
 import { ShownSlugs } from './shownSlugs';
@@ -1120,7 +1121,9 @@ export function HeroCarousel({
                   limited={x.availability.limited}
                 />
               </div>
-              <h3 id={`jxh-c-${x.slug}`}>{x.title}</h3>
+              <h3 id={`jxh-c-${x.slug}`}>
+                <Tied>{x.title}</Tied>
+              </h3>
               <p className="facts">
                 {x.facts.map((fact, i) => (
                   <Fragment key={fact}>

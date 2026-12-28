@@ -21,7 +21,7 @@ import { notIncluded, type JourneyRates } from '@/lib/data/journeyRateTypes';
 export const rates: JourneyRates = {
   currency: 'USD',
   intro:
-    'Designed for an intimate group of just 10–18 guests, this journey offers a more personal and enriching travel experience.',
+    'Designed for an intimate group of just 10–\u206018 guests, this journey offers a more personal and enriching travel experience.',
   begins: 'Lucerne',
   ends: 'Milan',
   departures: [{ start: '2027-06-07', end: '2027-06-19', confirmed: 0 }],
@@ -66,7 +66,7 @@ export const rates: JourneyRates = {
     { icon: 'route', text: 'The journey begins in Lucerne and concludes in Milan.' },
     {
       icon: 'compass',
-      text: 'An optional eight-night extension to Emilia-Romagna, Lake Garda and Venice is available.',
+      text: 'An optional eight-\u2060night extension to Emilia-\u2060Romagna, Lake Garda and Venice is available.',
     },
   ],
 };

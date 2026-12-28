@@ -8,6 +8,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { FactList, SectionLabel } from '@/components/ui/Editorial';
 import { Section } from '@/components/ui/Section';
 import { StatusTag } from '@/components/ui/StatusTag';
+import { Tied } from '@/components/ui/Tied';
 import { EnquiryForm, type EnquiryJourney } from '@/components/journeys/EnquiryForm';
 import { fromPriceLabel } from '@/lib/journeyPrice';
 import { departureOf } from '@/lib/requestInput';
@@ -188,7 +189,7 @@ function Ledger({ journeys }: { journeys: JourneySummary[] }) {
                   href={`/journeys/${journey.slug}`}
                   className={`h5 transition-colors duration-300 hover:text-brand-deep pointer-coarse:block ${TITLE_TARGET}`}
                 >
-                  {journey.title}
+                  <Tied>{journey.title}</Tied>
                 </Link>
                 <span className="kicker-sm mt-1.5 block">{placesLabel(journey.country)}</span>
               </th>
@@ -211,7 +212,9 @@ function Ledger({ journeys }: { journeys: JourneySummary[] }) {
               href={`/journeys/${journey.slug}`}
               className="h5 mb-3 flex items-baseline justify-between gap-6 after:absolute after:inset-0"
             >
-              {journey.title}
+              <span>
+                <Tied>{journey.title}</Tied>
+              </span>
               <Arrow className="shrink-0" />
             </Link>
             <dl className="meta m-0 grid grid-cols-2 gap-x-4 gap-y-3 text-body">

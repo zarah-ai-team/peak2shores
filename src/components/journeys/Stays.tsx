@@ -446,7 +446,11 @@ function HotelPopup({
             tabIndex={0}
             className="hpop-panel"
           >
-            <p>{current?.text}</p>
+            {tabs.map((t) => (
+              <p key={t.id} aria-hidden={t.id === tab ? undefined : true}>
+                {t.text}
+              </p>
+            ))}
           </div>
         </>
       )}

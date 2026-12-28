@@ -10,7 +10,7 @@ export const hotel: HotelRecord = {
     {
       id: 'hotel',
       // Marc's description (his review of 9 December 2026, paragraph 1353).
-      text: 'Discover the timeless elegance of one of Bologna’s most distinguished grand hotels, where historic architecture, refined interiors and authentic Italian hospitality provide an exceptional setting from which to explore the cultural and culinary heart of Emilia-Romagna.',
+      text: 'Discover the timeless elegance of one of Bologna’s most distinguished grand hotels, where historic architecture, refined interiors and authentic Italian hospitality provide an exceptional setting from which to explore the cultural and culinary heart of Emilia-\u2060Romagna.',
     },
     {
       id: 'rooms',

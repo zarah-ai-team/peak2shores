@@ -40,7 +40,7 @@ export const rates: JourneyRates = {
         { icon: 'meal', text: 'Daily breakfast following the arrival day.' },
         {
           icon: 'meal',
-          text: 'Selected lunches and dinners as outlined in the day-by-day itinerary, including exceptional regional dining experiences.',
+          text: 'Selected lunches and dinners as outlined in the day-\u2060by-\u2060day itinerary, including exceptional regional dining experiences.',
         },
         { icon: 'meal', text: 'Two dinners at Quellenhof Luxury Resort Lazise.' },
         {
@@ -109,7 +109,7 @@ export const rates: JourneyRates = {
         // The people, last of the journey's own inclusions (Marc's ruling of 7 December 2026).
         {
           icon: 'guide',
-          text: 'A dedicated English-speaking Peaks2Shores Journey Director throughout the journey, complemented by expert local guides and specialists.',
+          text: 'A dedicated English-\u2060speaking Peaks2Shores Journey Director throughout the journey, complemented by expert local guides and specialists.',
         },
       ],
     },
@@ -138,19 +138,21 @@ export const rates: JourneyRates = {
     },
   ],
   /* Ferrari Driving Experience – Eligibility (paragraphs 1452-1456): his
-     heading, as the card's sub-heading, then his three requirements word for
-     word. A no-break space before the dash, so the dash never starts a
-     line (it did at 320px). */
-  detailsAfterTitle: 'Ferrari Driving Experience\u00a0– Eligibility',
-  detailsAfter: [
-    { icon: 'info', text: 'Participants must be at least 21 years of age.' },
-    {
-      icon: 'document',
-      text: 'Participants must hold a valid driving license and have at least three years of driving experience.',
-    },
-    {
-      icon: 'document',
-      text: 'Guests with non-EU driving licenses require an International Driving Permit or a sworn translation of their driving license issued by the relevant Consulate or Embassy.',
-    },
-  ],
+     heading, then his three requirements word for word. A no-break space
+     before the dash, so the dash never starts a line (it did at 320px). */
+  topic: {
+    title: 'Ferrari Driving Experience\u00a0– Eligibility',
+    icon: 'car',
+    items: [
+      { icon: 'info', text: 'Participants must be at least 21 years of age.' },
+      {
+        icon: 'document',
+        text: 'Participants must hold a valid driving license and have at least three years of driving experience.',
+      },
+      {
+        icon: 'document',
+        text: 'Guests with non-EU driving licenses require an International Driving Permit or a sworn translation of their driving license issued by the relevant Consulate or Embassy.',
+      },
+    ],
+  },
 };

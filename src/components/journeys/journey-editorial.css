@@ -20,6 +20,10 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --gut: clamp(1.25rem, 3.39vw, 4rem);
   --h2: clamp(2.125rem, 3.6vw, 4rem);
+  /* The space between the pictures of a row. Two halves of a section with the
+     same space between them meet on the page's middle line, the third
+     picture's left edge: there the text beside a heading begins too. */
+  --tile-gap: 0.75rem;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
@@ -256,6 +260,29 @@
 .jy .facts > div:last-child {
   border-right: 0;
 }
+/* The bar runs from edge to edge; its first fact starts on the page's margin,
+   as the hero's words and every section below do, and its last ends on it.
+   In its rows of three and two on smaller screens (below) the first of each
+   row starts there too. */
+@media (min-width: 1100.02px) {
+  .jy .facts > div:first-child {
+    padding-left: var(--gut);
+  }
+  .jy .facts > div:last-child {
+    padding-right: var(--gut);
+  }
+}
+/* A tablet held sideways: the facts a little closer to their lines, for four
+   countries on one. */
+@media (min-width: 1100.02px) and (max-width: 1240px),
+  (min-width: 1100.02px) and (max-width: 1320px) and (pointer: coarse) {
+  .jy .facts > div:not(:first-child) {
+    padding-left: 1.125rem;
+  }
+  .jy .facts > div:not(:last-child) {
+    padding-right: 1.125rem;
+  }
+}
 .jy .facts dt {
   font-family: var(--sans);
   font-size: var(--type-label);
@@ -275,6 +302,9 @@
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  /* As tall as the other facts' line, so its smaller words stand level with
+     them. */
+  min-height: calc(1.25 * clamp(1.0625rem, 1.53vw, 1.375rem));
   font-family: var(--sans);
   font-size: 0.875rem;
   font-weight: 600;
@@ -564,6 +594,8 @@
      than the home page's headline. */
   font-size: clamp(2.5rem, 4.4vw, 4.4rem);
   line-height: 1;
+  /* Even lines: never one word alone on the last. */
+  text-wrap: balance;
 }
 .jy .tag {
   margin: 0 0 1.75rem;
@@ -756,7 +788,7 @@
 /* -- 1c. The hero's foot -------------------------------------------------------
    The route, in a row that runs gutter to gutter under the title. */
 .jy .hero-c {
-  /* The row runs gutter to gutter; the title keeps its 11em, the route 9.5rem a place. */
+  /* The row runs gutter to gutter; the title keeps its 11em, the route up to 18rem a place. */
   max-width: none;
 }
 /* On a laptop too the words stand in the flow above the facts, as on a
@@ -816,10 +848,13 @@
 /* The left column a little wider than the right, 9 to 7, as the wireframe
    draws them (it was 7 to 5 while the pictures stood in the right column):
    Marc's note keeps a comfortable measure beside his portrait. */
+.jy.intro {
+  --ov-gap: clamp(2.5rem, 6.7vw, 6rem);
+}
 .jy.intro .ov-body {
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(0, 7fr);
-  gap: 2.5rem clamp(2.5rem, 6.7vw, 6rem);
+  gap: 2.5rem var(--ov-gap);
   align-items: start;
 }
 /* In two columns the left one is as tall as the right, and the line on
@@ -1037,14 +1072,15 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-/* The narrowest phones, and much larger words (globals.css): "Countries", the
-   longest of the three, has its width. */
-@media (max-width: 339.98px), (max-width: 19.99em) {
+/* The narrowest phones, and much larger words (globals.css), on a tablet too,
+   where the figures stand in the right column: "Countries", the longest of the
+   three, has its width. */
+@media (max-width: 339.98px), (max-width: 19.99em), (min-width: 801px) and (max-width: 40em) {
   .jy.intro .nums {
     grid-template-columns: 1fr 1fr max-content;
   }
 }
-@media (max-width: 19.99em) {
+@media (max-width: 19.99em), (min-width: 801px) and (max-width: 40em) {
   .jy.intro .nums dt {
     letter-spacing: 0.08em;
   }
@@ -1150,6 +1186,7 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  text-wrap: balance;
   color: var(--sky);
 }
 .jy.ext .tx {
@@ -1159,42 +1196,47 @@
   line-height: 1.65;
   color: #d5e0e7;
 }
+/* The route: a column for each stop (`--stops`, how many: PartnerBanner), its
+   dot over its name's first letter; the names share one row and the nights
+   the next, so the nights stand on one line though a name takes two. */
 .jy .xroute {
   position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  display: grid;
+  --stop-gap: var(--tile-gap);
+  grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+  column-gap: var(--stop-gap);
   margin: 2rem 0 0;
-  padding: 1.25rem 0 0;
+  padding: 0;
   list-style: none;
 }
+/* The line, from the first stop's dot to the last one's: it is placed in the
+   columns before the last (a positioned box takes a grid's lines too) and
+   reaches over the space after them. */
 .jy .xroute::before {
   content: '';
   position: absolute;
+  grid-column: 1 / -2;
   left: 0.3rem;
-  right: 0.3rem;
+  right: calc(-1 * var(--stop-gap) - 0.3rem);
   top: 0.3rem;
   border-top: 1.5px dotted rgb(122 204 253 / 0.7);
 }
 .jy .xroute li {
   position: relative;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  padding-top: 1.25rem;
 }
 .jy .xroute li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: -1.25rem;
+  top: 0;
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 50%;
   background: var(--sky);
-}
-.jy .xroute li:last-child {
-  text-align: right;
-}
-.jy .xroute li:last-child::before {
-  left: auto;
-  right: 0;
 }
 .jy .xroute b {
   display: block;
@@ -1230,9 +1272,9 @@
 /* The banner's pictures are in jy-mid.css, as the client's wireframe of
    December 2026 sets them: two to four in one row of equal frames across the
    band (`.xpics`), one alone in a single frame beside the words (`.xone`),
-   or the small carousel (`.xcar`). The two columns of `.jy.ext` above are
-   for the single frame and the carousel; the row makes the band one column
-   (jy-mid.css). */
+   or the small carousel (`.xcar`). The band's columns are set there too: from
+   960px two halves for the single frame and the carousel, and for the row a
+   column for each of its pictures. */
 
 /* -- 4. Dates & rates ----------------------------------------------------------- */
 .jy.dep {
@@ -1483,7 +1525,7 @@
   padding-bottom: clamp(2.5rem, 4.2vw, 4rem);
 }
 .jy.jcr {
-  padding: 0 max(var(--gut), calc((100% - 82rem) / 2)) clamp(5rem, 9vw, 8rem);
+  padding: 0 var(--gut) clamp(5rem, 9vw, 8rem);
   background: var(--paper);
   color: var(--ink);
 }
@@ -1662,7 +1704,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.5rem var(--site-gutter) calc(0.5rem + env(safe-area-inset-bottom));
+    /* The page's own margin (`--gut`, which the bar stands outside of), so
+       the facts and the pill close on the sections' edges. */
+    padding: 0.5rem clamp(1.25rem, 3.39vw, 4rem) calc(0.5rem + env(safe-area-inset-bottom));
     border-top: 1px solid var(--color-line);
     background: var(--color-ivory);
     box-shadow: 0 -0.5rem 1.5rem rgb(14 47 66 / 0.08);
@@ -1830,10 +1874,12 @@
 }
 
 /* -- Tablet and phone ------------------------------------------------------------------ */
-@media (max-width: 1100px) {
+@media (max-width: 59.99em) {
   .jy.ext {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+@media (max-width: 1100px) {
   /* The facts make two rows from here down, taller than the room the hero's
      words keep above its foot: so the words stand in the flow above the facts
      (as they already did on a phone) and the strip can never lie over the
@@ -1861,6 +1907,11 @@
   }
   .jy .facts > div:nth-child(n + 4) {
     border-top: 1px solid var(--line);
+  }
+}
+@media (min-width: 800.02px) and (max-width: 1100px) {
+  .jy .facts > div:nth-child(3n + 1) {
+    padding-left: var(--gut);
   }
 }
 /* Dates and rates and Essential information keep the laptop's two columns
@@ -1965,19 +2016,16 @@
    stop's nights at 390px and under); the others share what is left. */
 @media (max-width: 800px) {
   .jy .xroute {
-    display: grid;
     grid-template-columns: repeat(3, minmax(min-content, 1fr));
-    gap: 2rem 0.75rem;
+    margin-bottom: -1.375rem;
   }
   .jy .xroute::before {
     display: none;
   }
-  .jy .xroute li:last-child {
-    text-align: left;
-  }
-  .jy .xroute li:last-child::before {
-    left: 0;
-    right: auto;
+  /* The space to the next row of stops: more than from a stop to its own
+     nights, so the two rows read as two. */
+  .jy .xroute li {
+    padding-bottom: 1.375rem;
   }
 }
 

@@ -25,17 +25,17 @@
 .jy.sig h2 {
   max-width: 20ch;
   margin: 0;
-  font-size: clamp(2.125rem, 3.6vw, 3.5rem);
   text-wrap: balance;
 }
 .jy.sig .sig-intro {
-  max-width: 40rem;
+  max-width: 54rem;
   margin: 0.25rem 0 0;
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   line-height: 1.5;
   color: #3b464f;
+  text-wrap: pretty;
 }
 
 .sig-rail:focus-visible {
@@ -187,6 +187,39 @@
   text-align: center;
   color: #fff;
   background: var(--color-navy);
+}
+
+/* Side by side, the experiences of a row share their lines: their photographs,
+   numbers, titles and words each start level, however many lines a title
+   takes. The space between two rows (four, two by two) is the foot of the
+   first. Not where the row is swiped (below): there one is read at a time. */
+@media (min-width: 900.02px) and (min-height: 500.02px), (min-width: 1100.02px) {
+  .jy.sig:is([data-n='2'], [data-n='3'], [data-n='4']) .sig-row {
+    row-gap: 0;
+  }
+  .jy.sig:is([data-n='2'], [data-n='3'], [data-n='4']) .sig-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+@media (min-width: 600.02px) and (max-width: 900px) and (min-height: 500.02px) {
+  .jy.sig:is([data-n='2'], [data-n='4']) .sig-row {
+    row-gap: 0;
+  }
+  .jy.sig:is([data-n='2'], [data-n='4']) .sig-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+@media (min-width: 600.02px) and (max-width: 1599.98px) and (min-height: 500.02px),
+  (min-width: 1100.02px) and (max-width: 1599.98px) {
+  .jy.sig[data-n='4'] .sig-card:nth-child(-n + 2) {
+    padding-bottom: clamp(2.5rem, 4vw, 3.75rem);
+  }
 }
 
 /* A tablet: five or more stand two across. Three keep their row of three. */

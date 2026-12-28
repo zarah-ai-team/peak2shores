@@ -245,14 +245,14 @@
       text-wrap: pretty;
     }
   }
-  /* On a phone, upright or sideways, a title's small words stay with the next
-     one (components/ui/Tied). A block of their own: Safari balances the lines
-     wrongly round words that only may not wrap, and lets one pass its column. */
-  @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
-    .tied {
-      display: inline-block;
-      white-space: nowrap;
-    }
+  /* A title's small words stay with the next one, and "La Dolce Vita" on one
+     line (components/ui/Tied). A block of their own: Safari balances the lines
+     wrongly round words that only may not wrap, and lets one pass its column.
+     A link's underline stops at such a block, so it draws its own. */
+  .tied {
+    display: inline-block;
+    white-space: nowrap;
+    text-decoration: inherit;
   }
   /* Much larger words on a phone (an em here is the reader's own text size),
      or a screen under 320px: what is held on one line elsewhere may take two,
@@ -1851,6 +1851,10 @@ html.lenis {
   /* A dark section's pale cover lifts as it is scrolled to; on paper there is none. */
   [data-ground]::before {
     content: none !important;
+  }
+  /* A heading is never the last thing on a sheet. */
+  main :is(h2, h3) {
+    break-after: avoid;
   }
 }
 

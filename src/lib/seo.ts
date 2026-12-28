@@ -68,8 +68,11 @@ export function pageMetadata({
  *
  * `JSON.stringify` alone would let a `</script>` inside any string end the
  * element early. All the content here is ours, so this is defence in depth
- * rather than a live risk — but it costs nothing.
+ * rather than a live risk — but it costs nothing. The invisible mark that
+ * keeps a name whole at its hyphen on the page (U+2060) is left out.
  */
 export function jsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, '\\u003c');
+  return JSON.stringify(data)
+    .replace(/\u2060/g, '')
+    .replace(/</g, '\\u003c');
 }

@@ -16,7 +16,7 @@ export const hotel: HotelRecord = {
     {
       id: 'hotel',
       // Marc's description (his review of 26 December 2026), word for word.
-      text: 'Inspired by the rich heritage of one of China’s great ancient capitals, The Ritz-Carlton, Xi’an brings together contemporary sophistication, thoughtful Chinese design elements and exceptional hospitality. A refined retreat from which to discover the fascinating legacy of the Silk Road.',
+      text: 'Inspired by the rich heritage of one of China’s great ancient capitals, The Ritz-\u2060Carlton, Xi’an brings together contemporary sophistication, thoughtful Chinese design elements and exceptional hospitality. A refined retreat from which to discover the fascinating legacy of the Silk Road.',
     },
     {
       id: 'rooms',

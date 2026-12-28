@@ -402,7 +402,6 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
-  grid-template-rows: repeat(5, auto);
   gap: 0 var(--gap);
   margin: calc(-1 * var(--ring));
   padding: var(--ring);
@@ -428,6 +427,9 @@
   height: 100%;
 }
 @supports (grid-template-rows: subgrid) {
+  .jxh-cards {
+    grid-template-rows: repeat(5, auto);
+  }
   .jxh-cards > li,
   .jxh-card {
     display: grid;
@@ -551,26 +553,6 @@
   }
   .jxh-card:hover .foot svg {
     transform: translateX(0.25rem);
-  }
-}
-/* A phone shows one card at a time, so the shared rows would only leave
-   gaps under a short name for the sake of a long one out of sight: each card
-   sets its own rows there, its rule and link still at its foot. */
-@media (max-width: 760px) {
-  /* One row for the rail, a card to each column. */
-  .jxh-cards {
-    grid-template-rows: auto;
-  }
-  .jxh-cards > li {
-    display: flex;
-    grid-row: auto;
-  }
-  .jxh-card {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    grid-row: auto;
-    grid-template-rows: none;
   }
 }
 
@@ -770,6 +752,18 @@
 .xpd-grid li:nth-child(3n + 1) {
   padding-left: 0;
 }
+/* The points of a row share their lines: the names and the words under them
+   each start level, however many lines a name takes. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 600.02px) {
+    .xpd-grid li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
 .xpd-grid li::before {
   content: '';
   position: absolute;
@@ -885,6 +879,7 @@
   }
   .xpd-head h2 {
     margin: 0.4375rem 0 1rem;
+    font-size: min(1.9375rem, 8.8vw);
   }
   .xpd-head p:not(.xpd-lab) {
     font-size: 1rem;

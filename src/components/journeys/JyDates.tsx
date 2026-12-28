@@ -67,6 +67,12 @@ const dayOf = (iso: string) => ({
   day: weekday.format(calendarDay(iso)),
 });
 
+/** A note's range of dates ("May 22 – 29, 2027") keeps to one line. */
+const datesWhole = (note: string) =>
+  note.replace(/\p{L}+ \d{1,2} – (?:\p{L}+ )?\d{1,2}(?:, \d{4})?/gu, (range) =>
+    range.replaceAll(' ', '\u00a0'),
+  );
+
 /** A departure's dates as the journey's hero writes them: "October 16 – 23,
     2027", "May 27 – June 7, 2027", or "December 28, 2027 – January 8, 2028"
     across the turn of a year. */
@@ -146,7 +152,7 @@ function rateRows(rates: JourneyRates): RateRow[] {
     price: priceOrRequest(d.price),
     withExtension: d.withExtension ? usd(d.withExtension) : undefined,
     ...departureAvailability(d),
-    notes: d.notes ?? [],
+    notes: (d.notes ?? []).map(datesWhole),
   }));
 }
 
@@ -239,7 +245,8 @@ function Lines({ items }: { items: readonly RateItem[] }) {
  * December 2026), and booking and payment, in three entries under short
  * headings. The last two are the shared texts (journeyRateTypes.ts), the
  * same on every journey, around the journey's own lines; the last card leads
- * to the booking terms.
+ * to the booking terms. A topic of the journey's own (`topic`: Italy
+ * Uncovered's Ferrari eligibility) is a card more.
  */
 export function JyDates({ journey }: { journey: Journey }) {
   const rates = ratesFor(journey);
@@ -257,19 +264,35 @@ export function JyDates({ journey }: { journey: Journey }) {
   const words = availability[journeyAvailabilityOf(journey).status];
 
   const cards: {
-    id: keyof typeof INFORMATION_HEADINGS;
+    id: string;
+    look: 'dpi-out' | 'dpi-note' | 'dpi-in dpi-topic';
+    title: string;
     icon: RateIconName;
     items: readonly RateItem[];
   }[] = [
-    { id: 'excluded', icon: 'cross', items: rates.excluded },
-    /* Lines under a sub-heading of their own close the card after the list
-       (below), so they are not part of it here. */
+    {
+      id: 'excluded',
+      look: 'dpi-out',
+      title: INFORMATION_HEADINGS.excluded,
+      icon: 'cross',
+      items: rates.excluded,
+    },
     {
       id: 'details',
+      look: 'dpi-note',
+      title: INFORMATION_HEADINGS.details,
       icon: 'tag',
-      items: pricingDetails(rates.detailsAfterTitle ? { details: rates.details } : rates),
+      items: pricingDetails(rates),
     },
-    { id: 'booking', icon: 'card', items: BOOKING_PAYMENT },
+    // After the details it belongs to; on a laptop across the foot of the cards (jy-rates.css).
+    ...(rates.topic ? [{ id: 'topic', look: 'dpi-in dpi-topic' as const, ...rates.topic }] : []),
+    {
+      id: 'booking',
+      look: 'dpi-note',
+      title: INFORMATION_HEADINGS.booking,
+      icon: 'card',
+      items: BOOKING_PAYMENT,
+    },
   ];
 
   return (
@@ -365,24 +388,14 @@ export function JyDates({ journey }: { journey: Journey }) {
           {cards
             .filter((c) => c.items.length > 0)
             .map((c) => (
-              <article
-                key={c.id}
-                className={`dpi-c dpi-${c.id === 'excluded' ? 'out' : 'note'}`}
-                aria-labelledby={`jy-dpi-${c.id}`}
-              >
+              <article key={c.id} className={`dpi-c ${c.look}`} aria-labelledby={`jy-dpi-${c.id}`}>
                 <h3 id={`jy-dpi-${c.id}`}>
                   <span className="dpi-hi">
                     <RateIcon name={c.icon} />
                   </span>
-                  {INFORMATION_HEADINGS[c.id]}
+                  {c.title}
                 </h3>
                 <Lines items={c.items} />
-                {c.id === 'details' && rates.detailsAfterTitle && rates.detailsAfter && (
-                  <>
-                    <h4 className="dpi-sub">{rates.detailsAfterTitle}</h4>
-                    <Lines items={rates.detailsAfter} />
-                  </>
-                )}
                 {c.id === 'booking' && (
                   // `data-fab-clear`: "Connect with our team" steps aside for it.
                   <Link className="tlink" href={LEGAL.bookingTerms.href} data-fab-clear>

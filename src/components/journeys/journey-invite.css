@@ -14,8 +14,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem clamp(2rem, 5vw, 5rem);
-  max-width: 88rem;
-  margin: 0 auto;
 }
 .jiv-t {
   max-width: 44rem;

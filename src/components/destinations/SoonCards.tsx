@@ -17,12 +17,10 @@ export type SoonCard = {
   title?: string;
   line: string;
   photo: { src: string; alt: string; pos?: string };
-  /** Except on a phone, its photograph stands a step higher, clear of the place's name. */
-  raised?: boolean;
   /**
-   * The photograph's `sizes`: the page works it out from the file's shape,
-   * as the card is upright and a landscape photograph is drawn wider than it
-   * (kit/sizes.ts, coverSizes).
+   * The photograph's `sizes`: the page works it out from the file's shape, as
+   * a landscape photograph is drawn wider than its frame (kit/sizes.ts,
+   * coverSizes).
    */
   sizes: string;
 };
@@ -87,11 +85,7 @@ export function SoonCards({ places }: { places: SoonCard[] }) {
     <ul ref={ref} className="dz-soon" data-no-settle>
       {places.map((place, i) => (
         <li key={place.slug} id={place.slug} style={{ '--i': i } as CSSProperties}>
-          <article
-            className="dz-sc"
-            data-raised={place.raised || undefined}
-            aria-labelledby={`${place.slug}-soon`}
-          >
+          <article className="dz-sc" aria-labelledby={`${place.slug}-soon`}>
             <span className="pic">
               <Image
                 src={place.photo.src}
@@ -102,7 +96,6 @@ export function SoonCards({ places }: { places: SoonCard[] }) {
                 style={place.photo.pos ? { objectPosition: place.photo.pos } : undefined}
               />
             </span>
-            <span className="shade" aria-hidden />
             <p className="chip">
               <i aria-hidden />
               Coming soon

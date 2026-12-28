@@ -231,7 +231,7 @@ export const safari: WayPage = {
           },
           kicker: 'Victoria Falls',
           title: 'The Smoke That Thunders.',
-          text: 'Witness the breathtaking power of Victoria Falls, known locally as Mosi-oa-Tunya, where cascading waters and rising mist create one of nature’s most awe-inspiring spectacles.',
+          text: 'Witness the breathtaking power of Victoria Falls, known locally as Mosi-\u2060oa-\u2060Tunya, where cascading waters and rising mist create one of nature’s most awe-inspiring spectacles.',
         },
       ],
     },
@@ -434,8 +434,7 @@ export const safari: WayPage = {
     },
     {
       // The Rhythm of Southern Africa from the catalog; Kenya & Tanzania from
-      // `horizon` (copy.ts), its line and photograph as the source has them
-      // (paras 363 and 366).
+      // `horizon` (copy.ts), with the line and the photograph it has there.
       kind: 'journeys',
       title: 'Extraordinary discoveries, beautifully shared.',
       body: [

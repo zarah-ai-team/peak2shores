@@ -993,13 +993,16 @@ html[data-dz-open] .dz-scroll {
 
 /* -- 03 More to come: the cards (SoonCards) -------------------------------- */
 /* Four across on a laptop, two by two on a tablet, a row swiped sideways on
-   a phone. Each card a photograph at the site's card radius, upright, with
-   "Coming soon" on a pill at its top and the words over a shade at its foot:
-   the place's name in the serif, its journey in small capitals, its line,
-   and "Notify me" (its link covers the card). Their own class, `.dz-sc`:
-   the open places' journey cards above are `.dz-card`, untouched.
-   A card keeps its shape and grows only where its words need more room (a
-   narrow phone); the cards of a row stand the same height. */
+   a phone. Each card is its photograph, whole, with "Coming soon" on a pill at
+   its top, going over into the card's deep blue where the words begin: the
+   place's name in the serif, its journey in small capitals, its line, and
+   "Notify me" (its link covers the card). Their own class, `.dz-sc`: the open
+   places' journey cards above are `.dz-card`, untouched.
+   Each of these begins on one line across the cards (Marc's note of 28
+   December 2026): the photographs have one shape, a place keeps to one line,
+   a journey's name takes two, and "Notify me" stands at the foot. Laid over
+   the photograph, as they were on a laptop, the words began at another height
+   on every card, and lines as long as these would have hidden most of it. */
 .dz-soon {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1010,60 +1013,53 @@ html[data-dz-open] .dz-scroll {
   list-style: none;
   text-align: left;
 }
+/* A card's width is what its place's name is sized by (cqi, below). */
 .dz-soon > li {
+  container-type: inline-size;
   display: grid;
   min-width: 0;
 }
 .dz-sc {
+  /* The photograph's shape. */
+  --pic: 1;
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  /* Stretched both ways, and no wider than its column whatever its height
-     (`min-width: 0`: an upright card's least width would otherwise follow
-     its height through the ratio). The ratio sets only the row's least
-     height: a card that grows for its words makes its row taller, not its
-     neighbours wider. */
-  align-self: stretch;
-  justify-self: stretch;
   min-width: 0;
-  aspect-ratio: 3 / 4;
-  /* Room for "Coming soon" above the words. */
-  padding-top: 3.75rem;
   border-radius: 1rem;
-  background: var(--deep);
+  background: rgb(10 34 50);
   color: #fff;
   transition:
     transform 0.6s var(--ease),
     box-shadow 0.6s var(--ease);
 }
+/* The words begin a step above its foot, where it has gone over into the card. */
 .dz-sc .pic {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: -2;
+  flex: none;
+  display: block;
+  aspect-ratio: var(--pic);
+  margin-bottom: -3.5rem;
   overflow: hidden;
-  border-radius: inherit;
+  border-radius: 1rem 1rem 0 0;
+  -webkit-mask-image: linear-gradient(0deg, transparent 2px, #000 6px);
+  mask-image: linear-gradient(0deg, transparent 2px, #000 6px);
 }
 .dz-sc .pic img {
   transition: scale 1.4s var(--ease);
 }
-/* Except on a phone, a card's name lies over the middle of its photograph. One
-   whose subject would be behind the name (`raised`) stands higher, its foot
-   fading into the card's own blue. */
-@media (min-width: 640.02px) {
-  .dz-sc[data-raised] .pic img {
-    translate: 0 -12%;
-    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
-    mask-image: linear-gradient(180deg, #000 70%, transparent);
-  }
-}
-.dz-sc .shade {
+/* Its shade, over into the card's own colour at the foot; the photograph's box
+   is let go just before it ends (the mask above), so no line of it shows there
+   on a scaled screen or as the card rises. */
+.dz-sc .pic::after {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%);
+  background:
+    linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%),
+    linear-gradient(0deg, rgb(10 34 50) 2%, rgb(10 34 50 / 0.8) 16%, rgb(10 34 50 / 0) 46%);
 }
 .dz-sc .chip {
   position: absolute;
@@ -1091,37 +1087,26 @@ html[data-dz-open] .dz-scroll {
   background: var(--sky);
 }
 .dz-sc .body {
-  --pad: clamp(1.25rem, 1.6vw, 1.75rem);
-  padding: var(--pad);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 1.6vw, 1.75rem);
 }
-/* Over the photograph (everywhere but on a phone) the shade belongs to the
-   words: it begins a step above the place's name and is at its full strength
-   behind the journey's small line, so a longer name or line, or larger
-   letters, take it up with them and the photograph above stays bright. The
-   room it needs above the name adds nothing to the card's height. */
-@media (min-width: 640.02px) {
-  .dz-sc .body {
-    --rise: 3.25rem;
-    margin-top: calc(var(--rise) * -1);
-    padding-top: calc(var(--pad) + var(--rise));
-    border-radius: 0 0 1rem 1rem;
-    background: linear-gradient(
-      0deg,
-      rgb(10 34 50 / 0.92) 0%,
-      rgb(10 34 50 / 0.75) calc(100% - var(--rise) - var(--pad) - 2.25rem),
-      rgb(10 34 50 / 0) 100%
-    );
-  }
-}
+/* By the card's width, so that the longest place, "Australia & New Zealand",
+   keeps to one line on every screen. */
 .dz-sc h3 {
   margin: 0;
   font-family: var(--serif);
   font-weight: var(--title-weight);
-  font-size: clamp(1.625rem, 2vw, 2.25rem);
+  font-size: clamp(1.25rem, 7.4cqi, 1.75rem);
   line-height: 1.05;
   text-wrap: balance;
 }
+/* In two even lines on every card. */
 .dz-sc .jt {
+  max-width: 19em;
+  min-height: 3em;
   margin: 0.75rem 0 0;
   font-family: var(--sans);
   font-size: var(--type-label);
@@ -1129,6 +1114,7 @@ html[data-dz-open] .dz-scroll {
   letter-spacing: var(--caps-ls);
   line-height: 1.5;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--sky);
 }
 .dz-sc .ln {
@@ -1144,7 +1130,8 @@ html[data-dz-open] .dz-scroll {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  margin-top: 1.125rem;
+  margin-top: auto;
+  padding-top: 1.125rem;
   font-family: var(--sans);
   font-size: var(--type-label);
   font-weight: 500;
@@ -1235,21 +1222,20 @@ html[data-dz-open] .dz-scroll {
   }
 }
 
-/* A tablet: two by two, a little less tall. */
+/* A tablet: two by two, the photographs a little less tall. */
 @media (max-width: 1099.98px) {
   .dz-soon {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .dz-sc {
-    aspect-ratio: 4 / 5;
+    --pic: 4 / 3;
   }
 }
 /* However many cards there are, each keeps a quarter of the row on a laptop
    and a half on an upright tablet, as when there were four, and a row that is
-   not full stands centred under the heading. A tablet held sideways and a
-   narrow window have three across: a quarter there is so narrow that the
-   words would cover most of the photograph. A phone keeps its swiped row
-   below. */
+   not full stands centred under the heading. The narrowest laptops have three
+   across: a quarter there is too narrow for the words. A phone keeps its
+   swiped row below. */
 @media (min-width: 640.02px) {
   .dz-soon {
     display: flex;
@@ -1258,6 +1244,26 @@ html[data-dz-open] .dz-scroll {
   }
   .dz-soon > li {
     flex: 0 0 calc((100% - 3 * clamp(1rem, 1.6vw, 1.75rem)) / 4);
+  }
+  /* Room for the longest text on every card, six lines on a narrow one down to
+     three on a wide one, so that one row is as tall as the next. */
+  .dz-sc .ln {
+    min-height: 7.5em;
+  }
+  @container (max-width: 21.75rem) {
+    .dz-sc .ln {
+      min-height: 9em;
+    }
+  }
+  @container (min-width: 26rem) {
+    .dz-sc .ln {
+      min-height: 6em;
+    }
+  }
+  @container (min-width: 29rem) {
+    .dz-sc .ln {
+      min-height: 4.5em;
+    }
   }
 }
 @media (min-width: 640.02px) and (max-width: 1239.98px) {
@@ -1307,32 +1313,8 @@ html[data-dz-open] .dz-scroll {
   .dz-soon > li {
     scroll-snap-align: start;
   }
-  /* The photograph stands whole above the words, as on the journey cards: a
-     square that goes over into the card's deep blue where the place's name
-     begins. Laid over the photograph, the words of a card this narrow hid two
-     thirds of it. */
   .dz-sc {
-    aspect-ratio: auto;
-    justify-content: flex-start;
-    padding-top: 0;
-    background: rgb(10 34 50);
-  }
-  .dz-sc .pic {
-    position: relative;
-    inset: auto;
-    flex: none;
-    display: block;
-    aspect-ratio: 1;
-    margin-bottom: -3.5rem;
-    border-radius: 1rem 1rem 0 0;
-  }
-  .dz-sc .shade {
-    bottom: auto;
-    aspect-ratio: 1;
-    border-radius: 1rem 1rem 0 0;
-    background:
-      linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%),
-      linear-gradient(0deg, rgb(10 34 50) 2%, rgb(10 34 50 / 0.8) 16%, rgb(10 34 50 / 0) 46%);
+    --pic: 1;
   }
 }
 

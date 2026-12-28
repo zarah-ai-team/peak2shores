@@ -186,8 +186,8 @@ const LONGEST_WORKED_OUT_LINE = 'Journey begins'.length;
 export function JyHero({ journey }: { journey: Journey }) {
   const media = getMedia(journey.detail?.heroMedia ?? journey.heroMedia ?? journey.listMedia);
   /* A timeline with a line longer than any the route works out (the client's
-     "Along the way to Venice") is `data-long`: its places take more room
-     (jy-top.css). */
+     "Along the way to Venice") is `data-long`: on the narrowest screens that
+     line may take two (jy-top.css). */
   const places = placesOf(journey);
   const long = places.some((p) => p.stay.length > LONGEST_WORKED_OUT_LINE);
 

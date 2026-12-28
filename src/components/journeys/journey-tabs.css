@@ -22,12 +22,24 @@
   );
 }
 
+/* The room on each side of a name (`--tab-in`, by the screen and the number of
+   names: JourneyTabs). The strip starts that much further out, so the first
+   name stands on the page's margin like everything under it, and the current
+   name's line is as wide as the name. */
+.jt-tabs {
+  margin-left: calc(-1 * var(--tab-in));
+}
+.jt-tabs a {
+  padding-inline: var(--tab-in);
+}
+.jt-tabs a::after {
+  inset-inline: var(--tab-in);
+}
+
 /* A menu of eight tabs or more (a journey with a partner section and The
    Difference; La Dolce Vita in Southern Italy has nine) sits closer, so all
    of them fit beside the booking block on a laptop. */
 .jt-tabs[data-many] {
+  --tab-in: 0.5rem;
   gap: 0.125rem;
-}
-.jt-tabs[data-many] a {
-  padding-inline: 0.5rem;
 }

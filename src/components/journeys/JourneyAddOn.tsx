@@ -70,10 +70,10 @@ function rowFrame(n: number): FrameStep[] {
  * after the itinerary on a lighter blue band, so it reads as a choice apart
  * from the journey itself. Its kicker, title and subtitle, Marc's
  * introduction, its photographs in a row of equal pictures (swiped sideways
- * on a phone), then its days in the itinerary's own style on a white sheet
- * beside its hotel, its facts (what it adds and its dates, or the short
- * table the journey types as `facts`) and, where given, a button that opens
- * the inquiry with the extension already ticked. Its in-page menu entry is
+ * on a phone), its days in the itinerary's own style on a white sheet, then
+ * its hotel, its facts (what it adds and its dates, or the short table the
+ * journey types as `facts`) and, where given, a button that opens the
+ * inquiry with the extension already ticked. Its in-page menu entry is
  * `tab`, its address `#<id>`. Drawn on the server; its photographs load as
  * they near the screen.
  *
@@ -92,8 +92,8 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
   const hotelPhoto = record ? hotelCardPhoto(record) : undefined;
   /* The hotel in Marc's words: its record's first tab, as its pop-up opens. */
   const hotelText = record?.tabs.find((t) => t.id === 'hotel')?.text;
-  /* Each night at its hotel opens the same pop-up as the button beside the
-     days, as the itinerary's nights do (JourneyDays; the client's review of
+  /* Each night at its hotel opens the same pop-up as the hotel's button, as
+     the itinerary's nights do (JourneyDays; the client's review of
      9 December 2026: every day names its hotel with the link). */
   const stayName = record && addOn.hotel ? addOn.hotel.name : undefined;
   const days: DayView[] = addOn.days.map((d) =>
@@ -103,9 +103,11 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
   return (
     <section className="jy jao" id={addOn.id} aria-labelledby="jao-h">
       <header className="jao-head">
-        <p className="lab">{addOn.kicker}</p>
-        <h2 id="jao-h">{addOn.title}</h2>
-        {addOn.sub && <p className="sub">{addOn.sub}</p>}
+        <div>
+          <p className="lab">{addOn.kicker}</p>
+          <h2 id="jao-h">{addOn.title}</h2>
+          {addOn.sub && <p className="sub">{addOn.sub}</p>}
+        </div>
         {addOn.intro.length > 0 && (
           <div className="jao-intro">
             {addOn.intro.map((p) => (
@@ -142,7 +144,11 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
           </div>
         )}
 
-        <aside className="jao-aside" aria-label={`${addOn.tab} at a glance`}>
+        <aside
+          className="jao-aside"
+          data-photo={hotelPhoto ? '' : undefined}
+          aria-label={`${addOn.tab} at a glance`}
+        >
           {addOn.hotel && (
             <div className="jao-hotel">
               {hotelPhoto && (
@@ -151,9 +157,10 @@ export function JyAddOn({ addOn }: { addOn: AddOn }) {
                     src={hotelPhoto.src}
                     alt={hotelPhoto.alt}
                     fill
-                    // Beside the days the aside is 4/11 of the page less the
-                    // margins (addon.css): 34vw, where 30vw fell short.
-                    sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 34vw"
+                    // From 960px half the page, as tall as the words beside
+                    // it (addon.css): up to a wide screen that height draws
+                    // it, about 500px, and with it a width of some 800px.
+                    sizes="(max-width: 600px) 92vw, (max-width: 959px) 46vw, (max-width: 1600px) 800px, 48vw"
                   />
                 </span>
               )}

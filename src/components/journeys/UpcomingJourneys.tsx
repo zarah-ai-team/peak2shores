@@ -18,7 +18,7 @@ const CIRCLE_HREF = '/#circle';
  * tablet's, and three-quarters of the screen in an upright phone's row.
  */
 const FRAME: FrameStep[] = [
-  ['(max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape)', '26vw', 1],
+  ['(max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape)', '26vw', 3 / 5],
   ['(min-width: 1100px)', '22.4vw', 5 / 4],
   ['(min-width: 560px)', '46vw', 3 / 2],
   [null, '78vw', 1],

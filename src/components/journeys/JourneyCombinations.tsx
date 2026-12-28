@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { Tied } from '@/components/ui/Tied';
 import type { JourneyFlyer } from '@/lib/journeys';
@@ -49,11 +50,13 @@ export function JyCombinations({
 }) {
   const { options, dates = [] } = combinations;
   const seasons = dates.filter((s) => s.rows.length > 0);
+  /* The rows the seasons share side by side: the longest one's, and its name. */
+  const rows = 1 + Math.max(0, ...seasons.map((s) => s.rows.length));
 
   return (
     <section className="jy jco" id="combinations" aria-labelledby="jco-h">
       <header className="jco-head">
-        <div className="hd">
+        <div>
           <p className="lab">{combinations.tab ?? COMBINATIONS_TAB}</p>
           <h2 id="jco-h">{combinations.title}</h2>
         </div>
@@ -108,7 +111,7 @@ export function JyCombinations({
       {seasons.length > 0 && (
         <div className="jco-dates">
           <p className="jco-dl">Dates</p>
-          <div className="jco-seasons">
+          <div className="jco-seasons" style={{ '--rows': rows } as CSSProperties}>
             {seasons.map((s) => (
               <div key={s.season} className="jco-season">
                 <h3>{s.season}</h3>
@@ -120,7 +123,9 @@ export function JyCombinations({
                           <span className="d">{r.dates}</span>{' '}
                         </>
                       )}
-                      <span className="l">{r.label}</span>
+                      <span className="l">
+                        <Tied>{r.label}</Tied>
+                      </span>
                     </li>
                   ))}
                 </ol>

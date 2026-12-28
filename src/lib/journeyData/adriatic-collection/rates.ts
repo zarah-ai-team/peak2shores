@@ -53,11 +53,11 @@ export const rates: JourneyRates = {
     },
     {
       icon: 'ticket',
-      text: 'All guided experiences, activities and entrance fees as outlined in the day-by-day itinerary.',
+      text: 'All guided experiences, activities and entrance fees as outlined in the day-\u2060by-\u2060day itinerary.',
     },
     {
       icon: 'guide',
-      text: 'A dedicated English-speaking Peaks2Shores Journey Director, complemented by expert local guides and destination specialists.',
+      text: 'A dedicated English-\u2060speaking Peaks2Shores Journey Director, complemented by expert local guides and destination specialists.',
     },
   ],
   excluded: notIncluded([

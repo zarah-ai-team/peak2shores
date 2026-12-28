@@ -275,7 +275,7 @@ export const journey: Journey = {
             doing: [
               'Experience the authentic charm of Monopoli, with its picturesque harbor and atmospheric historic streets, before continuing to Polignano a Mare, dramatically perched above the turquoise waters of the Adriatic.',
               'Enjoy a beautiful seafood lunch celebrating the region’s maritime culinary traditions before continuing to Lecce, renowned for its magnificent Baroque architecture and distinctive Southern Italian character.',
-              'Beyond its magnificent churches and elegant streets, connect with local traditions through an authentic papier-mâché artisan experience, complemented by traditional pasticciotto and Leccese coffee.',
+              'Beyond its magnificent churches and elegant streets, connect with local traditions through an authentic papier-\u2060mâché artisan experience, complemented by traditional pasticciotto and Leccese coffee.',
             ],
             days: [
               {
@@ -290,7 +290,7 @@ export const journey: Journey = {
                 n: 5,
                 title: 'Lecce – Baroque Beauty & the Art of Southern Italian Living',
                 subtitle: 'Craftsmanship, culture and time to wander.',
-                text: 'This morning, discover the extraordinary architectural and cultural treasures of Lecce, often celebrated for its remarkable Baroque heritage.\n\nBeyond its magnificent churches and elegant streets, connect with local traditions through an authentic papier-mâché artisan experience, complemented by traditional pasticciotto and Leccese coffee.\n\nEnjoy time to embrace the relaxed rhythm of the city before coming together for dinner.',
+                text: 'This morning, discover the extraordinary architectural and cultural treasures of Lecce, often celebrated for its remarkable Baroque heritage.\n\nBeyond its magnificent churches and elegant streets, connect with local traditions through an authentic papier-\u2060mâché artisan experience, complemented by traditional pasticciotto and Leccese coffee.\n\nEnjoy time to embrace the relaxed rhythm of the city before coming together for dinner.',
                 overnight: 'Patria Palace',
                 meals: 'Breakfast & Dinner',
               },
@@ -398,7 +398,7 @@ export const journey: Journey = {
     highlights: [
       'Discover the enchanting trulli of Alberobello, the White City of Ostuni and the timeless landscapes of the Valle d’Itria, complemented by an authentic masseria lunch.',
       'Explore the extraordinary Sassi of Matera, a city carved in stone, through the eyes of an expert local guide.',
-      'Discover Lecce’s magnificent Baroque architecture and meet the artisans preserving its centuries-old papier-mâché traditions.',
+      'Discover Lecce’s magnificent Baroque architecture and meet the artisans preserving its centuries-old papier-\u2060mâché traditions.',
       'Experience the spectacular Amalfi Coast beyond the picture postcard, including Amalfi, Positano, Ravello and their remarkable cultural treasures.',
       'Discover Capri from the sea aboard traditional private gozzo boats, exploring its dramatic coastline and iconic Faraglioni rock formations.',
       'Savor the extraordinary flavors of Southern Italy through authentic regional cuisine, exceptional dining experiences and memorable moments of Mediterranean hospitality.',
@@ -421,7 +421,7 @@ export const journey: Journey = {
         },
         {
           title: 'Lecce Through the Eyes of Its Artisans',
-          text: 'Step inside the world of Lecce’s traditional papier-mâché artisans and discover the passion and craftsmanship behind one of Southern Italy’s most distinctive artistic traditions, complemented by traditional pasticciotto and Leccese coffee.',
+          text: 'Step inside the world of Lecce’s traditional papier-\u2060mâché artisans and discover the passion and craftsmanship behind one of Southern Italy’s most distinctive artistic traditions, complemented by traditional pasticciotto and Leccese coffee.',
           media: 'dr-italy-lecce-papier-mache-workshop',
           pillar: 'connect',
         },

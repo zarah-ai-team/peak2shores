@@ -1,14 +1,15 @@
 /*
  * "Your journey, your way" (JyCombinations): the ways a journey combines
  * with others, on the house navy as the extension banner is. An editorial
- * index on one grid, so its parts line up down the band (the lengths'
- * column, the names', the words'): each way a row on fine hairlines, its
- * length set large in the serif; the combined departures as a short
- * sequence per season, each stretch on a node of a fine line (a dashed ring
- * for an optional one, as on the itinerary); and the closing line last, in
- * the serif's italic under a short sky-blue rule. It replaces four boxed,
- * numbered cards (the owner's brief of 30 November 2026). On the navy:
- * white 14:1, the sky 7.9:1, the body #d5e0e7 11:1. Scoped to `.jy.jco`.
+ * index on two lines, the page's margin and its middle, so its parts line up
+ * down the band: each way a row on fine hairlines, its length set large in
+ * the serif over its name, its words beside them; the combined departures as
+ * a short sequence per season, each stretch on a node of a fine line (a
+ * dashed ring for an optional one, as on the itinerary); and the closing
+ * line last, in the serif's italic under a short sky-blue rule. It replaces
+ * four boxed, numbered cards (the owner's brief of 30 November 2026). On the
+ * navy: white 14:1, the sky 7.9:1, the body #d5e0e7 11:1. Scoped to
+ * `.jy.jco`.
  */
 
 .jy.jco {
@@ -30,19 +31,19 @@
 }
 
 /* -- The grid every part keeps ------------------------------------------------
-   A laptop: the lengths' column, the names', the words'. A tablet: the
-   lengths' column beside the rest. A phone: one column. */
-@media (min-width: 1100px) {
+   A laptop, and a tablet held sideways (from 960px): two halves, the second
+   beginning on the page's middle line, as in the two sections above (the
+   introduction, the ways' words, the second season). A tablet: the lengths'
+   column beside the rest. A phone: one column. */
+@media (min-width: 60em) {
   .jco-head,
-  .jco-opts > li,
-  .jco-dates,
-  .jco-end {
+  .jco-opts > li {
     display: grid;
-    grid-template-columns: minmax(9rem, 2fr) minmax(0, 4fr) minmax(0, 5fr);
-    column-gap: var(--colgap);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--tile-gap);
   }
 }
-@media (min-width: 641px) and (max-width: 1099.98px) {
+@media (min-width: 641px) and (max-width: 59.99em) {
   .jco-opts > li,
   .jco-dates,
   .jco-end {
@@ -53,13 +54,12 @@
   }
 }
 
-/* -- The heading; on a laptop, the intro in the words' column ----------------- */
+/* -- The heading; on a laptop, the intro beside it, level with the label ------- */
 .jco-head {
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 .jy.jco h2 {
   max-width: 16ch;
-  font-size: clamp(2.125rem, 3.6vw, 3.5rem);
   text-wrap: balance;
 }
 .jco-intro {
@@ -68,14 +68,22 @@
   font-size: 1.0625rem;
   font-weight: 300;
   line-height: 1.7;
+  text-wrap: pretty;
   color: var(--soft);
 }
-@media (min-width: 1100px) {
-  .jco-head .hd {
-    grid-column: 1 / 3;
+/* A tablet: as wide as the partner band's text above it, in even lines. */
+@media (min-width: 641px) and (max-width: 59.99em) {
+  .jco-intro {
+    max-width: 46rem;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 60em) {
+  .jco-head {
+    align-items: baseline;
   }
   .jco-intro {
-    align-self: end;
+    max-width: 42rem;
     margin: 0;
   }
 }
@@ -92,13 +100,16 @@
   padding: clamp(1.75rem, 2.8vw, 2.5rem) 0;
   border-top: 1px solid var(--hair);
 }
-@media (min-width: 1100px) {
+@media (min-width: 60em) {
   .jco-opts > li {
-    grid-template-areas: 'len tl tx';
-    align-items: baseline;
+    grid-template-areas:
+      'len tx'
+      'tl tx';
+    grid-template-rows: auto 1fr;
+    align-items: start;
   }
 }
-@media (min-width: 641px) and (max-width: 1099.98px) {
+@media (min-width: 641px) and (max-width: 59.99em) {
   .jco-opts > li {
     grid-template-areas:
       'len tl'
@@ -166,9 +177,18 @@
   line-height: 1.7;
   color: var(--soft);
 }
-@media (max-width: 1099.98px) {
+@media (max-width: 59.99em) {
   .jco-opts .tx {
     margin-top: 0.625rem;
+  }
+}
+/* On a laptop the name stands under its length, on one line. */
+@media (min-width: 60em) {
+  .jco-opts h3 {
+    margin: 0.75rem var(--colgap) 0 0;
+  }
+  .jco-opts .tx > p:first-child {
+    max-width: 42rem;
   }
 }
 
@@ -269,10 +289,34 @@
   gap: 2.5rem var(--colgap);
   align-items: start;
 }
-@media (min-width: 1100px) {
+/* On a laptop the label stands over the first season, and that season's line
+   ends short of the second's. They share their rows (`--rows`, the longest
+   season's stretches and its name), so a stretch that takes two lines in the
+   one keeps the next level in both. */
+@media (min-width: 60em) {
+  .jco-dl {
+    margin: 0 0 1.25rem;
+  }
   .jco-seasons {
-    grid-column: 2 / -1;
-    grid-template-columns: subgrid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--tile-gap);
+  }
+  @supports (grid-template-rows: subgrid) {
+    .jco-season {
+      display: grid;
+      grid-row: span var(--rows);
+      grid-template-rows: subgrid;
+    }
+    .jco-season ol {
+      grid-row: 2 / -1;
+      grid-template-rows: subgrid;
+    }
+  }
+  .jco-season:nth-child(odd) {
+    margin-right: var(--colgap);
+  }
+  .jco-season:nth-child(n + 3) {
+    margin-top: 2.5rem;
   }
 }
 .jco-season h3 {
@@ -354,6 +398,7 @@
   font-size: 0.9375rem;
   font-weight: 300;
   line-height: 1.5;
+  text-wrap: balance;
   color: var(--soft);
 }
 .jco-season li[data-kind='between'] .l {
@@ -381,9 +426,25 @@
   margin-bottom: 1.5rem;
   background: var(--sky);
 }
-@media (min-width: 641px) {
+@media (min-width: 641px) and (max-width: 59.99em) {
   .jco-close {
     grid-column: 2 / -1;
+  }
+}
+/* On a laptop it runs across the band, in even lines. */
+@media (min-width: 60em) {
+  .jco-close {
+    max-width: none;
+    text-wrap: balance;
+  }
+}
+
+/* One season over the other: their dates' column is one width, so the names
+   of both begin on one line. */
+@media (min-width: 420.02px) and (max-width: 59.99em) {
+  .jco-season ol {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1rem;
   }
 }
 

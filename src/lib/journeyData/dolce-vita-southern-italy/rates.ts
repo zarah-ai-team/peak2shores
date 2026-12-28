@@ -57,7 +57,7 @@ export const rates: JourneyRates = {
     },
     {
       icon: 'meal',
-      text: 'Breakfast daily from Day 2, 4 lunches and 4 dinners, including a welcome dinner in Puglia and a farewell dinner on Capri',
+      text: 'Breakfast daily from Day\u00a02, 4 lunches and 4 dinners, including a welcome dinner in Puglia and a farewell dinner on Capri',
     },
     {
       icon: 'car',
@@ -77,7 +77,7 @@ export const rates: JourneyRates = {
     },
     {
       icon: 'sparkle',
-      text: 'A papier-mâché artisan experience in Lecce, with pasticciotto and Leccese coffee',
+      text: 'A papier-\u2060mâché artisan experience in Lecce, with pasticciotto and Leccese coffee',
     },
     {
       icon: 'ticket',

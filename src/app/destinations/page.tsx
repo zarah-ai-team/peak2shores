@@ -303,26 +303,19 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
 }
 
 /**
- * A card's frame at each screen width (destinations.css, `.dz-sc`): a
- * quarter of the row on a laptop (380px once the row reaches its 100rem
- * measure), half a tablet's, about three-quarters of a phone's, where the
- * row is swiped sideways. Upright: 3:4 on a laptop, 4:5 below; on a phone a
- * square above the words.
+ * A card's photograph at each screen width (destinations.css, `.dz-sc`), above
+ * its words: a quarter of the row on a laptop (380px once the row reaches its
+ * 100rem measure), a third on the narrowest, half a tablet's, about
+ * three-quarters of a phone's, where the row is swiped sideways. A square, 4:3
+ * on a tablet.
  */
 const SOON_FRAME: FrameStep[] = [
-  ['(min-width: 1700px)', '380px', 3 / 4],
-  ['(min-width: 1100px)', '22.4vw', 3 / 4],
-  ['(min-width: 641px)', '46vw', 4 / 5],
+  ['(min-width: 1700px)', '380px', 1],
+  ['(min-width: 1240px)', '22.4vw', 1],
+  ['(min-width: 1100px)', '30vw', 1],
+  ['(min-width: 641px)', '46vw', 4 / 3],
   [null, '76vw', 1],
 ];
-
-/**
- * On a laptop the words would lie over what these three photographs are about,
- * most of all on a small one: the place's name on the dancer's chin and neck in
- * Seville, the journey's on the rider's saddle before the pyramid and on the
- * foot of the sunlit peak above Machu Picchu.
- */
-const RAISED = new Set(['andalusia-morocco', 'egypt', 'peru']);
 
 /** A destination still to come (`horizon`): its name, its journey's name once it has one, its line and its photograph. */
 function soonCard(place: HorizonJourney): SoonCard {
@@ -332,7 +325,6 @@ function soonCard(place: HorizonJourney): SoonCard {
     title: place.title,
     line: place.line,
     photo: { src: place.photo.src, alt: place.photo.alt, pos: place.photo.pos },
-    raised: RAISED.has(place.slug),
     sizes: coverSizes(place.photo.src, SOON_FRAME),
   };
 }

@@ -30,12 +30,26 @@
 .jr-stick {
   position: sticky;
   top: calc(var(--nav-h-compact) + 3.5rem);
-  padding: clamp(1.25rem, 2.8vw, 2.5rem);
+  padding: clamp(1.25rem, 2.8vw, 2.5rem) var(--gut);
+}
+/* On a laptop the map is as tall as leaves its key in sight under it while
+   the site's header is away, and no wider than 35rem, on the page's margin or
+   in the middle of its ground. In a low window it would otherwise run past the
+   foot of the screen, its key out of sight and its button under "Connect with
+   our team". When a scroll up brings the header back, both move down by its
+   height: the map stays whole, the key's last lines may not. */
+@media (min-width: 1024px) {
+  .jr-stick {
+    --jr-w: clamp(18rem, calc((100svh - 13rem) * 15 / 16), 35rem);
+  }
+  .jr-stick:has(.jr-arrkey) {
+    --jr-w: clamp(18rem, calc((100svh - 14.75rem) * 15 / 16), 35rem);
+  }
 }
 .jr-frame {
   position: relative;
   aspect-ratio: 15 / 16;
-  max-width: 35rem;
+  max-width: var(--jr-w, 35rem);
   margin-inline: auto;
   border-radius: 1.5rem;
   overflow: hidden;
@@ -366,7 +380,7 @@
   stroke-linejoin: round;
 }
 .jr-foot {
-  max-width: 35rem;
+  max-width: var(--jr-w, 35rem);
   margin: 1.375rem auto 0;
   display: flex;
   justify-content: space-between;
@@ -379,19 +393,6 @@
 .jr-key {
   display: inline-flex;
   gap: 1rem;
-}
-/* On the narrowest laptop (and a tablet held sideways) the map's column is
-   only just as wide as the three parts once the key carries the boat badge:
-   there the parts may come closer and the key's ways stand a little closer,
-   so "Venice to Dubrovnik" stays on the line. The range allows for a
-   scrollbar, which the screen's width counts and the column's does not. */
-@media (min-width: 1024px) and (max-width: 1079.98px) {
-  .jr-foot:has(.jr-keyboat) {
-    column-gap: 0.375rem;
-  }
-  .jr-key:has(.jr-keyboat) {
-    gap: 0.625rem;
-  }
 }
 .jr-key > span {
   display: inline-flex;
@@ -436,19 +437,22 @@
   stroke-linejoin: round;
   paint-order: stroke;
 }
-/* A key of four ways (China Reimagined: road, rail, boat and air) stands
-   whole. Beside the stays on a laptop it takes the first line under the map,
-   from its left edge: on the line below, the "Connect with our team" button
-   of a small laptop would lie over three of the four. In a narrow column its
-   ways draw closer, so that they share one line. */
+/* Beside the stays on a laptop the key reads the same under every map, from
+   its left edge: the places on the first line (`.jr-pkey`, below), then the
+   ways, with an arrival's under them, then the stays and where the journey
+   leads. A key of four ways (China Reimagined: road, rail, boat and air)
+   stands whole: in a narrow column its ways draw closer, so that they share
+   one line. */
 @media (min-width: 1024px) {
-  .jr-foot:has(.jr-key > span:nth-child(4)) {
+  .jr-foot {
     justify-content: flex-start;
-    column-gap: 1.5rem;
   }
-  .jr-key:has(> span:nth-child(4)) {
+  .jr-key {
     order: -2;
     flex: 1 0 100%;
+  }
+  .jr-arrkey {
+    order: -2;
   }
 }
 @media (max-width: 379.98px),
@@ -479,8 +483,8 @@
   stroke-width: 1.75;
   stroke-linejoin: round;
 }
-/* The arrival's line in the key, on its own line under the rest, in the
-   arrival's quiet dashes ("For guests continuing from Swiss Elegance"). */
+/* The arrival's line in the key, on a line of its own, in the arrival's quiet
+   dashes ("For guests continuing from Swiss Elegance"). */
 .jr-arrkey {
   flex: 1 0 100%;
   display: flex;
@@ -504,7 +508,7 @@
    and a phone keep the one slim line of the ways (the foot's rules there
    leave it out with the foot's other words). */
 .jr-pkey {
-  order: -1;
+  order: -3;
   flex: 1 0 100%;
   display: flex;
   flex-wrap: wrap;
@@ -533,6 +537,28 @@
   border-width: 1.5px;
   background: rgb(14 47 66 / 0.62);
   box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7);
+}
+/* In a low window the key's last two lines stand beside the "Connect with our
+   team" button at the foot of the screen, so its longest line goes first,
+   clear of it: the ways where there are three or more, or an arrival's under
+   them, and otherwise the stays and where the journey leads. */
+@media (min-width: 1024px) and (max-height: 44em),
+  (min-width: 1024px) and (max-width: 1399.98px) and (max-height: 46em) {
+  .jr-key,
+  .jr-arrkey {
+    order: -4;
+  }
+  .jr-foot:not(:has(.jr-key > span:nth-child(3), .jr-arrkey)) > span:not(.jr-key, .jr-pkey) {
+    order: -5;
+  }
+}
+/* A key of four ways (China) is long enough to reach the button in windows a
+   little higher and wider too, most of all with a touch screen's letters. */
+@media (min-width: 1024px) and (max-width: 1439.98px) and (max-height: 46em),
+  (min-width: 1280px) and (max-height: 52em) and (pointer: coarse) {
+  .jr-key:has(> span:nth-child(4)) {
+    order: -4;
+  }
 }
 
 /* -- Stay by stay -------------------------------------------------------------- */
@@ -615,6 +641,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--lake);
+  text-wrap: balance;
 }
 .jr-part .pi {
   max-width: 40rem;
@@ -915,6 +942,21 @@
     flex-basis: 100%;
   }
 }
+/* The same beside a stay's photograph on a laptop: on the narrowest where an
+   overnight stay has a photograph of its own (RouteLive's `data-photos`), for
+   every stay of the journey, with one or without; on a small one where a place
+   has a long name ("Sorrento & the Amalfi Coast": `data-long`). So no stay
+   keeps its days beside its place while the next has them underneath. */
+@container jrt (min-width: 27rem) and (max-width: 35.99rem) {
+  .jr-main:has(> .jr-stays[data-photos]) .jr-hd .jr-name {
+    flex-basis: 100%;
+  }
+}
+@container jrt (min-width: 36rem) and (max-width: 43.99rem) {
+  .jr-main:has(> .jr-stays[data-long]) .jr-grid:has(> .ph) .jr-hd .jr-name {
+    flex-basis: 100%;
+  }
+}
 /* A stay's line and, under it, its own introduction where it has one. */
 .jr-grid .jr-tx {
   grid-area: tl;
@@ -990,6 +1032,10 @@
   .jr-act {
     align-self: end;
   }
+  /* Without a line of its own (Cefalù) the button follows the place. */
+  .jr-grid:not(:has(.tl)) .jr-act {
+    align-self: start;
+  }
 }
 /* The narrowest columns (a 320px phone; beside a small map): the words a
    little closer set, so they and the chevron keep one line. */
@@ -1013,6 +1059,10 @@
   margin-top: -0.0625rem;
   stroke-width: 1.6;
   color: var(--lake);
+}
+/* Level with "Overnight" and "Meals", which stand a little lower. */
+.jr-inc svg {
+  margin-top: 0.1875rem;
 }
 /* A hotel's name, opening its pop-up under "Where you'll stay" (Stays). Above
    the stay's own button, which is stretched over the whole of the head. */
@@ -1208,6 +1258,7 @@
   padding-left: 1.375rem;
   font-size: 1rem;
   line-height: 1.65;
+  text-wrap: pretty;
   color: #3a4650;
 }
 .jr-do li::before {
@@ -1270,6 +1321,9 @@
   padding-bottom: 0;
   border-bottom: 0;
 }
+.jr-dw {
+  display: contents;
+}
 .jr-days .dh {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
@@ -1286,7 +1340,13 @@
   letter-spacing: normal;
   color: var(--ink);
 }
+/* Days that run on to a number of two digits (JourneyDays' `data-tens`): the
+   first column holds "Day 10" in each, so all their titles start alike. */
+.jr-days:where([data-tens]) .dh {
+  grid-template-columns: minmax(3.7em, auto) auto minmax(0, 1fr);
+}
 .jr-days .dn {
+  justify-self: start;
   white-space: nowrap;
   font-weight: 500;
   color: var(--lake);
@@ -1838,7 +1898,7 @@
    further out (RouteLive measures it). */
 .jr-pin[data-side='r'] .nm,
 .jr-pin[data-side='l'] .nm {
-  translate: 0 var(--ny, 0px);
+  translate: var(--nx, 0px) var(--ny, 0px);
 }
 /* A name that would run out of a narrow map sits above or below its dot
    instead, slid along (--nx) to stay on the map (RouteLive measures it; the
@@ -2035,12 +2095,23 @@
   border-radius: 0.25rem;
   pointer-events: none;
 }
+/* On a laptop the pill and the play button stand above the credit, level
+   with each other. */
 .jr-play {
-  bottom: 1.5rem;
+  bottom: 1.625rem;
+}
+.jr-pill {
+  bottom: 1.875rem;
 }
 /* Phones and tablets. The credit at 11px, lowered into the strip under the
    pill and the play button so it covers neither. */
 @media (max-width: 1023.98px), (pointer: coarse) {
+  .jr-play {
+    bottom: 1.5rem;
+  }
+  .jr-pill {
+    bottom: 1.125rem;
+  }
   .jr-attr {
     bottom: 0.25rem;
     padding: 0.0625rem 0.375rem;
@@ -2288,6 +2359,9 @@
   line-height: 1.45;
   color: #3a4650;
 }
+.jr-brief li > :last-child {
+  text-wrap: balance;
+}
 .jr-brief .dn {
   padding-top: 0.2em;
   font-size: var(--type-label);
@@ -2298,9 +2372,7 @@
 }
 .jr-places {
   grid-area: brief;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.375rem;
+  text-wrap: balance;
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
@@ -2310,6 +2382,7 @@
 }
 /* Each place whole on its line, the dot after it, so no line starts with one. */
 .jr-places li {
+  display: inline-block;
   white-space: nowrap;
 }
 .jr-places li:not(:last-child)::after {

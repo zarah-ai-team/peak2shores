@@ -2146,7 +2146,7 @@ export const media = {
     tone: '#61859d',
     src: '/images/drive/italy-venice-spritz-grand-canal.jpg',
     alt: 'Two glasses of spritz on a ledge above the Grand Canal in Venice at sunset',
-    pos: '68% 42%',
+    pos: '68% 90%',
   },
   'dr-jx-hero-valpolicella-table': {
     label: 'Drive · jx hero valpolicella table',
@@ -2427,7 +2427,7 @@ export const media = {
     tone: '#5a7c93',
     src: '/images/drive/switzerland-lucerne-water-tower.jpg',
     alt: 'Chapel Bridge and the Water Tower on the River Reuss in Lucerne',
-    pos: '28% 42%',
+    pos: '28% 28%',
   },
   'dr-switzerland-murren-village': {
     label: 'Drive · switzerland murren village',
@@ -2718,9 +2718,8 @@ export const media = {
       'Marc’s Drive: the Chillon / Lake Geneva photograph of the journey card (Ishika’s notes of 28 Nov 2026). Given a key on 17 Dec 2026 for the Swiss Elegance overview collage.',
     tone: '#647a90',
     src: '/images/drive/switzerland-montreux-chillon-castle.jpg',
-    alt: 'Chillon Castle on the shore of Lake Geneva near Montreux, a Swiss flag flying from a boat in the foreground',
-    pos: '40% 45%',
-    posNarrow: '88% 50%',
+    alt: 'Chillon Castle on the shore of Lake Geneva near Montreux',
+    pos: '88% 50%',
   },
   'dr-switzerland-lauterbrunnen-valley-staubbach-falls': {
     label: 'Drive · switzerland lauterbrunnen valley staubbach falls',

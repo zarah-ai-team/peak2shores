@@ -414,7 +414,9 @@ const Place = memo(function Place({
                             <span className="dz-j-full">
                               <Tied>{journey.title}</Tied>
                             </span>
-                            <span className="dz-j-short">{journey.short}</span>
+                            <span className="dz-j-short">
+                              <Tied>{journey.short}</Tied>
+                            </span>
                           </span>
                           {/* Its route, its days and, where Marc has set
                               them, its dates and its rate: one still to come

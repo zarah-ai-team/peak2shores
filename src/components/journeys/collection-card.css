@@ -16,6 +16,8 @@
      description's white at 80% 9.1:1, the combining line's at 78% 8.7:1, the
      ice-blue tagline 12:1 and the water-blue label and bullets 7.9:1. */
   --tint: var(--color-navy);
+  /* How far the words rise over the photograph's foot. */
+  --pc-lap: 2.75rem;
   /* The round bullet between the places of the Itinerary. */
   --pc-dot: 0.375rem;
   /* Measured by its own width, wherever it is placed (the foot, below). */
@@ -77,8 +79,10 @@
   flex: none;
   /* The card's full width, said outright: held to a height (below), a box
      with a ratio is drawn narrower by Safari, which left the photograph
-     covering two thirds of the card on an iPhone. */
-  width: 100%;
+     covering two thirds of the card on an iPhone. And a pixel over, which the
+     card clips: where its edge falls between two pixels of the screen, Safari
+     left a line of the card's navy beside the photograph. */
+  width: calc(100% + 1px);
   aspect-ratio: 5 / 4;
   overflow: hidden;
 }
@@ -315,8 +319,6 @@
   }
 }
 .pc .pcb {
-  /* How far the words rise over the photograph's foot. */
-  --pc-lap: 2.75rem;
   position: relative;
   z-index: 3;
   display: flex;
@@ -328,7 +330,7 @@
 /* The compact card has no dots over the photograph's foot, so its name
    starts where The Collection's does: at the foot of the photograph, on the
    card's own colour, whatever the photograph. */
-.pc.compact .pcb {
+.pc.compact {
   --pc-lap: 0.5rem;
 }
 /* A strip of the card's own colour over the join of the photograph and the
@@ -435,14 +437,16 @@
 }
 /* Where a card would not fit its screen, or its photograph would be left
    too slight, the words give way a step at a time (CollectionCard marks the
-   list, or the card's own place in it, `data-tight`, 1 to 4), so the picture
+   list, or the card's own place in it, `data-tight`, 0 to 4), so the picture
    keeps its share of the card:
+   0. where cards stand in a row, their itineraries no longer start level, and
+      the parts of the card stand a little closer;
    1. the description is held to three lines (the journey's page has it all);
    2. the line about combining journeys goes;
    3. the description goes (a small phone, or a short laptop screen);
    4. the tagline goes (a small phone, upright at 320x568 or held sideways).
    The name, the itinerary, the days and the button always stay. */
-[data-tight] .pc .d {
+[data-tight]:where(:not([data-tight='0'])) .pc .d {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -559,6 +563,10 @@
   line-height: 1.55;
   color: rgb(255 255 255 / 0.78);
   text-wrap: pretty;
+}
+/* The underline goes on under a name kept on one line (ui/Tied). */
+.pc .pcx a span {
+  text-decoration: inherit;
 }
 .pc .pcx a {
   color: #fff;
@@ -692,6 +700,148 @@
     color: var(--pc-ink);
   }
 }
+/* Cards side by side in a row share its lines (the client's note of 28
+   December 2026: titles, subtitles, texts and buttons level across all
+   journey cards): each photograph, name and tagline takes a row of the list's
+   own grid, as tall as the row's tallest, so under a name of one line beside
+   one of two the taglines still start together, and so do the texts after
+   them. So do the itineraries of The Collection, until its photographs would
+   have to give up too much for it (`data-tight`, above). What follows them
+   (`.pcw`, and `.pci` within it, on every other screen no boxes at all) keeps
+   its own heights, its foot at the card's. The list's gap between two rows of
+   cards is each card's own room below, and the card is no container here: one
+   cannot pass its list's rows on.
+
+   The Collection (`.grid`) shares its rows from two cards across. The row
+   under a journey's page (`.mtd-row`, More to discover) does so on a phone
+   too, where it is swiped sideways with the edge of the next card in view:
+   one line of the list's fewer, as the compact card has no dots. Only on a
+   phone held sideways, where a card lies down, is each on its own.
+
+   Both parts or neither: a browser that passes rows on but does not know
+   `:has()` (Firefox before version 121) would set the cards on rows the list
+   never gave them, so there each card keeps its own heights. */
+.pc .pcw,
+.pc .pci {
+  display: contents;
+}
+/* Counted from the last: a card without its dots or its tagline leaves that
+   row empty. */
+.pc .dots {
+  grid-row: 1;
+}
+.pc .pcb h3 {
+  grid-row: -4;
+}
+.pc .tl {
+  grid-row: -3;
+}
+@supports (grid-template-rows: subgrid) and selector(:has(a)) {
+  @media screen and (min-width: 761px) and (min-height: 500.02px),
+    screen and (min-width: 1100.02px) {
+    ul.grid:has(> li > .pc) {
+      --pc-gap: clamp(1.25rem, 1.94vw, 1.75rem);
+      row-gap: 0;
+      margin-bottom: calc(-1 * var(--pc-gap));
+    }
+    ul.grid > li:has(> .pc) {
+      display: grid;
+      grid-row: span 6;
+      grid-template: subgrid / minmax(0, 1fr);
+      padding-bottom: var(--pc-gap);
+    }
+    .pc:not(.compact),
+    .pc:not(.compact) .pcb {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template: subgrid / minmax(0, 1fr);
+      min-height: 0;
+      container-type: normal;
+    }
+    .pc:not(.compact) .pcb {
+      grid-row-start: 2;
+      margin-top: 0;
+    }
+    /* The photograph gives up the strip the words rise into: Safari leaves out
+       a negative margin of the words' own once they pass the list's rows on. */
+    .pc:not(.compact) .pcm {
+      margin-bottom: calc(-1 * var(--pc-lap));
+    }
+    .pc:not(.compact) .pcb h3 {
+      grid-row: -5;
+    }
+    .pc:not(.compact) .tl {
+      grid-row: -4;
+    }
+    .pc:not(.compact) .pcw {
+      display: grid;
+      grid-row: -3 / -1;
+      grid-template: subgrid / minmax(0, 1fr);
+    }
+    .pc:not(.compact) .pci {
+      display: flex;
+      flex-direction: column;
+      grid-row: 2;
+    }
+    [data-tight] .pc:not(.compact) .pcw {
+      display: flex;
+      flex-direction: column;
+    }
+    [data-tight] .pc:not(.compact) .pci {
+      display: contents;
+    }
+    /* On a low window the photograph gives way a hair further, and the parts
+       stand a little closer, before the line about combining journeys goes. */
+    .pc:not(.compact) .pcm {
+      --pc-least: 8.5rem;
+    }
+    [data-tight] .pc:not(.compact) .d {
+      margin-top: 0.75rem;
+    }
+    [data-tight] .pc:not(.compact) .pit {
+      margin-top: 1.125rem;
+    }
+    [data-tight] .pc:not(.compact) .pcx {
+      margin-top: 0.875rem;
+      padding-top: 0.75rem;
+    }
+    [data-tight] .pc:not(.compact) .pfoot {
+      padding-top: 1.25rem;
+    }
+  }
+  @media screen and (min-height: 500.02px), screen and (min-width: 1100.02px) {
+    ul.mtd-row:has(> li > .pc) {
+      grid-template-rows: repeat(3, auto) 1fr;
+      row-gap: 0;
+    }
+    ul.mtd-row > li:has(> .pc) {
+      display: grid;
+      grid-row: span 4;
+      grid-template: subgrid / minmax(0, 1fr);
+    }
+    .pc.compact,
+    .pc.compact .pcb {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template: subgrid / minmax(0, 1fr);
+      min-height: 0;
+      container-type: normal;
+    }
+    .pc.compact .pcb {
+      grid-row-start: 2;
+      margin-top: 0;
+    }
+    .pc.compact .pcm {
+      --pc-least: 8.25rem;
+      margin-bottom: calc(-1 * var(--pc-lap));
+    }
+    .pc.compact .pcw {
+      display: flex;
+      flex-direction: column;
+      grid-row: -2;
+    }
+  }
+}
 /* A phone held upright (the client's note of December 2026: beautiful
    photographs, too little of them seen on a phone). The card keeps the look it
    has on a wide screen: the photograph across its full width, whole at 5:4
@@ -699,21 +849,21 @@
    its width; the name at its foot, the tagline and the itinerary; the days
    beside the button in one row. The words stand closer to the card's edges and
    to one another, and the description, which was cut off with dots here, is
-   read on the journey's page. The small type is a step larger.
-
-   In a row (More to discover), where a phone shows one card at a time, a card
-   with fewer words than the wordiest gives the room to its photograph rather
-   than leave it empty. */
+   read on the journey's page. The small type is a step larger. */
 @media (max-width: 600px) and (orientation: portrait) {
-  .pc .pcm {
-    --pc-least: 62cqi;
-    flex: 1 0 min(80cqi, max(var(--pc-least), var(--pc-room) - var(--pc-words, 0px)));
-    aspect-ratio: auto;
-    max-height: none;
+  /* The row under a journey's page is measured as a whole (its cards pass its
+     lines on, above): a card is 88% of it. */
+  .mtd-row {
+    container: pcs / inline-size;
+  }
+  .pc.compact .pcm {
+    --pc-least: calc(0.88 * 62cqi);
   }
   .pc .pcb {
-    flex: none;
     padding: 0 1.25rem 1.25rem;
+  }
+  .pc:not(.compact) .pcb {
+    flex: none;
   }
   .pc .dots {
     margin-bottom: 0.625rem;
@@ -751,13 +901,37 @@
     flex-basis: 10rem;
     padding-inline: 0.5rem;
   }
-  /* On the narrower cards (More to discover's, and The Collection's on the
-     narrowest phones) the button's words are a step smaller, and on the
-     narrowest of all without their arrow, so the days and the button share
-     the one row on every phone. */
+  /* On a small screen the parts of a compact card stand closer before its
+     tagline has to go. */
+  [data-tight] .pc.compact .pcb {
+    padding-bottom: 1rem;
+  }
+  [data-tight] .pc.compact .tl {
+    margin-top: 0.375rem;
+  }
+  [data-tight] .pc.compact .pit {
+    margin-top: 0.75rem;
+  }
+  [data-tight] .pc.compact .pit small {
+    margin-bottom: 0.125rem;
+  }
+  [data-tight] .pc.compact .pfoot {
+    padding-top: 0.875rem;
+  }
+  /* On a card under 20rem wide "La Dolce Vita" may break: kept whole (ui/Tied)
+     it would cost the name a third line, and the card its tagline or part of
+     its photograph. */
   @container pc (width < 20rem) {
-    /* There "La Dolce Vita" may break: kept whole (ui/Tied) it would cost the
-       name a third line, and the card its tagline or part of its photograph. */
+    .pc h3 .tied {
+      display: inline;
+      white-space: normal;
+    }
+  }
+  /* The compact cards, on a row of 22.75rem or less (a card under 20rem), then
+     21.5rem (19) and 19.25rem (17): the button's words a step smaller, and on
+     the narrowest without their arrow, so the days and the button share the
+     one line on every phone. */
+  @container pcs (width < 22.75rem) {
     .pc h3 .tied {
       display: inline;
       white-space: normal;
@@ -769,7 +943,7 @@
       margin-left: 0.625rem;
     }
   }
-  @container pc (width < 19rem) {
+  @container pcs (width < 21.5rem) {
     .pc .pfoot {
       column-gap: 0.625rem;
     }
@@ -784,7 +958,7 @@
       margin-left: 0.5rem;
     }
   }
-  @container pc (width < 17rem) {
+  @container pcs (width < 19.25rem) {
     .pc .pfoot {
       column-gap: 0.5rem;
     }
@@ -809,14 +983,17 @@
    journey's page. */
 @media (max-width: 600px) and (orientation: portrait) {
   .pc:not(.compact) {
+    --pc-lap: 2.375rem;
     --pc-side: 1.375rem;
     --pc-hair: 1px solid rgb(255 255 255 / 0.18);
   }
   .pc:not(.compact) .pcm {
-    flex-basis: min(71cqi, max(var(--pc-least), var(--pc-room) - var(--pc-words, 0px)));
+    --pc-least: 62cqi;
+    flex: 1 0 min(71cqi, max(var(--pc-least), var(--pc-room) - var(--pc-words, 0px)));
+    aspect-ratio: auto;
+    max-height: none;
   }
   .pc:not(.compact) .pcb {
-    --pc-lap: 2.375rem;
     padding: 0 var(--pc-side) 1.125rem;
   }
   /* The dots stand as close as drawn, too close for a finger: here they only

@@ -69,6 +69,8 @@ const SHOW = 'Explore the Itinerary';
  * (itinerary.css, `is-long`).
  */
 const LONG_LINE = 100;
+/** A place's name too long to have its days beside it on a small laptop. */
+const LONG_NAME = 20;
 
 /**
  * How wide a chapter's photographs are drawn: across the stays' column, or
@@ -716,7 +718,11 @@ export function RouteLive({
             const mid = y + (q ? -0.5625 : -0.875) * rem + h / 2 + ny;
             const l = to === 'r' ? x + gap : x - gap - w;
             const t = mid - (h * k) / 2;
-            return { side: to, nx: 0, ny, l, r: l + w, t, b: t + h * k };
+            // Against the frame's edge it draws in towards its dot, as far as
+            // the dot's ring, to end 4px inside.
+            const give = gap - (i === hereAt ? 0.8125 : q ? 0.375 : 0.5625) * rem - 1;
+            const nx = Math.round(clamp(clamp(0, 4 - l, fw - 4 - (l + w)), -give, give));
+            return { side: to, nx, ny, l: l + nx, r: l + w + nx, t, b: t + h * k };
           }
           const t =
             (to === 't' ? y + (q ? -1.75 : -2.25) * rem + h - h * k : y + (q ? 0.6875 : 1) * rem) +
@@ -1303,7 +1309,12 @@ export function RouteLive({
             journey travelled first (`before`) opens the timeline above them,
             its dashed line running down into the first stay's node. */}
         {before}
-        <ol className="jr-stays" ref={list}>
+        <ol
+          className="jr-stays"
+          ref={list}
+          data-long={steps.some((x) => x.img && x.name.length > LONG_NAME) ? '' : undefined}
+          data-photos={steps.some((x) => x.img && x.kind === 'stay') ? '' : undefined}
+        >
           {steps.map((x, k) => (
             <li
               key={x.name}

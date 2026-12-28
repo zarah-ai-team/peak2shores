@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { WayReveal } from '@/components/experiences/WayReveal';
+import { Tied } from '@/components/ui/Tied';
 import { availabilityText } from '@/lib/availability';
 import { getJourneys } from '@/lib/content';
 import { horizon, type HorizonJourney } from '@/lib/data/copy';
@@ -133,7 +134,9 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
                     <span className="k">
                       {journey.days} days · {journey.region}
                     </span>
-                    <span className="t">{journey.title}</span>
+                    <span className="t">
+                      <Tied>{journey.title}</Tied>
+                    </span>
                     {facts.length > 0 && <span className="f">{facts.join(' · ')}</span>}
                   </Link>
                 </li>
@@ -189,7 +192,9 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
                     <span className="k">
                       {availabilityText(journeyAvailabilityOf(journey))} · {journey.days} days
                     </span>
-                    <span className="t">{journey.title}</span>
+                    <span className="t">
+                      <Tied>{journey.title}</Tied>
+                    </span>
                     {facts.length > 0 && <span className="f">{facts.join(' · ')}</span>}
                   </Link>
                 </li>

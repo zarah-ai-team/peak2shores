@@ -207,7 +207,6 @@
 .jy.hero .hroute {
   --dot: 0.75rem;
   display: flex;
-  max-width: min(100%, calc(var(--n, 6) * 12rem));
 }
 .jy.hero .hroute li {
   flex: 1 1 0;
@@ -242,20 +241,30 @@
 /* Long names and lines (the client's own timeline for Italy Uncovered:
    "Motor Valley & Food Valley", "Along the way to Venice"). A place is
    never narrower than its line, which stays whole, so it never runs into
-   the next place: its column takes the room from the others. A timeline
-   with a line longer than any the route works out (JyHero's `data-long`)
-   also takes more room a place, so on a laptop each name stands on one
-   line, and a name that must wrap breaks into even lines ("Bologna /" over
-   "Emilia-Romagna", not at its hyphen). */
+   the next place: its column takes the room from the others. A name that
+   must wrap breaks into even lines ("Bologna /" over "Emilia-Romagna", not
+   at its hyphen; "Agrigento /" over "Valley of the Temples"). */
 .jy.hero .hroute li {
   min-width: auto;
 }
-.jy.hero[data-long] .hroute .nm {
+.jy.hero .hroute .nm {
   text-wrap: balance;
 }
+/* In a row: room enough a place for its name on one line, and every place's
+   nights on one line across the route, under the last line of its name,
+   whether that is its first or its second. */
 @container hroute (min-width: 52rem) {
-  .jy.hero[data-long] .hroute {
-    max-width: min(100%, calc(var(--n, 6) * 15rem));
+  .jy.hero .hroute {
+    max-width: min(100%, calc(var(--n, 6) * 18rem));
+  }
+  .jy.hero .hroute li {
+    display: grid;
+  }
+  .jy.hero .hroute button {
+    height: 100%;
+  }
+  .jy.hero .hroute .nm {
+    margin-bottom: auto;
   }
 }
 /* Down the screen (a phone, a tablet held upright): one place to a line. */
@@ -302,11 +311,21 @@
    screen: with all ten it was 1,063px on an 844px screen, with its six stays
    it is 887px, as it was before. Every shorter timeline keeps its lighter
    places along the way, as on the live site (Southern Africa seven places,
-   China nine, La Dolce Vita six). The places left out stay on a tablet and a
-   laptop, on the map and in the itinerary. A phone held upright (to 640px)
+   China nine, La Dolce Vita six). The places left out stay on an upright
+   tablet and a laptop, on the map and in the itinerary. A phone held upright (to 640px)
    or sideways (a short screen under 1024px). A timeline with no overnight
    stay keeps every place. The line from dot to dot ends at the last stay. */
 @media (max-width: 640px), (max-width: 1023.98px) and (max-height: 500px) {
+  .jy.hero .hroute:has(li.stay):has(li:nth-child(10)) li.pass {
+    display: none;
+  }
+  .jy.hero .hroute:has(li.stay):has(li:nth-child(10)) li.stay:not(:has(~ li.stay))::after {
+    display: none;
+  }
+}
+/* So does a tablet held sideways, where ten places in one row are wider than
+   the screen and the last of them would stand outside it. */
+@container hroute (min-width: 52rem) and (max-width: 65.99rem) {
   .jy.hero .hroute:has(li.stay):has(li:nth-child(10)) li.pass {
     display: none;
   }
@@ -501,22 +520,27 @@
   }
 }
 
-/* With Marc's note the column no longer follows a long introduction down the
-   page: it is as tall as the screen by itself. */
-.jy.intro .ov-body.long .side.has-note {
-  position: static;
+/* With Marc's note the column is about as tall as the screen by itself.
+   Beside an introduction opened whole it comes along, so the page is never
+   empty on that side: all of it where the window has the height (58rem), and
+   from the note on in a lower one, where the note stands whole under the
+   page's menu and the three figures above it have passed. */
+@media (min-width: 801px) {
+  .jy.intro .ov-body.long .side.has-note {
+    top: calc(var(--nav-h-compact) + clamp(-4.75rem, (100svh - 58rem) * 99, 5.5rem));
+  }
 }
 
 /* The journey's places in a few photographs, across the page under both
    columns (the client's wireframe of December 2026): one collage with even
-   gaps and straight outer edges, as tall as a third of its width. Four: one
-   large on the left, half the width and the collage's full height; on the
-   right two side by side above one wide. Five (China, Marc's composition of
-   26 December 2026): the large one, and four of one size beside it, two over
-   two. Three: the large one, and two upright beside it. Six: the large one,
-   three above and a wide and a small one below. Two share the width; one
-   alone spans it. The frames with no ratio of their own take their height
-   from the collage.
+   gaps and straight outer edges, as tall as a third of its width, and on the
+   two columns above it: the large one on the left as far as the right column,
+   the others under that column, from its edge to the page's. Four: two side
+   by side above one wide. Five (China, Marc's composition of 26 December
+   2026): four of one size, two over two. Three: two upright. Six: three above
+   and a wide and a small one below. Two: one on each side; one alone spans
+   the page. The frames with no ratio of their own take their height from the
+   collage.
 
    In one column (800px and below) the pictures keep the even grid they had
    from 618px (a tablet held upright, a phone held sideways): four across,
@@ -606,7 +630,9 @@
 }
 @media (min-width: 801px) {
   .jy.intro .ov-pics[data-n] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* As far as the right column's edge, less the gap between two pictures. */
+    --ov-left: calc((100% - var(--ov-gap)) * 9 / 16 + var(--ov-gap) - 0.75rem);
+    grid-template-columns: var(--ov-left) repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
     aspect-ratio: 3 / 1;
   }
@@ -615,29 +641,23 @@
   }
   /* The large one on the left. */
   .jy.intro .ov-pics[data-n] li:first-child {
-    grid-column: 1 / span 2;
+    grid-column: 1;
     grid-row: 1 / span 2;
   }
   .jy.intro .ov-pics[data-n='4'] li:nth-child(4) {
-    grid-column: 3 / span 2;
+    grid-column: 2 / -1;
   }
   .jy.intro .ov-pics[data-n='3'] li:nth-child(n + 2) {
     grid-row: 1 / span 2;
   }
   .jy.intro .ov-pics[data-n='6'] {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .jy.intro .ov-pics[data-n='6'] li:first-child {
-    grid-column: 1 / span 3;
+    grid-template-columns: var(--ov-left) repeat(3, minmax(0, 1fr));
   }
   .jy.intro .ov-pics[data-n='6'] li:nth-child(5) {
-    grid-column: 4 / span 2;
-  }
-  .jy.intro .ov-pics[data-n='2'] li:first-child {
-    grid-row: 1 / span 2;
+    grid-column: 2 / span 2;
   }
   .jy.intro .ov-pics[data-n='2'] li:last-child {
-    grid-column: 3 / span 2;
+    grid-column: 2 / -1;
     grid-row: 1 / span 2;
   }
   .jy.intro .ov-pics[data-n='1'] li:first-child {
@@ -762,6 +782,7 @@
 }
 .jy.intro .side .note blockquote p {
   margin: 0;
+  text-wrap: pretty;
 }
 .jy.intro .side .note blockquote p + p {
   margin-top: 1em;

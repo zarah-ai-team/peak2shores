@@ -276,7 +276,7 @@ export const journey: Journey = {
     // its band on this page (the client's copy document: "Links to section 6").
     // The word joiner keeps "21-day" on one line.
     introNote: {
-      text: 'Continue into Emilia-Romagna, Lake Garda and Venice with Italy Uncovered, for a 21-\u2060day journey.',
+      text: 'Continue into Emilia-\u2060Romagna, Lake Garda and Venice with Italy Uncovered, for a 21-\u2060day journey.',
       link: { words: 'Italy Uncovered', href: '#extension' },
     },
     // The overview's collage: the four places the client's copy document
@@ -525,7 +525,7 @@ export const journey: Journey = {
                 text: 'Enjoy a leisurely final breakfast before bidding farewell to Milan and transferring to the airport for your onward journey, taking with you unforgettable memories of Switzerland and northern Italy.',
                 meals: 'Breakfast',
                 optional:
-                  'For those wishing to continue their Italian discoveries, our optional eight-night Italy Uncovered – Emilia-Romagna, Lake Garda & Venice journey offers a seamless continuation into the culinary heart of Italy, its legendary automotive heritage, enchanting lakeside landscapes and the timeless romance of Venice.',
+                  'For those wishing to continue their Italian discoveries, our optional eight-night Italy Uncovered – Emilia-\u2060Romagna, Lake Garda & Venice journey offers a seamless continuation into the culinary heart of Italy, its legendary automotive heritage, enchanting lakeside landscapes and the timeless romance of Venice.',
               },
             ],
           },
@@ -572,7 +572,7 @@ export const journey: Journey = {
       // Shown only if Italy Uncovered's card tagline cannot be read; the
       // same line as that tagline (the client's list of 21 December 2026).
       sub: 'Discovering Italy Through Its Flavors, Craftsmanship & Timeless Beauty',
-      text: 'Extend your journey into the culinary heart of Emilia-Romagna, discover Italy’s legendary automotive heritage, embrace the lakeside elegance of Lake Garda and conclude with the timeless romance of Venice.\n\nAvailable as an optional eight-night extension or as a standalone Peaks2Shores journey.',
+      text: 'Extend your journey into the culinary heart of Emilia-\u2060Romagna, discover Italy’s legendary automotive heritage, embrace the lakeside elegance of Lake Garda and conclude with the timeless romance of Venice.\n\nAvailable as an optional eight-\u2060night extension or as a standalone Peaks2Shores journey.',
       route: [
         { place: 'Bologna & Emilia-Romagna', nights: 3 },
         { place: 'Lake Garda', nights: 2 },

@@ -20,13 +20,14 @@ export type DayView = FlyerDay & { opens?: string };
 /**
  * A hotel's name in the button that opens its pop-up, with the arrow kept on
  * the line of the name's last word (`.nw`), so a long name never leaves the
- * arrow alone on a line of its own.
+ * arrow alone on a line of its own; nor does it break at a hyphen
+ * ("Ritz-Carlton"), by a word joiner after it.
  */
 export function HotelName({ name }: { name: string }) {
   const cut = name.lastIndexOf(' ') + 1;
   return (
     <>
-      {name.slice(0, cut)}
+      {name.slice(0, cut).replace(/-/g, '-\u2060')}
       <span className="nw">
         {name.slice(cut)}
         <span className="sr-only">, discover your stay</span>
@@ -98,7 +99,10 @@ export function JourneyDays({
 }) {
   const Heading = level === 3 ? 'h3' : level === 5 ? 'h5' : 'h4';
   return (
-    <ol className={className ? `jr-days ${className}` : 'jr-days'}>
+    <ol
+      className={className ? `jr-days ${className}` : 'jr-days'}
+      data-tens={days.some((d) => d.n > 9) ? '' : undefined}
+    >
       {days.map((d) => {
         const [lead, rest] = splitDay(paragraphsOf(d.text));
         return (
@@ -108,21 +112,25 @@ export function JourneyDays({
               <span className="dt">{d.title}</span>
             </Heading>
             {d.subtitle && <p className="ds">{d.subtitle}</p>}
-            {d.highlight && (
-              <p className="jr-hi">
-                <Star />
-                <span>
-                  <span className="k">
-                    Journey highlight<span className="sr-only">: </span>
+            {/* Its words, one part of the day where two stand side by side
+                (addon.css); no box of its own elsewhere. */}
+            <div className="jr-dw">
+              {d.highlight && (
+                <p className="jr-hi">
+                  <Star />
+                  <span>
+                    <span className="k">
+                      Journey highlight<span className="sr-only">: </span>
+                    </span>
+                    {d.highlight}
                   </span>
-                  {d.highlight}
-                </span>
-              </p>
-            )}
-            {lead.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            {rest.length > 0 && <DayFold paras={rest} day={d.n} />}
+                </p>
+              )}
+              {lead.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              {rest.length > 0 && <DayFold paras={rest} day={d.n} />}
+            </div>
             {(d.overnight || d.meals || d.included) && (
               <ul className="jr-inc">
                 {d.overnight && (

@@ -11,10 +11,34 @@
  */
 
 /* -- Shared: the two sections' heads ------------------------------------------ */
+/* The margins are the page's own, as every other section's: held to 82rem,
+   these stood 111px further in than the rest on a 1536px screen, 240px on a
+   1920px one. `--dp-gap` is the space between the columns under a head (the
+   cards'; the ruled tables have none) and `--dp-in` how far a ruled column's
+   words stand from its line: a tablet held sideways has less, so the table's
+   five columns keep within the screen down to 1000px (62.5em: larger letters
+   need more), and below it the third fact of a departure's block starts
+   there. */
 .jy.dp,
 .jy.dpi {
-  padding: clamp(5rem, 9vw, 8rem) max(var(--gut), calc((100% - 82rem) / 2));
+  --dp-gap: 0px;
+  --dp-in: clamp(0.875rem, 1.1vw, 1.25rem);
+  padding: clamp(5rem, 9vw, 8rem) var(--gut);
   color: var(--ink);
+}
+.jy.dpi {
+  --dp-gap: clamp(1rem, 1.6vw, 1.5rem);
+  --dp-in: 0px;
+}
+@media (max-width: 1100px) {
+  .jy.dp {
+    --dp-in: 0.75rem;
+  }
+}
+@media (max-width: 62.49em) {
+  .jy.dp {
+    --dp-in: 0.8333rem;
+  }
 }
 .jy.dp {
   background: var(--paper);
@@ -24,20 +48,39 @@
 }
 .jy.dp .lab,
 .jy.dpi .lab {
-  color: var(--color-stone-text);
+  color: var(--lake);
 }
+/* The side text begins on the last third, where the words of the column under
+   it begin: Availability, the third card, the fifth of the six topics. */
 .jy .dp-h {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--dp-gap, 0px);
   align-items: end;
   margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+.jy .dp-h > :first-child {
+  grid-column: span 2;
+}
+.jy .dp-h > .dp-lede {
+  padding-left: var(--dp-in, 0px);
+}
+/* On a tablet the cards of Additional information stand two across, so its
+   side text begins on the middle, over the second. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .jy.dpi .dp-h {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jy.dpi .dp-h > :first-child {
+    grid-column: auto;
+  }
 }
 .jy .dp-lede {
   margin: 0;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--muted);
+  text-wrap: balance;
 }
 
 /* -- The filter --------------------------------------------------------------- */
@@ -52,16 +95,23 @@
   background: var(--paper);
 }
 
-/* -- The table ---------------------------------------------------------------- */
+/* -- The table ----------------------------------------------------------------
+   Fixed columns, on the head's thirds: the two dates share the first, the
+   price stands at the start of the second, and Availability begins on the
+   last, under the head's side text and over the legend's third status. (On a
+   tablet held sideways the dates need more of the first two thirds, and the
+   price takes what they leave.) A row's words share their first line. */
 .jy .rt {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   font-variant-numeric: tabular-nums lining-nums;
 }
 .jy .rt thead th {
-  padding: 1rem 1.25rem;
+  width: 22.2222%;
+  padding: 1rem var(--dp-in);
   border-bottom: 1px solid var(--rule);
   text-align: left;
   font-family: var(--sans);
@@ -74,7 +124,7 @@
 }
 .jy .rt th,
 .jy .rt td {
-  vertical-align: middle;
+  vertical-align: baseline;
 }
 /* Hairline columns: a rule between each, none at the table's sides. */
 .jy .rt thead th + th,
@@ -85,18 +135,26 @@
 .jy .rt-row > :last-child {
   border-left: 0;
 }
-.jy .rt .num {
-  text-align: right;
+.jy .rt thead th:nth-child(4) {
+  width: auto;
+}
+.jy .rt thead th:last-child {
+  width: 8.75rem;
+}
+@media (min-width: 68.76em) {
+  .jy .rt thead th:nth-child(-n + 2) {
+    width: 16.6667%;
+  }
+  .jy .rt thead th:nth-child(3) {
+    width: 33.3333%;
+  }
 }
 .jy .rt-row > * {
-  padding: 1.5rem 1.25rem;
+  padding: 1.5rem var(--dp-in);
   border-bottom: 1px solid var(--rule);
   text-align: left;
   font-weight: 400;
   transition: background-color 0.25s var(--ease);
-}
-.jy .rt-row > .num {
-  text-align: right;
 }
 .jy .rt tbody tr:nth-last-child(2) > *,
 .jy .rt tbody tr:last-child > * {
@@ -113,13 +171,53 @@
 .jy .rt-row.is-open > * {
   background: rgb(223 236 245 / 0.6);
 }
+/* The table's first words, and its last, stand on the page's margins, as
+   every heading does. The pale ground of a row, under the pointer or opened,
+   reaches a little past them. */
+@media (min-width: 62.5em) {
+  .jy .rt thead th:first-child,
+  .jy .rt-row > :first-child {
+    padding-left: 0;
+  }
+  .jy .rt thead th:last-child,
+  .jy .rt-row > :last-child {
+    padding-right: 0;
+  }
+  .jy .rt-row > :is(:first-child, :last-child),
+  .jy .rt-x > td {
+    position: relative;
+  }
+  .jy .rt-row > :first-child::before,
+  .jy .rt-row > :last-child::after,
+  .jy .rt-x > td::before,
+  .jy .rt-x > td::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--dp-in);
+    background: inherit;
+  }
+  .jy .rt-row > :first-child::before,
+  .jy .rt-x > td::before {
+    right: 100%;
+  }
+  .jy .rt-row > :last-child::after,
+  .jy .rt-x > td::after {
+    left: 100%;
+  }
+  /* The button's 44px reach over the row's own room, so it makes no row
+     taller and its word stands on the row's first line. */
+  .jy .rt-t button {
+    margin: -1rem -0.25rem -1rem 0;
+  }
+}
 .jy .rt-d b {
   display: block;
   font-family: var(--serif);
   font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
   font-weight: 400;
   line-height: 1.25;
-  white-space: nowrap;
 }
 .jy .rt-d small {
   display: block;
@@ -131,6 +229,7 @@
 .jy .rt-p {
   font-family: var(--serif);
   font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.25;
 }
 .jy .rt-row.is-out .rt-d b,
 .jy .rt-row.is-out .rt-p {
@@ -140,11 +239,20 @@
 /* Availability: each departure's status, as the site draws it everywhere
    (AvailabilityTag: a dot in the brand blue, ringed once guaranteed, muted
    once sold out; no pill, nothing bright). What each status means is in the
-   legend under the table. */
+   legend under the table. In a line as tall as the price's, its words stand
+   level with it and with the dates. */
+.jy .rt-av {
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.25;
+}
+.jy .rt-av > span {
+  vertical-align: baseline;
+  font-family: var(--sans);
+}
 
 /* The Details button. */
 .jy .rt-t {
-  width: 1%;
   text-align: right;
   white-space: nowrap;
 }
@@ -185,6 +293,13 @@
   transform: rotate(180deg);
 }
 
+/* On paper a departure keeps to one sheet. */
+@media print {
+  .jy .rt-row {
+    break-inside: avoid;
+  }
+}
+
 /* A departure's details, the line beneath its row. */
 .jy .rt-x[hidden] {
   display: none;
@@ -194,10 +309,12 @@
   border-bottom: 1px solid var(--rule);
   background: rgb(223 236 245 / 0.6);
 }
+/* Its three parts: the prices, the notes and, beneath the two, the status. */
 .jy .rt-xc {
+  --rt-gap: clamp(2rem, 4vw, 3.5rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem var(--rt-gap);
   align-items: start;
   /* As wide as the row, without widening any column: opening a departure
      never shifts the table's columns. */
@@ -206,6 +323,12 @@
   margin: 0 1.25rem;
   padding: 1.5rem 0 1.75rem;
   border-top: 1px dashed var(--rule);
+}
+@media (min-width: 62.5em) {
+  .jy .rt-xc {
+    min-width: 100%;
+    margin-inline: 0;
+  }
 }
 .jy .rt-facts {
   display: grid;
@@ -247,6 +370,7 @@
 .jy .rt-notes li {
   position: relative;
   padding-left: 1rem;
+  text-wrap: pretty;
 }
 .jy .rt-notes li::before {
   content: '';
@@ -261,8 +385,51 @@
 /* The departure's status, Marc's words for it and the step it offers. */
 .jy .rt-st {
   display: grid;
+  grid-column: 1 / -1;
   justify-items: start;
   gap: 0.625rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--rule);
+}
+/* On a laptop they stand on the table's thirds: the prices, and the notes
+   under them, on the first, below the dates; the status from the second, where
+   the price stands, over the rest. */
+@media (min-width: 68.76em) {
+  .jy .rt-xc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0;
+  }
+  .jy .rt-facts,
+  .jy .rt-st {
+    align-self: baseline;
+  }
+  .jy .rt-facts div {
+    display: grid;
+    grid-template-columns: calc((100% + var(--rt-gap)) / 2 + var(--dp-in)) minmax(0, 1fr);
+    gap: 0;
+  }
+  .jy .rt-facts dt {
+    padding-right: 0.5rem;
+  }
+  .jy .rt-facts dd {
+    text-align: left;
+  }
+  .jy .rt-facts,
+  .jy .rt-notes {
+    grid-column: 1;
+    margin-right: var(--rt-gap);
+  }
+  .jy .rt-st {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 0 0 0 var(--dp-in);
+    border-top: 0;
+  }
+  .jy .rt-stm,
+  .jy .rt-stw {
+    max-width: 46rem;
+  }
 }
 .jy .rt-stm,
 .jy .rt-stw {
@@ -288,7 +455,8 @@
 }
 
 /* What the three statuses mean, under the table: each status over its
-   meaning, three across, and the way on to the full explanation beneath. */
+   meaning, three across on the head's thirds, and the way on to the full
+   explanation beneath. */
 .jy .dp-key {
   display: grid;
   justify-items: start;
@@ -298,7 +466,7 @@
 .jy .dp-key ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  gap: 1rem 0;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -310,9 +478,25 @@
   justify-items: start;
   gap: 0.375rem;
 }
+/* Its three columns are the table's thirds and, below 1000px, where each
+   departure is a block, the block's own. */
+@media (min-width: 62.5em) {
+  .jy .dp-key li {
+    padding-right: var(--dp-in);
+  }
+  .jy .dp-key li + li {
+    padding-left: var(--dp-in);
+  }
+}
+@media (min-width: 700.02px) and (max-width: 62.49em) {
+  .jy .dp-key ul {
+    column-gap: 1.25rem;
+  }
+}
 .jy .dp-key li > span:last-child {
   font-size: 0.8125rem;
   line-height: 1.5;
+  text-wrap: balance;
   color: var(--muted);
 }
 .jy .dp-key .tlink {
@@ -348,22 +532,26 @@
 
 /* -- Additional information --------------------------------------------------- */
 .jy .dpi-g {
+  --card-in: clamp(1.75rem, 2.6vw, 2.5rem);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 1.6vw, 1.5rem);
 }
 .jy .dpi-c {
-  padding: clamp(1.75rem, 2.6vw, 2.5rem);
+  padding: var(--card-in);
   border-radius: 1rem;
   background: #fff;
 }
-/* What's included takes the full width, its lines in three columns. */
+/* What's included takes the full width, its lines in three columns, each
+   over the words of the card below it: the space between two of them is the
+   cards' own and both cards' padding. */
 .jy .dpi-in {
+  --in-gap: calc(clamp(1rem, 1.6vw, 1.5rem) + 2 * var(--card-in));
   grid-column: 1 / -1;
 }
 .jy .dpi-in ul {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(1.5rem, 3vw, 3rem);
+  column-gap: var(--in-gap);
 }
 .jy .dpi-c h3 {
   display: flex;
@@ -409,11 +597,16 @@
   border-top: 1px solid var(--rule);
   font-size: 0.9375rem;
   line-height: 1.55;
+  text-wrap: pretty;
 }
+/* In the middle of the disc above it, so a line's words begin under the
+   card's title. */
 .jy .dpi-i {
+  box-sizing: content-box;
   flex: none;
   width: 1.375rem;
   height: 1.375rem;
+  padding-inline: 0.5625rem;
   color: var(--color-brand-deep);
 }
 .jy .dpi-out .dpi-i {
@@ -421,6 +614,20 @@
 }
 .jy .dpi-c .tlink {
   margin-top: 1rem;
+}
+
+/* A line left alone in What's Included's last row runs across it, rather than
+   stand beside an empty space. */
+@media (min-width: 1100.02px) {
+  .jy .dpi-in > ul > li:last-child:nth-child(3n + 1),
+  .jy .dpi-in .dpi-long > ul > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .jy .dpi-in > ul > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* -- Narrower screens --------------------------------------------------------- */
@@ -434,37 +641,27 @@
   .jy .dpi-c:last-child {
     grid-column: 1 / -1;
   }
-  .jy .rt-xc {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .jy .rt-st {
-    grid-column: 1 / -1;
-    padding-top: 1.25rem;
-    border-top: 1px dashed var(--rule);
-  }
 }
 @media (max-width: 899.98px) {
   .jy .dp-h {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .jy .dp-h > :first-child {
+    grid-column: auto;
+  }
+  .jy .dp-h > .dp-lede {
+    padding-left: 0;
   }
   .jy .dpi-g,
   .jy .dpi-in ul {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-/* A small laptop and a tablet held sideways: the table's cells tighten, so
-   its five columns keep within the screen down to 1000px. */
-@media (max-width: 1180px) {
-  .jy .rt thead th,
-  .jy .rt-row > * {
-    padding-inline: 0.875rem;
-  }
-}
 /* An upright tablet and a phone: the columns are wider than the screen (the
    table ran off an upright tablet's edge), so each departure is a block with
    its facts under their names: on a tablet the two dates and the price
    across, the status and Details beneath; on a phone two across. */
-@media (max-width: 999.98px) {
+@media (max-width: 62.49em) {
   .jy .rt thead {
     display: none;
   }
@@ -497,6 +694,7 @@
     font-family: var(--sans);
     font-size: 0.625rem;
     font-weight: 500;
+    line-height: 1.6;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted);
@@ -506,14 +704,24 @@
   }
   .jy .rt-t {
     width: auto;
-    align-self: center;
     text-align: right !important;
+  }
+  .jy .rt-row > .rt-av,
+  .jy .rt-row > .rt-t {
+    align-self: last baseline;
   }
   .jy .rt-row.is-open {
     border-bottom: 0;
   }
   .jy .rt-x > td {
     border-radius: 0.75rem;
+  }
+}
+/* On a tablet the button's 44px reach into the row's own room under its line,
+   so a departure has as much space below it as above. */
+@media (min-width: 700.02px) and (max-width: 62.49em) {
+  .jy .rt-t button {
+    margin-bottom: -0.875rem;
   }
 }
 /* A phone: two across (the two dates, then the price and the status),
@@ -524,6 +732,9 @@
   }
   .jy .rt-av {
     grid-column: auto;
+  }
+  .jy .rt-row > .rt-av {
+    align-self: start;
   }
   .jy .rt-row > [data-k]::before {
     font-size: var(--type-label);
@@ -590,12 +801,14 @@
    between the tiles), each with its icon, its name in the serif and a line on
    what it covers; beneath, the band "Download the journey flyer" (FlyerForm). */
 .jy.ess {
-  padding: clamp(5rem, 9vw, 8rem) max(var(--gut), calc((100% - 82rem) / 2));
+  /* How far a topic's words stand from the line on their left. */
+  --dp-in: clamp(1.25rem, 2.2vw, 2.25rem);
+  padding: clamp(5rem, 9vw, 8rem) var(--gut);
   background: var(--paper);
   color: var(--ink);
 }
 .jy.ess .lab {
-  color: var(--color-stone-text);
+  color: var(--lake);
   /* "Before you travel" stays on one line at every size (the owner's note of
      25 November 2026). */
   white-space: nowrap;
@@ -610,7 +823,7 @@
   border-bottom: 1px solid var(--ink);
 }
 .jy .ess-g li {
-  padding: clamp(1.75rem, 2.6vw, 2.5rem) clamp(1.25rem, 2.2vw, 2.25rem);
+  padding: clamp(1.75rem, 2.6vw, 2.5rem) var(--dp-in);
   border-left: 1px solid var(--rule);
 }
 .jy .ess-g li:nth-child(3n + 1) {
@@ -622,6 +835,19 @@
 }
 .jy .ess-g li:nth-child(n + 4) {
   border-top: 1px solid var(--rule);
+}
+/* Side by side, the topics of a row share their lines: the names and the words
+   under them each start level, however many lines a name takes. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 600.02px) {
+    .jy .ess-g li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      justify-items: start;
+    }
+  }
 }
 .jy .ess-i {
   display: inline-grid;
@@ -642,20 +868,23 @@
   font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   font-weight: 400;
   line-height: 1.25;
+  text-wrap: balance;
 }
 .jy .ess-g p {
   margin: 0;
   max-width: 22rem;
   font-size: 0.9375rem;
   line-height: 1.6;
+  text-wrap: balance;
   color: var(--muted);
 }
 .jy .ess-pdf {
+  --fp: clamp(1.25rem, 2.4vw, 2rem);
   display: flex;
   align-items: center;
   gap: 1.25rem 1.5rem;
   margin-top: clamp(2rem, 3.5vw, 3rem);
-  padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2.4vw, 2rem);
+  padding: clamp(1.25rem, 2vw, 1.75rem) var(--fp);
   border: 1px solid var(--rule);
   border-radius: 1rem;
   background: #fff;
@@ -684,6 +913,7 @@
   font-family: var(--serif);
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   line-height: 1.35;
+  text-wrap: balance;
 }
 /* "Download the journey flyer" (the client's list of 21 December 2026, B3):
    the band's words, then the email field and its button with the Privacy
@@ -704,6 +934,25 @@
     column-gap: clamp(2rem, 4vw, 4rem);
   }
 }
+/* On a laptop the form begins where a topic's words do in the band above it: in
+   the band's second half, and from 1440px in its last third, under the
+   introduction. */
+@media (min-width: 75em) {
+  .jy .ess-pdf {
+    --form: 2;
+    container-type: inline-size;
+  }
+  .jy .ess-pdf .ess-fly {
+    grid-template-columns:
+      minmax(0, 1fr)
+      calc((100cqi + 2 * var(--fp) + 2px) / var(--form) - var(--dp-in) - var(--fp) - 2px);
+  }
+}
+@media (min-width: 90em) {
+  .jy .ess-pdf {
+    --form: 3;
+  }
+}
 /* "Before you travel" keeps to one line (`.jy.ess .lab`, above); the band's
    own label may wrap on a phone rather than run out of the band. */
 .jy.ess .ess-pdf .lab {
@@ -717,6 +966,12 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0;
+}
+/* Beside the words the field gives way, and the button keeps its line. */
+@media (min-width: 64em) {
+  .jy .ess-fly .ess-fly-f {
+    flex-wrap: nowrap;
+  }
 }
 .jy .ess-fly .ess-fly-in {
   flex: 1 1 13rem;
@@ -915,12 +1170,15 @@
    tablet keeps two rows of three, an upright one three rows of two, and a
    phone the list. */
 @media (min-width: 75em) {
+  .jy.ess {
+    --dp-in: clamp(0.875rem, 1.1vw, 1.25rem);
+  }
   .jy .ess-g {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .jy .ess-g li,
   .jy .ess-g li:nth-child(n) {
-    padding: clamp(1.75rem, 2.2vw, 2.25rem) clamp(0.875rem, 1.1vw, 1.25rem);
+    padding: clamp(1.75rem, 2.2vw, 2.25rem) var(--dp-in);
     border-top: 0;
     border-left: 1px solid var(--rule);
   }
@@ -931,9 +1189,7 @@
   .jy .ess-g li:last-child {
     padding-right: 0;
   }
-  /* Room for two lines, so that the texts under the titles start level. */
   .jy .ess-g h3 {
-    min-height: 2.5em;
     font-size: clamp(1.125rem, 1.25vw, 1.3125rem);
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { Tied } from '@/components/ui/Tied';
 import { track } from '@/lib/analytics';
 import { formAttribution } from '@/lib/attribution';
 import { flyerCircleLine, rememberCircleJoined } from '@/lib/circle';
@@ -185,9 +186,11 @@ export function FlyerForm({
       <div className="ess-fly-txt">
         {label}
         <p className="t">
-          {ready
-            ? `Enter your email to download the flyer for ${title}.`
-            : 'Leave your email and we’ll send you the journey flyer as soon as it is ready.'}
+          <Tied>
+            {ready
+              ? `Enter your email to download the flyer for ${title}.`
+              : 'Leave your email and we’ll send you the journey flyer as soon as it is ready.'}
+          </Tied>
         </p>
       </div>
 

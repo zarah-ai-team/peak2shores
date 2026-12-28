@@ -158,10 +158,11 @@ const PHOTO_EASE = 13;
 /**
  * How the words give way where a card would not fit its screen, a step at a
  * time (`data-tight` on the list, or on the card's own place in it:
- * collection-card.css): 1, the description is held to three lines; 2, the
- * line about combining journeys goes; 3, the description goes; 4, the tagline
- * goes. The Collection on a phone held upright, which has neither the
- * description nor the tagline, draws its parts closer together at 1 and 3
+ * collection-card.css): 0, the itineraries of a row start each under its own
+ * description, no longer level; 1, the description is held to three lines; 2,
+ * the line about combining journeys goes; 3, the description goes; 4, the
+ * tagline goes. The Collection on a phone held upright, which has neither the
+ * description nor the tagline, draws its parts closer together at 0 and 3
  * instead, and at 4 sets the name a little smaller and lets the photograph
  * give way further. The name, the itinerary, the days and the button always
  * stay.
@@ -234,10 +235,10 @@ function fitGroup(at: HTMLElement, cards: HTMLElement[], room: number, rem: numb
   const fits = (photo: number) =>
     m.side ? m.tallest <= room : room - m.words >= Math.max(photo, m.least);
   if (!fits(PHOTO_EASE * rem)) {
-    for (let step = 1; step <= TIGHTEST; step++) {
+    for (let step = 0; step <= TIGHTEST; step++) {
       at.dataset.tight = String(step);
       m = measure();
-      if (fits(0)) break;
+      if (fits(step ? 0 : PHOTO_EASE * rem)) break;
     }
   }
   const fit = { words: m.side ? null : `${m.words}px`, tight: at.dataset.tight ?? null };
@@ -441,35 +442,46 @@ export function CollectionCard({
 
   // A card drawn again (Back to the page, a filter cleared) takes the fit it
   // had at once, as it is drawn (refit, above). One taken out by a filter
-  // takes its fit with it, so the list is no longer the one that was fitted.
+  // takes its fit with it, so the list is no longer the one that was fitted:
+  // those left behind are measured again on the next frame. They may all keep
+  // the size they had, and then no observer (below) would speak up for them.
   useBrowserLayoutEffect(() => {
     const list = self.current?.closest('ul');
     if (!list) return;
     refit(list);
     return () => {
       delete list.dataset.fit;
+      window.requestAnimationFrame(() => {
+        if (list.isConnected) fitWords(list);
+      });
     };
   }, []);
 
   // The card fits within one screen: its list is measured again whenever a
   // card of it changes size (a new width rewraps the words, a turned phone
   // has a new height), on the next frame, so the fit's own change of size is
-  // seen as a new size rather than within the observer's round.
+  // seen as a new size rather than within the observer's round. It is measured
+  // once more when the type faces have arrived: on a slow first visit the
+  // words are fitted in the stand-in face, which is wider, and the card need
+  // not change size for its own, so a line taken out for it stayed out.
   useEffect(() => {
     const card = self.current;
     const list = card?.closest('ul');
     if (!card || !list) return;
     let frame = 0;
-    const watch = new ResizeObserver(() => {
+    const again = () => {
       if (!frame)
         frame = window.requestAnimationFrame(() => {
           frame = 0;
           fitWords(list);
         });
-    });
+    };
+    const watch = new ResizeObserver(again);
     watch.observe(card);
+    document.fonts?.addEventListener('loadingdone', again);
     return () => {
       watch.disconnect();
+      document.fonts?.removeEventListener('loadingdone', again);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -583,57 +595,67 @@ export function CollectionCard({
             December 2026, paragraph 2725: the cards under a journey's page
             carry the "finalized titles, subtitles, itinerary summaries"). */}
         {c.tagline && <p className="tl">{c.tagline}</p>}
-        {!compact && c.blurb && <p className="d">{c.blurb}</p>}
-        {c.route.length > 0 && (
-          <p className="pit">
-            <small>Itinerary</small>
-            {c.route.map((line) => (
-              <RouteLine key={`${line.lead ?? ''}|${line.stops.join('|')}`} line={line} />
-            ))}
-          </p>
-        )}
-        {!compact && c.countries.length > 0 && <RouteRows rows={c.countries} />}
-        {/* Combining this journey with another: one quiet line under the
-            itinerary, the partner's name a link to its page. On a touch
-            screen the link's own box is taller than its words (a 44px
-            target, collection-card.css), so the ring of the keyboard's
-            focus is drawn on the words inside it. */}
-        {!compact && c.combine && (
-          <p className="pcx">
-            {c.combine.before}
-            <Link href={c.combine.href}>
-              <span>{c.combine.title}</span>
-            </Link>
-            {c.combine.after}
-          </p>
-        )}
-        {/* The foot: the days and the button in one row, under the price
-            once there is one (collection-card.css). */}
-        <div className="pfoot">
-          <div className="ptags">
-            <span>{c.duration}</span>
-          </div>
-          {c.price && <p className="pprice">{c.price}</p>}
-          <Link className="pbtn" href={href} data-fab-clear>
-            {/* One label on every card, The Collection's and More to
-                discover's alike, but for the shorter one on a phone's
-                Collection. */}
-            {c.soon ? (
-              'Register your interest'
-            ) : compact ? (
-              CTA
-            ) : (
-              <>
-                <span className="cta-long">{CTA}</span>
-                <span className="cta-short">{CTA_SHORT}</span>
-              </>
+        {/* All that follows the subtitle, the description and (`.pci`) what
+            comes after it: in a row of cards each name, subtitle and, where
+            the photographs can spare the room, itinerary shares its line with
+            its neighbors' (collection-card.css). */}
+        <div className="pcw">
+          {!compact && c.blurb && <p className="d">{c.blurb}</p>}
+          <div className="pci">
+            {c.route.length > 0 && (
+              <p className="pit">
+                <small>Itinerary</small>
+                {c.route.map((line) => (
+                  <RouteLine key={`${line.lead ?? ''}|${line.stops.join('|')}`} line={line} />
+                ))}
+              </p>
             )}
-            <span className="sr-only">
-              {c.soon ? ' in ' : ': '}
-              {c.title}
-            </span>
-            <Arrow />
-          </Link>
+            {!compact && c.countries.length > 0 && <RouteRows rows={c.countries} />}
+            {/* Combining this journey with another: one quiet line under the
+                itinerary, the partner's name a link to its page. On a touch
+                screen the link's own box is taller than its words (a 44px
+                target, collection-card.css), so the ring of the keyboard's
+                focus is drawn on the words inside it. */}
+            {!compact && c.combine && (
+              <p className="pcx">
+                {c.combine.before}
+                <Link href={c.combine.href}>
+                  <span>
+                    <Tied>{c.combine.title}</Tied>
+                  </span>
+                </Link>
+                {c.combine.after}
+              </p>
+            )}
+            {/* The foot: the days and the button in one row, under the price
+                once there is one (collection-card.css). */}
+            <div className="pfoot">
+              <div className="ptags">
+                <span>{c.duration}</span>
+              </div>
+              {c.price && <p className="pprice">{c.price}</p>}
+              <Link className="pbtn" href={href} data-fab-clear>
+                {/* One label on every card, The Collection's and More to
+                    discover's alike, but for the shorter one on a phone's
+                    Collection. */}
+                {c.soon ? (
+                  'Register your interest'
+                ) : compact ? (
+                  CTA
+                ) : (
+                  <>
+                    <span className="cta-long">{CTA}</span>
+                    <span className="cta-short">{CTA_SHORT}</span>
+                  </>
+                )}
+                <span className="sr-only">
+                  {c.soon ? ' in ' : ': '}
+                  {c.title}
+                </span>
+                <Arrow />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </article>

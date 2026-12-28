@@ -49,8 +49,8 @@ export function AvailabilityTag({
       {/* Every part starts 1.25rem early: the first with blank room there, the
           second with its bar, which the tag's edge clips once it wraps. */}
       <span className="-ml-5 flex flex-wrap items-center gap-y-1">
-        <span className="inline-flex items-center gap-2 whitespace-nowrap pl-5 max-[19.99em]:whitespace-normal">
-          <StatusMark status={status} className={mark} />
+        <span className="inline-flex items-baseline gap-2 whitespace-nowrap pl-5 max-[19.99em]:whitespace-normal">
+          <StatusMark status={status} className={`self-center ${mark}`} />
           {availability[status].label}
         </span>
         {limited && status === 'guaranteed' && (

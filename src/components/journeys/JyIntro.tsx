@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
+import { Tied } from '@/components/ui/Tied';
 import type { Journey, JourneyFlyer } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
 import { getMedia, type MediaKey } from '@/lib/media';
@@ -48,15 +49,28 @@ const phoneFrame = (n: number, i: number): FrameStep => {
 };
 
 /**
+ * A picture's frame in the wide collage (from 801px, jy-top.css), a third as
+ * tall as it is wide: one alone spans it. Of two to six the first is as wide
+ * as the text's left column, and the others stand under its right one: the
+ * second of two on its own, two upright of three, two above one wide of four,
+ * two over two of five, three above a wide and a small one of six.
+ */
+const collageFrame = (n: number, i: number): FrameStep => {
+  if (n === 1) return [null, '94vw', 3];
+  if (i === 0) return [null, '55vw', 1.75];
+  if (n === 2) return [null, '38vw', 1.22];
+  if (n === 3) return [null, '19vw', 0.6];
+  if (n === 6) return i === 4 ? [null, '26vw', 1.65] : [null, '13vw', 0.8];
+  return n === 4 && i === 3 ? [null, '38vw', 2.5] : [null, '19vw', 1.22];
+};
+
+/**
  * A picture's `sizes`, by how many make the group and where it stands in it
  * (jy-top.css). The group runs the page's width, all but the gutters. On a
  * phone it is a collage of its own (phoneFrame). From 618px to 800px it is an
  * even grid: one alone spans it, two stand two across, three or six three
  * across, and four four across; five are the wide collage already. From 801px
- * it is the wide collage: one alone spans the page and two share it; of three
- * to six the first takes the left half, and the others a quarter each (the
- * fourth of four the half under the two beside it), or a sixth each of six
- * (the fifth a third).
+ * it is the wide collage (collageFrame).
  */
 const sizesOf = (src: string, n: number, i: number) => {
   const phone = coverSizes(src, [phoneFrame(n, i)]);
@@ -68,19 +82,7 @@ const sizesOf = (src: string, n: number, i: number) => {
         : n === 4 || (n === 5 && i > 0)
           ? '(max-width: 800px) 23vw'
           : '(max-width: 800px) 46vw';
-  const collage =
-    n === 1
-      ? '94vw'
-      : n === 2 || i === 0
-        ? '47vw'
-        : n === 6
-          ? i === 4
-            ? '31vw'
-            : '16vw'
-          : n === 4 && i === 3
-            ? '47vw'
-            : '23vw';
-  return `${phone}, ${grid}, ${collage}`;
+  return `${phone}, ${grid}, ${coverSizes(src, [collageFrame(n, i)])}`;
 };
 
 /**
@@ -264,9 +266,13 @@ function IntroNote({ note }: { note: NonNullable<JourneyFlyer['introNote']> }) {
     return <p className="ov-note">{note.text}</p>;
   }
   const words = link.href.startsWith('/') ? (
-    <Link href={link.href}>{link.words}</Link>
+    <Link href={link.href}>
+      <Tied>{link.words}</Tied>
+    </Link>
   ) : (
-    <a href={link.href}>{link.words}</a>
+    <a href={link.href}>
+      <Tied>{link.words}</Tied>
+    </a>
   );
   return (
     <p className="ov-note">
