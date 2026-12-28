@@ -24,6 +24,18 @@ const FRAME: FrameStep[] = [
   [null, '78vw', 1],
 ];
 
+/** The last tile's frame on a laptop, where its row has two or three columns left for it. */
+const WIDE_FRAME: Record<number, FrameStep> = {
+  2: ['(min-width: 1100px)', '46vw', 2.6],
+  3: ['(min-width: 1100px)', '70vw', 3.9],
+};
+
+/** The last tile's photograph, Marc's choice of 28 December 2026. */
+const ASK_PHOTO = {
+  src: '/images/journeys/jx-rio-christ-the-redeemer-sunrise.jpg',
+  alt: 'Christ the Redeemer above Rio de Janeiro at sunrise, with Sugarloaf Mountain and Guanabara Bay beyond',
+};
+
 /**
  * Upcoming Journeys, on the Journeys page under The Collection (the user's
  * note of 26 December 2026): the journeys in the making, in Marc's order
@@ -39,14 +51,18 @@ const FRAME: FrameStep[] = [
  * one, its line, and "Notify me", the site's small pop-up; no dates, prices
  * or nights, as none are set.
  *
- * The last tile closes the grid on paper, with no photograph: another
- * destination, by private travel. It takes whatever the last row has left, so
+ * The last tile closes the grid: another destination, by private travel. It is
+ * a card like the others, with a photograph since the user's note of 28
+ * December 2026, but no "Upcoming" on it, and its button is solid: that
+ * journey can be asked for today. It takes whatever the last row has left, so
  * the grid stays whole as places leave it for The Collection.
  */
 export async function UpcomingJourneys() {
   const [journeys, destinations] = await Promise.all([getJourneys(), getDestinations()]);
   const places = placesToCome(journeys, destinations);
   if (places.length === 0) return null;
+  const wide = WIDE_FRAME[4 - (places.length % 4)];
+  const askFrame = wide ? FRAME.map((step) => (step[0] === wide[0] ? wide : step)) : FRAME;
 
   return (
     <section className="jup" id="upcoming" aria-labelledby="jup-title">
@@ -97,7 +113,15 @@ export async function UpcomingJourneys() {
             </p>
           </li>
         ))}
-        <li className="jup-ask">
+        <li className="jup-card jup-ask">
+          <div className="jup-pic">
+            <Image
+              src={ASK_PHOTO.src}
+              alt={ASK_PHOTO.alt}
+              fill
+              sizes={coverSizes(ASK_PHOTO.src, askFrame)}
+            />
+          </div>
           <h3>Have another destination in&nbsp;mind?</h3>
           <p className="jup-line">
             Tell us where you would like to go, and we will design a Private Journey around you.

@@ -140,6 +140,18 @@
 }
 
 /* -- The shelf ------------------------------------------------------------- */
+/* A book opened by its link: the server sends the shelf, as for every visit,
+   and it stays unseen until the address has been read (lib/intro.ts), so it
+   does not show for a moment and then jump to the book. For 1.5s at most: a
+   browser slow to start shows the shelf meanwhile. */
+[data-book-ahead] .jb-front {
+  animation: jb-ahead 1ms 1.5s both;
+}
+@keyframes jb-ahead {
+  from {
+    visibility: hidden;
+  }
+}
 .jb .jb-shelf {
   position: relative;
   display: flex;
@@ -154,7 +166,7 @@
   width: 100%;
   height: 440px;
   perspective: 1600px;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .jb .jb-sbook {
   position: absolute;
@@ -222,7 +234,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  min-width: 15rem;
+  width: min(34rem, 100vw - 14rem);
   text-align: center;
 }
 .jb .jb-shelf-title {
@@ -231,10 +243,15 @@
   font-size: clamp(1.625rem, 1.95vw, 1.875rem);
   line-height: 1.1;
 }
+/* Room for two lines under every title: with the steady width above, the
+   arrows and the button keep their places from book to book. */
 .jb .jb-shelf-line {
+  min-height: 3em;
   margin: 0;
   font-size: 0.9375rem;
+  line-height: 1.5;
   color: #10202b;
+  text-wrap: balance;
 }
 .jb .jb-shelf-open {
   display: flex;
@@ -285,6 +302,7 @@
 .jb .jb-book-line {
   margin: 0;
   font-size: 0.9375rem;
+  text-wrap: balance;
   color: var(--color-muted);
 }
 /* The book: as wide as the screen's height allows, so the double page and
@@ -301,9 +319,9 @@
   height: 57cqw;
   perspective: 2200px;
   perspective-origin: 50% 40%;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
-.jb :is(.jb-stage, .jb-ph-stage):focus {
+.jb :is(.jb-shelf, .jb-book, .jb-stage, .jb-ph-stage):focus {
   outline: none;
 }
 .jb .jb-spw {
@@ -475,14 +493,49 @@
   z-index: 1;
   pointer-events: none;
 }
+/* Strong enough at the height of the place's name, over a headline of two lines. */
 .jb .jb-shade-bottom {
-  background: linear-gradient(to top, rgb(10 34 50 / 0.55) 0%, rgb(10 34 50 / 0) 45%);
+  background: linear-gradient(
+    to top,
+    rgb(10 34 50 / 0.64) 0%,
+    rgb(10 34 50 / 0.54) 22%,
+    rgb(10 34 50 / 0) 50%
+  );
 }
 .jb .jb-shade-top {
-  background: linear-gradient(to bottom, rgb(10 34 50 / 0.5) 0%, rgb(10 34 50 / 0) 42%);
+  background: linear-gradient(
+    to bottom,
+    rgb(10 34 50 / 0.62) 0%,
+    rgb(10 34 50 / 0.48) 15%,
+    rgb(10 34 50 / 0) 44%
+  );
 }
-.jb .jb-shade-soft {
-  opacity: 0.6;
+/* Only the place's name at the foot: a lower shade, as deep behind it. */
+.jb .jb-shade-bottom.jb-shade-soft {
+  background: linear-gradient(
+    to top,
+    rgb(10 34 50 / 0.68) 0%,
+    rgb(10 34 50 / 0.58) 10%,
+    rgb(10 34 50 / 0) 38%
+  );
+}
+/* With sentences under the headline, the shade reaches as high as they do. */
+.jb .jb-shade-bottom.jb-shade-words {
+  background: linear-gradient(
+    to top,
+    rgb(10 34 50 / 0.78) 0%,
+    rgb(10 34 50 / 0.64) 24%,
+    rgb(10 34 50 / 0.56) 40%,
+    rgb(10 34 50 / 0) 68%
+  );
+}
+.jb .jb-shade-top.jb-shade-words {
+  background: linear-gradient(
+    to bottom,
+    rgb(10 34 50 / 0.74) 0%,
+    rgb(10 34 50 / 0.56) 24%,
+    rgb(10 34 50 / 0) 62%
+  );
 }
 .jb .jb-cap {
   position: absolute;
@@ -515,16 +568,46 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 3.6cqw;
-  line-height: 1;
+  line-height: 1.04;
+  text-wrap: balance;
 }
-/* A photograph's credit, bottom right. */
+.jb .jb-cap-text {
+  max-width: 46cqw;
+  margin: 0.4cqw 0 0;
+  font-size: clamp(12.5px, 1.12cqw, 15px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+/* A print on a page with one photograph: bottom right, clear of the words. */
+.jb .jb-sc-print {
+  position: absolute;
+  right: 3cqw;
+  bottom: 3cqw;
+  z-index: 3;
+  width: 17cqw;
+}
+.jb .jb-sc-print-wide {
+  width: 24cqw;
+}
+/* A photograph's credit, bottom right, on a shade of its own that fades out
+   upward and to the left of the words. */
 .jb .jb-cr {
   position: absolute;
-  right: 1.2cqw;
-  bottom: 0.9cqw;
+  right: 0;
+  bottom: 0;
   z-index: 7;
-  max-width: 55%;
+  max-width: 60%;
   margin: 0;
+  padding: 3cqw 1.2cqw 0.9cqw 5cqw;
+  background: linear-gradient(
+    to top,
+    rgb(10 34 50 / 0.7) 0%,
+    rgb(10 34 50 / 0.58) 50%,
+    rgb(10 34 50 / 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5cqw);
+  mask-image: linear-gradient(to right, transparent, #000 5cqw);
+  pointer-events: none;
   font-size: clamp(10px, 0.7cqw, 11px);
   letter-spacing: 0.04em;
   line-height: 1.3;
@@ -532,8 +615,20 @@
   color: rgb(255 255 255 / 0.92);
   text-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
 }
+/* Beside a page of words the credit keeps to the photograph. */
+.jb .jb-sp-table .jb-cr {
+  max-width: 50%;
+}
+/* On an album it is one line along the foot, clear of the prints above it, and
+   its shade passes under them. */
+.jb .jb-al + .jb-cr {
+  z-index: 2;
+  max-width: none;
+  white-space: nowrap;
+}
 .jb .jb-micro {
   margin: 0.5cqw 0 0;
+  text-wrap: balance;
   font-size: clamp(9.5px, 0.6cqw, 10px);
   letter-spacing: 0.2em;
   line-height: 1.3;
@@ -541,33 +636,72 @@
   color: var(--color-muted);
 }
 
-/* 3 Marc's postcard: his photograph as a print, then the card, white. */
+/* Marc's postcard: his photograph as a print, and beside it the card, wide
+   enough for a message of two paragraphs. The two are as tall as each other. */
 .jb .jb-pc {
   position: absolute;
   left: 50%;
   top: 50%;
   z-index: 3;
   display: flex;
-  flex-direction: column;
-  gap: 1.2cqw;
-  width: 34cqw;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  width: 72cqw;
   transform: translate(-50%, -50%);
 }
+.jb .jb-pc-low {
+  top: auto;
+  bottom: 2.6cqw;
+  transform: translateX(-50%);
+}
 .jb .jb-print {
-  padding: 1.1cqw;
+  padding: 0.9cqw;
   background: #fff;
   box-shadow: 0 1.2cqw 2.6cqw rgb(10 34 50 / 0.3);
 }
 .jb .jb-print-in {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
+}
+.jb .jb-print-wide .jb-print-in {
+  aspect-ratio: 3 / 2;
+}
+.jb .jb-print figcaption {
+  padding-top: 0.7cqw;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(11.5px, 1.05cqw, 14px);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: #2b2b2b;
+}
+.jb .jb-pc .jb-print {
+  flex: none;
+  width: 24cqw;
+}
+/* An upright print grows with the card, where a long message on a small book
+   makes it taller. */
+.jb .jb-pc .jb-print-tall {
+  align-self: stretch;
+}
+.jb .jb-pc .jb-print-tall .jb-print-in {
+  height: 100%;
+  min-height: 29.6cqw;
+  aspect-ratio: auto;
+}
+.jb .jb-pc .jb-print-wide {
+  width: 30cqw;
 }
 .jb .jb-card {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 0 1 46cqw;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
   column-gap: 1.8cqw;
-  aspect-ratio: 1.62 / 1;
+  min-width: 0;
+  min-height: 31.4cqw;
   padding: 1.8cqw 2cqw;
   background: #fff;
   color: #2b2b2b;
@@ -588,18 +722,26 @@
   letter-spacing: 0.06em;
   line-height: 1;
 }
+/* Marc's own words, wherever they stand: on his postcards, and in his notes. */
 .jb .jb-note {
-  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(13px, 1.35cqw, 18px);
-  line-height: 1.5;
+  font-size: clamp(12.5px, 1.32cqw, 17px);
+  line-height: 1.45;
 }
-.jb .jb-sign {
+.jb .jb-note p {
   margin: 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(12px, 1.2cqw, 16px);
+  text-wrap: pretty;
+}
+.jb .jb-sign span {
+  display: block;
+}
+.jb .jb-card .jb-note {
+  margin: auto 0;
+  padding-top: 1cqw;
 }
 .jb .jb-card-r {
   display: flex;
@@ -608,7 +750,7 @@
 }
 .jb .jb-stamp {
   align-self: flex-end;
-  width: 5cqw;
+  width: 6cqw;
   aspect-ratio: 1;
   padding: 0.35cqw;
   border: 1px solid rgb(20 29 36 / 0.35);
@@ -637,8 +779,28 @@
   font-size: clamp(12px, 1cqw, 14px);
   text-align: center;
 }
+/* The smallest books: a longer card with a wider column for the message, so
+   the longest (Switzerland's) ends within the page. */
+@container jb-book (max-width: 760px) {
+  .jb .jb-pc {
+    gap: 1.2cqw;
+    width: 75cqw;
+  }
+  .jb .jb-pc .jb-print-tall {
+    width: 22cqw;
+  }
+  .jb .jb-card {
+    flex-basis: 51.8cqw;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 1.4cqw;
+    padding: 1.6cqw 1.8cqw;
+  }
+  .jb .jb-card-l {
+    padding-right: 1.4cqw;
+  }
+}
 
-/* 4 Our guests: a perforated stamp of a card, tilted, bottom right. */
+/* Our guests: a perforated stamp of a card, tilted, bottom right. */
 .jb .jb-perf {
   --r: 0.3cqw;
   --p: 0.45cqw;
@@ -765,7 +927,7 @@
   text-align: center;
 }
 
-/* 5 Film: on the night ground; an upright film stands in the middle. */
+/* Film: on the night ground; an upright film stands in the middle. */
 .jb .jb-sp-film {
   background: var(--color-navy-deep);
 }
@@ -829,7 +991,7 @@
   outline-offset: 3px;
 }
 
-/* 6 At the table: the notebook page on the left, the place card on the right. */
+/* At the table: the notebook page on the left, the place card on the right. */
 .jb .jb-sp-table {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -856,11 +1018,18 @@
   overflow: hidden;
   border-radius: 0.6cqw;
 }
-/* A small book (a short window): the words keep their 12px floor, so the
-   page closes up around them and the photograph may shrink further. With
-   the short-window layout every table page fits from 640px (India, the
-   longest, with a photograph about 80px tall at 700px). */
-@container jb-book (max-width: 780px) {
+/* A small book (a window under about 700px high): the words keep their 12px
+   floor, so their page takes the wider part of the double page and closes up
+   around them, and the photograph may shrink further. Every table page then
+   fits down to the lowest window that shows a double page (580px); Colombia
+   and Japan, the longest, have about 60px of photograph at 600px. */
+@container jb-book (max-width: 880px) {
+  .jb .jb-sp-table {
+    grid-template-columns: 1.45fr 1fr;
+  }
+  .jb .jb-sp-table .jb-cr {
+    max-width: 40.8%;
+  }
   .jb .jb-paper {
     gap: 0.9cqw;
     padding: 2.2cqw;
@@ -869,7 +1038,7 @@
     min-height: 0;
   }
 }
-.jb .jb-paper .jb-lb {
+.jb :is(.jb-paper, .jb-al-card) .jb-lb {
   color: var(--color-acqua-text);
 }
 .jb .jb-tb-name {
@@ -878,12 +1047,20 @@
   font-weight: 400;
   font-size: 2.8cqw;
   line-height: 1.05;
+  text-wrap: balance;
 }
 .jb .jb-tb-where {
-  margin: 0;
+  margin: -0.4cqw 0 0;
   font-size: clamp(12px, 0.95cqw, 14px);
   line-height: 1.45;
   color: var(--color-muted);
+}
+.jb .jb-tb-intro {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.3cqw, 18px);
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 .jb .jb-rows {
   display: grid;
@@ -908,6 +1085,7 @@
 }
 .jb .jb-rows dd {
   margin: 0;
+  text-wrap: pretty;
 }
 .jb .jb-tb-side {
   position: relative;
@@ -931,10 +1109,19 @@
   transform: translateX(-50%);
   box-shadow: 0 0.6cqw 1.8cqw rgb(0 0 0 / 0.22);
 }
+/* A print of our own days there, on the photograph's foot. */
+.jb .jb-tb-side .jb-print {
+  position: absolute;
+  right: 3cqw;
+  bottom: 3cqw;
+  z-index: 2;
+  width: 23cqw;
+}
+/* One photograph across, two or three under it; two stand side by side. */
 .jb .jb-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.25cqw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35cqw;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -945,6 +1132,13 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
+}
+.jb .jb-grid:not(.jb-grid-2) li:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
+.jb .jb-grid-4 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .jb .jb-place-text {
   display: flex;
@@ -976,22 +1170,14 @@
   flex: none;
 }
 
-/* 7 Fun fact: a note clipped to the photograph. */
-.jb .jb-fact-place {
-  position: absolute;
-  left: 2.2cqw;
-  bottom: 2cqw;
-  z-index: 7;
-  color: #fff;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.4);
-}
+/* Did you know? A note clipped to the photograph. */
 .jb .jb-fact {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1cqw;
-  padding: 3.4cqw 1.5cqw 1.5cqw;
+  padding: max(3.2cqw, 30px) 1.7cqw 1.6cqw;
   background: #fff;
   text-align: center;
   box-shadow: 0 1.2cqw 2.6cqw rgb(10 34 50 / 0.3);
@@ -1001,9 +1187,26 @@
   left: 4%;
   top: 7%;
   z-index: 7;
-  width: 18cqw;
+  width: 21cqw;
   min-height: 20cqw;
   transform: rotate(-2deg);
+}
+.jb .jb-sp .jb-fact-long {
+  width: 25cqw;
+}
+.jb .jb-sp .jb-fact-right {
+  right: 4%;
+  left: auto;
+  transform: rotate(1.5deg);
+}
+/* In a small book a long fact's note is wider still, so it ends above the
+   headline at the page's foot. */
+@container jb-book (max-width: 880px) {
+  .jb .jb-sp .jb-fact-long {
+    top: 5%;
+    width: 32cqw;
+    min-height: 0;
+  }
 }
 .jb .jb-clip {
   position: absolute;
@@ -1014,19 +1217,17 @@
 }
 .jb .jb-fact-h {
   margin: 0;
-  font-size: clamp(14px, 1.7cqw, 23px);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2cqw, 26px);
+  line-height: 1.05;
+  white-space: nowrap;
   color: var(--color-acqua-text);
 }
 .jb .jb-fact-t {
   margin: 0;
-  font-size: clamp(11px, 0.92cqw, 13px);
-  letter-spacing: 0.05em;
-  line-height: 1.55;
-  text-transform: uppercase;
+  font-size: clamp(12px, 1.08cqw, 15px);
+  line-height: 1.5;
+  text-wrap: pretty;
   color: #141d24;
 }
 .jb .jb-fact-mark {
@@ -1048,7 +1249,185 @@
   filter: grayscale(1) brightness(0.35);
 }
 
-/* 8 Moments that stayed: four prints over the softened place. */
+/* A story: a photograph fills one page, the words stand on the other, the
+   notebook's paper, with a second photograph under them. */
+.jb .jb-sp-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.jb .jb-sp-story-right .jb-st-main {
+  order: 2;
+}
+.jb :is(.jb-st-main, .jb-st-second) {
+  margin: 0;
+}
+.jb .jb-st-main {
+  position: relative;
+  overflow: hidden;
+}
+/* A caption on the photograph's foot, on a shade of its own: deep enough at
+   the words to be read on snow. */
+.jb .jb-st-main figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 6cqw 2.4cqw 1.6cqw;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(12.5px, 1.15cqw, 15px);
+  line-height: 1.35;
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.4);
+  background: linear-gradient(
+    to top,
+    rgb(10 34 50 / 0.78) 0%,
+    rgb(10 34 50 / 0.66) 40%,
+    rgb(10 34 50 / 0) 100%
+  );
+}
+.jb .jb-st-paper {
+  gap: 1.6cqw;
+  padding: 3.4cqw 3.2cqw 2.6cqw;
+}
+.jb .jb-st-alone {
+  justify-content: center;
+}
+.jb .jb-st-words {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+}
+.jb .jb-st-hl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3cqw;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.jb .jb-st-alone .jb-st-words {
+  gap: 1.6cqw;
+}
+.jb .jb-st-alone .jb-st-hl {
+  font-size: 3.6cqw;
+}
+.jb .jb-st-text {
+  margin: 0;
+  font-size: clamp(12px, 1.12cqw, 15px);
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--color-body);
+}
+/* The second photograph takes the room the words leave. */
+.jb .jb-st-second {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.7cqw;
+  min-height: 9cqw;
+}
+.jb .jb-st-second-in {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.6cqw;
+}
+/* A clipped note and the second photograph beside each other. */
+.jb .jb-st-pair {
+  display: flex;
+  flex: 1 1 0;
+  align-items: stretch;
+  gap: 2.4cqw;
+  min-height: 0;
+  padding-top: 1.4cqw;
+}
+.jb .jb-sp .jb-st-pair .jb-fact {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
+  align-self: center;
+  width: max(16.5cqw, 164px);
+  min-height: 0;
+  padding-top: max(4.2cqw, 40px);
+}
+@container jb-book (max-width: 880px) {
+  .jb .jb-sp .jb-st-pair {
+    gap: 2cqw;
+    padding-top: 0;
+  }
+  .jb .jb-sp .jb-st-pair .jb-fact {
+    width: 162px;
+  }
+}
+/* The note alone, wider. */
+.jb .jb-sp .jb-st-pair .jb-fact:only-child {
+  width: 27cqw;
+  margin: 0 auto;
+}
+.jb .jb-st-second figcaption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(12px, 1.05cqw, 14px);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+/* From the album: Marc's note on a card and his prints, over the place. */
+.jb .jb-al {
+  position: absolute;
+  inset: 3cqw;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.jb .jb-al-right {
+  flex-direction: row-reverse;
+}
+.jb .jb-al-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1cqw;
+  width: 29cqw;
+  padding: 2.2cqw 2.2cqw 2cqw;
+  background: #fff;
+  color: #2b2b2b;
+  box-shadow: 0 1.2cqw 2.6cqw rgb(10 34 50 / 0.3);
+}
+.jb .jb-al-hl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(17px, 2.5cqw, 32px);
+  line-height: 1.08;
+  color: #141d24;
+  text-wrap: balance;
+}
+.jb .jb-al-prints {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6cqw;
+}
+.jb .jb-al-prints .jb-print {
+  width: 19cqw;
+}
+.jb .jb-al-prints .jb-print-wide {
+  width: 33cqw;
+}
+/* Two prints stand one above the other, so the photograph keeps its middle. */
+.jb .jb-al-column {
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+.jb .jb-al-column .jb-print {
+  width: 18cqw;
+}
+
+/* Moments that stay with us: the prints over the softened place. */
 .jb .jb-sp-moments {
   background: var(--color-navy);
 }
@@ -1061,7 +1440,12 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(10 34 50 / 0.22);
+  background: linear-gradient(
+    to bottom,
+    rgb(10 34 50 / 0.58) 0%,
+    rgb(10 34 50 / 0.46) 18%,
+    rgb(10 34 50 / 0.22) 42%
+  );
 }
 .jb .jb-mo-head {
   position: absolute;
@@ -1088,9 +1472,31 @@
   left: 3cqw;
   right: 3cqw;
   top: 10.5cqw;
+  bottom: 3.5cqw;
   z-index: 7;
+  align-content: center;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.4cqw;
+}
+.jb .jb-sp .jb-mo-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8cqw;
+}
+/* The guests' postcard is wider than a print, and tilted as on its own page.
+   The prints beside it are as tall as each other. */
+.jb .jb-sp .jb-mo-post {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.62fr);
+}
+.jb .jb-mo-guests {
+  min-width: 0;
+  filter: drop-shadow(0 1cqw 1.6cqw rgb(10 34 50 / 0.3));
+}
+.jb .jb-sp .jb-mo-guests {
+  align-self: center;
+  transform: rotate(1.5deg);
+}
+.jb .jb-mo-guests .jb-gs-photo {
+  aspect-ratio: 1;
 }
 .jb .jb-mo-card {
   display: flex;
@@ -1116,18 +1522,18 @@
   min-width: 0;
   padding: 0 0.3cqw 0.2cqw;
 }
-.jb .jb-mo-date {
-  margin: 0;
-  font-size: clamp(10px, 0.7cqw, 11px);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-acqua-text);
-}
 .jb .jb-mo-title {
   margin: 0;
   font-size: clamp(12px, 1.05cqw, 15px);
   font-weight: 500;
   line-height: 1.2;
+  text-wrap: balance;
+}
+/* A hair tighter in a small book, where a card is as wide as its title's line. */
+@container jb-book (max-width: 880px) {
+  .jb .jb-sp .jb-mo-title {
+    letter-spacing: -0.02em;
+  }
 }
 .jb .jb-mo-where {
   margin: 0;
@@ -1135,17 +1541,23 @@
   color: var(--color-muted);
 }
 
-/* 9 Until next time: the mark on the lake-blue ground, and two ways to write. */
+/* Until next time: the mark on the lake-blue ground, Marc's last words, where
+   to go from here and two ways to write. With wider spacing set by the reader
+   the words can outgrow the page: it then scrolls, from its head. */
 .jb .jb-sp-closing {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3cqw;
+  justify-content: safe center;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  gap: 2.2cqw;
   background: var(--color-stone);
+  text-align: center;
 }
 .jb .jb-logo {
-  width: 24cqw;
+  width: 17cqw;
   height: auto;
   filter: drop-shadow(0 0.5cqw 0.7cqw rgb(10 34 50 / 0.14));
   animation: jb-float 6s ease-in-out infinite;
@@ -1153,6 +1565,53 @@
 @keyframes jb-float {
   50% {
     transform: translateY(-0.5cqw);
+  }
+}
+.jb .jb-cl-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1cqw;
+}
+.jb .jb-cl-hl {
+  max-width: 58cqw;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3.6cqw;
+  line-height: 1.05;
+  color: #141d24;
+  text-wrap: balance;
+}
+.jb .jb-cl-text {
+  max-width: 46cqw;
+  margin: 0;
+  font-size: clamp(12.5px, 1.2cqw, 16px);
+  line-height: 1.55;
+  color: var(--color-body);
+  text-wrap: balance;
+}
+.jb .jb-cl-journeys {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqw;
+}
+.jb .jb-cl-journeys .jb-lb {
+  color: var(--color-acqua-text);
+}
+.jb .jb-cl-link {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.55cqw, 20px);
+  line-height: 1.35;
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+@media (hover: hover) {
+  .jb .jb-cl-link:hover {
+    color: var(--color-brand-deep);
   }
 }
 .jb .jb-ico-row {
@@ -1163,8 +1622,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 5.2cqw;
-  height: 5.2cqw;
+  width: 4.2cqw;
+  height: 4.2cqw;
   min-width: 44px;
   min-height: 44px;
   border: 1px solid rgb(14 47 66 / 0.45);
@@ -1183,16 +1642,37 @@
     color: #fff;
   }
 }
+/* In a small book the closing page closes up as well, so the mark, Marc's
+   words, our journeys and the two buttons all stand on it. */
+@container jb-book (max-width: 880px) {
+  .jb .jb-sp-closing {
+    gap: 1.5cqw;
+  }
+  .jb .jb-sp-closing .jb-logo {
+    width: 14cqw;
+  }
+  .jb .jb-sp-closing .jb-cl-words {
+    gap: 0.8cqw;
+  }
+  .jb .jb-sp-closing .jb-cl-text {
+    max-width: 66cqw;
+  }
+}
 
 /* -- One page to a screen (phones, and screens too short for the spread) --- */
 .jb .jb-book-ph {
   gap: 1rem;
   padding: 1.25rem var(--site-gutter) 2.5rem;
 }
+/* The line stands under the name in every book, short lines too. */
+.jb .jb-book-ph .jb-book-head {
+  flex-direction: column;
+  align-items: center;
+}
 .jb .jb-ph-stage {
   width: 100%;
   max-width: 40rem;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   /* A turned page comes up near enough to the header for the book's name and
      its line above it to be wholly under it, not cut in half (BookView). */
   scroll-margin-top: -0.75rem;
@@ -1200,7 +1680,7 @@
 .jb .jb-ph-cover {
   display: flex;
   justify-content: center;
-  padding: 0.5rem 0 1.25rem;
+  padding: 0.5rem 0 1rem;
   /* The cover's place in front of the pages is the book's own affair: it
      passes under the header. */
   isolation: isolate;
@@ -1211,8 +1691,10 @@
   position: relative;
   left: auto;
   top: auto;
-  width: min(74vw, 22rem, calc((100svh - var(--nav-h) - 15rem) * 0.75));
-  min-width: 12rem;
+  /* The height left beside the book's line, the two buttons and the hint. */
+  width: min(74vw, 22rem, calc((100svh - var(--nav-h) - 18.5rem) * 0.75));
+  /* Within the window also with the text enlarged. */
+  min-width: min(12rem, 84vw);
   margin: 0;
   border-radius: 4px 10px 10px 4px;
   box-shadow:
@@ -1228,11 +1710,21 @@
 .jb .jb-ph-cover .jb-cover-k {
   font-size: 0.75rem;
 }
+/* On the small cover of a low window the label keeps to one line. */
+@container (max-width: 15rem) {
+  .jb .jb-ph-cover .jb-cover-t {
+    padding-inline: 0.5rem;
+  }
+  .jb .jb-ph-cover .jb-cover-k {
+    letter-spacing: 0.12em;
+  }
+}
 .jb .jb-ph-cover .jb-cover-n {
-  font-size: clamp(1.125rem, 10.4cqi, 2.5rem);
+  font-size: clamp(min(1.125rem, 12cqi), 10.4cqi, 2.5rem);
 }
 .jb .jb-ph {
   overflow: hidden;
+  overflow-wrap: break-word;
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 14px 34px rgb(11 40 60 / 0.16);
@@ -1241,9 +1733,13 @@
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
+  background: var(--color-stone);
 }
 .jb .jb-ph-photo-table {
   aspect-ratio: 16 / 10;
+}
+.jb .jb-ph-photo-tall {
+  aspect-ratio: 4 / 5;
 }
 .jb .jb-ph-body {
   display: flex;
@@ -1260,11 +1756,12 @@
   text-transform: uppercase;
   color: var(--color-acqua-text);
 }
+/* Never wider than the page, also with the text enlarged. */
 .jb .jb-ph-hl {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.75rem;
+  font-size: min(1.75rem, 9vw);
   line-height: 1.1;
   color: #141d24;
 }
@@ -1280,20 +1777,48 @@
   line-height: 1.4;
   color: var(--color-muted);
 }
-/* The postcard, white on white: a hairline instead of the shadow. */
 .jb .jb-ph .jb-print {
+  margin-top: 0.25rem;
   padding: 0.5rem;
   box-shadow: 0 8px 20px rgb(10 34 50 / 0.16);
 }
+.jb .jb-ph .jb-print figcaption {
+  padding: 0.5rem 0 0.125rem;
+  font-size: 0.9375rem;
+}
+/* An upright photograph of Marc fills a phone's screen on its own at 3:4. */
+.jb .jb-ph .jb-print-tall .jb-print-in {
+  aspect-ratio: 4 / 5;
+}
+.jb .jb-ph-prints {
+  display: grid;
+  gap: 0.75rem;
+}
+/* The postcard, white on white: a hairline instead of the shadow. Its heading
+   and the stamp share the first line, the message has the whole width. */
 .jb .jb-ph .jb-card {
-  aspect-ratio: auto;
-  column-gap: 1rem;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  min-height: 0;
   padding: 1rem;
   border: 1px solid rgb(20 29 36 / 0.14);
   box-shadow: none;
 }
-.jb .jb-ph .jb-card-l {
-  padding-right: 1rem;
+.jb .jb-ph :is(.jb-card-l, .jb-card-r) {
+  display: contents;
+}
+.jb .jb-ph .jb-card-top {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+.jb .jb-ph .jb-stamp {
+  grid-area: 1 / 2;
+}
+.jb .jb-ph .jb-card .jb-note {
+  grid-area: 2 / 1 / auto / -1;
+  margin: 0;
+  padding-top: 0;
 }
 .jb .jb-ph .jb-card-h {
   font-size: 1.5rem;
@@ -1305,23 +1830,28 @@
   font-size: 0.75rem;
 }
 .jb .jb-ph .jb-note {
-  margin: 1rem 0 0.5rem;
-  font-size: 1rem;
-}
-.jb .jb-ph .jb-sign {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
 .jb .jb-ph .jb-stamp {
   width: 3.5rem;
   padding: 3px;
 }
-.jb .jb-ph .jb-lines {
-  gap: 1rem;
-  margin-top: 1rem;
+/* The place alone stands under the message, over a line; the empty address
+   lines need a card's width. */
+.jb .jb-ph .jb-card .jb-lines {
+  display: none;
+}
+.jb .jb-ph .jb-gs-card .jb-lines {
+  gap: 1.125rem;
 }
 .jb .jb-ph .jb-card-place {
-  margin-top: 0.75rem;
+  grid-area: 3 / 1 / auto / -1;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(20 29 36 / 0.2);
   font-size: 0.9375rem;
+  text-align: right;
 }
 .jb .jb-ph .jb-gs-card {
   --r: 3px;
@@ -1379,10 +1909,21 @@
   aspect-ratio: auto;
   height: min(68svh, 34rem);
 }
-/* An upright film is seen whole on a phone. */
-.jb .jb-ph-film-portrait .jb-img,
+/* An upright film is seen whole on a phone, over its soft ground. */
+.jb .jb-ph-film-portrait > .jb-img,
 .jb .jb-ph-film .jb-film-v {
   object-fit: contain;
+}
+.jb .jb-ph-film-portrait > .jb-film-v {
+  background: transparent;
+}
+.jb .jb-ph .jb-tb-intro {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.jb .jb-ph .jb-tb-where {
+  margin-top: -0.25rem;
+  font-size: 0.9375rem;
 }
 .jb .jb-ph .jb-rows {
   grid-template-columns: minmax(0, 1fr);
@@ -1434,22 +1975,55 @@
   width: 1.25rem;
 }
 .jb .jb-ph .jb-fact-h {
-  font-size: 1.125rem;
+  font-size: 1.375rem;
+  white-space: normal;
 }
-/* On a phone the fact reads in sentence case, at the body size. */
 .jb .jb-ph .jb-fact-t {
+  max-width: 100%;
   font-size: 1rem;
-  letter-spacing: 0;
-  text-transform: none;
 }
 .jb .jb-ph .jb-fact-mark {
   width: 2.25rem;
   height: 2.25rem;
 }
+.jb .jb-ph .jb-st-main figcaption {
+  padding: 3.25rem 1.25rem 0.875rem;
+  font-size: 1rem;
+}
+.jb .jb-ph .jb-st-second {
+  flex: none;
+  gap: 0.5rem;
+  min-height: 0;
+  margin-top: 0.5rem;
+}
+.jb .jb-ph .jb-st-second-in {
+  flex: none;
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+}
+.jb .jb-ph .jb-st-second figcaption {
+  font-size: 1rem;
+}
 .jb .jb-ph .jb-mo {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   margin-top: 0.25rem;
+}
+/* An odd last print, and the guests' postcard, lie across both columns. */
+.jb .jb-ph .jb-mo-3 .jb-mo-card:nth-child(3),
+.jb .jb-ph .jb-mo-post .jb-mo-card:nth-child(3),
+.jb .jb-ph .jb-mo-guests {
+  grid-column: 1 / -1;
+}
+.jb .jb-ph .jb-mo-3 .jb-mo-card:nth-child(3) .jb-mo-photo {
+  aspect-ratio: 1;
+}
+.jb .jb-ph .jb-mo-post .jb-mo-card:nth-child(3) .jb-mo-photo {
+  aspect-ratio: 5 / 4;
+}
+.jb .jb-ph .jb-mo-guests {
+  margin-top: 0.25rem;
+  filter: none;
 }
 .jb .jb-ph .jb-mo-card {
   gap: 0.5rem;
@@ -1463,10 +2037,7 @@
 }
 .jb .jb-ph .jb-mo-text {
   gap: 0.15rem;
-  padding: 0 0.25rem 0.25rem;
-}
-.jb .jb-ph .jb-mo-date {
-  font-size: 0.75rem;
+  padding: 0 0 0.25rem 0.125rem;
 }
 .jb .jb-ph .jb-mo-title {
   font-size: 0.9375rem;
@@ -1479,12 +2050,43 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
-  padding: 3.5rem 1.5rem;
+  gap: 1.75rem;
+  padding: 2.75rem 1.25rem 3rem;
   background: var(--color-stone);
+  text-align: center;
+}
+/* Never wider than the page, also with the text enlarged. */
+.jb .jb-ph-closing > * {
+  max-width: 100%;
 }
 .jb .jb-ph-closing .jb-logo {
-  width: min(60vw, 16rem);
+  width: min(50vw, 13rem);
+}
+.jb .jb-ph-closing .jb-cl-words {
+  gap: 0.75rem;
+}
+.jb .jb-ph-closing .jb-cl-hl {
+  max-width: none;
+  font-size: min(1.875rem, 9.5vw);
+}
+.jb .jb-ph-closing .jb-cl-text {
+  max-width: min(34rem, 100%);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+.jb .jb-ph-closing .jb-cl-journeys {
+  gap: 0;
+}
+.jb .jb-ph-closing .jb-lb {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+/* A finger's height for a journey's name (44px and more). */
+.jb .jb-ph-closing .jb-cl-link {
+  max-width: 100%;
+  padding: 0.6rem 0.5rem;
+  font-size: 1.1875rem;
+  text-wrap: balance;
 }
 .jb .jb-ph-closing .jb-ico-row {
   gap: 1rem;
@@ -1492,6 +2094,38 @@
 .jb .jb-ph-closing .jb-ico {
   width: 3.25rem;
   height: 3.25rem;
+}
+/* On an upright tablet a page is wide enough for two things side by side: an
+   upright portrait and its postcard, the prints of an album, the answers about
+   a restaurant. One under the other they made a page of two screens. */
+@media (min-width: 600px) {
+  .jb .jb-ph-pc:has(> .jb-print-tall) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+  .jb .jb-ph-pc:has(> .jb-print-tall) > :not(.jb-print, .jb-card) {
+    grid-column: 1 / -1;
+  }
+  .jb .jb-ph-prints:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  /* An upright print beside a wide one: as high as each other. */
+  .jb .jb-ph-prints:has(> .jb-print-tall + .jb-print-wide) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  }
+  .jb .jb-ph .jb-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 0.75rem;
+  }
+  .jb .jb-ph .jb-rows > div {
+    display: block;
+  }
+  .jb .jb-ph .jb-rows dt {
+    margin-top: 0;
+  }
 }
 .jb .jb-book-ph .jb-ctl-pages {
   gap: 0.75rem;
@@ -1686,11 +2320,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: -140px;
+  /* Over the shelf's empty foot, short of the line under its button. */
+  margin-top: -5rem;
   padding: 17.5rem 1.25rem 8.125rem;
   overflow: hidden;
   color: #fff;
   text-align: center;
+}
+/* Under the Letters, out of their lighter blue. */
+.jb .jb-letters + .jb-circle {
+  margin-top: -140px;
   background: linear-gradient(
     180deg,
     transparent 0,
@@ -1699,7 +2338,7 @@
     #9fcdec 100%
   );
 }
-/* The film rises out of the Letters' blue, under the navy shade. */
+/* The film rises out of the page's blue, under the navy shade. */
 .jb .jb-circle-bg {
   position: absolute;
   inset: 0;
@@ -1766,13 +2405,18 @@
   }
 }
 @media (max-width: 640px) {
+  /* Tight enough for the button that opens the book to stand on the first
+     screen, the title on one line on every phone. */
   .jb .jb-hero {
     gap: 0.875rem;
-    padding: 2.75rem 1.25rem 0;
+    padding: 1.5rem 1.25rem 0;
+  }
+  .jb .jb-h1 {
+    font-size: min(2.75rem, 10.6vw);
   }
   /* The concept's fan, two-thirds the size. */
   .jb .jb-fan {
-    margin: -70px 0;
+    margin: -80px 0;
     transform: scale(0.68);
   }
   /* The covers' line reads at the site's label size (12px) once the fan is
@@ -1796,17 +2440,44 @@
     gap: 1.25rem;
     padding: 1rem 0 4rem;
   }
+  /* The title between the arrows; its line under all three, as wide as the
+     screen. */
   .jb .jb-shelf-nav {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     width: 100%;
-    gap: 0.75rem;
-    justify-content: center;
+    gap: 0.5rem 0.75rem;
   }
   .jb .jb-shelf-now {
-    flex: 1;
-    min-width: 0;
+    display: contents;
   }
   .jb .jb-shelf-title {
+    grid-area: 1 / 2;
     font-size: 1.5rem;
+    text-align: center;
+  }
+  .jb .jb-shelf-line {
+    grid-area: 2 / 1 / 3 / 4;
+    justify-self: center;
+    text-align: center;
+  }
+  /* A little smaller on a narrow phone, so that the longest line (Colombia's)
+     keeps to two there as well; and under 360px so that a long name keeps
+     within its moment's card. */
+  .jb :is(.jb-shelf-line, .jb-book-line) {
+    font-size: min(0.9375rem, 3.75vw);
+  }
+  .jb .jb-ph .jb-mo-title {
+    font-size: min(0.9375rem, 6.25vw - 0.47rem);
+  }
+  .jb .jb-ph .jb-mo-where {
+    font-size: min(0.875rem, 6.25vw - 0.47rem);
+  }
+  .jb .jb-shelf-nav .circ:first-of-type {
+    grid-area: 1 / 1;
+  }
+  .jb .jb-shelf-nav .circ:last-of-type {
+    grid-area: 1 / 3;
   }
   .jb .jb-letters {
     padding: 4rem 1rem 10.25rem;
@@ -1843,6 +2514,7 @@
   /* The film is in full 60px sooner than on a wide screen, and the words
      start with it. */
   .jb .jb-circle {
+    margin-top: -3rem;
     padding: 10rem 1rem 5.25rem;
   }
   .jb .jb-circle-bg {

@@ -1246,6 +1246,25 @@
   opacity: 0;
 }
 
+/* Over a hero whose words can come up to the bar (`data-hero-words`: the home
+   page and the Experiences pages) and over a journey's (`solid-on-scroll`,
+   where the bar turns as soon as the page moves) the header turns to paper in
+   the same frame, without the 0.45s fade, so a quick scroll (Page Down, a
+   flick on a phone) never shows the hero's words through a bar still fading
+   in. The logo, the links, the header's button and the menu's three lines
+   switch with it (`data-turning`, Header.tsx); at any other time their fades
+   under the mouse are as everywhere. The open menu (`data-menu`) and the
+   moment after it closes (`data-nav-closing`) keep their own fades. */
+html:has([data-hero-words], [data-header='solid-on-scroll'])
+  .site-header[data-turning]:not([data-menu], [data-nav-closing]) {
+  transition-property: height, transform;
+}
+html:has([data-hero-words], [data-header='solid-on-scroll'])
+  .site-header[data-turning]:not([data-menu], [data-nav-closing])
+  :is(.site-logo img, .nav-link, .header-cta, .menu-toggle) {
+  transition: none;
+}
+
 /* The header CTA: an outline that fills on hover (a pointer that can hover:
    a tap would leave it filled). */
 @media (hover: hover) {

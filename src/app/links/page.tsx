@@ -52,7 +52,7 @@ export default async function LinksPage() {
     })),
     { href: '/plan', title: 'Plan your journey', meta: ['Inquire, or design a private trip'] },
     { href: '/journeys', title: 'All journeys', meta: ['Small groups, personally curated'] },
-    { href: '/journal', title: 'The journal', meta: ['Marc’s travel books and letters'] },
+    { href: '/journal', title: 'The journal', meta: ['Marc’s travel books'] },
     { href: '/our-story', title: 'Our story', meta: [site.founder.name] },
   ];
 

@@ -43,7 +43,7 @@ export function WayHero({ way }: { way: WayPage }) {
       </div>
       <div className="shade" />
       <div className="copy">
-        <p className="lab eb">
+        <p className="lab eb" data-hero-words>
           <Link href="/experiences#ways-title">{hero.label ?? 'Ways to travel'}</Link>
         </p>
         <h1 id="wy-title">{hero.heading ?? way.title}</h1>

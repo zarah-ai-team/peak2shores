@@ -14,7 +14,6 @@ const kept = new Map<string, { at: string; value: unknown }>();
 /** The page a step Back or Forward has just led to, until it is drawn. */
 let returnedTo: string | null = null;
 
-// Heard before the router's own listener, which draws the page returned to.
 if (typeof window !== 'undefined') {
   window.addEventListener(
     'popstate',
@@ -25,11 +24,18 @@ if (typeof window !== 'undefined') {
   );
 }
 
+/** Whether a step Back or Forward has just led to this page. React may draw it
+    while that step is still being announced, before the listener above hears
+    of it: Chrome calls the listeners in the order they were added, and on a
+    visit that began on another page the router's is the earlier one. */
+const isReturnTo = (page: string) =>
+  returnedTo === page || (window.event?.type === 'popstate' && window.location.pathname === page);
+
 /** `useState`, its value kept under `key` for a visitor who comes Back to the page. */
 export function useKeptState<T>(key: string, fresh: T) {
   const state = useState<T>(() => {
     const last = kept.get(key);
-    return last && last.at === returnedTo ? (last.value as T) : fresh;
+    return last && isReturnTo(last.at) ? (last.value as T) : fresh;
   });
   const [value] = state;
   useEffect(() => {

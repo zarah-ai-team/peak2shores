@@ -151,7 +151,7 @@ export default async function OurStoryPage() {
         </Reveal>
 
         {/* 04 — The name: what it means, then its four ideas, four photographs of one
-            size in one straight row. */}
+            size in one straight row, on a phone a row to swipe. */}
         <Reveal still className="st-sec st-on-mist" labelledBy="name-title">
           <div className="st-in" data-no-settle>
             <div className="st-cols st-name">
@@ -169,16 +169,18 @@ export default async function OurStoryPage() {
                 ))}
               </div>
             </div>
-            <ul className="st-ideas">
-              {founder.name.ideas.map((idea, i) => (
-                <li key={idea} className="st-r" style={turn(2)}>
-                  <figure>
-                    <StoryPhoto photo={IDEAS[i]} frame={IDEA_FRAME} />
-                    <figcaption>{idea}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <SlideRow className="st-ideas-row" label="The name, in pictures" bar="st-ideas-bar">
+              <ul className="st-ideas">
+                {founder.name.ideas.map((idea, i) => (
+                  <li key={idea} className="st-r" style={turn(2)}>
+                    <figure>
+                      <StoryPhoto photo={IDEAS[i]} frame={IDEA_FRAME} />
+                      <figcaption>{idea}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </SlideRow>
           </div>
         </Reveal>
 
@@ -334,11 +336,11 @@ const IDEAS: FramedPicture[] = [
     pos: '50% 30%',
   },
 ];
-/** Their frame on screen (story.css): four to a row, on a phone two. */
+/** Their frame on screen (story.css): four to a row, on a phone one and the edge of the next. */
 const IDEA_FRAME: FrameStep[] = [
   ['(min-width: 1260px)', '305px', 4 / 5],
   ['(min-width: 641px)', '22vw', 4 / 5],
-  [null, '45vw', 4 / 5],
+  [null, '78vw', 4 / 5],
 ];
 
 /** A photograph for each principle, in the pillars' order. */

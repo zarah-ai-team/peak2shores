@@ -165,6 +165,15 @@ export function Dialog({
     };
   }, [host]);
 
+  // Back or Forward moves the page behind the dialog (to another page, or from
+  // a travel book to its shelf): the dialog goes with it, as the site menu does.
+  useEffect(() => {
+    if (!open) return;
+    const onTraverse = () => latest.current.onClose();
+    window.addEventListener('popstate', onTraverse);
+    return () => window.removeEventListener('popstate', onTraverse);
+  }, [open]);
+
   // Opening and closing. `data-state` drives the panel's transitions: `enter`
   // is the start of the way in, `open` its end, `leave` the way out.
   useEffect(() => {
@@ -181,6 +190,12 @@ export function Dialog({
       opener.current = active instanceof HTMLElement && active !== document.body ? active : null;
       dialog.dataset.state = 'enter';
       dialog.showModal();
+      // Safari gives the first control focus here and brings it into sight, by
+      // scrolling the dialog's box up to where the panel waits, under the foot
+      // of the screen: a sheet then shot to the top and fell back into place.
+      // A box that clips cannot scroll (below); one in a Safari without `clip`
+      // is put back before it is drawn.
+      dialog.scrollTop = 0;
       // Opened again before the `close` event of its last closing came, it
       // keeps the hold it still has.
       release.current ??= holdPage();
@@ -316,7 +331,7 @@ export function Dialog({
       }}
       onClose={onClosed}
       onKeyDown={onKeyDown}
-      className="group/dialog fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden overscroll-contain border-0 bg-transparent p-0 text-ink backdrop:bg-transparent"
+      className="group/dialog fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden overscroll-contain supports-[overflow:clip]:overflow-clip border-0 bg-transparent p-0 text-ink backdrop:bg-transparent"
     >
       {/* The page: a press on it closes, but not the second click of a double
           click on a form's button, which the shorter answer has left standing

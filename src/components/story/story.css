@@ -283,7 +283,8 @@
   margin-top: 1.25rem;
 }
 /* One straight row: four frames of one size, their captions on one line (the
-   user's choice of 22 December 2026). */
+   user's choice of 22 December 2026). On a phone it is swiped (below), and
+   only there a bar shows how far along it is. */
 .st-ideas {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -301,6 +302,22 @@
   font-size: clamp(1.125rem, 1.25vw, 1.4375rem);
   font-weight: 600;
   line-height: 1.2;
+}
+.st-ideas-bar {
+  position: relative;
+  display: none;
+  height: 1px;
+  margin-top: 1.875rem;
+  background: rgb(20 29 36 / 0.2);
+}
+.st-ideas-bar i {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 25%;
+  height: 0.1875rem;
+  background: var(--ink);
+  transition: width 0.9s var(--ease);
 }
 
 /* -- 05 How we travel: the four principles -------------------------------- */
@@ -465,7 +482,8 @@
 @media (prefers-reduced-motion: reduce) {
   .st-r,
   .st-road-q > span,
-  .st-strip {
+  .st-strip,
+  .st-ideas-bar i {
     transition: none;
   }
 }
@@ -611,9 +629,44 @@
   .st-pr-copy {
     padding-right: 0;
   }
+  /* The name's four pictures: a row swiped sideways to the screen's edges, one
+     and the edge of the next, over the bar that fills as it goes on (the
+     user's note of 28 December 2026), as the Experiences page's ways are. */
+  .st-ideas-row {
+    margin: 2rem calc(var(--gut) * -1) 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .st-ideas-row::-webkit-scrollbar {
+    display: none;
+  }
+  /* The row is as wide as the screen: its focus ring stands inside it. */
+  .st-ideas-row:focus-visible {
+    outline-offset: -4px;
+  }
   .st-ideas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 0.875rem;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    /* In a low window (a small phone held sideways) the picture stands whole. */
+    grid-auto-columns: min(78vw, 62svh);
+    gap: 0.875rem;
+    width: max-content;
+    margin: 0;
+    padding-inline: var(--gut);
+  }
+  .st-ideas > li {
+    scroll-snap-align: start;
+  }
+  /* They fade in where they stand: rising, the row would cut off their foot. */
+  [data-anim='wait'] .st-ideas > li {
+    translate: none;
+  }
+  .st-ideas-bar {
+    display: block;
   }
   /* The shade rises from the foot with the words, however many lines they
      take, and leaves the sky above them clear. */

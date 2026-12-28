@@ -1,51 +1,75 @@
 /* The Journal's books and letters (point C9, the client's list of 21 December
-   2026: Marc's approved concept). The data is in books.ts. */
+   2026: Marc's approved concept; the page types were extended with his note of
+   28 December 2026). The data is in books/, one file for each book. */
 
-/** A photograph. `pos`, `zoom` and `origin` frame it as the concept did when the
-    file is the site's own, larger copy of a crop; `blur` softens a backdrop. */
-export type JImg = {
+/** How a photograph is framed: `pos`, `zoom` and `origin` show the concept's
+    crop when the file is the site's own, larger copy of it. */
+type JFrame = { pos?: string; zoom?: number; origin?: string };
+
+/** A photograph. `blur` softens a backdrop; `phone` frames it for a phone's page
+    (a fact's ground, the ground behind a place card) where that differs, or
+    gives the wider cut of it that fills a phone's frame. */
+export type JImg = JFrame & {
   src: string;
   alt: string;
-  pos?: string;
-  zoom?: number;
-  origin?: string;
   blur?: boolean;
+  phone?: JFrame & { src?: string };
 };
 
-export type ScenicPage = {
+/** A photograph with the line set under it, or on its foot. */
+export type JFigure = { img: JImg; caption?: string };
+
+/** A straight print with a white border: upright (3:4) unless it says otherwise.
+    A caption stands on the border's foot. */
+export type JPrint = { img: JImg; shape?: 'tall' | 'wide'; caption?: string };
+
+/** What every page may carry: its own name in the book's controls, where the
+    name of its kind (`pageNames`) says too little ("Marc’s roots"), and the
+    credit its photographs ask for. */
+type PageBase = { name?: string; credit?: string };
+
+export type ScenicPage = PageBase & {
   kind: 'scenic';
   img: JImg;
   place: string;
   headline: string;
+  /** A few sentences under the headline. */
+  text?: string;
   /** Where the caption sits on the photograph. */
   at: 'top' | 'bottom';
-  credit?: string;
+  /** Marc's own photograph of the place, as a print on the page. */
+  print?: JPrint;
 };
 
-export type PostcardPage = {
+export type PostcardPage = PageBase & {
   kind: 'postcard';
   bg: JImg;
-  /** Marc's own photograph, as a print above the card. */
-  marc?: JImg;
-  note?: string;
+  /** Marc's own photograph, as a print beside the card. */
+  marc?: JPrint;
+  /** His message, a paragraph each. */
+  note?: string[];
+  /** How he signs it, a line each. */
+  sign?: string[];
   stamp: JImg;
   /** The place (and date) written at the foot of the card. */
   place?: string;
-  credit?: string;
+  /** On a double page the card lies near the foot, so that what the photograph
+      shows (a sail) stands clear above it. */
+  low?: boolean;
 };
 
-export type GuestsPage = {
-  kind: 'guests';
-  bg: JImg;
+/** The guests' postcard: on a page of its own, or among the moments. */
+export type GuestsCardData = {
   place: string;
   photo?: JImg;
   stamp: JImg;
   words?: string;
   byline?: string;
-  credit?: string;
 };
 
-export type FilmPage = {
+export type GuestsPage = PageBase & GuestsCardData & { kind: 'guests'; bg: JImg };
+
+export type FilmPage = PageBase & {
   kind: 'film';
   poster: JImg;
   video: string;
@@ -56,41 +80,98 @@ export type FilmPage = {
   backdrop?: JImg;
   label: string;
   title: string;
-  credit?: string;
+  /** "Did you know?", on a note beside the film. */
+  fact?: string;
 };
 
-export type TablePage = {
+export type TablePage = PageBase & {
   kind: 'table';
   photo: JImg;
-  name: string;
+  /** The restaurant, or what the page is about ("The flavors of Osaka"). */
+  title: string;
   where: string;
+  intro: string;
   /** "Why we go", "Marc orders", "Best time", "The table": only those written. */
   rows?: { label: string; text: string }[];
+  /** Behind the place card. On a phone nothing lies behind it: there this one
+      joins the card's own photographs. */
   side: JImg;
-  grid: JImg[];
+  /** On the place card: one wide photograph, alone or over two square ones. */
+  grid?: [JImg] | [JImg, JImg, JImg];
+  /** On a phone's card `side` is the large photograph, not one of the small. */
+  sideLeads?: boolean;
+  /** A print of our own days there, under the card. */
+  print?: JPrint;
+  /** The name on the place card, where it is not the title. */
+  cardName?: string;
   /** "Restaurant · Johri Bazaar, Jaipur". */
   kindLine: string;
-  credit?: string;
 };
 
-export type FactPage = {
+export type FactPage = PageBase & {
   kind: 'fact';
   bg: JImg;
   place: string;
+  headline?: string;
   text: string;
-  credit?: string;
+  /** The side the note is clipped to; the left, unless the photograph's faces
+      stand there. */
+  noteAt?: 'left' | 'right';
+  /** A second photograph, as a print beside the note. */
+  print?: JPrint;
 };
 
-export type MomentCard = { img: JImg; title: string; where: string; date?: string };
+/** An editorial double page: one photograph fills a page, the words stand on
+    the other, with a second photograph under them where there is one. */
+export type StoryPage = PageBase & {
+  kind: 'story';
+  main: JFigure;
+  /** The side of the book the photograph fills. */
+  side: 'left' | 'right';
+  place: string;
+  headline: string;
+  text?: string;
+  /** Marc's own words, a paragraph each, in his hand (italic) and signed. */
+  note?: string[];
+  sign?: string;
+  /** A "Did you know?" note, clipped beside the second photograph. */
+  fact?: string;
+  second?: JFigure;
+};
 
-export type MomentsPage = {
+/** A page of a travel album: the photograph across the double page, Marc's
+    note on a card and one or two prints. */
+export type AlbumPage = PageBase & {
+  kind: 'album';
+  bg: JImg;
+  place: string;
+  headline: string;
+  note: string[];
+  sign?: string;
+  prints: JPrint[];
+  /** The side of the book the note stands on. */
+  side: 'left' | 'right';
+};
+
+export type MomentCard = { img: JImg; title: string; where: string };
+
+export type MomentsPage = PageBase & {
   kind: 'moments';
   bg: JImg;
+  /** "Moments that stay with us." unless the book has its own. */
+  headline?: string;
   cards: MomentCard[];
-  credit?: string;
+  /** The guests' postcard, beside the prints. */
+  postcard?: GuestsCardData;
 };
 
-export type ClosingPage = { kind: 'closing' };
+export type ClosingPage = PageBase & {
+  kind: 'closing';
+  headline: string;
+  text: string;
+  /** Our group journeys there, by their names. */
+  journeys?: { title: string; href: string }[];
+};
 
 export type JournalPage =
   | ScenicPage
@@ -99,6 +180,8 @@ export type JournalPage =
   | FilmPage
   | TablePage
   | FactPage
+  | StoryPage
+  | AlbumPage
   | MomentsPage
   | ClosingPage;
 
@@ -118,17 +201,22 @@ export type JournalLetter = {
   img: JImg;
 };
 
-/** The name of each page, as the book's controls show it. */
-export const pageNames: Record<JournalPage['kind'], string> = {
+/** The name of each kind of page, as the book's controls show it. */
+const pageNames: Record<JournalPage['kind'], string> = {
   scenic: 'Scenic',
   postcard: 'Marc’s postcard',
   guests: 'Our guests',
   film: 'Film',
   table: 'At the table',
-  fact: 'Fun fact',
-  moments: 'Moments that stayed',
+  fact: 'Did you know?',
+  story: 'A closer look',
+  album: 'From Marc’s album',
+  moments: 'Moments that stay with us',
   closing: 'Until next time',
 };
+
+/** The name of a page: its own, or that of its kind. */
+export const pageName = (p: JournalPage) => p.name ?? pageNames[p.kind];
 
 /**
  * Whether a page has anything of its own to show. A page with nothing written
@@ -141,7 +229,7 @@ export const hasContent = (p: JournalPage) =>
   p.kind === 'guests'
     ? Boolean(p.words || p.photo)
     : p.kind === 'postcard'
-      ? Boolean(p.note || p.marc)
+      ? Boolean(p.note?.length || p.marc)
       : true;
 
 /** "the Switzerland book", "the Adriatic book": for the controls' names. */

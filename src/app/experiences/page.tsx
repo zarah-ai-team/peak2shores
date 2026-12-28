@@ -8,7 +8,7 @@ import { WayReveal } from '@/components/experiences/WayReveal';
 import { WaysRail } from '@/components/experiences/WaysRail';
 import { coverSizes, heroSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import { STAGE_LIVE, STAGE_TALL } from '@/components/experiences/stage';
-import { PILLARS, PillarSymbol, isPillar, type PillarId } from '@/components/ui/PillarSymbol';
+import { isPillar, type PillarId } from '@/components/ui/PillarSymbol';
 import {
   getPageContent,
   getSignatureExperiences,
@@ -40,12 +40,13 @@ const opening = {
   pos: '58% 50%',
 };
 
-/* Beside the introduction: a welcome, and an evening on safari. */
-const welcome = [
+/* Beside the introduction: the balloon festival in Château-d’Oex (the user's
+   note of 28 December 2026), and an evening on safari. */
+const beside = [
   {
-    src: '/images/drive/morocco-desert-host-welcome.jpg',
-    alt: 'A host in an orange turban pouring sparkling wine beside a fire in the desert at dusk',
-    pos: '50% 10%',
+    src: '/images/drive/switzerland-chateau-doex-balloon-festival.jpg',
+    alt: 'Hot-air balloons in the shape of cartoon figures on the snow at the festival in Château-d’Oex, the crowd in front of them and dark fir slopes behind',
+    pos: '50% 60%',
   },
   {
     src: '/images/drive/kenya-tsavo-lodge-deck-elephants.jpg',
@@ -112,7 +113,7 @@ export default async function ExperiencesPage() {
   // credits (free stock is never credited).
   const owners = photoOwners([
     ...pillars.flatMap((p) => [p.photo.src, ...p.experiences.map((x) => x.photo.src)]),
-    ...welcome.map((w) => w.src),
+    ...beside.map((w) => w.src),
     ...travel.map((w) => w.img),
     peaks.src,
   ]);
@@ -139,7 +140,9 @@ export default async function ExperiencesPage() {
         </div>
         <div className="shade" />
         <div className="copy">
-          <p className="lab eb">Experiences</p>
+          <p className="lab eb" data-hero-words>
+            Experiences
+          </p>
           <h1 id="xa-title">{experiencesIntro.headline}</h1>
           <p className="intro">{experiencesIntro.subline}</p>
         </div>
@@ -152,7 +155,7 @@ export default async function ExperiencesPage() {
           {experiencesIntro.body.replace('It is', 'It\u00a0is')}
         </p>
         <div className="xa-pair" data-no-settle>
-          {welcome.map(({ src, alt, pos }) => (
+          {beside.map(({ src, alt, pos }) => (
             <figure key={src}>
               <Image
                 src={src}
@@ -165,19 +168,6 @@ export default async function ExperiencesPage() {
             </figure>
           ))}
         </div>
-        {/* The four it speaks of, as an index: each the way to its pillar. */}
-        <nav aria-label="The four pillars" className="xa-index" data-no-settle>
-          <ol>
-            {PILLARS.map((p) => (
-              <li key={p.id}>
-                <a href={`#${p.id}`}>
-                  <PillarSymbol pillar={p.id} size={28} weight={1.25} />
-                  <span>{p.name}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </WayReveal>
 
       {/* 03 — The four pillars, of equal weight. */}

@@ -116,9 +116,8 @@
   overflow: hidden;
   overflow-wrap: break-word;
   border-radius: 2rem;
-  /* The last tile's line. An outline and not a border, which would set its
-     button a pixel off the others'; on the cards it is seen in forced colors
-     alone, where their ground is gone. */
+  /* Seen in forced colors alone, where the cards' ground is gone. An outline
+     and not a border, which would move their words by a pixel. */
   outline: 1px solid transparent;
   outline-offset: -1px;
 }
@@ -290,14 +289,10 @@
 }
 
 /* -- The last tile -------------------------------------------------------- */
-/* On paper in an outline: its question large where the others have their
-   photograph, its line and its button level with theirs. */
-.jup-cards > .jup-ask {
-  outline-color: rgb(14 47 66 / 0.26);
-}
+/* Its question stands where the others have their place and its name, so its
+   line and its button are level with theirs. */
 .jup-cards .jup-ask h3 {
-  grid-row: span 3;
-  margin-top: var(--jup-pad);
+  grid-row: span 2;
   font-size: var(--jup-question);
   line-height: 1.1;
   text-wrap: balance;
@@ -306,18 +301,43 @@
   grid-row: auto;
   margin-top: 0.625rem;
 }
+/* The statue near the middle, the sun beside it. */
+.jup-ask .jup-pic img {
+  object-position: 46% 50%;
+}
 
 /* It takes whatever its row has left, so the grid closes whole however many
-   places there are: each leaves when its journey joins The Collection. */
+   places there are: each leaves when its journey joins The Collection. Beside
+   others its photograph runs on at the height of theirs; with a row to itself
+   the tile lies down, its photograph a column wide at the left. */
 @media (min-width: 1100px) {
-  .jup-ask:nth-child(4n + 1) {
-    grid-column: span 4;
-  }
   .jup-ask:nth-child(4n + 2) {
     grid-column: span 3;
   }
   .jup-ask:nth-child(4n + 3) {
     grid-column: span 2;
+  }
+  .jup-ask:is(:nth-child(4n + 2), :nth-child(4n + 3)) .jup-pic {
+    aspect-ratio: auto;
+  }
+  .jup-ask:is(:nth-child(4n + 2), :nth-child(4n + 3)) .jup-pic img {
+    object-position: 46% 30%;
+  }
+  .jup-cards > .jup-ask:nth-child(4n + 1) {
+    --jup-to: 90deg;
+    grid-column: 1 / -1;
+    grid-template-columns: var(--jup-w) minmax(0, 1fr);
+  }
+  .jup-ask:nth-child(4n + 1) .jup-pic {
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+    min-height: calc(var(--jup-w) * 0.8);
+  }
+  .jup-ask:nth-child(4n + 1) > :not(.jup-pic) {
+    grid-column: 2;
+  }
+  .jup-cards .jup-ask:nth-child(4n + 1) h3 {
+    margin-top: var(--jup-pad);
   }
 }
 
@@ -354,8 +374,21 @@
   }
 }
 @media (min-width: 560px) and (max-width: 1099.98px) and (min-height: 500.02px) {
-  .jup-ask:nth-child(odd) {
-    grid-column: span 2;
+  .jup-cards > .jup-ask:nth-child(odd) {
+    --jup-to: 90deg;
+    grid-column: 1 / -1;
+    grid-template-columns: var(--jup-w) minmax(0, 1fr);
+  }
+  .jup-ask:nth-child(odd) .jup-pic {
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+    min-height: calc(var(--jup-w) * 2 / 3);
+  }
+  .jup-ask:nth-child(odd) > :not(.jup-pic) {
+    grid-column: 2;
+  }
+  .jup-cards .jup-ask:nth-child(odd) h3 {
+    margin-top: var(--jup-pad);
   }
 }
 
@@ -421,10 +454,6 @@
     top: 0.625rem;
     right: 0.75rem;
   }
-  /* The last tile's line right over its button. */
-  .jup-cards .jup-ask .jup-line {
-    align-self: end;
-  }
 }
 /* Held sideways, each card lies down as the live ones do there: its
    photograph at the left, its words beside it, the whole of it on the screen
@@ -459,16 +488,9 @@
   .jup-card > :is(h3, .jup-name, .jup-line, .jup-go) {
     grid-column: 2;
   }
-  .jup-cards > .jup-ask {
-    display: flex;
-    flex-direction: column;
-  }
-  .jup-cards .jup-ask .jup-line {
-    align-self: auto;
-  }
-  .jup-ask .jup-go {
-    align-self: flex-start;
-    margin-top: auto;
+  /* The statue clear of the fade beside it. */
+  .jup-ask .jup-pic img {
+    object-position: 66% 50%;
   }
 }
 

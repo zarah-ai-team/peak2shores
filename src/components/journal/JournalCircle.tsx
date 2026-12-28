@@ -6,7 +6,7 @@ import { NewsletterForm } from '@/components/ui/NewsletterForm';
  * "The Circle sign-up over a video"). The concept set it over a still of
  * Bürgenstock; the film here is the site's own Swiss rail loop, muted, playing
  * only while on screen, its still held under reduced motion (HomeMedia). The
- * film rises out of the Letters' blue under a navy shade.
+ * film rises out of the page's blue under a navy shade.
  *
  * The form is the site's own sign-up (NewsletterForm, posting to
  * /api/subscribe like every other), with its Privacy Policy tick box and

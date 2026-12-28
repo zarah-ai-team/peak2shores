@@ -112,7 +112,7 @@ function loadGtm(w: TrackerWindow, id: string) {
  * where one is configured instead) once the visitor accepts the cookie
  * banner, never before (the client's list of 21 December 2026, B6). Each is
  * configured by its environment variable alone (.env.example); without them
- * nothing is loaded and the banner is not shown.
+ * nothing is loaded, and the visitor's answer waits for the day they are set.
  *
  * Direct tags rather than Tag Manager: two IDs to paste and nothing else to
  * build, and the events are sent from the code (lib/analytics), so they work

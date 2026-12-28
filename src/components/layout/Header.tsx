@@ -20,14 +20,17 @@ export const HIDE_AFTER = 480;
 
 /** How long the bar takes to return to the page's own state after the menu closes. */
 const CLOSING_MS = 400;
+/** How long the bar counts as turning, to paper or back: a few frames (`data-turning`, globals.css). */
+const TURNING_MS = 100;
 
 /**
  * The header has four states, all in CSS (`.site-header` in globals.css):
  *
  * - transparent over a hero, plain paper once the page is read (`data-solid`):
- *   once the hero has passed behind the bar, or, over a hero marked
- *   `data-header="solid-on-scroll"` (a journey page's), as soon as the page
- *   moves, so the bar never lies over that hero's title
+ *   as the hero's words (`data-hero-words`, on the first of them) come up to
+ *   the bar, or, over a hero marked `data-header="solid-on-scroll"` (a journey
+ *   page's), as soon as the page moves, so the logo and the links never lie
+ *   over a hero's words
  * - one size everywhere: the same bar, logo and links on every page and at
  *   every scroll position (`data-compact` marks a moved page but changes no size)
  * - out of the way on a long scroll down, back on any scroll up (`data-hidden`)
@@ -113,13 +116,19 @@ export function Header({
       // time so a re-rendered page never leaves a detached node here.
       const hero = overHero ? document.querySelector<HTMLElement>('[data-hero]') : null;
 
-      // The header solidifies once the hero's bottom edge has passed behind it,
-      // or as soon as the page has moved over a hero that asks for that.
+      // The header solidifies as the hero's words come up to it, a bar's
+      // height before they would pass under the logo, or once the hero's
+      // bottom edge has passed behind it, or as soon as the page has moved
+      // over a hero that asks for that.
       if (hero?.dataset.header === 'solid-on-scroll') {
         setScrolled(y > 0);
       } else if (hero) {
         const barHeight = barRef.current?.offsetHeight ?? 84;
-        setScrolled(hero.getBoundingClientRect().bottom <= barHeight + 8);
+        const words = hero.querySelector('[data-hero-words]');
+        setScrolled(
+          hero.getBoundingClientRect().bottom <= barHeight + 8 ||
+            (y > 8 && !!words && words.getBoundingClientRect().top <= 2 * barHeight),
+        );
       } else {
         setScrolled(true);
       }
@@ -217,6 +226,22 @@ export function Header({
     return () => window.clearTimeout(timer);
   }, [closing]);
 
+  // The bar turns, to paper or back to clear: `data-turning` begins in the very
+  // render that turns it, for the reason above, and ends once it has been drawn:
+  // counted anew from every turn (`scrolled`), also from one made in the very
+  // moment the last one ends.
+  const [turned, setTurned] = useState(scrolled);
+  const [turning, setTurning] = useState(false);
+  if (scrolled !== turned) {
+    setTurned(scrolled);
+    setTurning(true);
+  }
+  useEffect(() => {
+    if (!turning) return;
+    const timer = window.setTimeout(() => setTurning(false), TURNING_MS);
+    return () => window.clearTimeout(timer);
+  }, [turning, scrolled]);
+
   // Stable, so the menu's keyboard effect is not re-run on every header render.
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const warmUp = useCallback(() => setWarm(true), []);
@@ -229,6 +254,7 @@ export function Header({
         data-solid={scrolled || menuOpen ? '' : undefined}
         data-menu={menuOpen ? '' : undefined}
         data-nav-closing={closing ? '' : undefined}
+        data-turning={turning ? '' : undefined}
         data-compact={compact && !menuOpen ? '' : undefined}
         data-hidden={hidden && !menuOpen ? '' : undefined}
         data-keyed={keyed ? '' : undefined}

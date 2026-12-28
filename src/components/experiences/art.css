@@ -212,79 +212,28 @@
   border-radius: var(--round);
   background: var(--color-stone);
 }
-/* The four pillars as an index: under the photographs, or on a laptop under
-   the words, its foot level with the photographs'. */
-.xa .xa-index ol {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--col);
-  margin: 2.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.xa .xa-index a {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3.75rem;
-  border-top: 1px solid var(--hair);
-  text-decoration: none;
-  transition: border-color 0.3s var(--ease);
-}
-.xa .xa-index svg {
-  flex: none;
-  color: var(--lake);
-}
-.xa .xa-index span {
-  font-family: var(--serif);
-  font-size: min(var(--h3), 6.2vw);
-  line-height: 1.15;
-}
-@media (hover: hover) {
-  .xa .xa-index a:hover {
-    border-top-color: var(--ink);
-  }
-}
-.xa .xa-index a:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 0.125rem;
-}
 @media (min-width: 641px) {
   .xa .xa-pair figure {
     aspect-ratio: 1;
-  }
-  .xa .xa-index ol {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (min-width: 68.75em) {
   .xa .xa-intro {
     display: grid;
     grid-template-columns: var(--thirds);
-    grid-template-rows: auto 1fr;
+    align-items: center;
     column-gap: var(--col);
     padding-inline: 0;
   }
   .xa .xa-intro .lede {
     grid-column: one / two;
-    /* Its first line's capitals level with the photographs' upper edge. */
-    margin-top: -0.35em;
   }
   .xa .xa-pair {
-    grid-area: 1 / two / 3 / end;
-    align-self: start;
+    grid-column: two / end;
     margin: 0;
   }
   .xa .xa-pair figure {
     aspect-ratio: 4 / 5;
-  }
-  .xa .xa-index {
-    grid-area: 2 / one / 3 / two;
-    align-self: end;
-  }
-  .xa .xa-index ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 1.5rem 0 0;
   }
 }
 

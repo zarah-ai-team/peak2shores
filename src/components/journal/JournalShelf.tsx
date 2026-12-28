@@ -6,6 +6,14 @@ import { BookView } from './BookView';
 import { Shelf } from './Shelf';
 import { journalBooks } from './books';
 
+/** Noted with a book's entry in the history when it was opened on the shelf:
+    closing it is then a step back, also after a journey or a reload. */
+const FROM_SHELF = 'journalShelf';
+
+/** A book opened by its link holds the shelf unseen (lib/intro.ts), until the
+    book is there or the address names none. */
+const showShelf = () => document.documentElement.removeAttribute('data-book-ahead');
+
 /** The shelf opens with Switzerland in front, as in the concept. */
 const START = Math.max(
   0,
@@ -40,7 +48,7 @@ function BookParam({ onChange }: { onChange: (slug: string | null) => void }) {
 /**
  * The journal page's moving part (point C9, the client's list of 21 December
  * 2026): the title and the shelf of Marc's travel books, with the page's
- * other sections (`children`: the Letters and The Circle) after them. A book
+ * other sections (`children`: The Circle) after them. A book
  * opens in place of all of it, as in the concept, and its address gains
  * `?book=<slug>` (no new route): the address can be shared, Back closes the
  * book, and the shelf comes back with that book in front.
@@ -48,8 +56,6 @@ function BookParam({ onChange }: { onChange: (slug: string | null) => void }) {
 export function JournalShelf({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(START);
   const [open, setOpen] = useState<number | null>(null);
-  /** The book was opened here, so closing it is a step back in the history. */
-  const pushed = useRef(false);
   const wasOpen = useRef(false);
 
   const onParam = useCallback((slug: string | null) => {
@@ -58,22 +64,21 @@ export function JournalShelf({ children }: { children: ReactNode }) {
       setActive(i);
       setOpen(i);
     } else {
-      pushed.current = false;
       setOpen(null);
+      showShelf();
     }
   }, []);
 
   const openBook = useCallback((i: number) => {
     const url = new URL(window.location.href);
     url.searchParams.set('book', journalBooks[i].slug);
-    window.history.pushState(null, '', `${url.pathname}${url.search}`);
-    pushed.current = true;
+    window.history.pushState({ [FROM_SHELF]: true }, '', `${url.pathname}${url.search}`);
     setActive(i);
     setOpen(i);
   }, []);
 
   const closeBook = useCallback(() => {
-    if (pushed.current) {
+    if (window.history.state?.[FROM_SHELF]) {
       window.history.back();
       return;
     }
@@ -88,6 +93,7 @@ export function JournalShelf({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (open !== null) {
       wasOpen.current = true;
+      showShelf();
       toTop();
       return;
     }
@@ -106,7 +112,7 @@ export function JournalShelf({ children }: { children: ReactNode }) {
       <Suspense fallback={null}>
         <BookParam onChange={onParam} />
       </Suspense>
-      <div hidden={open !== null}>
+      <div className="jb-front" hidden={open !== null}>
         <div className="jb-hero" data-no-settle>
           <p className="lab jb-lab">The Journal</p>
           <h1 className="jb-h1">

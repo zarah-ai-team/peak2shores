@@ -1,6 +1,11 @@
 import Image from 'next/image';
-import type { CSSProperties } from 'react';
+import { createContext, useContext, type CSSProperties } from 'react';
 import type { JImg } from './types';
+
+/** When a page's photographs are asked for: as the reader comes near them, at
+    once, or ahead of the reader (a phone's next page, BookView), after all
+    that is on the screen. */
+export const PhotosWanted = createContext<'near' | 'now' | 'ahead'>('near');
 
 /**
  * A journal photograph filling its frame (the frame is positioned and sized by
@@ -19,6 +24,7 @@ export function JImage({
   className?: string;
   priority?: boolean;
 }) {
+  const wanted = useContext(PhotosWanted);
   const style: CSSProperties = {};
   if (img.pos) style.objectPosition = img.pos;
   if (img.zoom) {
@@ -48,6 +54,8 @@ export function JImage({
       fill
       sizes={want}
       priority={priority}
+      loading={wanted === 'near' ? undefined : 'eager'}
+      fetchPriority={wanted === 'ahead' ? 'low' : undefined}
       draggable={false}
       className={`jb-img${img.blur ? ' jb-img-blur' : ''} ${className}`}
       style={style}

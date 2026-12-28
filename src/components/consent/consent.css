@@ -7,28 +7,40 @@
  */
 
 /* -- The banner ----------------------------------------------------------------
-   A small navy card, bottom left from a tablet up (the floating "Connect with
-   our team" keeps the bottom right), the screen's width on a phone. Under the
-   site menu (40) and its header (50), over the page and a journey page's
-   booking bar (30), above which it stands while the bar shows. */
+   A small navy card, bottom right from a tablet up, clear of the heroes' words
+   and buttons on the left ("Connect with our team" gives it that corner until
+   the visitor has answered), the screen's width on a phone. Under the site menu
+   (40) and its header (50), over the page and a journey page's booking bar
+   (30), above which it stands while the bar shows. */
 .p2s-cb {
   position: fixed;
-  left: 1.5rem;
+  right: 1.5rem;
   bottom: 1.5rem;
   z-index: 35;
   box-sizing: border-box;
   width: min(25rem, calc(100vw - 3rem));
+  /* On a page enlarged to 400% it scrolls rather than outgrow the window. */
+  max-height: calc(100dvh - 1.25rem);
+  overflow-y: auto;
   padding: 1.25rem 1.375rem 1.375rem;
   border-radius: 1rem;
   background: var(--color-navy);
   color: var(--color-on-dark-body);
-  box-shadow: 0 1.25rem 2.5rem -1.25rem rgb(8 20 28 / 0.55);
+  /* A fine light edge, so the card stands off a dark photograph too. */
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 1.25rem 2.5rem -1.25rem rgb(8 20 28 / 0.55);
   font-family: var(--font-ui);
   font-size: 0.875rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   animation: p2s-cb-rise 0.5s var(--ease-editorial) both;
   transition: bottom 0.35s var(--ease-editorial);
+}
+/* Answered: it fades where it stands, and takes the presses until it is gone
+   (ConsentBanner). */
+.p2s-cb[data-leaving] {
+  animation: p2s-cb-go 0.35s var(--ease-editorial) both;
 }
 .p2s-cb[data-over-bar] {
   bottom: calc(var(--foot, 0px) + 0.75rem);
@@ -98,20 +110,30 @@
 }
 @media (max-width: 600px) {
   .p2s-cb {
-    left: 0.875rem;
-    right: 0.875rem;
-    bottom: calc(0.875rem + env(safe-area-inset-bottom));
+    left: 0.625rem;
+    right: 0.625rem;
+    bottom: calc(0.625rem + env(safe-area-inset-bottom));
     width: auto;
-    padding: 1rem 1.125rem 1.125rem;
+    padding: 0.875rem 1rem 1rem;
     font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .p2s-cb .p2s-cb-h {
+    margin-bottom: 0.375rem;
+    line-height: 1.3;
+  }
+  .p2s-cb .p2s-cb-b {
+    margin-top: 0.75rem;
   }
   .p2s-cb[data-over-bar] {
     bottom: calc(var(--foot, 0px) + 0.625rem);
   }
 }
-/* A phone held sideways: the words and the two answers side by side, so the
-   card takes the screen's foot and not three quarters of it. */
-@media (orientation: landscape) and (max-height: 500px) {
+/* A tablet, and a phone held sideways: the words and the two answers side by
+   side, the screen's width. The card takes a strip at the foot of the screen,
+   not half of a hero's words or three quarters of a low screen. */
+@media (min-width: 601px) and (max-width: 1023.98px),
+  (orientation: landscape) and (min-width: 480px) and (max-height: 500px) {
   .p2s-cb {
     left: 0.75rem;
     right: 0.75rem;
@@ -134,10 +156,44 @@
     min-width: 8.5rem;
   }
 }
+/* While it waits for an answer, a control brought into view from below (Tab, a
+   keyboard on a tablet) stops above the card, not under it; globals.css leaves
+   room for "Connect with our team" only. Never more than the window can spare.
+   The selectors outweigh a journey page's own rule for its booking bar. */
+html:has(section.p2s-cb[data-consent-banner]) {
+  scroll-padding-bottom: min(14rem, 45vh);
+}
+html:has(section.p2s-cb[data-consent-banner][data-over-bar]) {
+  scroll-padding-bottom: min(20rem, 45vh);
+}
+/* And the site's footer ends above it: its last links (Privacy, Cookies, Terms)
+   can be read and reached meanwhile. The room goes as the answered card fades,
+   not at a stroke under the reader's eyes. On paper there is neither. */
+@media screen {
+  footer[data-tone='dark'] {
+    transition: padding-bottom 0.35s var(--ease-editorial);
+  }
+  html:has(section.p2s-cb[data-consent-banner]:not([data-leaving])) footer[data-tone='dark'] {
+    padding-bottom: 15rem;
+    transition: none;
+  }
+}
+/* A very low window (a laptop at 400% zoom: about 320 by 200): half of it stays
+   free, and the card scrolls inside. */
+@media (max-height: 14.25rem) {
+  .p2s-cb {
+    max-height: 45dvh;
+  }
+}
 @keyframes p2s-cb-rise {
   from {
     opacity: 0;
     transform: translateY(0.75rem);
+  }
+}
+@keyframes p2s-cb-go {
+  to {
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { gpcOn, saveConsent, trackingConfigured, useConsent } from './consent';
+import { gpcOn, saveConsent, useConsent } from './consent';
 import './consent.css';
 
 /**
@@ -15,10 +15,7 @@ export function ConsentChoice() {
   const consent = useConsent();
 
   let text: string;
-  if (!trackingConfigured) {
-    text =
-      'This site sets no analytics or advertising cookies at the moment, so there is nothing to choose.';
-  } else if (consent === undefined) {
+  if (consent === undefined) {
     text = '';
   } else if (consent === 'denied' && gpcOn()) {
     text =
@@ -31,7 +28,7 @@ export function ConsentChoice() {
     text = 'You have not chosen yet.';
   }
 
-  const buttons = trackingConfigured && consent !== undefined && !gpcOn();
+  const buttons = consent !== undefined && !gpcOn();
 
   return (
     <div className="p2s-cc" id="cookie-choice" aria-live="polite">

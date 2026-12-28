@@ -118,6 +118,9 @@ export function useDragScroll(ref: RefObject<HTMLElement | null>) {
  *
  * `touchOnly` leaves the mouse alone, where the slider is also a place to
  * select words or drag a link.
+ *
+ * Two fingers enlarge the page (`touch-action: pan-y pinch-zoom`) and turn
+ * nothing; while it is enlarged, one finger moves it about in every direction.
  */
 export function useSwipe(
   ref: RefObject<HTMLElement | null>,
@@ -137,6 +140,7 @@ export function useSwipe(
     let onControl = false;
 
     const down = (e: PointerEvent) => {
+      if (!e.isPrimary) return cancel();
       const mouse = e.pointerType === 'mouse';
       if (mouse && (touchOnly || e.button !== 0)) return;
       const target = e.target as Element;
@@ -160,17 +164,76 @@ export function useSwipe(
       id = -1;
     };
     const noNativeDrag = (e: DragEvent) => e.preventDefault();
+    const view = window.visualViewport;
+    const zoomed = () => {
+      el.style.touchAction = view && view.scale > 1.01 ? 'auto' : '';
+    };
 
     el.addEventListener('pointerdown', down);
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', cancel);
+    view?.addEventListener('resize', zoomed);
+    // The page may be enlarged already as the slider appears.
+    zoomed();
     if (!touchOnly) el.addEventListener('dragstart', noNativeDrag);
     return () => {
       delete el.dataset.drag;
+      view?.removeEventListener('resize', zoomed);
       el.removeEventListener('pointerdown', down);
       el.removeEventListener('pointerup', up);
       el.removeEventListener('pointercancel', cancel);
       el.removeEventListener('dragstart', noNativeDrag);
     };
   }, [ref, fromControls, touchOnly]);
+}
+
+/**
+ * A sideways stroke on a trackpad: one step per stroke, `onStep(1)` for the
+ * next. The deltas add up and the step falls at 30px. A trackpad goes on
+ * sending, ever more weakly, for a second or so after the fingers have left:
+ * that run-out turns nothing. The next step needs a new stroke, known by a
+ * pause, by a movement that grows again, or by one the other way.
+ */
+export function useWheelStep(ref: RefObject<HTMLElement | null>, onStep: (dir: 1 | -1) => void) {
+  const latest = useRef(onStep);
+  latest.current = onStep;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let sum = 0;
+    let last = 0;
+    /** The step this stroke has taken: when, which way, and the weakest movement since. */
+    let step: { at: number; dir: 1 | -1; low: number } | null = null;
+
+    const wheel = (e: WheelEvent) => {
+      const now = e.timeStamp;
+      if (now - last > 150) {
+        sum = 0;
+        step = null;
+      }
+      last = now;
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const by = Math.abs(e.deltaX);
+      const dir = e.deltaX > 0 ? 1 : -1;
+      if (step) {
+        // The stroke is still gathering way.
+        if (now - step.at < 400) {
+          step.low = by;
+          return;
+        }
+        step.low = Math.min(step.low, by);
+        if (dir === step.dir && by <= step.low * 2 + 10) return;
+        sum = 0;
+        step = null;
+      }
+      sum += e.deltaX;
+      if (Math.abs(sum) < 30) return;
+      step = { at: now, dir, low: by };
+      latest.current(dir);
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
+  }, [ref]);
 }

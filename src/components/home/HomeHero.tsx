@@ -228,7 +228,7 @@ export function HomeHero({ reel }: { reel: ReelClip[] }) {
 
       {/* Left-aligned and low in the frame, editorial rather than centered. */}
       <div className="copy left">
-        <h1>
+        <h1 data-hero-words>
           Luxury travel,
           <br />
           personally curated.

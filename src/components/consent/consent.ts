@@ -21,13 +21,12 @@ const MAX_AGE = 60 * 60 * 24 * 182;
 const VERSION = '1';
 const EVENT = 'p2s:consent';
 
-/** The trackers this build can load; with none, there is nothing to ask about. */
+/** The trackers this build can load, each once its ID is set (.env.example). */
 export const trackers = {
   ga: process.env.NEXT_PUBLIC_GA_ID || '',
   meta: process.env.NEXT_PUBLIC_META_PIXEL_ID || '',
   gtm: process.env.NEXT_PUBLIC_GTM_ID || '',
 };
-export const trackingConfigured = Boolean(trackers.ga || trackers.meta || trackers.gtm);
 
 /** The browser asks sites not to share or sell its data. */
 export function gpcOn(): boolean {

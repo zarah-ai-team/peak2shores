@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { FabMark } from '@/components/ui/FabMark';
-import { useSwipe } from '@/components/ui/useDrag';
+import { useSwipe, useWheelStep } from '@/components/ui/useDrag';
 import { JImage } from './JImage';
 import { journalBooks } from './books';
+import { onePress } from './onePress';
 import { bookName } from './types';
 
 /** Where a book stands on the shelf, `d` places from the one in front: the
@@ -37,8 +38,8 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
  * December 2026): the illustrated covers fanned out in 3D, one in front. A
  * click on a book at the side brings it to the front; on the one in front, it
  * opens. The arrows, a sideways swipe or mouse drag, a sideways trackpad
- * stroke, or the arrow keys (with the shelf focused) move along it; Enter
- * opens the book in front.
+ * stroke, or the arrow keys (once the shelf has been pressed or focused) move
+ * along it; Enter opens the book in front.
  */
 export function Shelf({
   active,
@@ -54,8 +55,6 @@ export function Shelf({
   const [say, setSay] = useState('');
   const moved = useRef(false);
   const keyed = useRef(false);
-  const latest = useRef({ active, setActive });
-  latest.current = { active, setActive };
 
   const move = (to: number) => {
     const i = ((to % n) + n) % n;
@@ -75,55 +74,40 @@ export function Shelf({
     }
   }, [active, n]);
 
-  useSwipe(fanRef, (dir) => move(latest.current.active + dir), { fromControls: true });
+  useSwipe(fanRef, (dir) => move(active + dir), { fromControls: true });
+  useWheelStep(fanRef, (dir) => move(active + dir));
 
-  // A sideways trackpad stroke moves one book (the concept's pacing: the
-  // deltas add up, a step at 30px, at most one every 420ms).
-  useEffect(() => {
-    const el = fanRef.current;
-    if (!el) return;
-    const w = { acc: 0, last: 0, step: 0 };
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      const now = Date.now();
-      if (now - w.last > 220) w.acc = 0;
-      w.last = now;
-      w.acc += e.deltaX;
-      if (now - w.step < 420 || Math.abs(w.acc) < 30) return;
-      w.step = now;
-      const dir = w.acc > 0 ? 1 : -1;
-      w.acc = 0;
-      const { active: a, setActive: set } = latest.current;
-      moved.current = true;
-      set((((a + dir) % n) + n) % n);
-    };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
-  }, [n]);
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // Home and End are the page's own, unless a book has the focus.
+    const onBook = fanRef.current?.contains(e.target as Node) ?? false;
     const to =
       e.key === 'ArrowRight'
         ? active + 1
         : e.key === 'ArrowLeft'
           ? active - 1
-          : e.key === 'Home'
+          : onBook && e.key === 'Home'
             ? 0
-            : e.key === 'End'
+            : onBook && e.key === 'End'
               ? n - 1
               : null;
     if (to === null) return;
     e.preventDefault();
-    keyed.current = true;
+    keyed.current = onBook;
     move(to);
   };
 
   const current = journalBooks[active];
 
   return (
-    <section className="jb-shelf" aria-labelledby="jb-shelf-title">
+    // `tabIndex`: Safari gives no focus to a pressed button but to what holds
+    // it, and the arrow keys are heard from there.
+    <section
+      className="jb-shelf"
+      aria-labelledby="jb-shelf-title"
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+    >
       <h2 id="jb-shelf-title" className="sr-only">
         The books
       </h2>
@@ -133,7 +117,6 @@ export function Shelf({
         role="group"
         aria-roledescription="shelf"
         aria-label="Marc’s travel books"
-        onKeyDown={onKeyDown}
         data-no-settle
       >
         {journalBooks.map((b, i) => {
@@ -148,7 +131,7 @@ export function Shelf({
               tabIndex={d === 0 ? 0 : -1}
               inert={Math.abs(d) > 3}
               aria-label={d === 0 ? `Open ${bookName(b.title)}` : `Show ${bookName(b.title)}`}
-              onClick={() => (d === 0 ? onOpen(i) : move(i))}
+              onClick={d === 0 ? onePress(() => onOpen(i)) : () => move(i)}
             >
               <JImage img={{ ...b.cover, alt: '' }} sizes="270px" priority={Math.abs(d) <= 1} />
               <span className="jb-sbook-t" aria-hidden>
@@ -193,7 +176,7 @@ export function Shelf({
       <div className="jb-shelf-open relative" data-no-settle>
         {/* The visible words open the accessible name (voice control: "click
             Open the book"); the book's name follows for a screen reader. */}
-        <button type="button" className="btn btn-ink" onClick={() => onOpen(active)}>
+        <button type="button" className="btn btn-ink" onClick={onePress(() => onOpen(active))}>
           Open the book<span className="sr-only">: {current.title}</span>
         </button>
         <p className="jb-hint">Tap the cover or swipe to browse</p>

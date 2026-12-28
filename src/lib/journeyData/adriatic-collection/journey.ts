@@ -27,7 +27,7 @@ export const journey: Journey = {
   // Experiences. The Dubrovnik Cable Car's press picture (Chapter Four)
   // carries none: its press corner asks for no credit and the client gave
   // no line for it.
-  photoCredits: ['Nautika d.o.o, Panorama Restaurant & Bar, Dubrovnik'],
+  photoCredits: ['Nautika d.o.o., Panorama Restaurant & Bar, Dubrovnik'],
   region: 'Venice to Dubrovnik',
   coords: [15.97, 43.51],
   /*

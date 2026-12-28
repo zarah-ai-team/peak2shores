@@ -2052,20 +2052,3 @@
     font-size: 1.3125rem;
   }
 }
-
-/* -- The header over a journey's page ------------------------------------------
-   The header turns to its solid paper bar as soon as the page moves
-   (`data-header="solid-on-scroll"` on the hero, Header.tsx). Here it does so
-   in the same frame, without the bar's usual 0.45s fade, so a quick scroll
-   (Page Down, a flick on a phone) never shows the hero's words through a bar
-   still fading in. The logo and the header's button switch with it. The open
-   menu (`data-menu`) and the moment after it closes (`data-nav-closing`) keep
-   their own fades. */
-html:has([data-header='solid-on-scroll']) .site-header:not([data-menu], [data-nav-closing]) {
-  transition-property: height, transform;
-}
-html:has([data-header='solid-on-scroll'])
-  .site-header:not([data-menu], [data-nav-closing])
-  :is(.site-logo img, .header-cta) {
-  transition: none;
-}

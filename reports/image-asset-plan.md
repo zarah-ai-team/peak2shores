@@ -141,7 +141,7 @@ The opening film is `video/home/reel-positano.mp4` (its 720px cut on a phone hel
 
 ### The page as redrawn on 22 Dec 2026
 
-The opening film is the same. The four little films above are no longer shown. The small photographs of the twelve signature experiences are the ones on the journeys' own pages (their rows below). The opening, Adventure and the closing words have other photographs since 26 December 2026: see "The round of 26 December 2026" at the end of this file.
+The opening film is the same. The four little films above are no longer shown. The small photographs of the twelve signature experiences are the ones on the journeys' own pages (their rows below). The opening, Adventure and the closing words have other photographs since 26 December 2026, and the first beside the introduction has another since 28 December 2026: see "The round of 26 December 2026" and "Experiences, beside the introduction" further down.
 
 | File | Where it is shown | What its own record says |
 | --- | --- | --- |
@@ -443,3 +443,124 @@ From his Drive, and his own choices. The four illustrations were made with AI, w
 | `drive/china-shanghai-river-cruise-illustration.jpg` (new) | Travelers on a river cruise before Shanghai's lit skyline | Illustration, Drive, "Shanghai River Cruise AI shutterstock_4277755371.jpg" | China Reimagined, Signature 04 |
 | `drive/china-yangtze-gorge-green-river-boats.jpg` | Boats in a green gorge of the Yangtze | Its row above | China Reimagined, Chapter Three; the journey's card and the Journal, as before |
 | `drive/china-yangtze-gorge-green-river-boats-detail.jpg` (new) | The boats in the gorge, closer by | A cut of the photograph above | China Reimagined, the fifth picture of the overview |
+
+## The travel books of the Journal, 28 December 2026
+
+Marc's note of 28 December 2026: two new books (Japan and Colombia), and more pages for the others. The photographs are from his Drive, cut for their page and without their hidden data (place, camera). Number plates, a telephone number and brand labels were made unreadable where they showed. The panorama of Old San Juan is shown the right way round (its file is mirrored). China and Las Vegas got no new pictures (China’s rooftop terrace is an upright cut of its own photograph). Four restaurant photographs that were only 400 pixels wide were enlarged to 900 under their old names: `journal/china/06-huangpu-boats-night.jpg`, `journal/india/06-johri-dishes.jpg`, `journal/las-vegas/06-eiffel-beef.jpg` and `journal/switzerland/06-spices-glass-dining-room.jpg`.
+
+| File (all new) | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `journal/covers/colombia.jpg` | Illustrated cover: a corner house with flowering balconies in Cartagena, the cathedral tower, palms and green mountains behind | Drawn for this site, in the style of the eight covers before it | Colombia, cover |
+| `journal/covers/japan.jpg` | Illustrated cover: a red pagoda among cherry blossoms by a lake, Mount Fuji in the distance | Drawn for this site, in the style of the eight covers before it | Japan, cover |
+| `journal/switzerland/02-solothurn-market-square.jpg` | Market day in Solothurn’s old town: flower stalls below the medieval clock tower and a yellow Baroque house | Drive | Switzerland, page 2 |
+| `journal/switzerland/05-arnensee-summer.jpg` | Arnensee, a long mountain lake among wooded slopes and summer pastures, seen from above | Drive | Switzerland, page 5 |
+| `journal/switzerland/05-gstaad-promenade-winter.jpg` | Two horses draw a carriage along Gstaad’s snow-covered promenade, between wooden chalets | Drive | Switzerland, page 5 |
+| `journal/switzerland/06-alpine-cheesemaking.jpg` | A cheesemaker lifts the fresh curd out of a copper kettle in a cloth | Drive | Switzerland, page 6 |
+| `journal/switzerland/06-fondue-pot-with-a-view.jpg` | Friends share a meal inside a giant wooden fondue pot on a mountain pasture, two cows beside them | Drive, "Fondue Sommier Gstaad TO OuffR9v2tfjcM0isAJ__1776612648_XkpRLzk.jpg" | Switzerland, page 6 |
+| `journal/switzerland/09-caumasee-from-the-air.jpg` | Turquoise Caumasee and its small island among dark green firs, seen from the air | Drive, "Caumasee shutterstock_2470107399.jpg" | Switzerland, page 9 |
+| `journal/switzerland/10-matterhorn-stellisee.jpg` | The Matterhorn under a deep blue sky, mirrored in the Stellisee above Zermatt | Drive, "Zermatt Stellisee Shutterstock.jpg" | Switzerland, page 10 |
+| `journal/southern-africa/05-elephant-river.jpg` | An elephant drinks in the shallows of a wide river, its trunk curled to its mouth | Drive, "IMG_2950.HEIC" | Southern Africa, page 5 |
+| `journal/southern-africa/06-boma-dinner-by-the-fire.jpg` | Grilled meats, salad and red wine on a table by the fire | The restaurant’s own photographs | Southern Africa, page 6 |
+| `journal/southern-africa/06-boma-drummers-laughing.jpg` | A laughing drummer, two more behind him | The restaurant’s own photographs | Southern Africa, page 6 |
+| `journal/southern-africa/06-boma-guest-drumming.jpg` | A guest playing a drum along with the show | The restaurant’s own photographs | Southern Africa, page 6 |
+| `journal/adriatic/03-marc-sailing-hvar.jpg` | Marc and a fellow traveler on the deck of a sailboat, the open sea behind them | Drive, "Croatia sailing.jpeg" | The Adriatic, page 3 |
+| `journal/adriatic/05-panorama-lunch-over-dubrovnik.jpg` | A plate with edible flowers and a glass of wine, the old town far below | The restaurant’s own photographs | The Adriatic, page 4 |
+| `journal/adriatic/05-panorama-sun-over-the-sea.jpg` | The sun going down over the terraces and the sea | The restaurant’s own photographs | The Adriatic, page 4 |
+| `journal/adriatic/05-panorama-table-at-sunset.jpg` | A table on the terrace at sunset, its lamps lit | The restaurant’s own photographs | The Adriatic, page 4 |
+| `journal/adriatic/05-panorama-terrace-at-dusk.jpg` | The restaurant’s terrace at dusk, Dubrovnik’s old town and the island of Lokrum below | The restaurant’s own photographs | The Adriatic, page 4 |
+| `journal/adriatic/08-venice-grand-canal-lighter.jpg` | Venice’s Grand Canal with the Salute dome | A lighter version of `08-venice-grand-canal.jpg` | The Adriatic, page 6 |
+| `journal/italy/06-rome-vespa.jpg` | Ennie at the handlebars of a red Vespa on a cobbled street in Rome | Drive, "Rome Vespa Ennie.jpg" | Italy, page 6 |
+| `journal/italy/06-tortellini-parmigiano-large.jpg` | A bowl of tortellini with Parmigiano Reggiano | A closer cut of `06-tortellini-parmigiano.jpg` | Italy, page 4 |
+| `journal/italy/07-bologna-porticoes-piazza-maggiore.jpg` | The arcades of Palazzo d’Accursio on Bologna’s Piazza Maggiore, seen from above | Drive | Italy, page 5 |
+| `journal/italy/07-capri-faraglioni-boat.jpg` | Marc and Ennie on a boat off Capri, the Faraglioni rocks behind them | Drive, "Capri Boat Tour.jpeg" | Italy, page 7 |
+| `journal/puerto-rico/01-old-san-juan-panorama.jpg` | Old San Juan from the bay: La Fortaleza and the pastel houses above the old city wall and Paseo de la Princesa | Drive, "Old San Juan shutterstock_1782450245.jpg" | Puerto Rico, page 1 |
+| `journal/puerto-rico/02-el-morro-from-the-sea.jpg` | Castillo San Felipe del Morro on its headland above the Atlantic, seen from the water | Drive, "San Juan Morro shutterstock_2424702039.jpg" | Puerto Rico, page 2 |
+| `journal/puerto-rico/03-san-juan-gate.jpg` | The red San Juan Gate in the old city wall, the colorful houses of Old San Juan above it | Drive, "Old San Juan shutterstock_1782450245.jpg", a detail of the panorama on page 1 | Puerto Rico, page 3 |
+| `journal/puerto-rico/04-el-yunque-waterfall-pool.jpg` | A waterfall falling past mossy rock into a pool in El Yunque rainforest | Drive, "El Yunque.jpeg" | Puerto Rico, page 4 |
+| `journal/puerto-rico/04-yokahu-tower-path.jpg` | Yokahú Tower, a tall stone lookout tower above the rainforest of El Yunque | Drive, "El Yunque Tower.jpeg" | Puerto Rico, page 4 |
+| `journal/puerto-rico/05-marc-rio-mameyes.jpg` | Marc bathing in a natural pool of the Río Mameyes | Drive, "Angelito's River Marc.jpeg" | Puerto Rico, page 5 |
+| `journal/puerto-rico/05-rio-mameyes.jpg` | Boulders in the Río Mameyes on the Angelito Trail, rainforest on both banks | Drive, "Angelito's River.jpeg" | Puerto Rico, page 5 |
+| `journal/puerto-rico/06-culebrita-bay.jpg` | A clear turquoise bay with palms and a white beach on Culebrita | Drive, "Culebrita.jpeg" | Puerto Rico, page 6 |
+| `journal/puerto-rico/06-marc-boat-to-culebrita.jpg` | Marc on the boat to Culebrita | Drive, "Culebrita Ferry.jpeg" | Puerto Rico, page 6 |
+| `journal/puerto-rico/07-marc-playa-flamenco.jpg` | Marc on the white sand of Playa Flamenco, green hills and a turquoise bay behind | Drive, "Culebra Flamenco Marc.jpeg" | Puerto Rico, page 7 |
+| `journal/puerto-rico/08-calle-de-la-fortaleza.jpg` | The pastel houses and balconies of Calle de la Fortaleza, La Fortaleza at the end of the street | Drive, "Old San Juan.jpeg" | Puerto Rico, page 8 |
+| `journal/puerto-rico/08-marc-culebrita.jpg` | Marc in the clear water off Culebrita, a white yacht behind | Drive, "Culebrita Marc.jpeg" | Puerto Rico, page 8 |
+| `journal/puerto-rico/08-yokahu-tower-el-yunque.jpg` | Yokahú Tower above the green hills of El Yunque | Drive, "El Yunque Tower.jpeg" | Puerto Rico, page 8 |
+| `journal/japan/01-tokyo-tower-mount-fuji.jpg` | Tokyo at sunset: Tokyo Tower above a sea of buildings, Mount Fuji on the horizon | Drive, "Tokyo aerial view.jpg" | Japan, page 1 |
+| `journal/japan/02-senso-ji-dusk.jpg` | The red Hōzōmon gate and the pagoda of Sensō-ji Temple in Asakusa at dusk | Drive, "Tokyo - Sensoji-ji, Temple.jpg" | Japan, page 2 |
+| `journal/japan/03-marc-tokyo-park.jpg` | Marc in a Peaks2Shores hoodie under a blossoming tree in a Tokyo park | Drive, "Tokyo Park Marc.jpeg" | Japan, page 3 |
+| `journal/japan/03-shibuya-crossing.jpg` | Shibuya Crossing in the evening, streaks of light between the towers | Drive, "Tokyo Shibuya Crossing.jpg" | Japan, page 3 |
+| `journal/japan/03-stamp-tokyo-tower.jpg` | Tokyo Tower | Drive, "Tokyo aerial view.jpg" | Japan, page 3 |
+| `journal/japan/04-kiyomizu-pagoda-evening.jpg` | The red pagoda of Kiyomizu-dera Temple in Kyoto among autumn maples at sunset | Drive, "Kiyomizu-dera temple Kyoto.jpg", a closer view | Japan, page 4 |
+| `journal/japan/05-arashiyama-bamboo.jpg` | A path between tall bamboo in Arashiyama, a visitor in a pink kimono with a red umbrella | Drive, "Kyoto Bamboo Forest.jpg" | Japan, page 5 |
+| `journal/japan/05-arashiyama-friends.jpg` | Marc and friends on the path through the bamboo grove | Drive, "Kyoto Forest.jpeg" | Japan, page 5 |
+| `journal/japan/06-osaka-friends-from-behind.jpg` | Three friends out in Osaka, seen from behind, “Born to travel” on their Peaks2Shores hoodies | Drive, "Osaka P2S back.jpeg" | Japan, page 6 |
+| `journal/japan/06-osaka-evening-lights.jpg` | The bright signs of a covered shopping street in Osaka in the evening | Drive, "Osaka Shopping.jpeg", its upper part | Japan, page 6 |
+| `journal/japan/06-takoyaki.jpg` | Takoyaki, hot from the griddle, topped with sauce and bonito flakes | Drive, "Osaka Street Food.jpg" | Japan, page 6 |
+| `journal/japan/07-osaka-castle.jpg` | The white and green tiers of Osaka Castle’s main tower, a pine in front | Drive, "Osaka Castle.jpeg" | Japan, page 7 |
+| `journal/japan/08-kyoto-after-dark.jpg` | The lit Yasaka Pagoda above a quiet old street in Kyoto at night | Drive, "IMG_7426.heic" | Japan, page 8 |
+| `journal/japan/08-lantern-alley-blurred.jpg` | Lanterns in an alley, out of focus | Drive, "Osaka Food Alley.jpeg" | Japan, page 8 |
+| `journal/japan/08-nishiki-market.jpg` | Visitors at a food stall under paper lanterns in Kyoto’s Nishiki Market | Drive, "Kyoto Nishiki shutterstock_2637652553.jpg" | Japan, page 8 |
+| `journal/japan/08-osaka-friends.jpg` | Three friends in Peaks2Shores hoodies at a crossing in Osaka | Drive, "Osaka P2S.jpeg" | Japan, page 8 |
+| `journal/japan/08-rickshaw.jpg` | A rickshaw runner pulling a guest through the streets of Tokyo | Drive, "Tokyo local transport.jpeg" | Japan, page 8 |
+| `journal/colombia/01-guatape-hills-and-lake.jpg` | An arm of the Guatapé lake between green hills, the rock of El Peñol on the horizon | Drive, "Guatape Countryside.jpeg" | Colombia, page 1 |
+| `journal/colombia/02-comuna-13-rooftops.jpg` | The brick houses of Comuna 13 on the hillside, Medellín and its mountains behind | Drive, "Medellin Comune 13 Roofs.jpeg" | Colombia, page 2 |
+| `journal/colombia/02-marc-comuna-13.jpg` | Marc sitting on a painted staircase in Comuna 13 | Drive, "Medellin Marc Comune 13.jpeg" | Colombia, page 2 |
+| `journal/colombia/02-stamp-el-penol.jpg` | The rock of El Peñol | Drive, "Guatape Penol Lakeside.jpeg" | Colombia, page 2 |
+| `journal/colombia/03-atv-forest-track.jpg` | Two riders on an ATV splashing along a muddy forest track near Sopetrán | Drive, "Medellin Sopetran ATV Excursion.jpeg" | Colombia, page 3 |
+| `journal/colombia/03-atv-group.jpg` | The group in helmets at the start of the ATV excursion | Drive, "Medellin Sopetran ATV Group.jpeg" | Colombia, page 3 |
+| `journal/colombia/03-lunch-santa-fe.jpg` | Friends around a table in a colorful house in Santa Fe de Antioquia | Drive, "Medellin Sopetran Excursion Lunch.jpeg" | Colombia, page 3 |
+| `journal/colombia/04-santa-fe-local-encounters.jpg` | Three men in hats on a bench in front of the white cathedral of Santa Fe de Antioquia | Drive, "Medellin Santafe de Antioquia Colombian men.jpeg" | Colombia, page 4 |
+| `journal/colombia/04-santa-fe-street.jpg` | A street of whitewashed colonial houses and a bell tower in Santa Fe de Antioquia | Drive, "Medellin Santafe de Antioquia.jpeg" | Colombia, page 4 |
+| `journal/colombia/05-la-enterradora-bar.jpg` | The long wooden bar of La Enterradora under open rafters and lamps | Drive, "Medellin Restaurant La Enterradora" | Colombia, page 5 |
+| `journal/colombia/05-la-enterradora-cable-bikes.jpg` | Two riders on the cable bikes above the meadow at La Enterradora | Drive, "Medellin Restaurant Outdoor Activity .jpeg" | Colombia, page 5 |
+| `journal/colombia/05-la-enterradora-entrance.jpg` | The lit entrance of La Enterradora under a roof of bamboo | Drive, "Medellin Restaurant La Enterradora.jpeg" | Colombia, page 5 |
+| `journal/colombia/06-cartagena-cathedral-street.jpg` | Colonial balconies on both sides of a street in Cartagena, the cathedral’s tower at its end | Drive, "Cartagena.jpeg" | Colombia, page 6 |
+| `journal/colombia/06-cartagena-group.jpg` | The group with two women in bright traditional dresses under the balconies of Cartagena | Drive, "Cartagena Group .jpeg" | Colombia, page 6 |
+| `journal/colombia/07-santa-clara-courtyard.jpg` | The green courtyard of the Sofitel Legend Santa Clara, white arcades behind the palms | Drive, "Cartagena Hotel Santa Clara courtyard.jpeg" | Colombia, page 7 |
+| `journal/colombia/07-santa-clara-facade.jpg` | The hotel’s red façade with its name and lantern | Drive, "Cartagena Hotel Santa Clara.jpeg" | Colombia, page 7 |
+| `journal/colombia/08-kayak-rosario-islands.jpg` | A vendor paddling a yellow kayak of fruit and coconuts across green water off the Rosario Islands | Drive, "Cartagena Rosario Island Boat Trip.jpeg" | Colombia, page 8 |
+| `journal/colombia/08-marc-boat-trip.jpg` | Marc in a Peaks2Shores T-shirt with a friend on the boat | Drive, "Cartagena Boat Trip.jpeg" | Colombia, page 8 |
+| `journal/colombia/09-balconies-blurred.jpg` | Cartagena’s balconies, out of focus | Drive, "Cartagena Group.jpeg" | Colombia, page 9 |
+| `journal/colombia/09-casa-pura-rooftop.jpg` | The group on a rooftop terrace in Cartagena, the skyline behind | Drive, "Cartagena Casa Pura Rooftop Group.jpeg" | Colombia, page 9 |
+| `journal/colombia/09-comuna-13-guide.jpg` | A local guide telling the story of Comuna 13 on its steps | Drive, "Medellina Zona 13 Guide.jpeg" | Colombia, page 9 |
+| `journal/colombia/09-guatape-three-wheeler.jpg` | A painted three-wheeler on a cobbled street in Guatapé | Drive, "Guatape 3-Wheel.jpeg" | Colombia, page 9 |
+| `journal/colombia/09-marc-horseback-medellin.jpg` | Marc swinging himself into the saddle, laughing, while a guide holds the horse | Drive, "Medellin Horeback Riding Marc.jpeg" | Colombia, page 9 |
+| `journal/india/02-delhi-mansion-courtyard.jpg` | The lamplit courtyard of a traditional mansion in Delhi, seen from its upper gallery, tables laid for dinner | Drive, "Delhi Farewell Dinner.jpeg" | India, page 2 |
+| `journal/india/02-india-gate.jpg` | The group in front of India Gate in New Delhi | Drive, "India Gate Group.jpeg" | India, page 2 |
+| `journal/india/02-old-delhi-market.jpg` | The group laughing in front of a brightly lit shop of nuts and spices in Old Delhi | Drive, "Jaipur market.jpeg" | India, page 2 |
+| `journal/india/03-taj-mahal-archway.jpg` | The Taj Mahal in the morning haze, seen through the dark arch of its gateway | Drive, "Taj Mahal BW.jpeg" | India, page 3 |
+| `journal/india/03-taj-mahal-group.jpg` | The group in front of the Taj Mahal in soft light | Drive, "Taj Mahal Group.jpeg" | India, page 3 |
+| `journal/india/04-oberoi-amarvilas-dusk.jpg` | The terraced garden of The Oberoi Amarvilas at dusk, its domed pavilion and steps lit by dozens of lamps | Drive, "Agra Oberoi Amarvilas.jpeg" | India, page 4 |
+| `journal/india/05-city-palace-musician.jpg` | A musician in a red turban playing a bowed string instrument in a courtyard of the City Palace | Drive, "Jaipur City Palace.jpeg" | India, page 5 |
+| `journal/india/05-city-palace.jpg` | The rose and yellow façades of the City Palace in Jaipur under a blue sky | Drive, "Jaipur City Palace Exterior.jpeg" | India, page 5 |
+| `journal/india/06-jaipur-bazaar.jpg` | A crowded bazaar street in Jaipur between shops of bright dresses | Drive, "Jaipur City Life.jpeg" | India, page 6 |
+| `journal/india/06-marc-hawa-mahal.jpg` | Marc on a rooftop terrace opposite Hawa Mahal | Drive, "Jaipur Hawa Mahal.jpeg" | India, page 6 |
+| `journal/india/06-stamp-marigolds.jpg` | Marigolds | Drive, "Jaipur Flower Market.jpeg" | India, page 6 |
+| `journal/india/08-rambagh-dining-room.jpg` | A dining room of the Rambagh Palace with a painted ceiling, crystal chandeliers and tables laid in white | Drive, "Jaipur Rambagh Palace.jpeg" | India, page 8 |
+| `journal/india/08-rambagh-parasol.jpg` | A doorman in a rose uniform and red turban welcoming guests to the Rambagh Palace beneath a fringed red parasol | Drive, "Jaipur Taj Rambagh Palace.jpeg" | India, page 8 |
+| `journal/india/09-amber-fort-group.jpg` | The group in bright turbans in front of the painted gate of Amber Fort | Drive, "Jaipur Amber Fort.jpeg" | India, page 9 |
+| `journal/india/11-chai-together.jpg` | Four friends with small glasses of chai in front of a painted façade in Jaipur | Drive, "Jaipur Rooftop Team Foto.jpeg" | India, page 11 |
+| `journal/india/11-flower-market.jpg` | The group and the merchants holding up one long garland above heaps of roses and marigolds at the flower market in Jaipur | Drive, "Jaipur Flower Market.jpeg" | India, page 11 |
+| `journal/india/14-auto-rickshaw.jpg` | A yellow and black auto rickshaw in front of green doors in Jaipur | Drive, "Jaipur Auto Rickshaw.jpeg" | India, page 14 |
+| `journal/india/14-marc-puppeteer.jpg` | Marc in a red turban practicing with the puppeteer on a rooftop in Jaipur | Drive, "Jaipur Tattoo Cafe and Lounge.jpeg" | India, page 14 |
+| `journal/india/14-rickshaw-for-two.jpg` | Marc and a guest side by side in a cycle rickshaw | Drive, "Jaipur Rickshaw.jpeg" | India, page 14 |
+| `journal/china/06-kathleens-terrace-skyline.jpg` | The rooftop terrace at night with Shanghai Tower and the Pudong skyline | The right part of `drive/china-shanghai-rooftop-terrace-dinner.jpg` | China, the restaurant page |
+
+No page shows these any more: `journal/adriatic/`: `04-krka-waterfalls`, `06-dubrovnik-city-walls`, `06-dubrovnik-harbor`, `08-venice-grand-canal`; `journal/china/`: `06-huangpu-from-window`, `06-kathleens-bar`, `06-kathleens-portrait`, `06-oriental-pearl-tower`; `journal/india/`: `03-hawa-mahal-windows`, `03-marc-puppet-rooftop`, `03-stamp-jaipur`, `06-johri-heron-mural`, `06-johri-kachori`, `06-johri-lanterns`, `06-johri-staircase`, `06-johri-table-by-mural`, `06-johri-tiled-floor`, `08-amber-fort-elephant`, `08-marc-puppet-show`, `08-rajasthani-musician`; `journal/italy/`: `03-valpolicella-vineyards`, `06-ferrari-maranello`, `06-ferrari-prancing-horse`, `06-ferrari-showroom`, `06-handmade-pasta`, `06-tortellini-parmigiano`, `06-tortellini-tomato`, `07-bologna-porticoes-night`; `journal/las-vegas/`: `04-welcome-to-las-vegas-sign`, `06-bellagio-fountains-night`, `06-eiffel-fish`, `06-eiffel-main-course`, `06-eiffel-steak`, `06-eiffel-tower-on-the-strip`, `06-strip-from-above`; `journal/puerto-rico/`: `01-el-morro`, `02-rincon-lighthouse`, `03-stamp-san-juan`, `04-san-juan-beach-sunrise`, `06-marmalade-dessert`, `06-marmalade-dishes`, `06-marmalade-finished-at-table`, `06-marmalade-first-course`, `06-marmalade-fish`, `06-marmalade-main`, `06-marmalade-seafood`, `06-marmalade-served`, `06-marmalade-shrimp`, `06-old-san-juan-balconies`, `06-old-san-juan-blue-cobblestones`, `07-el-yunque-rainforest`, `08-el-yunque-waterfall`, `08-vejigante-parade`, `08-yokahu-tower`; `journal/southern-africa/`: `06-boma-costumes`, `06-boma-dancer-leap`, `06-boma-drinks`, `06-boma-drummers`, `06-boma-firelight`, `06-boma-garden`, `06-boma-group-with-dancers`, `06-boma-night`, `06-boma-thatch`; `journal/switzerland/`: `04-burgenstock-autumn-rigi`, `06-spices-fire-bowl`, `06-spices-lake-sunset`, `06-spices-lake-view`, `06-spices-ring-lights`, `06-spices-sunset-hills`, `06-spices-table-set`, `06-spices-terrace-seating`, `06-spices-window-tables`.
+
+## The card "Have another destination in mind?", 28 December 2026
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `journeys/jx-rio-christ-the-redeemer-sunrise.jpg` (new) | Christ the Redeemer above Rio de Janeiro and its bay at sunrise | Supplied by the client, "Rio shutterstock_2776062081.jpg" | Journeys, the last card of the upcoming journeys |
+
+## Experiences, beside the introduction, 28 December 2026
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `drive/switzerland-chateau-doex-balloon-festival.jpg` (new) | Hot-air balloons in the shape of cartoon figures on the snow at the festival in Château-d'Oex, the crowd in front of them | Supplied by the client, 28 December 2026 (1080 x 1350) | Experiences, the first of the two photographs beside the introduction, in place of `drive/morocco-desert-host-welcome.jpg`, which stays on Private Travel |
+
+## The Letters of the Journal, 28 December 2026
+
+The section is hidden for now, so no page shows `journal/letters/`: `02-zermatt-night`, `03-lavaux-vineyards`, `04-isola-bella`, `05-positano`, `08-matera-dusk`. They stay for the day it returns.

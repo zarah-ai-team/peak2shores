@@ -3,46 +3,34 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { LEGAL } from '@/lib/data/legal';
-import {
-  saveConsent,
-  trackers,
-  trackingConfigured,
-  useConsent,
-  type ConsentChoice,
-} from './consent';
+import { saveConsent, useConsent, type ConsentChoice } from './consent';
 import { useFootClearance } from './useFootClearance';
 import './consent.css';
 
-/** The tags the banner asks about, named as the visitor knows them. */
-const asked = [
-  trackers.ga || trackers.gtm ? 'Google Analytics' : '',
-  trackers.meta ? 'Meta' : '',
-].filter(Boolean);
-
-/** A phone, held upright or sideways: there the banner covers a third of the screen or more. */
-const PHONE = '(max-width: 600px), (max-height: 500px)';
+/** How long the answered card takes to go (its fade in consent.css, and a little). */
+const LEAVE_MS = 400;
 
 /**
- * The cookie banner (the client's list of 21 December 2026, B6; /cookies
- * promised one). A small navy card at the foot of the screen, bottom left on
- * a laptop and the screen's width on a phone, with Accept and Decline drawn
- * alike, so declining is as easy as accepting. It asks once; the answer is
- * kept for six months (consent.ts) and can be changed on /cookies.
+ * The cookie banner (the client's list of 21 December 2026, B6): shown to
+ * everyone on their first visit, whichever page they arrive on (the user's note
+ * of 28 December 2026). Accept and Decline are drawn alike, so declining is as
+ * easy as accepting. It asks once; the answer is kept for six months
+ * (consent.ts) and can be changed on /cookies.
  *
- * - Shown only when a tracker is configured: with no IDs there is nothing to
- *   ask about. Never shown to a browser that sends Global Privacy Control,
- *   which counts as Decline.
- * - Appears a moment after the page, once the opening animation has lifted; on
- *   a phone, where it would cover the opening's words and both its buttons,
- *   once the visitor has scrolled past them.
+ * - Shown whether or not a tracker is configured yet (Trackers): it names both,
+ *   and an answer given today holds on the day their IDs are set. Never shown
+ *   to a browser that sends Global Privacy Control, which counts as Decline.
+ * - Appears a moment after the page, once the opening animation has lifted.
  * - Never over the page's key buttons: above a journey page's booking bar on
- *   a phone (useFootClearance), beside the floating "Connect with our team"
- *   on a laptop, and up to 720px wide that button steps aside while the
- *   banner is in its strip (`data-fab-clear`, ConnectButton). Under the site
- *   menu.
+ *   a phone (useFootClearance), and "Connect with our team" steps aside while
+ *   the banner is in its strip (`data-fab-clear`, ConnectButton). Under the
+ *   site menu.
  * - Not a modal: the page stays usable, and no tracker is loaded meanwhile. It
  *   is announced when it appears; after a choice, focus goes to the page's
- *   main content if it was on the banner.
+ *   main content if it was on the banner, or to an open travel book, which
+ *   listens for its keys (`data-page-keys`, BookView).
+ * - Answered, it fades and takes no answer more, but still takes the presses:
+ *   the second one of a double click must not open what lies under the card.
  * - Its words say what is kept whatever the answer: the site's own note of
  *   how the visitor reached it (`p2s_src`, lib/attribution, written by the
  *   layout's Analytics on the first page), which credits a request to its
@@ -50,89 +38,75 @@ const PHONE = '(max-width: 600px), (max-height: 500px)';
  */
 export function ConsentBanner() {
   const consent = useConsent();
-  const pending = trackingConfigured && consent === null;
+  const pending = consent === null;
   const [ready, setReady] = useState(false);
-  /** Narrow enough that "Connect with our team" would cover part of the card. */
-  const [phone, setPhone] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const shown = ready && (pending || leaving);
   const box = useRef<HTMLElement>(null);
-  const foot = useFootClearance(pending && ready);
+  const foot = useFootClearance(shown);
 
   // After the opening animation (`data-preload`, lib/intro.ts) and a short
-  // pause, so the banner is not the first thing that moves. On a phone it also
-  // waits for the page to have moved most of a screen (or, a short page, most
-  // of the way); no tracker is loaded before the answer, so waiting is safe.
+  // pause, so the banner is not the first thing that moves; nor under the site
+  // menu, if that was opened meanwhile (`data-nav-open`, SiteMenu).
   useEffect(() => {
     if (!pending) return;
     let timer = 0;
     const wait = () => {
       timer = window.setTimeout(
-        () => (document.documentElement.hasAttribute('data-preload') ? wait() : setReady(true)),
+        () =>
+          document.documentElement.matches('[data-preload], [data-nav-open]')
+            ? wait()
+            : setReady(true),
         900,
       );
     };
-    if (!window.matchMedia(PHONE).matches) {
-      wait();
-      return () => window.clearTimeout(timer);
-    }
-    const past = () => {
-      const { scrollHeight } = document.documentElement;
-      const rest = scrollHeight - window.innerHeight;
-      if (window.scrollY < 0.6 * Math.min(window.innerHeight, rest)) return;
-      window.removeEventListener('scroll', past);
-      wait();
-    };
-    window.addEventListener('scroll', past, { passive: true });
-    past();
-    return () => {
-      window.removeEventListener('scroll', past);
-      window.clearTimeout(timer);
-    };
+    wait();
+    return () => window.clearTimeout(timer);
   }, [pending]);
 
-  // Up to 720px wide the full "Connect with our team" pill (from 601px) would
-  // reach over the card's Decline button, and on a phone held sideways, where
-  // the card runs the width of the screen (consent.css), its round one does:
-  // there the button steps aside while the card is in its strip
-  // (`data-fab-clear`), as it does on a phone held upright.
   useEffect(() => {
-    const query = window.matchMedia(
-      '(max-width: 719.98px), (orientation: landscape) and (max-height: 500px)',
-    );
-    const update = () => setPhone(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
+    if (!leaving) return;
+    const timer = window.setTimeout(() => setLeaving(false), LEAVE_MS);
+    return () => window.clearTimeout(timer);
+  }, [leaving]);
 
   const choose = (choice: ConsentChoice) => {
-    const hadFocus = box.current?.contains(document.activeElement) ?? false;
+    if (leaving) return;
+    // Safari gives no focus to a pressed button: there it is on nothing now.
+    const active = document.activeElement;
+    const adrift = !active || active === document.body || box.current?.contains(active);
+    setLeaving(true);
     saveConsent(choice);
-    if (hadFocus) document.getElementById('main')?.focus({ preventScroll: true });
+    if (!adrift) return;
+    const page =
+      document.querySelector<HTMLElement>('[data-page-keys]') ?? document.getElementById('main');
+    page?.focus({ preventScroll: true });
   };
 
   // An empty live region from the first client render, so the card is
   // announced when it is put into it.
-  if (consent === undefined || !trackingConfigured) return null;
+  if (consent === undefined) return null;
   return (
     <div aria-live="polite">
-      {pending && ready && (
+      {shown && (
         <section
           ref={box}
           className="p2s-cb"
           aria-labelledby="p2s-cb-h"
           data-consent-banner
+          data-leaving={leaving ? '' : undefined}
+          onMouseDown={leaving ? (event) => event.preventDefault() : undefined}
           data-over-bar={foot ? '' : undefined}
-          data-fab-clear={phone ? '' : undefined}
+          data-fab-clear
           style={foot ? ({ '--foot': `${foot}px` } as CSSProperties) : undefined}
         >
           <h2 id="p2s-cb-h" className="p2s-cb-h">
             Cookies
           </h2>
           <p className="p2s-cb-t">
-            With your consent, we use cookies from {asked.join(' and ')} to understand how our site
-            is used and to measure our advertising; they are set only if you accept. We keep a small
-            note of how you reached us either way, so we know where a request comes from.{' '}
-            <Link href={LEGAL.cookies.href}>{LEGAL.cookies.title}</Link>
+            With your consent, we may use cookies from Google Analytics and Meta to understand how
+            our site is used and to measure our advertising. Either way, we keep a small note of how
+            you reached us. <Link href={LEGAL.cookies.href}>{LEGAL.cookies.title}</Link>
           </p>
           <div className="p2s-cb-b">
             <button type="button" className="p2s-cb-btn" onClick={() => choose('granted')}>

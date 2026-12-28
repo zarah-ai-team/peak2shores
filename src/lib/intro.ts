@@ -5,6 +5,9 @@
  * - `data-js` tells the stylesheet that JavaScript is present, so effects that
  *   would leave a page unreadable without it (the reveal states, the
  *   dark-ground fade) only exist when they can complete.
+ * - `data-book-ahead` holds the Journal's shelf unseen for a visitor who follows
+ *   a link to one of its books, or loads an open one again, so that the shelf
+ *   does not show for a moment and then jump (journal.css, JournalShelf).
  * - `data-preload` plays the opening (components/home/HomeIntro.tsx): on the
  *   home page only, once in thirty days, and never for a visitor who asks for
  *   less motion, who follows a link to a place on the page, whose browser
@@ -25,6 +28,7 @@ export const introScript = `
 (function () {
   var html = document.documentElement, key = 'p2s:intro-at';
   html.setAttribute('data-js', '');
+  if (location.pathname === '/journal' && /[?&]book=/.test(location.search)) html.setAttribute('data-book-ahead', '');
   if (location.pathname !== '/' || location.hash || document.hidden) return;
   try {
     var way = performance.getEntriesByType('navigation')[0];

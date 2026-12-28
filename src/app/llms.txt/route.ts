@@ -79,7 +79,7 @@ export async function GET() {
     `- [Experiences](${url('/experiences')}): what a day on a journey can hold`,
     `- [Our story](${url('/our-story')}): ${site.founder.name} and the philosophy behind the journeys`,
     `- [Plan your journey](${url('/plan')}): inquire about a journey or a private trip`,
-    `- [Journal](${url('/journal')}): Marc’s travel books and letters`,
+    `- [Journal](${url('/journal')}): Marc’s travel books`,
     '',
     '## Contact',
     '',

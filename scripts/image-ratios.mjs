@@ -36,6 +36,8 @@ for (const f of fs.readdirSync(path.join(repo, 'src/lib/data/ways')))
   grab(read('src/lib/data/ways/' + f));
 grab(block(read('src/lib/data/home.ts'), 'ways'));
 grab(block(read('src/lib/data/copy.ts'), 'horizon'));
+// The photograph of the last tile after them, "Have another destination in mind?".
+grab(read('src/components/journeys/UpcomingJourneys.tsx'));
 // The four pillars on /experiences: the large photograph of each (their experiences' are the journeys', below).
 // (`experiences:` so as not to take `experiencesIntro`, which comes first.)
 grab(block(read('src/lib/data/copy.ts'), 'experiences:'));

@@ -53,7 +53,8 @@ function busy(): boolean {
  *
  * - When: 70% of the page has been scrolled, at least half of it has been on
  *   screen on the way (a jump to Dates & Prices is not reading), and the guest
- *   has been on the page at least 15 seconds.
+ *   has been on the page at least 15 seconds since the cookie banner was
+ *   answered: never as its successor.
  * - Never: a second time in this browser (`p2s:circle-prompt`, set the moment
  *   it shows, whatever the guest does with it); to someone who has joined
  *   from any form (`p2s:circle-joined`, lib/circle); to a visit that came from
@@ -84,7 +85,7 @@ export function CirclePrompt() {
     if (circlePromptSeen() || circleJoined()) return;
     if (readVisitTouch()?.medium?.toLowerCase() === 'email') return;
 
-    const start = Date.now();
+    let start = Date.now();
     const seen = new Set<number>();
     let reached = false;
     let done = false;
@@ -115,6 +116,7 @@ export function CirclePrompt() {
     // while nothing moves: the minimum time passing, a pop-up closing.
     const look = () => {
       if (document.visibilityState === 'hidden') return;
+      if (document.querySelector('[data-consent-banner]')) start = Date.now();
       const height = document.documentElement.scrollHeight;
       const top = window.scrollY / height;
       const bottom = (window.scrollY + window.innerHeight) / height;

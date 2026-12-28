@@ -185,7 +185,7 @@ function Surface({ onClose, returnFocusTo, headerRef, menu, cta }: Omit<SiteMenu
   useEffect(() => {
     if (!present) return;
     const outside = document.querySelectorAll<HTMLElement>(
-      'main, footer, a[href="#main"], .hc-fab',
+      'main, footer, a[href="#main"], .hc-fab, [data-consent-banner]',
     );
     outside.forEach((el) => {
       el.inert = true;

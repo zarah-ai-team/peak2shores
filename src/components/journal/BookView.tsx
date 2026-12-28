@@ -13,14 +13,26 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
-import { useSwipe } from '@/components/ui/useDrag';
+import { useSwipe, useWheelStep } from '@/components/ui/useDrag';
 import { PhonePage, Spread } from './BookPages';
-import { JImage } from './JImage';
-import { bookName, hasContent, pageNames, type JournalBook } from './types';
+import { JImage, PhotosWanted } from './JImage';
+import { onePress } from './onePress';
+import { bookName, hasContent, pageName, type JournalBook } from './types';
 
 /** One page to a screen below this (the concept's open book set its words at
     4-8px on a phone), and on a screen too short for the double page. */
-const PHONE_QUERY = '(max-width: 899px), (max-height: 559px)';
+const PHONE_QUERY = '(max-width: 899px), (max-height: 579px)';
+
+/** Where a reader left the book, kept with its entry in the history and not in
+    the address: who follows a journey from the last page and comes Back, or
+    loads the page again, finds the book open there. A book opened on the shelf
+    or by a link has none, and starts closed. */
+const LEFT_AT = 'journalPage';
+
+function pageLeftAt(n: number): number | null {
+  const at: unknown = window.history.state?.[LEFT_AT];
+  return typeof at === 'number' && at >= 0 && at < n ? at : null;
+}
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -63,10 +75,9 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
 
 /**
  * The book's stage: a sideways swipe or a drag with the mouse turns a page,
- * and so does a sideways stroke on a trackpad, one page per stroke (the
- * concept's pacing: the deltas add up, a step at 30px, at most one every
- * 600ms). Its own component, so the phone's stage and the desktop's each
- * take the gestures when they are the one on screen.
+ * and so does a sideways stroke on a trackpad, one page per stroke. Its own
+ * component, so the phone's stage and the desktop's each take the gestures
+ * when they are the one on screen.
  */
 function Stage({
   onStep,
@@ -83,28 +94,7 @@ function Stage({
 }) {
   const own = useRef<HTMLDivElement>(null);
   useSwipe(own, onStep, { fromControls: true });
-  const latest = useRef(onStep);
-  latest.current = onStep;
-  useEffect(() => {
-    const el = own.current;
-    if (!el) return;
-    const w = { acc: 0, last: 0, step: 0 };
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      const now = Date.now();
-      if (now - w.last > 220) w.acc = 0;
-      w.last = now;
-      w.acc += e.deltaX;
-      if (now - w.step < 600 || Math.abs(w.acc) < 30) return;
-      w.step = now;
-      const dir = w.acc > 0 ? 1 : -1;
-      w.acc = 0;
-      latest.current(dir);
-    };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
-  }, []);
+  useWheelStep(own, onStep);
   return (
     <div
       ref={(el) => {
@@ -136,12 +126,15 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
   // Only the pages with something on them: the count and the names follow.
   const pages = useMemo(() => book.pages.filter(hasContent), [book.pages]);
   const n = pages.length;
-  const [open, setOpen] = useState(false);
-  const [s, setS] = useState(0);
+  const [leftAt] = useState(() => pageLeftAt(n));
+  const [open, setOpen] = useState(leftAt !== null);
+  const [s, setS] = useState(leftAt ?? 0);
   const [playing, setPlaying] = useState(false);
   /** Pages whose photographs have been asked for: the cover's first pages, then
       each page as it comes within two of the one in front. */
-  const [seen, setSeen] = useState<Set<number>>(() => new Set([0, 1, 2]));
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0, 1, 2, s]));
+  /** On a phone: the page beside which the photographs are fetched ahead. */
+  const [rested, setRested] = useState<number | null>(null);
   const [say, setSay] = useState('');
   const titleRef = useRef<HTMLHeadingElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -153,6 +146,24 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
   }, []);
+
+  // And returns to it when the window changes between one page and the double
+  // page: the stage that had the focus is gone.
+  useEffect(() => {
+    if (document.activeElement === document.body) titleRef.current?.focus({ preventScroll: true });
+  }, [phone]);
+
+  // Once a page has rested a moment it is noted (a key held down turns many a
+  // second, and Safari takes only so many changes to the history), and the
+  // photographs beside it are fetched.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const entry = { ...window.history.state, [LEFT_AT]: open ? s : null };
+      window.history.replaceState(entry, '');
+      setRested(s);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [open, s]);
 
   /* On a phone a page is as tall as its photographs and words, and the arrows
      stand at its foot: a turned page starts at its head, not wherever the last
@@ -185,7 +196,7 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
   }, [s, n]);
 
   const announce = useCallback(
-    (i: number) => setSay(`Page ${i + 1} of ${n}: ${pageNames[pages[i].kind]}`),
+    (i: number) => setSay(`Page ${i + 1} of ${n}: ${pageName(pages[i])}`),
     [n, pages],
   );
 
@@ -276,8 +287,6 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
     }
   };
 
-  const pageName = open ? pageNames[pages[s].kind] : '';
-
   const controls = (
     // `data-fab-clear`: "Connect with our team" steps aside for the arrows.
     <div className="jb-ctl" data-fab-clear>
@@ -293,7 +302,7 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
             <Chevron dir="left" />
           </button>
           <p className="jb-ctl-name">
-            <span>{pageName}</span>
+            <span>{pageName(pages[s])}</span>
             <span className="jb-ctl-count">
               {s + 1} of {n}
             </span>
@@ -311,11 +320,15 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
       <div className="jb-ctl-row">
         {/* The visible words open the accessible name (voice control: "click
             Open the book"); the book's name follows for a screen reader. */}
-        <button type="button" className="btn btn-ink" onClick={open ? closeCover : openBook}>
+        <button
+          type="button"
+          className="btn btn-ink"
+          onClick={onePress(open ? closeCover : openBook)}
+        >
           {open ? 'Close the book' : 'Open the book'}
           <span className="sr-only">: {book.title}</span>
         </button>
-        <button type="button" className="btn jb-btn-line" onClick={onBack}>
+        <button type="button" className="btn jb-btn-line" onClick={onePress(onBack)}>
           <span aria-hidden>←</span> Back to the shelf
         </button>
       </div>
@@ -328,7 +341,7 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
       ref={coverRef}
       type="button"
       className="jb-cover"
-      onClick={openBook}
+      onClick={onePress(openBook)}
       aria-label={`Open ${name}`}
       inert={open}
       data-open={open || undefined}
@@ -342,10 +355,14 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
   );
 
   return (
+    // `tabIndex`: Safari gives no focus to a pressed button but to what holds
+    // it, and the keys are heard from there.
     <div
       ref={rootRef}
       className={`jb-book${phone ? ' jb-book-ph' : ''}`}
+      tabIndex={-1}
       onKeyDown={onKeyDown}
+      data-page-keys
       data-no-settle
     >
       <div className="jb-book-head">
@@ -359,15 +376,31 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
       </p>
 
       {phone ? (
-        <Stage onStep={step} stageRef={stageRef} className="jb-ph-stage" label={book.title}>
-          {open ? (
-            <div key={s} className="jb-ph-turn">
-              <PhonePage page={pages[s]} playing={playing} onPlay={play} />
-            </div>
-          ) : (
-            <div className="jb-ph-cover">{cover}</div>
+        <>
+          <Stage onStep={step} stageRef={stageRef} className="jb-ph-stage" label={book.title}>
+            {open ? (
+              <PhotosWanted value="now">
+                <div key={s} className="jb-ph-turn">
+                  <PhonePage page={pages[s]} playing={playing} onPlay={play} />
+                </div>
+              </PhotosWanted>
+            ) : (
+              <div className="jb-ph-cover">{cover}</div>
+            )}
+          </Stage>
+          {/* The page and those beside it, unseen: a turned page has its
+              photographs at once. */}
+          {rested !== null && (
+            <PhotosWanted value="ahead">
+              <div hidden inert>
+                {[rested - 1, rested, rested + 1].map(
+                  (i) =>
+                    pages[i] && <PhonePage key={i} page={pages[i]} playing={false} onPlay={play} />,
+                )}
+              </div>
+            </PhotosWanted>
           )}
-        </Stage>
+        </>
       ) : (
         <div className="jb-bk">
           <Stage onStep={step} stageRef={stageRef} className="jb-stage" label={book.title}>
@@ -390,7 +423,7 @@ export function BookView({ book, onBack }: { book: JournalBook; onBack: () => vo
                     inert={!current}
                     role="group"
                     aria-roledescription="page"
-                    aria-label={`${i + 1} of ${n}, ${pageNames[page.kind]}`}
+                    aria-label={`${i + 1} of ${n}, ${pageName(page)}`}
                   >
                     {seen.has(i) ? (
                       <Spread

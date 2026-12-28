@@ -14,7 +14,7 @@
 export type PillarId = 'taste' | 'connect' | 'discover' | 'adventure';
 
 /** The pillars in Marc's order, with their names as the site shows them. */
-export const PILLARS: readonly { id: PillarId; name: string }[] = [
+const PILLARS: readonly { id: PillarId; name: string }[] = [
   { id: 'taste', name: 'Taste' },
   { id: 'connect', name: 'Connect' },
   { id: 'discover', name: 'Discover' },
