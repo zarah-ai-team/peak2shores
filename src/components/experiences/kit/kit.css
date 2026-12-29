@@ -727,11 +727,16 @@
 .wk-shots[data-swipe] .wk-pic {
   touch-action: pan-y pinch-zoom;
 }
+/* Those not on show lie over the one that is, so they are out of the
+   pointer's way too: a right click, or a long press, takes the photograph
+   that is seen. */
 .wk-shots .wk-pic img {
   opacity: 0;
+  pointer-events: none;
 }
 .wk-shots .wk-pic img.on {
   opacity: 1;
+  pointer-events: auto;
 }
 .wk-dots {
   position: relative;

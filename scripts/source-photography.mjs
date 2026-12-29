@@ -154,7 +154,7 @@ data in \`src/lib/data/hotels/<hotel>.ts\`) show each hotel's own photographs,
 from its media library or its official website (or its group's official image
 server), resized to at most 2560px wide and saved under
 \`public/images/hotels/<hotel>/\` (one card photograph under
-\`public/images/drive/\`, and two on the Private Villas page under
+\`public/images/drive/\`, and three on the Private Villas page under
 \`public/images/villas/\`). \`/credits\` and the table below credit each as the
 hotel gives it; the pop-up prints one line for them all, "Photos © [Hotel
 name]". \`credits.json\` links each to a public page of the hotel (its media

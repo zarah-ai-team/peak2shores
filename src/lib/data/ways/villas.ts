@@ -16,10 +16,10 @@
  * Each photograph stands once, with `pos` keeping the subject in its frame:
  * in Italy the villas are traditional ones, on the islands white, modern or of
  * old stone, in the closing band modern. The introduction has a wide view, and
- * the last photographs of Sicily and Ibiza show the villa itself, from outside
- * (the user's note of 29 December 2026); the first two of these three are the
- * hotels' own, so the page's line of credits names them. A place is named only
- * where the photograph's own record names it.
+ * Sicily and Ibiza open with the villa itself, seen from outside (the user's
+ * note of 29 December 2026). The introduction's photograph and Sicily's first
+ * two are the hotels' own, so the page's line of credits names them. A place is
+ * named only where the photograph's own record names it.
  */
 import { PRIVATE_TRAVEL_HREF } from '../../links';
 import { HERO_LABEL } from './shared';
@@ -169,17 +169,17 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/sicily-lemon-tree-pool.jpg',
-            alt: 'Two sun loungers under a lemon tree heavy with fruit, beside a pool in Sicily',
+            src: '/images/villas/sicily-villa-athena-temple.jpg',
+            alt: 'Villa Athena near Agrigento, palms beside its front door and the Temple of Concordia on the ridge above its roof',
           },
           more: [
             {
-              src: '/images/villas/sicily-lemon-courtyard.jpg',
-              alt: 'A courtyard with ocher walls in Sicily, a lemon tree full of fruit and a hanging chair in its shade',
+              src: '/images/villas/sicily-villa-athena-palms.jpg',
+              alt: 'Villa Athena among palms and gardens, the Sicilian hills behind it',
             },
             {
-              src: '/images/villas/sicily-villa-athena-temple.jpg',
-              alt: 'Villa Athena near Agrigento, palms beside its front door and the Temple of Concordia on the ridge above its roof',
+              src: '/images/villas/sicily-lemon-courtyard.jpg',
+              alt: 'A courtyard with ocher walls in Sicily, a lemon tree full of fruit and an old iron cradle lined with white cloth beside it',
             },
           ],
           kicker: 'Sicily',
@@ -224,17 +224,13 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/ibiza-white-villa-pool.jpg',
-            alt: 'A white villa in Ibiza, sunbeds under a parasol beside its pool, palms on the terrace above',
+            src: '/images/villas/ibiza-villa-pine-hill.jpg',
+            alt: 'A white villa in Ibiza with arched green shutters beneath tall pines, in low golden sunlight',
           },
           more: [
             {
               src: '/images/villas/ibiza-white-courtyard.jpg',
               alt: 'A white gateway between two palms, mirrored in a raised pool with a stone edge in Ibiza',
-            },
-            {
-              src: '/images/villas/ibiza-villa-pine-hill.jpg',
-              alt: 'A white villa in Ibiza with arched green shutters beneath tall pines, in low golden sunlight',
             },
           ],
           kicker: 'Ibiza',

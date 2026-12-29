@@ -9,7 +9,7 @@ calm light, no crowds, the right destination) and its provenance read from the
 source page itself. None of it was shot for Peaks2Shores; see
 `PHOTOGRAPHY-BRIEF.md` for what a commissioned shoot should replace first.
 
-- **150** frames from Unsplash under the
+- **148** frames from Unsplash under the
   [Unsplash License](https://unsplash.com/license): free for commercial use, no
   attribution required (credited here and on `/credits` anyway). The licence
   does not allow selling the photos unaltered or compiling them into a
@@ -200,12 +200,10 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `villas-day-lunch-olive-trees` | villas/day-lunch-olive-trees.jpg | [Unsplash](https://unsplash.com/photos/a-table-and-chairs-under-a-tree-frGS4Vfu8lo) | Natasha Meyer | Unsplash License |
 | `villas-ibiza-villa-pine-hill` | villas/ibiza-villa-pine-hill.jpg | [Unsplash](https://unsplash.com/photos/white-house-nestled-on-a-tree-covered-hillside-s9SDoSftFf4) | Mario Dominguez | Unsplash License |
 | `villas-ibiza-white-courtyard` | villas/ibiza-white-courtyard.jpg | [Unsplash](https://unsplash.com/photos/a-white-house-with-a-glass-table-in-front-of-it-MIhhtzH4Xw0) | Rawness Grow | Unsplash License |
-| `villas-ibiza-white-villa-pool` | villas/ibiza-white-villa-pool.jpg | [Unsplash](https://unsplash.com/photos/a-couple-of-lounge-chairs-sitting-next-to-a-swimming-pool-7XMl6DyEyGk) | Rawness Grow | Unsplash License |
 | `villas-mallorca-cliff-villa` | villas/mallorca-cliff-villa.jpg | [Unsplash](https://unsplash.com/photos/luxury-modern-home-overlooks-the-ocean-dtTlZ4DwjgA) | Tim Schmidbauer | Unsplash License |
 | `villas-mallorca-golden-hour-pool` | villas/mallorca-golden-hour-pool.jpg | [Unsplash](https://unsplash.com/photos/swimming-pool-4Ysx7HlgLJw) | Eve Ji | Unsplash License |
 | `villas-riviera-saint-paul-garden` | villas/riviera-saint-paul-garden.jpg | [Unsplash](https://unsplash.com/photos/a-beautiful-garden-overlooking-a-town-and-hills-at-sunset-Nj84jbDw4Q0) | Rich Martello | Unsplash License |
 | `villas-sicily-lemon-courtyard` | villas/sicily-lemon-courtyard.jpg | [Unsplash](https://unsplash.com/photos/a-lemon-tree-stands-in-a-courtyard-setting-diAStUhYDdw) | Sara Abilova | Unsplash License |
-| `villas-sicily-lemon-tree-pool` | villas/sicily-lemon-tree-pool.jpg | [Unsplash](https://unsplash.com/photos/lemon-tree-thrives-between-lounge-chairs-near-a-pool-AqZ8RYPaRg4) | Sara Abilova | Unsplash License |
 | `villas-sunset-modern-villa-pool` | villas/sunset-modern-villa-pool.jpg | [Pexels](https://www.pexels.com/photo/luxury-oceanview-villa-with-infinity-pool-at-sunset-31817160/) | Ahmet ÇÖTÜR | Pexels License |
 | `villas-tuscany-castelfalfi-farmhouse` | villas/tuscany-castelfalfi-farmhouse.jpg | [Unsplash](https://unsplash.com/photos/brown-and-white-concrete-house-near-green-trees-under-blue-sky-during-daytime-lbZG3-qm2ac) | Moira Nazzari | Unsplash License |
 | `villas-tuscany-pienza-pool` | villas/tuscany-pienza-pool.jpg | [Unsplash](https://unsplash.com/photos/a-pool-surrounded-by-a-lush-green-hillside-o6kjBmYeV34) | Meg von Haartman | Unsplash License |
@@ -218,7 +216,7 @@ data in `src/lib/data/hotels/<hotel>.ts`) show each hotel's own photographs,
 from its media library or its official website (or its group's official image
 server), resized to at most 2560px wide and saved under
 `public/images/hotels/<hotel>/` (one card photograph under
-`public/images/drive/`, and two on the Private Villas page under
+`public/images/drive/`, and three on the Private Villas page under
 `public/images/villas/`). `/credits` and the table below credit each as the
 hotel gives it; the pop-up prints one line for them all, "Photos © [Hotel
 name]". `credits.json` links each to a public page of the hotel (its media
@@ -486,6 +484,7 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-villa-athena-agrigento-05` | hotels/villa-athena-agrigento/05-spa.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/private-spa-agrigento-valley-of-temples) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-06` | hotels/villa-athena-agrigento/06-temple-of-concordia.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/private-access-valley-of-temples-agrigento) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-07` | hotels/villa-athena-agrigento/07-villa-among-palms.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en) | Villa Athena Resort |
+| `hotel-villa-athena-agrigento-07-upright` | villas/sicily-villa-athena-palms.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-08` | hotels/villa-athena-agrigento/08-temple-view-room.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/rooms-suites-temple-view-agrigento/temple-view-room) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-09` | hotels/villa-athena-agrigento/09-temple-view-window.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/rooms-suites-temple-view-agrigento/temple-view-room) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-10` | hotels/villa-athena-agrigento/10-terrazza-at-night.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/terrazza-degli-dei-restaurant-agrigento) | Villa Athena Resort |
