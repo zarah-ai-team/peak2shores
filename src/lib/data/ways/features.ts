@@ -70,9 +70,9 @@ export const wayFeatures: Record<string, WayFeature> = {
       'From exceptional race-day hospitality and luxury yacht experiences to extraordinary hotels, personalized discoveries along the French Riviera and the opportunity to combine the event with a luxury cruise, discover Monaco in a way that is uniquely yours.',
     ],
     photo: {
-      // Race day from closer by: another part of the opening's photograph.
-      src: '/images/drive/monaco-grand-prix-quayside-race.jpg',
-      alt: 'Race cars passing yachts moored along the quay in Monaco, the grandstand full in front',
+      // Race day in the streets of the town: the page opens on its harbor.
+      src: '/images/home/way-sports-monaco-race-start.jpg',
+      alt: 'Formula 1 cars climbing a street in Monaco past full balconies and a terrace with white parasols',
     },
     button: { label: 'Discover Monaco Grand Prix Experiences', href: PRIVATE_TRAVEL_HREF },
     link: {

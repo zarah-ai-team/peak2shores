@@ -6,7 +6,7 @@ import '@/components/story/story.css';
 import { WayReveal as Reveal } from '@/components/experiences/WayReveal';
 import { turn } from '@/components/experiences/kit/parts';
 import type { FrameStep } from '@/components/experiences/kit/sizes';
-import { StoryPhoto, type FramedPicture, type StoryPicture } from '@/components/story/StoryPhoto';
+import { StoryPhoto, framedSizes, type FramedPicture } from '@/components/story/StoryPhoto';
 import { StoryPrinciples } from '@/components/story/StoryPrinciples';
 import { DarkCta } from '@/components/ui/DarkCta';
 import { FabMark } from '@/components/ui/FabMark';
@@ -49,7 +49,7 @@ export default async function OurStoryPage() {
     jobTitle: site.founder.role,
     worksFor: { '@id': `${site.url}/#organization` },
     url: `${site.url}/our-story`,
-    image: `${site.url}/images/marc-eiger.jpg`,
+    image: `${site.url}${MARC.src}`,
   };
 
   return (
@@ -86,7 +86,7 @@ export default async function OurStoryPage() {
           <div className="st-in st-cols st-founder" data-no-settle>
             <figure className="st-portrait st-r" style={turn(0)}>
               <StoryPhoto photo={MARC} frame={PORTRAIT} />
-              <figcaption>Grindelwald</figcaption>
+              <figcaption>Miami Beach</figcaption>
             </figure>
             <div className="st-founder-copy">
               <p className="lab st-r" style={turn(0)}>
@@ -223,7 +223,7 @@ export default async function OurStoryPage() {
                     src={photo.src}
                     alt={i < ROAD.length ? photo.alt : ''}
                     fill
-                    sizes="(min-width: 1100px) 22rem, 60vw"
+                    sizes={framedSizes(photo, ROAD_FRAMES[(i % ROAD.length) % 3])}
                     className="fill photo-grade"
                     style={photo.pos ? { objectPosition: photo.pos } : undefined}
                   />
@@ -275,21 +275,22 @@ const HERO_SIZES = [
   '112vh',
 ].join(', ');
 
-/** Marc's own portrait, for the founder (the second, in Solothurn, left out
- * at the user's note of 11 December 2026). */
+/** Marc on the beach in Miami, for the founder (the user's choice of 29 December 2026). One
+ * photograph of him here, not two (the user's note of 11 December 2026). */
 const MARC: FramedPicture = {
-  src: '/images/marc-eiger.jpg',
-  shape: 1419 / 1476,
-  alt: 'Marc Haeni, founder of Peaks2Shores, in the VIP lounge of the Eiger Express in Grindelwald, a gondola passing the window behind him',
+  src: '/images/drive/marc-miami-beach.jpg',
+  shape: 1290 / 1086,
+  alt: 'Marc Haeni, founder of Peaks2Shores, on Miami Beach in a navy Peaks2Shores T-shirt, a red and yellow lifeguard tower and the turquoise sea behind him',
+  // The whole tower at his side, and his arms inside the frame.
+  pos: '54% 50%',
 };
-/** Its frame on screen (story.css): five of the twelve columns, on a tablet as tall as his
- * story; the photograph is drawn an eighth larger, so the widths here are too. */
+/** Its frame on screen (story.css): five of the twelve columns, on a tablet half the page. */
 const PORTRAIT: FrameStep[] = [
-  ['(min-width: 1500px)', '592px', 4 / 5],
-  ['(min-width: 1100px)', '530px', 4 / 5],
-  ['(min-width: 900px)', '43vw', 4 / 5],
-  ['(min-width: 641px)', '46vw', 3 / 5],
-  [null, '101vw', 4 / 5],
+  ['(min-width: 1500px)', '530px', 4 / 5],
+  ['(min-width: 1100px)', '475px', 4 / 5],
+  ['(min-width: 900px)', '39vw', 4 / 5],
+  ['(min-width: 641px)', '46vw', 4 / 5],
+  [null, '92vw', 4 / 5],
 ];
 
 /** Marc on the road, for why the company exists. */
@@ -379,36 +380,61 @@ const PRINCIPLES: FramedPicture[] = [
  * landscape, square (story.css): each photograph stands where its own shape
  * does, the group in Lucerne in a landscape one, so that nobody is cut off.
  */
-const ROAD: StoryPicture[] = [
+const ROAD: FramedPicture[] = [
   {
     src: '/images/drive/switzerland-guests-jungfraujoch.jpg',
+    shape: 2880 / 3840,
     alt: 'Guests in the snow beside the Swiss flag on the Jungfraujoch',
     pos: '50% 60%',
   },
   {
     src: '/images/drive/switzerland-guests-lucerne-chapel-bridge.jpg',
+    shape: 3840 / 2880,
     alt: 'A group of guests by the Chapel Bridge and Water Tower in Lucerne',
   },
   {
     src: '/images/drive/south-africa-guests-african-feast.jpg',
+    shape: 3840 / 3137,
     alt: 'Guests in colorful shirts sharing a long dinner table at an African feast',
   },
   {
     src: '/images/drive/switzerland-guests-matterhorn-selfie.jpg',
+    shape: 3840 / 2880,
     alt: 'Four guests smiling in front of the Matterhorn above Zermatt',
   },
   {
     src: '/images/drive/botswana-chobe-group-lunch.jpg',
+    shape: 2535 / 3840,
     alt: 'Guests sharing a long lunch table under a thatched roof in Chobe, Botswana',
     pos: '50% 65%',
   },
   {
     src: '/images/drive/switzerland-guests-lavaux-vineyards.jpg',
+    shape: 3840 / 2880,
     alt: 'Two guests with glasses of wine above the Lavaux vineyards and Lake Geneva',
   },
   {
     src: '/images/drive/south-africa-guests-bo-kaap.jpg',
+    shape: 1600 / 1599,
     alt: 'A group of guests before a pink wall painted with BO-KAAP in rainbow letters, Cape Town',
     pos: '50% 70%',
   },
+];
+/** The strip's three frames on screen, in turn (story.css). */
+const ROAD_FRAMES: FrameStep[][] = [
+  [
+    ['(min-width: 1723px)', '359px', 4 / 5],
+    ['(min-width: 1046px)', '20.8vw', 4 / 5],
+    [null, '218px', 4 / 5],
+  ],
+  [
+    ['(min-width: 1689px)', '406px', 4 / 3],
+    ['(min-width: 1067px)', '24vw', 4 / 3],
+    [null, '256px', 4 / 3],
+  ],
+  [
+    ['(min-width: 1746px)', '384px', 1],
+    ['(min-width: 1091px)', '22vw', 1],
+    [null, '240px', 1],
+  ],
 ];

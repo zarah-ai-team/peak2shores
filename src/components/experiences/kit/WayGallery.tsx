@@ -32,10 +32,11 @@ const WIDTHS: Record<
     ['(min-width: 641px)', '50vw'],
     [null, '80vw'],
   ],
-  // clamp(15rem, 23vw, 21.5rem): 240px up to 1043px wide, then 23vw, at most 344px.
+  // Four across the page, 315px each at most; three from 740px on; 240px each under that.
   rail: [
-    ['(min-width: 1500px)', '344px'],
-    ['(min-width: 1044px)', '23vw'],
+    ['(min-width: 1260px)', '315px'],
+    ['(min-width: 1000px)', '25vw'],
+    ['(min-width: 740px)', '31vw'],
     ['(min-width: 641px)', '240px'],
     [null, '80vw'],
   ],
@@ -52,6 +53,8 @@ const PHONE_FOUR: readonly FrameStep[] = [
   [null, '45vw', 1],
   [null, '92vw', 4 / 3],
 ];
+/** Or all of one size, two to a row (`even`). */
+const PHONE_EVEN: FrameStep = [null, '45vw', 1];
 
 /**
  * Photographs side by side in frames of one shape, each with or without a
@@ -73,10 +76,14 @@ export function WayGallery({ section, n }: { section: WayGallerySection; n: numb
   const wide = frameOf(SHAPES[shape], widths.slice(0, -1));
   const frame = [...wide, ...frameOf(PHONE_SHAPES[shape], widths.slice(-1))];
   const squares = layout === 'four' && shape === 'square';
-  const listClass = `wk-gal-list wk-g-${layout} wk-s-${shape}`;
+  const listClass = `wk-gal-list wk-g-${layout} wk-s-${shape}${section.even ? ' wk-even' : ''}`;
   const cards = section.items.map((item, i) => (
     <li key={item.photo.src} className="wk-r" style={turn(i + 2)}>
-      <Card item={item} frame={squares ? [...wide, PHONE_FOUR[i % 4]] : frame} inRail={scrolls} />
+      <Card
+        item={item}
+        frame={squares ? [...wide, section.even ? PHONE_EVEN : PHONE_FOUR[i % 4]] : frame}
+        inRail={scrolls}
+      />
     </li>
   ));
 
@@ -130,6 +137,7 @@ function Card({
       {photos.length > 1 ? (
         <WayShots
           photos={photos}
+          label={item.kicker ?? item.title}
           sizes={photos.map((photo) => coverSizes(photo.src, frame))}
           swipe={!inRail}
         />

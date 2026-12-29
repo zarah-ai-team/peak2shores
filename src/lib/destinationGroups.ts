@@ -9,18 +9,35 @@
  * (the client's copy document of 5 December 2026), last as its journey is in
  * Marc's order.
  */
-export const DESTINATION_GROUPS: readonly { slug: string; country: string; countries: string[] }[] =
-  [
-    { slug: 'switzerland', country: 'Switzerland', countries: ['Switzerland'] },
-    { slug: 'italy', country: 'Italy', countries: ['Italy'] },
-    { slug: 'croatia', country: 'Croatia', countries: ['Croatia'] },
-    {
-      slug: 'southern-africa',
-      country: 'Southern Africa',
-      countries: ['Southern Africa', 'South Africa', 'Zimbabwe', 'Botswana', 'Zambia'],
-    },
-    { slug: 'china', country: 'China', countries: ['China'] },
-  ];
+export const DESTINATION_GROUPS: readonly {
+  slug: string;
+  country: string;
+  countries: string[];
+  /** Its journeys' own order, by slug, where it is not that of the Journeys page. */
+  journeys?: string[];
+}[] = [
+  { slug: 'switzerland', country: 'Switzerland', countries: ['Switzerland'] },
+  {
+    slug: 'italy',
+    country: 'Italy',
+    countries: ['Italy'],
+    // The user's note of 29 December 2026.
+    journeys: [
+      'dolce-vita-southern-italy',
+      'soul-of-sicily',
+      'swiss-elegance',
+      'italy-uncovered',
+      'adriatic-collection',
+    ],
+  },
+  { slug: 'croatia', country: 'Croatia', countries: ['Croatia'] },
+  {
+    slug: 'southern-africa',
+    country: 'Southern Africa',
+    countries: ['Southern Africa', 'South Africa', 'Zimbabwe', 'Botswana', 'Zambia'],
+  },
+  { slug: 'china', country: 'China', countries: ['China'] },
+];
 
 /** The group a catalog country belongs to, if any. */
 export function destinationGroupOf(country: string) {
@@ -31,6 +48,13 @@ export function destinationGroupOf(country: string) {
 export function destinationRank(slug: string) {
   const i = DESTINATION_GROUPS.findIndex((g) => g.slug === slug);
   return i < 0 ? DESTINATION_GROUPS.length : i;
+}
+
+/** A journey's turn in its group's own order; every journey's is the same where the group sets none. */
+export function journeyTurn(place: string, journey: string) {
+  const order = DESTINATION_GROUPS.find((g) => g.slug === place)?.journeys ?? [];
+  const i = order.indexOf(journey);
+  return i < 0 ? order.length : i;
 }
 
 /**

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AvailabilityTag, StatusMark } from '@/components/ui/AvailabilityTag';
+import { StatusMark } from '@/components/ui/AvailabilityTag';
 import { SlideRow } from '@/components/ui/SlideRow';
 import {
   availability,
@@ -36,9 +36,9 @@ const PRIVATE_TRAVEL = { name: 'Private Travel', href: '/experiences/private' };
  * titled once, and the deposit on navy at the foot. It is a real table, so a
  * screen reader gives each text with its status and its row.
  *
- * Where the screen is too narrow for three columns, or a reader's letters too
- * large for it, each status is a card with all three rows (Cards). The styles
- * show one or the other.
+ * A phone shows the same board (the user's note of 29 December 2026): the
+ * statuses slide sideways, the next one showing at the edge, while the rows'
+ * titles and the deposit stay where they are.
  */
 export function AvailabilityGuide() {
   return (
@@ -58,40 +58,49 @@ export function AvailabilityGuide() {
         </div>
 
         <div className="avg-board">
-          <table className="avg-table">
-            <caption className="sr-only">The three availability statuses</caption>
-            <thead>
-              <tr>
-                <td />
-                {STATUSES.map((status) => (
-                  <th key={status} scope="col">
-                    <span className="avg-step">
-                      <Chip status={status} />
-                    </span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {ROWS.map(({ part, title }) => (
-                /* `data-fab-clear`: the floating "Connect with our team" steps
-                   aside rather than cover the links of the last row. */
-                <tr
-                  key={part}
-                  className={`avg-${part}`}
-                  data-fab-clear={part === 'act' ? '' : undefined}
-                >
-                  <th scope="row">{title}</th>
+          <SlideRow className="avg-slide" label="The three statuses">
+            {/* The roles are written out because a phone draws the rows as
+                grids, and a browser may then no longer take them for a table's. */}
+            <table className="avg-table" role="table">
+              <caption className="sr-only">The three availability statuses</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <td role="cell" />
                   {STATUSES.map((status) => (
-                    <td key={status}>
-                      <Words status={status} part={part} />
-                    </td>
+                    <th key={status} scope="col" role="columnheader">
+                      <span className="avg-step">
+                        <span className="avg-chip" data-s={status}>
+                          <StatusMark status={status} />
+                          {availability[status].label}
+                        </span>
+                      </span>
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <Cards />
+              </thead>
+              <tbody role="rowgroup">
+                {ROWS.map(({ part, title }) => (
+                  /* `data-fab-clear`: the floating "Connect with our team" steps
+                     aside rather than cover the links of the last row. */
+                  <tr
+                    key={part}
+                    role="row"
+                    className={`avg-${part}`}
+                    data-fab-clear={part === 'act' ? '' : undefined}
+                  >
+                    <th scope="row" role="rowheader">
+                      {title}
+                    </th>
+                    {STATUSES.map((status) => (
+                      <td key={status} role="cell">
+                        <Words status={status} part={part} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </SlideRow>
           <div className="avg-deposit">
             <p className="avg-dlab">Booking deposit</p>
             <h3>{booking.deposit}</h3>
@@ -101,16 +110,6 @@ export function AvailabilityGuide() {
         </div>
       </div>
     </section>
-  );
-}
-
-/** A status as a journey card shows it on its photograph (collection-card.css). */
-function Chip({ status, hidden }: { status: DepartureStatus; hidden?: boolean }) {
-  return (
-    <span className="avg-chip" data-s={status} aria-hidden={hidden}>
-      <StatusMark status={status} />
-      {availability[status].label}
-    </span>
   );
 }
 
@@ -136,69 +135,5 @@ function Words({ status, part }: { status: DepartureStatus; part: (typeof ROWS)[
         </>
       )}
     </>
-  );
-}
-
-/**
- * The section on a narrow screen, in the client's phone layout of 24 December
- * 2026: where a status is seen, each place with the status on its own line as
- * it looks there; then the three statuses as cards with the table's three
- * rows, which on a phone held upright slide sideways, one at a time.
- */
-function Cards() {
-  return (
-    <div className="avg-cards">
-      <div className="avg-where">
-        <h3 className="avg-k" id="avg-where">
-          Where you’ll see it
-        </h3>
-        <ul role="list" aria-labelledby="avg-where">
-          <li>
-            <b>On each journey</b>
-            <Chip status="booking-now" hidden />
-            <p>
-              A journey shows Guaranteed as soon as one of its dates is guaranteed, and Sold Out
-              only once every date is full.
-            </p>
-          </li>
-          <li>
-            <b>Beside every date</b>
-            {/* As beside a date in a journey's Dates & Prices. */}
-            <span aria-hidden>
-              <AvailabilityTag status="booking-now" />
-            </span>
-            <p>
-              In Dates &amp; Prices, each date shows its own status. Choose Details beside a date to
-              request your place.
-            </p>
-          </li>
-        </ul>
-      </div>
-      <SlideRow className="avg-slides" label="The three statuses">
-        <ol role="list">
-          {STATUSES.map((status) => (
-            <li key={status} data-s={status}>
-              <h3>
-                <AvailabilityTag status={status} />
-              </h3>
-              <dl>
-                {ROWS.map(({ part, title }) => (
-                  <div
-                    key={part}
-                    className={`avg-${part}`}
-                    data-fab-clear={part === 'act' ? '' : undefined}
-                  >
-                    <dt className="avg-k">{title}</dt>
-                    <dd>
-                      <Words status={status} part={part} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          ))}
-        </ol>
-      </SlideRow>
-    </div>
   );
 }

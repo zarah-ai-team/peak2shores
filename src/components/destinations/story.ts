@@ -43,6 +43,13 @@ export type StoryScene = {
   x: number;
   xNarrow: number;
   y: number;
+  /**
+   * The part of the photograph a wide screen keeps to, from its top and to its
+   * foot (fractions of its height), where it reaches further up and down for
+   * the sake of upright screens; `y` is then a place in that part. Absent: all
+   * of it.
+   */
+  frame?: [number, number];
   /** The height in the photograph (a fraction of it) the name's foot is set against: the skyline under it. */
   skyline: number;
   /** How much of the name's height the foreground covers at that line. */
@@ -155,17 +162,21 @@ export const SCENES: Record<string, StoryScene> = {
   // Cape Town, in place of a game drive at sunset (the user's note of 26
   // December 2026). The mountain's top is flat and lies under most of
   // "Southern", so the name is sunk only a little: any deeper, and the E would
-  // be an F. On a phone the mountain stands under "Africa", the lower of its
-  // two lines, with the whole stadium beside it (`xNarrow`).
+  // be an F. The photograph with more sky above it and more sea below, so that
+  // an upright screen, which it fills by its height, shows nearly half its
+  // width and not a third (Marc's note of 29 December 2026): Table Mountain,
+  // Signal Hill and Lion's Head together, the stadium in the middle
+  // (`xNarrow`). A laptop keeps to the photograph as it was taken (`frame`).
   'southern-africa': {
-    src: '/images/drive/south-africa-cape-town-aerial-table-mountain.jpg',
-    cutout: '/images/destinations/southern-africa-land.webp',
+    src: '/images/drive/south-africa-cape-town-table-mountain-tall.jpg',
+    cutout: '/images/destinations/southern-africa-tall-land.webp',
     width: 3840,
-    height: 2158,
+    height: 3086,
     x: 0.5,
-    xNarrow: 0.37,
+    xNarrow: 0.48,
     y: 0.3,
-    skyline: 0.313,
+    frame: [0.175, 0.8743],
+    skyline: 0.394,
     sink: 0.07,
     shade: 0.08,
   },

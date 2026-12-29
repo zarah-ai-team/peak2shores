@@ -220,6 +220,17 @@
 .wy-k2 .wy-ph {
   aspect-ratio: 3 / 2;
 }
+/* Beside it, the two and the space between them are as tall as the one. */
+@media (min-width: 640.02px) {
+  .wy-k2 {
+    aspect-ratio: 3 / 4;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .wy-k2 .wy-ph {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
 
 /* -- The journeys (small group) and the other ways ---------------------- */
 .wy-journeys,
@@ -704,18 +715,17 @@
 }
 
 /* Scrolling past (wide screens): the photographs drift against the page,
-   the larger slower, the smaller faster, so they part from the words. */
+   the larger slower, the smaller faster, so they part from the words. With
+   the words in the middle both sides drift as one, so they stay level. */
 .wy-part .wy-photos .wy-ph:nth-child(1) {
   translate: 0 calc(var(--wy-drift, 0) * -1.25rem);
 }
 .wy-part .wy-photos .wy-ph:nth-child(n + 2) {
   translate: 0 calc(var(--wy-drift, 0) * 2.5rem);
 }
-.wy-mid .wy-left {
-  translate: 0 calc(var(--wy-drift, 0) * -1.75rem);
-}
+.wy-mid .wy-left,
 .wy-mid .wy-right {
-  translate: 0 calc(var(--wy-drift, 0) * 2.75rem);
+  translate: 0 calc(var(--wy-drift, 0) * -1.75rem);
 }
 .wy-part .wy-photos .wy-ph,
 .wy-mid .wy-left,

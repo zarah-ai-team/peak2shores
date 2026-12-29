@@ -542,10 +542,11 @@ export const media = {
   },
   'dest-italy': {
     label: 'Destination · Italy',
-    brief: 'An Italian town, its lanes and its people. Wide.',
-    tone: '#819098',
-    src: '/images/pillar-1.jpg',
-    alt: 'A narrow stone lane in an old Italian town, a few people walking towards the castle gate',
+    brief:
+      'The Experiences page’s opening, for Italy in the menu (Marc’s note of 29 December 2026).',
+    tone: '#527186',
+    src: '/images/drive/italy-amalfi-coast-village-aerial.jpg',
+    alt: 'The village of Atrani on the Amalfi Coast, pastel houses and a domed church above a small beach',
   },
   'dest-switzerland': {
     label: 'Destination · Switzerland',

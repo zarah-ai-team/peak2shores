@@ -7,12 +7,11 @@
  * a line, over three ruled rows titled once at the left; and the booking
  * deposit on navy at its foot, once for them all.
  *
- * The table shows from 45em, which is 720px, or more with a reader's larger
- * letters. Below that each status is a card with the same three rows, and
- * the deposit a navy card after them: on a phone held upright in the client's
- * layout of 24 December 2026, the cards in a row that slides sideways. No
- * guest counts and nothing drawn from them (Marc's review of 9 December
- * 2026). House blues and ink only.
+ * Below 45em, which is 720px, or more with a reader's larger letters, it is
+ * the same board (the user's note of 29 December 2026): each row's title over
+ * its texts, and on a phone the statuses in a row that slides sideways, the
+ * titles standing still. No guest counts and nothing drawn from them (Marc's
+ * review of 9 December 2026). House blues and ink only.
  */
 .avg {
   --ink: #141d24;
@@ -86,15 +85,17 @@
   }
 }
 
-/* -- Shared by the table and the cards ------------------------------------ */
+/* -- The board -------------------------------------------------------------- */
 .avg-board {
+  --cell: clamp(1.125rem, 1.5vw, 1.375rem);
+  --side: clamp(1rem, 2.4vw, 2.25rem);
   margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  /* Invisible on screen; drawn by forced colours, so the board keeps its edge. */
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: var(--color-panel) padding-box;
+  overflow: hidden;
   overflow-wrap: break-word;
-}
-.avg-board :is(dl, dd, ol, ul) {
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 /* A status as a journey card shows it on its photograph (collection-card.css),
    the same for all three: white on navy, its mark the site's own. The caps in
@@ -125,13 +126,17 @@
    (Marc's note of 28 December 2026). What a status means is the line read
    first, by its ink and its weight; what to know and what to do are set as
    text. */
-.avg-means :is(td, dd) {
+.avg-table td {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.avg-table .avg-means td {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.45;
   text-wrap: balance;
 }
-.avg-board :is(.avg-know, .avg-act) :is(td, dd) {
+.avg-table :is(.avg-know, .avg-act) td {
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -156,18 +161,79 @@
   }
 }
 
+/* The first row sets the columns: the rows' titles, then a status each. */
+.avg-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+.avg-table thead td {
+  width: var(--first);
+}
+.avg-table th {
+  font-weight: inherit;
+}
+.avg-table tbody :is(th, td) {
+  padding: var(--cell) var(--side) var(--cell) 0;
+  border-top: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+.avg-table tbody th {
+  padding: 0 0.75rem 0 var(--pad);
+  font-family: var(--sans);
+  font-size: max(var(--type-label), 12px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--color-stone-text);
+}
+/* The line from one status to the next, with its arrow. */
+.avg-step {
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--pad) + 0.125rem);
+}
+.avg-step .avg-chip {
+  padding-inline: clamp(0.625rem, 1.3vw, 1rem);
+  white-space: nowrap;
+}
+.avg-table th:not(:last-child) .avg-step::after {
+  content: '';
+  order: 1;
+  flex: 1;
+  height: 1px;
+  margin-left: clamp(0.375rem, 1vw, 0.875rem);
+  background: var(--color-stone-text);
+}
+.avg-table th:not(:last-child) .avg-step::before {
+  content: '';
+  order: 2;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin: 0 clamp(0.375rem, 1.1vw, 1rem) 0 -0.4375rem;
+  border: solid var(--color-stone-text);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
 /* -- The booking deposit ---------------------------------------------------- */
-/* One for every date, whatever its status, so it is said once. */
+/* One for every date, whatever its status, so it is said once: the board's
+   foot, on the table's columns, its label under the rows' titles, its sentence
+   and its two texts beside it. */
 .avg-deposit {
-  padding: var(--pad);
-  /* Invisible on screen; drawn by forced colours, so the card keeps its edge. */
-  border: 1px solid transparent;
-  border-radius: 1.25rem;
+  display: grid;
+  grid-template-columns: var(--first) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  padding: calc(var(--cell) + 0.25rem) 0;
   background: var(--color-navy);
   color: #fff;
 }
 .avg-deposit .avg-dlab {
   margin: 0;
+  padding: 0 0.75rem 0 var(--pad);
   font-family: var(--sans);
   font-size: max(var(--type-label), 12px);
   font-weight: 600;
@@ -177,297 +243,25 @@
   color: var(--color-acqua);
 }
 .avg-deposit h3 {
-  margin: 0.625rem 0 0;
+  grid-column: 2 / -1;
+  margin: 0;
+  padding-right: var(--side);
   font-family: var(--sans);
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.45;
   text-wrap: balance;
 }
-.avg-deposit p {
-  margin: 0.75rem 0 0;
+.avg-deposit p:not(.avg-dlab) {
+  margin: 0.625rem 0 0;
+  padding-right: var(--side);
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--color-on-dark-body);
   text-wrap: pretty;
 }
-
-/* -- The cards --------------------------------------------------------------- */
-.avg-table {
-  display: none;
-}
-.avg-k {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-stone-text);
-}
-/* Where a status is seen, in a white box with a line round it, the status at
-   the right end of each place's line. */
-.avg-where {
-  padding: 1.1875rem 1.1875rem 1.375rem;
-  border: 1px solid var(--rule);
-  border-radius: 1.0625rem;
-  background: #fff;
-}
-.avg-where li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.375rem 0.5rem;
-  padding-top: 1.125rem;
-}
-.avg-where li + li {
-  margin-top: 1rem;
-  border-top: 1px solid var(--rule);
-}
-.avg-where b {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.75;
-}
-.avg-where .avg-chip {
-  gap: 0.4375rem;
-  padding: 0.4375rem 0.75rem;
-}
-.avg-where p {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-.avg-slides {
-  margin-block: 0.75rem;
-}
-.avg-slides ol {
-  display: grid;
-  gap: 0.75rem;
-}
-.avg-slides li {
-  display: flex;
-  flex-direction: column;
-  padding: min(1.25rem, 6vw);
-  border: 1px solid transparent;
-  border-radius: 1.25rem;
-  background: var(--color-panel);
-}
-.avg-slides h3 {
-  margin: 0;
-  font-size: inherit;
-  line-height: 1;
-}
-.avg-slides h3 .kicker-sm {
-  font-size: min(0.8125rem, 6.4vw);
-}
-.avg-slides dl {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.avg-slides dl > div {
-  margin-top: 1rem;
-}
-.avg-slides dd {
-  max-width: 40rem;
-  margin-top: 0.1875rem;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-.avg-slides .avg-means dd {
-  font-size: 1rem;
-  line-height: 1.45;
-}
-/* What to do stands at the foot of its card, over a line. */
-.avg-slides .avg-act {
-  margin-top: auto;
-}
-.avg-slides .avg-act::before {
-  content: '';
-  display: block;
-  height: 1px;
-  margin: 1rem 0 0.875rem;
-  background: var(--rule);
-}
-/* A finger's full height for the way on, and for the link in the text. */
-.avg-slides .avg-go {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  min-height: 2.75rem;
-  margin-block: -0.375rem -0.25rem;
-  font-size: 0.9375rem;
-}
-@media (pointer: coarse) {
-  .avg-board a:not(.avg-slides .avg-go) {
-    padding-block: 0.8125rem;
-  }
-}
-
-/* -- A phone held upright --------------------------------------------------- */
-/* The three statuses as pale blue cards in a row that slides from edge to edge
-   of the screen, the next one showing at its end. */
-@media (max-width: 600px) and (orientation: portrait) {
-  .avg-head {
-    gap: 1.125rem;
-  }
-  .avg-head h2 {
-    margin-top: 0.4375rem;
-    font-size: min(1.9375rem, 8.8vw);
-  }
-  /* Positioned, so that the words for screen readers alone (absolute, in each
-     status) are cut off at the row's edge with their cards: outside it they
-     made the whole page wider than the screen. */
-  .avg-slides {
-    position: relative;
-    margin: 1.5rem calc(-1 * var(--gut));
-    padding-inline: var(--gut);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gut);
-    scrollbar-width: none;
-  }
-  .avg-slides::-webkit-scrollbar {
-    display: none;
-  }
-  /* As wide as its cards, so the row keeps its room after the last one. The
-     cards share their rows, so each part begins on one line from card to card,
-     as it does in the table. */
-  .avg-slides ol {
-    grid-auto-flow: column;
-    grid-auto-columns: min(77.5vw, 100vw - 2 * var(--gut));
-    gap: 0 0.75rem;
-    width: max-content;
-  }
-  .avg-slides li {
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    scroll-snap-align: start;
-  }
-  .avg-slides dl {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-  }
-  .avg-slides .avg-act {
-    margin-top: 0;
-  }
-}
-
-/* -- The table --------------------------------------------------------------- */
-@media (min-width: 45em) {
-  .avg-cards {
-    display: none;
-  }
-  .avg-board {
-    --cell: clamp(1.125rem, 1.5vw, 1.375rem);
-    --side: clamp(1rem, 2.4vw, 2.25rem);
-    /* Invisible on screen; drawn by forced colours, so the board keeps its edge. */
-    border: 1px solid transparent;
-    border-radius: 1rem;
-    background: var(--color-panel) padding-box;
-    overflow: hidden;
-  }
-  /* The first row sets the columns: the rows' titles, then a status each. */
-  .avg-table {
-    display: table;
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    text-align: left;
-  }
-  .avg-table thead td {
-    width: var(--first);
-  }
-  .avg-table th {
-    font-weight: inherit;
-  }
-  .avg-table tbody :is(th, td) {
-    padding: var(--cell) var(--side) var(--cell) 0;
-    border-top: 1px solid var(--rule);
-    vertical-align: baseline;
-  }
-  .avg-table tbody th {
-    padding: 0 0.75rem 0 var(--pad);
-    font-family: var(--sans);
-    font-size: max(var(--type-label), 12px);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-wrap: balance;
-    color: var(--color-stone-text);
-  }
-  .avg-table td {
-    font-size: 0.9375rem;
-    line-height: 1.55;
-  }
-  .avg-table .avg-means td {
-    font-size: 1rem;
-    line-height: 1.45;
-  }
-  /* The line from one status to the next, with its arrow. */
-  .avg-step {
-    display: flex;
-    align-items: center;
-    padding-block: calc(var(--pad) + 0.125rem);
-  }
-  .avg-step .avg-chip {
-    padding-inline: clamp(0.625rem, 1.3vw, 1rem);
-    white-space: nowrap;
-  }
-  .avg-table th:not(:last-child) .avg-step::after {
-    content: '';
-    order: 1;
-    flex: 1;
-    height: 1px;
-    margin-left: clamp(0.375rem, 1vw, 0.875rem);
-    background: var(--color-stone-text);
-  }
-  .avg-table th:not(:last-child) .avg-step::before {
-    content: '';
-    order: 2;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    margin: 0 clamp(0.375rem, 1.1vw, 1rem) 0 -0.4375rem;
-    border: solid var(--color-stone-text);
-    border-width: 1px 1px 0 0;
-    transform: rotate(45deg);
-  }
-  /* The deposit on the table's columns: its label under the rows' titles, its
-     sentence and its two texts beside it. */
-  .avg-deposit {
-    display: grid;
-    grid-template-columns: var(--first) minmax(0, 1fr) minmax(0, 1fr);
-    align-items: baseline;
-    padding: calc(var(--cell) + 0.25rem) 0;
-    border: 0;
-    border-radius: 0;
-  }
-  .avg-deposit .avg-dlab {
-    padding: 0 0.75rem 0 var(--pad);
-  }
-  .avg-deposit h3 {
-    grid-column: 2 / -1;
-    margin: 0;
-    padding-right: var(--side);
-  }
-  .avg-deposit p:not(.avg-dlab) {
-    margin-top: 0.625rem;
-    padding-right: var(--side);
-    line-height: 1.55;
-  }
-  .avg-deposit h3 + p {
-    grid-column: 2;
-  }
+.avg-deposit h3 + p {
+  grid-column: 2;
 }
 @media (min-width: 60em) {
   .avg-deposit {
@@ -484,11 +278,134 @@
   }
 }
 
+/* To a finger, and on a narrow screen, every link of the board is a 44px
+   target: a layer of its own over the words, so that the keyboard's focus
+   frame stays at them and does not cross the lines above and below. */
+@media (pointer: coarse), screen and (max-width: 44.99em) {
+  .avg-board a {
+    position: relative;
+  }
+  .avg-board a::after {
+    content: '';
+    position: absolute;
+    inset: -0.8125rem 0;
+  }
+}
+
+/* -- The same board on a narrow screen --------------------------------------- */
+/* Without the first column: each row's title stands over its texts. */
+@media screen and (max-width: 44.99em) {
+  .avg-table,
+  .avg-table :is(thead, tbody) {
+    display: block;
+  }
+  .avg-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-left: var(--pad);
+  }
+  .avg-table tbody tr {
+    border-top: 1px solid var(--rule);
+  }
+  /* The empty corner leaves the eye, not the row: a screen reader counts the
+     columns by it. */
+  .avg-table thead td {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .avg-table tbody th {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: var(--cell) 0 0;
+    border: 0;
+  }
+  .avg-table tbody td {
+    padding-top: 0.3125rem;
+    border: 0;
+  }
+  /* The way on has a line of its own, which is taller than its words. */
+  .avg-table .avg-go {
+    display: block;
+    width: fit-content;
+    margin-block: 0.125rem 0.3125rem;
+  }
+  .avg-table .avg-go::after {
+    inset-block: -0.65625rem;
+  }
+  .avg-deposit {
+    display: block;
+    padding: var(--pad);
+  }
+  .avg-deposit .avg-dlab {
+    padding: 0;
+  }
+  .avg-deposit h3 {
+    margin-top: 0.625rem;
+    padding: 0;
+  }
+  .avg-deposit p:not(.avg-dlab) {
+    margin-top: 0.75rem;
+    padding: 0;
+  }
+}
+/* A phone: a status and the beginning of the next one, in a row that slides
+   sideways. The last is as wide as the board, so it too comes to rest at its
+   left edge, under the titles. */
+@media screen and (max-width: 37.49em) {
+  .avg-board {
+    /* Wider than the board's own edge, so nothing of a text is left beside the
+       next one. */
+    --side: calc(var(--pad) + 0.25rem);
+    container-type: inline-size;
+  }
+  /* Positioned, so that the words for screen readers alone (absolute) are cut
+     off at the row's edge and never make the page wider than the screen. */
+  .avg-slide {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .avg-slide::-webkit-scrollbar {
+    display: none;
+  }
+  .avg-slide:focus-visible {
+    outline-offset: -3px;
+  }
+  .avg-table {
+    width: max-content;
+  }
+  .avg-table tr {
+    grid-template-columns: repeat(2, min(17.5rem, 72vw)) calc(100cqi - var(--pad));
+  }
+  .avg-table :is(thead th, td) {
+    scroll-snap-align: start;
+  }
+  .avg-table tbody th {
+    position: sticky;
+    left: var(--pad);
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .avg-head {
+    gap: 1.125rem;
+  }
+  .avg-head h2 {
+    margin-top: 0.4375rem;
+    font-size: min(1.9375rem, 8.8vw);
+  }
+}
+
 /* On paper: the navy under the white words, and the board's pale ground. */
 @media print {
   .avg-board,
   .avg-chip,
-  .avg-slides li,
   .avg-deposit {
     print-color-adjust: exact;
   }

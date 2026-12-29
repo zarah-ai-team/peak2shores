@@ -528,7 +528,9 @@ export const journey: Journey = {
     ],
     /* Marc's four (his review of 26 December 2026), one for each of his four
        pillars. Their pictures are illustrations of the experiences, and the
-       note under the cards says so. */
+       note under the cards says so. They are square, and a phone shows them
+       whole, so that nobody in them is cut off (his notes of 29 December
+       2026). */
     signature: {
       intro:
         'Extraordinary moments that invite us to look beyond China’s iconic landmarks and connect more deeply with its people, traditions and culture.',
@@ -559,6 +561,7 @@ export const journey: Journey = {
         },
       ],
       note: 'Illustrative imagery',
+      square: true,
     },
     /* The Peaks2Shores Difference: the introduction and all six points are
        Marc's for this journey (his review of 26 December 2026), each with the

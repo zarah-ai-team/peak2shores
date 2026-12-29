@@ -10,9 +10,10 @@ the sea cuts into its lower part. This script makes those cut-outs.
     python scripts/destination-cutouts.py italy              # one
     python scripts/destination-cutouts.py --debug=<folder>   # also writes visual checks there
 
-Writes public/images/destinations/<slug>-land.webp: RGBA, the same pixel size as
-the source photograph, so the page can lay both out with the same next/image
-`fill`, object-fit and object-position and they always align. If a source
+Writes public/images/destinations/<slug>-land.webp (or the name the photograph's
+entry gives, `out`): RGBA, the same pixel size as the source photograph, so the
+page can lay both out with the same next/image `fill`, object-fit and
+object-position and they always align. If a source
 photograph is replaced, run this again (and check the skyline numbers it prints
 against `skyline` in SCENES, src/components/destinations/story.ts). The site
 keeps each resized picture for a month by its address (`minimumCacheTTL`,
@@ -64,6 +65,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, 'public', 'images', 'destinations')
 
 # The photographs. All places are fractions of the frame (x, y).
+#   out           the cut-out's own name, once it has replaced an earlier one.
 #   sky, ground   what is certainly sky and certainly ground, as polygons;
 #                 everything between is decided by GrabCut.
 #   sky_sample    where the sky's colors are read from.
@@ -121,23 +123,24 @@ PHOTOS = {
         'veil': (0.1, 0.48, 0.6),
     },
     'southern-africa': {
-        'src': 'public/images/drive/south-africa-cape-town-aerial-table-mountain.jpg',
+        'src': 'public/images/drive/south-africa-cape-town-table-mountain-tall.jpg',
+        'out': 'southern-africa-tall-land',
         # Devil's Peak, Table Mountain, Signal Hill, Lion's Head, and at the
         # right the sea, which is nearly the color of the sky above it: its
         # horizon is held straight by the strips below and above it.
         'trace': [
-            (0, 0.364), (0.054, 0.33), (0.071, 0.3245), (0.079, 0.328), (0.09, 0.3245), (0.0965, 0.3175),
-            (0.1005, 0.3195), (0.107, 0.298), (0.111, 0.295), (0.145, 0.31), (0.16, 0.3285), (0.173, 0.3285),
-            (0.19, 0.3385), (0.208, 0.357), (0.2175, 0.354), (0.2275, 0.342), (0.239, 0.343), (0.249, 0.3165),
-            (0.278, 0.31), (0.289, 0.3155), (0.42, 0.314), (0.4885, 0.3055), (0.4925, 0.329), (0.504, 0.329),
-            (0.51, 0.3355), (0.531, 0.346), (0.5335, 0.365), (0.5395, 0.3685), (0.546, 0.38), (0.5555, 0.3805),
-            (0.5625, 0.39), (0.6135, 0.3625), (0.6345, 0.3635), (0.64, 0.3715), (0.683, 0.384), (0.7055, 0.3445),
-            (0.7165, 0.334), (0.727, 0.351), (0.7355, 0.373), (0.7485, 0.3845), (0.781, 0.404), (0.8135, 0.43),
-            (0.845, 0.4505), (0.872, 0.4585), (1, 0.4585),
+            (0, 0.4295), (0.054, 0.4057), (0.071, 0.4019), (0.079, 0.4043), (0.09, 0.4019), (0.0965, 0.397),
+            (0.1005, 0.3984), (0.107, 0.3834), (0.111, 0.3813), (0.145, 0.3918), (0.16, 0.4047), (0.173, 0.4047),
+            (0.19, 0.4117), (0.208, 0.4246), (0.2175, 0.4225), (0.2275, 0.4141), (0.239, 0.4148), (0.249, 0.3963),
+            (0.278, 0.3918), (0.289, 0.3956), (0.42, 0.3946), (0.4885, 0.3886), (0.4925, 0.405), (0.504, 0.405),
+            (0.51, 0.4096), (0.531, 0.4169), (0.5335, 0.4302), (0.5395, 0.4327), (0.546, 0.4407), (0.5555, 0.4411),
+            (0.5625, 0.4477), (0.6135, 0.4285), (0.6345, 0.4292), (0.64, 0.4348), (0.683, 0.4435), (0.7055, 0.4159),
+            (0.7165, 0.4085), (0.727, 0.4204), (0.7355, 0.4358), (0.7485, 0.4439), (0.781, 0.4575), (0.8135, 0.4757),
+            (0.845, 0.49), (0.872, 0.4956), (1, 0.4956),
         ],
-        'solid': [[(0.87, 0.4598), (1, 0.4598), (1, 0.5), (0.87, 0.5)]],
-        'clear': [[(0.876, 0.44), (1, 0.44), (1, 0.4582), (0.876, 0.4582)]],
-        'veil': (0.08, 0.46, 0.6),
+        'solid': [[(0.87, 0.4965), (1, 0.4965), (1, 0.5246), (0.87, 0.5246)]],
+        'clear': [[(0.876, 0.4827), (1, 0.4827), (1, 0.4954), (0.876, 0.4954)]],
+        'veil': (0.08, 0.4967, 0.5946),
     },
     'china': {
         'src': 'public/images/drive/china-great-wall-watchtower-sunset.jpg',
@@ -467,7 +470,7 @@ def run(slug: str, debug: str | None) -> None:
     rgb = veiled(rgb, *cfg['veil'])
     rgba = np.dstack([cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB), (alpha * 255 + 0.5).astype(np.uint8)])
     os.makedirs(OUT_DIR, exist_ok=True)
-    out = os.path.join(OUT_DIR, f'{slug}-land.webp')
+    out = os.path.join(OUT_DIR, cfg.get('out', f'{slug}-land') + '.webp')
     Image.fromarray(rgba, 'RGBA').save(out, 'WEBP', quality=86, method=6, alpha_quality=100)
     size = os.path.getsize(out)
     lines = {

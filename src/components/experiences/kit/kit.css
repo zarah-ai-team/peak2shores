@@ -460,18 +460,16 @@
 .wk-t-navy .wk-points li::before {
   background: var(--sky);
 }
-/* One photograph, upright. Two: the first the larger, the second a smaller
-   frame beside it, the two standing on one line. */
+/* One photograph, upright, or two of one size side by side. */
 .wk-split-pics {
   display: grid;
   gap: clamp(0.75rem, 1.06vw, 1.25rem);
-  align-items: end;
 }
 .wk-split-pics .wk-pic {
   aspect-ratio: 4 / 5;
 }
 .wk-split-pics.wk-n2 {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .wk-split-pics.wk-n1 {
   max-width: 34rem;
@@ -623,7 +621,9 @@
   }
 }
 /* A rail: a row that scrolls sideways, to the screen's edges, each card
-   stopping in line with the page's margin. */
+   stopping in line with the page's margin. Three fill the page's width on a
+   tablet held upright and four on wider screens, and beyond the margin the
+   edge of the next one shows. */
 .wk-g-rail,
 .wk-gal-list.wk-scrolls {
   grid-template-columns: none;
@@ -642,6 +642,24 @@
 .wk-g-rail::-webkit-scrollbar,
 .wk-gal-list.wk-scrolls::-webkit-scrollbar {
   display: none;
+}
+@media (min-width: 740px) {
+  .wk-g-rail,
+  .wk-gal-list.wk-g-rail.wk-scrolls {
+    --across: 3;
+    --between: clamp(0.875rem, 1.2vw, 1.375rem);
+    grid-auto-columns: calc(
+      (min(100vw - 2 * var(--gut), var(--wrap)) - (var(--across) - 1) * var(--between)) /
+        var(--across)
+    );
+    column-gap: var(--between);
+  }
+}
+@media (min-width: 1000px) {
+  .wk-g-rail,
+  .wk-gal-list.wk-g-rail.wk-scrolls {
+    --across: 4;
+  }
 }
 .wk-g-rail > li,
 .wk-gal-list.wk-scrolls > li {
@@ -671,19 +689,25 @@
   transition:
     background-color 0.3s var(--ease),
     border-color 0.3s var(--ease),
-    color 0.3s var(--ease),
-    opacity 0.3s var(--ease);
+    color 0.3s var(--ease);
 }
 .wk-t-navy .wk-rail-nav button {
   border-color: rgb(255 255 255 / 0.55);
   color: #fff;
 }
-.wk-rail-nav button:disabled {
-  opacity: 0.35;
+/* At the end of the row the arrow and its circle fade, not the button as a
+   whole: the keyboard's focus frame around it stays clear. */
+.wk-rail-nav button[aria-disabled='true'] {
+  border-color: rgb(20 29 36 / 0.11);
+  color: rgb(20 29 36 / 0.35);
   cursor: default;
 }
+.wk-t-navy .wk-rail-nav button[aria-disabled='true'] {
+  border-color: rgb(255 255 255 / 0.19);
+  color: rgb(255 255 255 / 0.35);
+}
 @media (hover: hover) {
-  .wk-rail-nav button:not(:disabled):hover {
+  .wk-rail-nav button[aria-disabled='false']:hover {
     background: var(--color-brand-deep);
     border-color: var(--color-brand-deep);
     color: #fff;
@@ -746,6 +770,21 @@
 }
 .wk-t-navy .wk-dots button[aria-pressed='true']::before {
   background: #fff;
+}
+/* Forced colors (Windows high contrast) take away the fill, which is all a
+   dot is, and an arrow's fading: there both have the reader's own colors. */
+@media (forced-colors: active) {
+  .wk-rail-box .wk-rail-nav button[aria-disabled='true'] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+  .wk-gal-list .wk-dots button::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  .wk-gal-list .wk-dots button[aria-pressed='true']::before {
+    background: Highlight;
+  }
 }
 /* In a row where some cards have dots, the others keep the same space
    under their photograph, so the captions stand level (the space of the
@@ -1029,9 +1068,90 @@
     :is(.wk-j2, .wk-j3) .wk-jgo {
       grid-row: 4;
     }
+    /* Beside a journey in the making, whose pale card has rows of its own, the
+       row of the texts takes whatever height that card needs, so nothing else
+       of a live card moves apart. */
+    :is(.wk-j2, .wk-j3):has(.jup-one) {
+      grid-auto-rows: auto auto auto 1fr auto;
+    }
+    /* And its link stands level with the words of that card's button, half
+       the button's height and the card's inset above the row's foot. */
+    :is(.wk-j2, .wk-j3):has(.jup-one) .wk-jgo {
+      align-self: end;
+      margin-bottom: calc(clamp(1.25rem, 1.5vw, 1.75rem) + var(--pill-h) / 2 - 0.6em);
+    }
+    :is(.wk-j2, .wk-j3) .jup-one {
+      grid-row: 1 / -1;
+    }
   }
 }
-/* One journey: across the page, its words beside its photograph. */
+/* A journey in the making: the pale card it has on the Journeys and the
+   Destinations pages (upcoming-journeys.css), as wide as its place in the
+   list, its photograph the shape of the others'. A live card's photograph
+   and this one's end on one line; their words each keep their own. */
+.wk-jlist .jup-one {
+  --jup-w: min(30rem, calc(100vw - 2 * var(--gut)));
+  height: 100%;
+}
+.wk-jlist .jup-one .jup-pic {
+  aspect-ratio: 16 / 9;
+}
+.wk-j3 .jup-one .jup-pic {
+  aspect-ratio: 4 / 3;
+}
+/* The card's own heading, whichever of the two sheets loads last; and three
+   classes, as `.xp .wk-sec h3` above sets the kit's own titles semibold. */
+.xp .wk-jlist .jup-one h3 {
+  font-size: var(--jup-place);
+  font-weight: 400;
+  line-height: 1.12;
+}
+/* One journey: across the page, its words beside its photograph, half way
+   down and always clear of the label in the corner above them. */
+@media (min-width: 640.02px) {
+  .wk-j1 .jup-one {
+    --jup-to: 90deg;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: minmax(4rem, 1fr) repeat(4, auto) 1fr;
+  }
+  /* 3:2, or taller where the words beside it run longer. */
+  .wk-j1 .jup-one .jup-pic {
+    grid-row: 1 / -1;
+    align-self: stretch;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+  .wk-j1 .jup-one > :is(h3, .jup-name, .jup-line, .jup-go) {
+    grid-column: 2;
+  }
+  .wk-j1 .jup-one > h3 {
+    grid-row: 2;
+  }
+  .wk-j1 .jup-one > .jup-name {
+    grid-row: 3;
+  }
+  .wk-j1 .jup-one > .jup-line {
+    grid-row: 4;
+  }
+  .wk-j1 .jup-one > h3 + .jup-line {
+    grid-row: 3 / span 2;
+  }
+  .wk-j1 .jup-one > .jup-go {
+    grid-row: 5;
+  }
+}
+/* Across a whole page its words are a step larger, as a live card's are. */
+@media (min-width: 900px) {
+  .wk-j1 .jup-one {
+    --jup-place: clamp(1.75rem, 2.2vw, 2.5rem);
+    --jup-title: 1.1875rem;
+    --jup-pad: clamp(1.5rem, 2.4vw, 2.75rem);
+  }
+  .wk-j1 .jup-one .jup-line {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+}
 .wk-j1 .wk-jcard {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(1.5rem, 4vw, 4.5rem);
@@ -1170,6 +1290,79 @@
     margin-top: 0;
   }
 }
+/* Over a photograph (`photo`): it runs from edge to edge behind the band. The
+   words stand in the middle of it, under a navy that deepens towards them and
+   towards the foot, where it goes over into the footer's own ground; on a
+   laptop its two sides stay clear. */
+.wk-cta-ph {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(38rem, 50vw, 54rem);
+  background: var(--color-navy-deep);
+}
+.wk-cta-ph .wk-cta-in {
+  position: relative;
+  width: 100%;
+}
+@media (min-width: 900.02px) {
+  /* Two lines on a small laptop and a tablet too, as on wider screens. Two
+     classes: experiences.css resets every h2's margin with one. */
+  .wk-cta.wk-cta-ph h2 {
+    max-width: 14em;
+    margin-inline: auto;
+  }
+  /* Even lines, one block with the heading. */
+  .wk-cta-ph .wk-p {
+    text-wrap: balance;
+  }
+}
+.wk-cta-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.wk-cta-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* The oval behind the words in small steps, so that it has no edge in the
+     sky, and in a blue with less green than the navy, which would turn the
+     yellow of the sunset olive. */
+  background:
+    linear-gradient(180deg, rgb(10 34 50 / 0) 66%, rgb(10 34 50)),
+    radial-gradient(
+      ellipse 38rem 36rem at 50% 46%,
+      rgb(20 24 44 / 0.74),
+      rgb(20 24 44 / 0.72) 36%,
+      rgb(20 24 44 / 0.61) 54%,
+      rgb(20 24 44 / 0.38) 72%,
+      rgb(20 24 44 / 0.14) 88%,
+      rgb(20 24 44 / 0)
+    );
+}
+/* A tablet upright and a phone: the photograph first, the words under it,
+   where it has gone over into the navy, as the Experiences page closes. */
+@media (max-width: 900px) {
+  .wk-cta-ph {
+    --high: min(92vw, 30rem);
+    display: block;
+    min-height: 0;
+    padding-top: var(--high);
+  }
+  .wk-cta-view {
+    bottom: auto;
+    height: calc(var(--high) + 5rem);
+  }
+  .wk-cta-view::after {
+    background: linear-gradient(
+      180deg,
+      rgb(10 34 50 / 0) 46%,
+      rgb(10 34 50 / 0.74) 80%,
+      rgb(10 34 50)
+    );
+  }
+}
 
 /* -- Narrower screens ----------------------------------------------------- */
 @media (max-width: 939px) {
@@ -1186,11 +1379,8 @@
   .wk-beside .wk-split-copy .wk-p {
     max-width: 42rem;
   }
-  /* Under the words the photographs keep to a modest width, so the section
-     stays short. */
-  .wk-split-pics.wk-n2 {
-    max-width: 40rem;
-  }
+  /* Under the words two photographs fill the page's width; one keeps to a
+     modest width, so the section stays short. */
   .wk-split-pics.wk-n1,
   .wk-flip .wk-split-pics.wk-n1 {
     justify-self: start;
@@ -1204,8 +1394,6 @@
       'left right';
     gap: clamp(1.75rem, 4vw, 2.5rem) clamp(0.75rem, 1.06vw, 1.25rem);
     align-items: start;
-    max-width: 40rem;
-    margin-inline: auto;
   }
   .wk-side .wk-pic,
   .wk-right.wk-k2 {
@@ -1358,6 +1546,7 @@
   /* One card under another: the photograph is the card's first half, 4:3 in
      every list, so it is seen before the words are read. */
   .wk-jlist .wk-jcard .wk-pic,
+  .wk-jlist .jup-one .jup-pic,
   .wk-feat-list .wk-feat .wk-pic,
   .wk-gal-list.wk-s-landscape .wk-pic {
     aspect-ratio: 4 / 3;
@@ -1397,7 +1586,7 @@
   }
   /* Four squares have no words to read: they stand all in sight, as the
      journey pages' photographs do (jy-top.css), one across the page, two side
-     by side, one across. */
+     by side, one across; or all of one size, two to a row (`wk-even`). */
   .wk-gal-list.wk-g-four.wk-s-square {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: row;
@@ -1408,10 +1597,10 @@
     padding: 0;
     overflow: visible;
   }
-  .wk-g-four.wk-s-square > li:is(:first-child, :last-child) {
+  .wk-g-four.wk-s-square:not(.wk-even) > li:is(:first-child, :last-child) {
     grid-column: 1 / -1;
   }
-  .wk-g-four.wk-s-square > li:is(:first-child, :last-child) .wk-pic {
+  .wk-g-four.wk-s-square:not(.wk-even) > li:is(:first-child, :last-child) .wk-pic {
     aspect-ratio: 4 / 3;
   }
   .wk-g-rail,
@@ -1541,9 +1730,37 @@
     scroll-behavior: auto;
   }
 }
-/* On paper every part is there, whether or not it was scrolled to, and the
-   closing panel keeps its navy ground, so its white words can be read. */
+/* On paper every part is there, whether or not it was scrolled to: a rail's
+   cards stand in rows, four across, and its arrows and dots stay on screen.
+   Neither a gallery's card nor a pair of photographs is cut by the end of a
+   sheet, and a label stays with its heading. The closing panel keeps its navy
+   ground, so its white words can be read. */
 @media print {
+  .wk-gal-list:is(.wk-g-rail, .wk-scrolls) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row;
+    width: auto;
+    margin-left: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .wk-gal-list > li,
+  .wk-split-pics,
+  .wk-jlist > li {
+    break-inside: avoid;
+  }
+  .wy .lab {
+    break-after: avoid;
+  }
+  .wk-gal-list:is(.wk-g-rail, .wk-scrolls) > li:nth-child(n + 5) {
+    margin-top: 1.5rem;
+  }
+  .wk-rail-nav {
+    display: none;
+  }
+  .wk-dots {
+    visibility: hidden;
+  }
   .wk-cta {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;

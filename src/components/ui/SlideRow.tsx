@@ -8,8 +8,8 @@ import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from
  * focus while it slides, so the arrow keys move it in every browser, and is
  * no stop for the Tab key where there is nothing to move, or where the row
  * runs by itself and only a phone may move it (Our Story's strip of guests).
- * A link on a card reached with the Tab key brings its card to the row's
- * start; a tap moves nothing. With `bar`, a line under the row fills card by
+ * A link on a card (or in a table's column) reached with the Tab key brings it
+ * to the row's start; a tap moves nothing. With `bar`, a line under the row fills card by
  * card as the row goes on, as under the homepage's ways to travel.
  */
 export function SlideRow({
@@ -63,7 +63,7 @@ export function SlideRow({
       tabIndex={slides ? 0 : undefined}
       onFocus={({ target, currentTarget }) => {
         if (target === currentTarget || !target.matches(':focus-visible')) return;
-        target.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'start' });
+        target.closest('li, td')?.scrollIntoView({ block: 'nearest', inline: 'start' });
       }}
     >
       {children}

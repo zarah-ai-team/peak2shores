@@ -1,22 +1,46 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { WayReveal } from '@/components/experiences/WayReveal';
 import { CLOSING } from '@/lib/data/ways/shared';
 import type { WayCtaSection } from '@/lib/data/ways/types';
 import { site } from '@/lib/site';
 import { turn } from './parts';
+import { coverSizes, type FrameStep } from './sizes';
+
+/** The photograph's frame on screen (kit.css): the whole band, or its upper part. */
+const BAND: FrameStep[] = [
+  ['(min-width: 901px)', '100vw', 3 / 2],
+  ['(min-width: 641px)', '100vw', 1.35],
+  [null, '100vw', 0.9],
+];
 
 /**
  * The closing band, the same on every kit page: on navy, centred, the label,
  * the headline, two short paragraphs, the page's own button, then "Connect
  * with Our Team" (a link to the team's form) standing over the telephone
- * number and the email address, which come from site.ts.
+ * number and the email address, which come from site.ts. Where the page has a
+ * photograph for it (`photo`), the band stands over that, on a laptop with the
+ * words in the middle of it.
  *
  * `data-fab-away`: the floating "Connect with our team" steps aside while
  * the band is on screen, as it does for the footer below it.
  */
 export function WayCta({ section }: { section: WayCtaSection }) {
+  const { photo } = section;
   return (
-    <WayReveal className="wk-cta" labelledBy="wk-cta-title">
+    <WayReveal className={photo ? 'wk-cta wk-cta-ph' : 'wk-cta'} labelledBy="wk-cta-title">
+      {photo && (
+        <div className="wk-cta-view" data-no-settle>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes={coverSizes(photo.src, BAND)}
+            className="fill photo-grade"
+            style={photo.pos ? { objectPosition: photo.pos } : undefined}
+          />
+        </div>
+      )}
       <div className="wk-cta-in" data-fab-away data-no-settle data-tone="dark" data-ends-dark>
         <p className="lab wk-r" style={turn(0)}>
           {section.label ?? CLOSING.label}

@@ -376,12 +376,15 @@ export type JourneyFlyer = {
    * Sicily, 27 Nov 2026): what sets it apart from a conventional tour. An
    * item's `pillar` draws that pillar's symbol beside it. `note` is one small
    * line under the cards, about their pictures: "Illustrative imagery", where
-   * they are illustrations and not photographs.
+   * they are illustrations and not photographs. `square`: the pictures are
+   * square ones with people up to their edges, and are shown whole wherever
+   * the others would stand upright.
    */
   signature?: {
     intro?: string;
     items: { title: string; text: string; media: MediaKey; pillar?: JourneyPillar }[];
     note?: string;
+    square?: boolean;
   };
   /**
    * "The Peaks2Shores Difference": what sets the journey apart, as short

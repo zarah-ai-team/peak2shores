@@ -136,7 +136,7 @@ photography of a partner hotel that we are licensed to use.
 | `dep-mallorca` | Departures · Mallorca, Beyond the Coast | A bright bay with boats at anchor and palms. Small landscape crop. | stock · Unsplash · Unsplash License |
 | `dep-cape` | Departures · The Cape, Unhurried | The Twelve Apostles above the Atlantic shore. Small landscape crop. | stock · Unsplash · Unsplash License |
 | `destinations-hero` | Destinations · where mountains meet water | A lake below the Alps, wide — mountains and water in one frame. | ✅ brand asset (final) |
-| `dest-italy` | Destination · Italy | An Italian town, its lanes and its people. Wide. | ✅ brand asset (final) |
+| `dest-italy` | Destination · Italy | The Experiences page’s opening, for Italy in the menu (Marc’s note of 29 December 2026). | ✅ brand asset (final) |
 | `dest-switzerland` | Destination · Switzerland | A Swiss lake beneath cliffs. Upright. | ✅ brand asset (final) |
 | `dest-spain` | Destination · Spain | The Mallorcan coast at the end of the day. Wide. | ✅ brand asset (final) |
 | `dest-south-africa` | Destination · South Africa | The Cape from Table Mountain. Upright. | ✅ brand asset (final) |

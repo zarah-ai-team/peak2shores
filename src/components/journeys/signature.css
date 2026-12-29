@@ -339,6 +339,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Square pictures with people up to their edges (`square`: China Reimagined's
+   four) are shown whole wherever the others stand upright, so that nobody in
+   them is cut off (Marc's notes of 29 December 2026). On a phone each card is
+   a little wider for it, the next one still showing at the screen's edge. */
+@media (max-width: 1100px), (min-width: 1600px) {
+  .jy.sig[data-square] .sig-card .ph {
+    aspect-ratio: 1 / 1;
+  }
+}
+@media (max-width: 600px) {
+  .jy.sig[data-square] .sig-row {
+    grid-auto-columns: 89%;
+  }
+}
 /* A phone held sideways: two cards across the short screen, so a whole card
    fits in it. */
 @media (max-width: 1100px) and (orientation: landscape) and (max-height: 500px) {

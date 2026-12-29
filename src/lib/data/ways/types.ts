@@ -150,6 +150,11 @@ export type WayGallerySection = SectionBase & {
   layout: 'two' | 'three' | 'four' | 'grid' | 'rail';
   /** The frame of every photograph. Without one: upright, or landscape for `two` and `grid`. */
   shape?: 'upright' | 'landscape' | 'square';
+  /**
+   * Four squares keep one size on a phone too, two to a row. Without it they
+   * stand one across the page, two side by side, one across.
+   */
+  even?: boolean;
   items: WayGalleryItem[];
   /** A line under the photographs. */
   closing?: string;
@@ -220,9 +225,7 @@ export type WaySoonJourney = {
    * other page says of that journey (the client's note, Safari review para 366).
    */
   slug: string;
-  /** "Coming Soon" unless given. */
-  tag?: string;
-  /** Printed after the tag: "Coming Soon · Kenya & Tanzania". */
+  /** The place it goes to, the card's heading; without one its title is. */
   place?: string;
   title?: string;
   line?: string;
@@ -269,7 +272,7 @@ export type WayMoreSection = {
   title?: string;
 };
 
-/** The closing band on navy. */
+/** The closing band on navy, over a photograph where the page has one for it. */
 export type WayCtaSection = {
   kind: 'cta';
   /** "Let’s create something extraordinary" unless given. */
@@ -278,6 +281,12 @@ export type WayCtaSection = {
   title?: string;
   body: string[];
   button: WayLink;
+  /**
+   * From edge to edge behind the words, under a navy shade; on a phone and an
+   * upright tablet it stands above them. An evening photograph serves it
+   * best: white words are read on it.
+   */
+  photo?: WayPhoto;
 };
 
 export type WaySection =

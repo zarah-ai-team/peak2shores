@@ -1859,6 +1859,11 @@ html.lenis {
   .cp {
     display: none !important;
   }
+  /* The page's own menu stands at its place, not where it stuck on screen,
+     over the text. */
+  [data-journey-tabs] {
+    position: static;
+  }
   main *,
   [data-rail] * {
     animation: none !important;

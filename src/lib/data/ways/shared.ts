@@ -21,7 +21,6 @@ export const SIGNATURE_JOURNEYS = {
   label: 'Our Signature Journeys',
   button: { label: 'Explore Our Signature Journeys', href: '/journeys' } satisfies WayLink,
   /** On a journey in the making. */
-  soonTag: 'Coming Soon',
   soonButton: { label: 'Register Your Interest', href: PRIVATE_TRAVEL_HREF } satisfies WayLink,
   /** On a journey of the catalog. */
   explore: 'Explore the Journey',

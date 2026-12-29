@@ -3,14 +3,13 @@ import Link from 'next/link';
 import '@/components/home/home.css';
 import '@/components/destinations/destinations.css';
 import { PlaceStory } from '@/components/destinations/PlaceStory';
-import { SoonCards, type SoonCard } from '@/components/destinations/SoonCards';
-import { coverSizes, type FrameStep } from '@/components/experiences/kit/sizes';
 import {
   SCENES,
   type StoryPhoto,
   type StoryPlace,
   type StoryScene,
 } from '@/components/destinations/story';
+import { UpcomingCards } from '@/components/journeys/UpcomingCards';
 import { journeyBookingTag } from '@/components/pages/journeyStatus';
 import { placesToCome } from '@/lib/comingPlaces';
 import {
@@ -20,9 +19,8 @@ import {
   type Destination,
   type Journey,
 } from '@/lib/content';
-import type { HorizonJourney } from '@/lib/data/copy';
 import { journeyRank } from '@/lib/data/flipbook';
-import { destinationGroupOf, destinationRank } from '@/lib/destinationGroups';
+import { destinationGroupOf, destinationRank, journeyTurn } from '@/lib/destinationGroups';
 import { preloadNameFont } from '@/lib/fontPreloads';
 import { toCollectionCard } from '@/lib/journeyCards';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
@@ -50,11 +48,12 @@ export const revalidate = 3600;
  *    the first country on the first screen (the owner's note of 18 Nov 2026).
  *    "See details" opens each one's journeys, a card to each.
  * 2. More to come: an opening in Marc's words (his review of 26 December
- *    2026), then the destinations of the journeys in the making as a row of
- *    cards (the user's note of 10 December 2026: the story for the
- *    destinations open now, cards with movement for those to come), each with
- *    "Coming soon" on its photograph and "Notify me", a small pop-up that asks
- *    for an email (SoonCards).
+ *    2026), then the destinations of the journeys in the making as cards (the
+ *    user's note of 10 December 2026: the story for the destinations open now,
+ *    cards for those to come). They are Upcoming Journeys' own cards from the
+ *    Journeys page, with its last tile, "Have another destination in mind?"
+ *    (the user's and Marc's notes of 29 December 2026: one look for every
+ *    journey still to come; UpcomingCards).
  *
  * Then a closing invitation over a photograph. Every fact comes from the
  * catalog or from `horizon` (lib/data/copy.ts): a destination opens for
@@ -67,7 +66,7 @@ export default async function DestinationsPage() {
   preloadNameFont();
   const [places, journeys] = await Promise.all([getDestinations(), getJourneys()]);
   const open = openPlaces(places).map((place) => storyPlace(place, journeys));
-  const coming = placesToCome(journeys, places).map(soonCard);
+  const coming = placesToCome(journeys, places);
   const closing = getMedia('dest-private');
 
   return (
@@ -100,7 +99,9 @@ export default async function DestinationsPage() {
                 extraordinary journeys.
               </p>
             </div>
-            <SoonCards places={coming} />
+            {/* Each card keeps its place's address
+                (/destinations#kenya-tanzania, from the Private Travel page). */}
+            <UpcomingCards places={coming} anchors />
           </section>
         </>
       )}
@@ -188,12 +189,14 @@ function openPlaces(catalog: Destination[]): OpenPlace[] {
     .sort((a, b) => rank(a.slug) - rank(b.slug))
     .map((place) => ({
       ...place,
-      // The country's own journeys first, then the ones it shares with another
-      // (Italy opens on Italy Uncovered, not on Lucerne to Milan), each in
-      // Marc's order, as on the Journeys page.
+      // In the country's own order where it has one (Italy's, in
+      // DESTINATION_GROUPS); else its own journeys first, then the ones it
+      // shares with another, each in Marc's order, as on the Journeys page.
       journeys: [...place.journeys].sort(
         (a, b) =>
-          Number(shared(a)) - Number(shared(b)) || journeyRank(a.slug) - journeyRank(b.slug),
+          journeyTurn(place.slug, a.slug) - journeyTurn(place.slug, b.slug) ||
+          Number(shared(a)) - Number(shared(b)) ||
+          journeyRank(a.slug) - journeyRank(b.slug),
       ),
     }));
 }
@@ -299,32 +302,5 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
     scene,
     journeys,
     ...(place.aliases.length ? { aliases: place.aliases } : {}),
-  };
-}
-
-/**
- * A card's photograph at each screen width (destinations.css, `.dz-sc`), above
- * its words: a quarter of the row on a laptop (380px once the row reaches its
- * 100rem measure), a third on the narrowest, half a tablet's, about
- * three-quarters of a phone's, where the row is swiped sideways. A square, 4:3
- * on a tablet.
- */
-const SOON_FRAME: FrameStep[] = [
-  ['(min-width: 1700px)', '380px', 1],
-  ['(min-width: 1240px)', '22.4vw', 1],
-  ['(min-width: 1100px)', '30vw', 1],
-  ['(min-width: 641px)', '46vw', 4 / 3],
-  [null, '76vw', 1],
-];
-
-/** A destination still to come (`horizon`): its name, its journey's name once it has one, its line and its photograph. */
-function soonCard(place: HorizonJourney): SoonCard {
-  return {
-    slug: place.slug,
-    place: place.place,
-    title: place.title,
-    line: place.line,
-    photo: { src: place.photo.src, alt: place.photo.alt, pos: place.photo.pos },
-    sizes: coverSizes(place.photo.src, SOON_FRAME),
   };
 }

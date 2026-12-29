@@ -21,15 +21,17 @@ export const smallGroup: WayPage = {
         'Expert local guides who bring each destination to life',
         'Private transfers, carefully coordinated throughout',
       ],
+      // The group in Lucerne stands second, in a wide frame: the first is
+      // upright and would cut off the guests at both ends.
       photos: [
-        {
-          src: '/images/drive/switzerland-guests-lucerne-chapel-bridge.jpg',
-          alt: 'A group of guests by the Chapel Bridge and Water Tower in Lucerne',
-        },
         {
           src: '/images/drive/switzerland-guests-matterhorn-selfie.jpg',
           alt: 'Four guests smiling in front of the Matterhorn above Zermatt',
           pos: '50% 40%',
+        },
+        {
+          src: '/images/drive/switzerland-guests-lucerne-chapel-bridge.jpg',
+          alt: 'A group of guests by the Chapel Bridge and Water Tower in Lucerne',
         },
         {
           src: '/images/home/xp-taste.jpg',

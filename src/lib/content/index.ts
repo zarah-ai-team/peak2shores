@@ -29,7 +29,12 @@ import { getMedia, media, type MediaKey } from '../media';
 import { isLive, isNew, journeyLabel, rankRelated, toSummary } from '../journeys';
 import { pageMetadata, jsonLd } from '../seo';
 import { journeyRank } from '../data/flipbook';
-import { destinationGroupOf, destinationRank, placesLabel } from '../destinationGroups';
+import {
+  destinationGroupOf,
+  destinationRank,
+  journeyTurn,
+  placesLabel,
+} from '../destinationGroups';
 import { ways } from '../data/home';
 import { source } from './source';
 import type {
@@ -368,9 +373,10 @@ export async function getSiteMenu(opts?: ContentQueryOptions): Promise<SiteMenu>
       slug: place.slug,
       href: `/destinations#${place.slug}`,
       country: place.country,
-      journeys: inOrder(place.journeys.filter((journey) => journey.status !== 'past')).map(
-        (journey) => shortName(journey.title),
-      ),
+      // A country's own order of them where it has one, as on the page it opens.
+      journeys: inOrder(place.journeys.filter((journey) => journey.status !== 'past'))
+        .sort((a, b) => journeyTurn(place.slug, a.slug) - journeyTurn(place.slug, b.slug))
+        .map((journey) => shortName(journey.title)),
       photo: menuPhoto(place.media),
     })),
     ways: ways.map((way) => ({

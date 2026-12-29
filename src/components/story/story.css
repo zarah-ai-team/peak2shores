@@ -164,19 +164,12 @@
 .st-portrait .st-pic {
   aspect-ratio: 4 / 5;
 }
-/* A little closer than the frame asks, from the foot: without the lamps on
-   the wall and under the ceiling, which the frame would cut through. */
-.st-portrait img {
-  object-position: 100% 50%;
-  scale: 1.12;
-  transform-origin: 80% 96%;
-}
 .st-portrait figcaption {
   position: absolute;
   inset: auto 0 0;
   padding: 2.5rem 1.125rem 1rem;
   border-radius: 0 0 var(--round) var(--round);
-  /* Deep enough under the letters for white on the pale tabletop. */
+  /* Deep enough under the letters for white on the pale sand. */
   background: linear-gradient(0deg, rgb(8 20 28 / 0.84), rgb(8 20 28 / 0.64) 46%, rgb(8 20 28 / 0));
   font-family: var(--sans);
   font-size: var(--type-label);
@@ -505,28 +498,16 @@
 
 /* -- Narrower screens ------------------------------------------------------ */
 /* A tablet, or a phone held sideways: the words are taller than a photograph
-   beside them, so the portrait fills their height and Marc on the deck stands
-   full length; the two paragraphs about the name share the row under its
+   beside them, so Marc on the deck stands full length, while the portrait
+   keeps its shape, for the tower on the beach to stay whole, and stands
+   midway beside them; the two paragraphs about the name share the row under its
    headline; and each principle's photograph stands above its words. What
    stands in the left half ends 1.25rem short of it, so the right half starts
    on its line and there is still air between the two. */
 @media (max-width: 899px) {
-  .st-founder {
-    align-items: stretch;
-  }
-  /* As tall as his story, up to a point: beside much larger text the frame
-     would close in on his face. */
   .st-portrait {
     grid-column: 1 / 7;
-    max-height: 105vw;
     padding-right: 1.25rem;
-  }
-  .st-portrait .st-pic {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  .st-portrait img {
-    object-position: 52% 50%;
   }
   .st-portrait figcaption {
     right: 1.25rem;
@@ -594,16 +575,6 @@
   .st-deck {
     grid-column: 1 / -1;
     padding: 0;
-  }
-  .st-portrait {
-    max-height: none;
-  }
-  .st-portrait .st-pic {
-    height: auto;
-    aspect-ratio: 4 / 5;
-  }
-  .st-portrait img {
-    object-position: 100% 50%;
   }
   .st-portrait figcaption {
     right: 0;

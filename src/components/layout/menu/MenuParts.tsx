@@ -324,13 +324,17 @@ export function ChapterContent({
                 kicker={count > 0 ? `${count} ${count === 1 ? 'journey' : 'journeys'}` : undefined}
                 title={place.country}
                 // Each journey's name stays whole: the line breaks between
-                // names, never inside one.
+                // names, never inside one, and a dot closes its line, never
+                // opens the next.
                 line={
                   count > 0
                     ? place.journeys.map((name, n) => (
                         <Fragment key={name}>
-                          {n > 0 && ' · '}
-                          <span className="menu-nowrap">{name}</span>
+                          {n > 0 && ' '}
+                          <span className="menu-nowrap">
+                            {name}
+                            {n < count - 1 && '\u00a0·'}
+                          </span>
                         </Fragment>
                       ))
                     : undefined

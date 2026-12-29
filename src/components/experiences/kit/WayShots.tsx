@@ -23,10 +23,13 @@ import type { WayPhoto } from '@/lib/data/ways/types';
  */
 export function WayShots({
   photos,
+  label,
   sizes,
   swipe = true,
 }: {
   photos: WayPhoto[];
+  /** What they show, for a screen reader, which meets several sliders on a page: "Lake Como". */
+  label?: string;
   /** Each photograph's `sizes`, in the same order (sizes.ts: each file has its own shape). */
   sizes: string[];
   /** Off inside a rail, where a sideways swipe moves the rail. */
@@ -93,7 +96,12 @@ export function WayShots({
         ))}
       </span>
       {/* `data-fab-clear`: "Connect with our team" steps aside for the dots. */}
-      <span className="wk-dots" role="group" aria-label="Photographs" data-fab-clear>
+      <span
+        className="wk-dots"
+        role="group"
+        aria-label={label ? `Photographs: ${label}` : 'Photographs'}
+        data-fab-clear
+      >
         {photos.map((photo, i) => (
           <button
             key={photo.src}

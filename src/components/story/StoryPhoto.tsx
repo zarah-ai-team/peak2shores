@@ -13,30 +13,36 @@ export type StoryPicture = {
 export type FramedPicture = StoryPicture & { shape: number };
 
 /**
- * A photograph in its frame. The frame's shape comes from where it stands
- * (story.css), and the photograph covers it: one wider in shape than its
- * frame is drawn as tall as the frame, so wider than it, and the file asked
- * for has to be as wide as it is drawn. `frame` gives the frame's width and
- * shape at each screen width.
+ * The `sizes` of a photograph that covers its frame: one wider in shape than
+ * its frame is drawn as tall as the frame, so wider than it, and the file
+ * asked for has to be as wide as it is drawn. `frame` gives the frame's width
+ * and shape at each screen width.
  */
+export function framedSizes({ shape }: FramedPicture, frame: readonly FrameStep[]): string {
+  return frame
+    .map(([media, width, ratio]) => {
+      const drawn = `calc(${width} * ${Math.max(1, shape / ratio).toFixed(2)})`;
+      return media ? `${media} ${drawn}` : drawn;
+    })
+    .join(', ');
+}
+
+/** A photograph in its frame, whose shape comes from where it stands (story.css). */
 export function StoryPhoto({
-  photo: { src, alt, pos, shape },
+  photo,
   frame,
 }: {
   photo: FramedPicture;
   frame: readonly FrameStep[];
 }) {
-  const sizes = frame.map(([media, width, ratio]) => {
-    const drawn = `calc(${width} * ${Math.max(1, shape / ratio).toFixed(2)})`;
-    return media ? `${media} ${drawn}` : drawn;
-  });
+  const { src, alt, pos } = photo;
   return (
     <span className="st-pic">
       <Image
         src={src}
         alt={alt}
         fill
-        sizes={sizes.join(', ')}
+        sizes={framedSizes(photo, frame)}
         className="fill photo-grade"
         style={pos ? { objectPosition: pos } : undefined}
       />

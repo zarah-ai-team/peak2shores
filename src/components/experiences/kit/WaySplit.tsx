@@ -6,23 +6,21 @@ import type { FrameStep } from './sizes';
 /*
  * The frames on screen (kit.css), at each screen width: their width and
  * their shape. `between`: a side is a third of the row less the words'
- * share, 3:4, under 940px wide one of two 4:5 frames side by side within
- * 40rem; two photographs on the right share one side's frame, one above the
+ * share, 3:4, under 940px wide one of two 4:5 frames side by side across the
+ * page; two photographs on the right share one side's frame, one above the
  * other, each about 3:2 (8:5 under 940px). `beside`: one photograph, 4:5, up
- * to 34rem (26rem from 940px down, 24rem on a phone); two, 4:5, the first
- * the larger, under 940px within 40rem.
+ * to 34rem (26rem from 940px down, 24rem on a phone); two, 4:5, of one
+ * size, side by side across the page under 940px.
  */
 const SIDE: FrameStep[] = [
   ['(min-width: 1100px)', '400px', 3 / 4],
   ['(min-width: 940px)', '28vw', 3 / 4],
-  ['(min-width: 700px)', '320px', 4 / 5],
-  [null, '50vw', 4 / 5],
+  [null, '47vw', 4 / 5],
 ];
 const PAIR: FrameStep[] = [
   ['(min-width: 1100px)', '400px', 3 / 2],
   ['(min-width: 940px)', '28vw', 3 / 2],
-  ['(min-width: 700px)', '320px', 8 / 5],
-  [null, '50vw', 8 / 5],
+  [null, '47vw', 8 / 5],
 ];
 const ONE: FrameStep[] = [
   ['(min-width: 940px)', '560px', 4 / 5],
@@ -30,23 +28,16 @@ const ONE: FrameStep[] = [
   ['(min-width: 424px)', '384px', 4 / 5],
   [null, '92vw', 4 / 5],
 ];
-const FIRST: FrameStep[] = [
-  ['(min-width: 1100px)', '420px', 4 / 5],
-  ['(min-width: 940px)', '29vw', 4 / 5],
-  ['(min-width: 687px)', '350px', 4 / 5],
-  [null, '52vw', 4 / 5],
-];
-const SECOND: FrameStep[] = [
-  ['(min-width: 1100px)', '310px', 4 / 5],
-  ['(min-width: 940px)', '23vw', 4 / 5],
-  ['(min-width: 687px)', '280px', 4 / 5],
-  [null, '42vw', 4 / 5],
+const TWO: FrameStep[] = [
+  ['(min-width: 1100px)', '360px', 4 / 5],
+  ['(min-width: 940px)', '26vw', 4 / 5],
+  [null, '47vw', 4 / 5],
 ];
 
 /**
  * Words beside photographs. `beside`: the words on one side, one or two
- * upright photographs on the other (the first the larger, the second a
- * smaller frame beside it), the sides swapped by `flip`. `between`: the words
+ * upright photographs on the other (two of one size, side by side: the user's
+ * note of 29 December 2026), the sides swapped by `flip`. `between`: the words
  * in the middle, an upright photograph on the left and one or two on the
  * right. Every photograph stands in a frame of its own; none overlaps.
  */
@@ -115,11 +106,11 @@ export function WaySplit({ section, n }: { section: WaySplitSection; n: number }
       >
         {copy}
         <div className={`wk-split-pics wk-n${photos.length}`}>
-          {photos.map((photo, i) => (
+          {photos.map((photo) => (
             <WayPicture
               key={photo.src}
               photo={photo}
-              frame={photos.length === 1 ? ONE : i === 0 ? FIRST : SECOND}
+              frame={photos.length === 1 ? ONE : TWO}
               className="wk-r"
             />
           ))}

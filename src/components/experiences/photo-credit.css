@@ -1,0 +1,41 @@
+/* The photographs' owners, in one line under the last of them (never on a
+   photograph: the client's rule of 13 December 2026), on the footer's own
+   ground and in line with its column. One pixel of its navy reaches over the
+   seam above it and the one below: where a seam falls between two screen dots
+   (a laptop at 125% or 150%), the light page behind could show through as a
+   thin line. */
+.hc .photo-credit {
+  position: relative;
+  margin: 0;
+  padding: 1.125rem max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter)));
+  background: var(--color-navy-deep);
+  box-shadow:
+    0 -1px 0 var(--color-navy-deep),
+    0 1px 0 var(--color-navy-deep);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-on-dark-muted);
+}
+.hc .photo-credit a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+@media (hover: hover) {
+  .hc .photo-credit a:hover {
+    color: #fff;
+  }
+}
+.hc .photo-credit a:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 0.2rem;
+}
+/* On a phone it answers a finger over 44px; the line looks the same. */
+@media (max-width: 640px) {
+  .hc .photo-credit a {
+    display: inline-block;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+}

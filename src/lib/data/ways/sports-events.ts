@@ -1,11 +1,11 @@
 /**
  * Sports & Events (/experiences/sports-events), after the client's review of
- * 21 December 2026: a curated collection rather than a directory, in the
- * order his review numbers it. The opening; the introduction; the six
- * features; three collections of six (sport, celebrations, music and the
- * arts); the featured events (features.ts, the Grand Prix linked with the
- * Cruises page's own); beyond the event; the three steps; the other ways;
- * the closing band.
+ * 21 December 2026: a curated collection rather than a directory. The
+ * opening; the introduction; right after it, at the top of the page, the
+ * featured events (his note of 29 December 2026; features.ts, the Grand Prix
+ * linked with the Cruises page's own); the six features; three collections of
+ * six (sport, celebrations, music and the arts); beyond the event; the three
+ * steps; the other ways; the closing band.
  *
  * The words are the client's own. The three collections stay evergreen, with
  * no date and no price (his section 6): what has a date is a featured event.
@@ -32,8 +32,8 @@ export const sportsEvents: WayPage = {
     label: HERO_LABEL,
     subtitle:
       'Iconic events, extraordinary settings and unforgettable moments — discover the world through the experiences you are most passionate about.',
-    // To the first collection, further down this page.
-    button: { label: 'Explore the Possibilities', href: '#iconic-sporting-events' },
+    // To the featured events, the first the page has to show.
+    button: { label: 'Explore the Possibilities', href: '#featured-experiences' },
     place: 'top',
     shade: 'deep',
   },
@@ -47,6 +47,20 @@ export const sportsEvents: WayPage = {
         'At Peaks2Shores, we believe these moments can become the inspiration for truly exceptional journeys.',
         'Combining carefully selected event experiences with exceptional hospitality, authentic local discoveries and thoughtfully curated travel arrangements, we bring you closer to the experiences you have always dreamed of.',
       ],
+    },
+    {
+      // The events themselves live in features.ts: one entry each, listed here
+      // by id, so an event is added, replaced or removed there alone.
+      kind: 'features',
+      id: 'featured-experiences',
+      tone: 'navy',
+      layout: 'rows',
+      label: 'Featured experiences',
+      title: 'Extraordinary occasions. Unforgettable journeys.',
+      body: [
+        'Discover a selection of upcoming events and extraordinary occasions that we are particularly excited to share with you. Each offers a wonderful opportunity to create a truly memorable journey around something you love.',
+      ],
+      items: ['monaco-grand-prix-experiences', 'andrea-bocelli-tuscany', 'oktoberfest-munich'],
     },
     {
       kind: 'difference',
@@ -304,24 +318,11 @@ export const sportsEvents: WayPage = {
       button: { label: 'Discover Musical & Cultural Experiences', href: PRIVATE_TRAVEL_HREF },
     },
     {
-      // The events themselves live in features.ts: one entry each, listed here
-      // by id, so an event is added, replaced or removed there alone.
-      kind: 'features',
-      id: 'featured-experiences',
-      tone: 'navy',
-      layout: 'rows',
-      label: 'Featured experiences',
-      title: 'Extraordinary occasions. Unforgettable journeys.',
-      body: [
-        'Discover a selection of upcoming events and extraordinary occasions that we are particularly excited to share with you. Each offers a wonderful opportunity to create a truly memorable journey around something you love.',
-      ],
-      items: ['monaco-grand-prix-experiences', 'andrea-bocelli-tuscany', 'oktoberfest-munich'],
-    },
-    {
       // In place of "Everything around the event" (section 10): how the whole
       // journey is raised, not a list of services. Titles alone under them.
       kind: 'gallery',
       layout: 'four',
+      tone: 'navy',
       label: 'Beyond the event',
       title: 'The occasion is only the beginning.',
       body: [

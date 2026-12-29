@@ -457,10 +457,12 @@ html[data-nav-open] {
 .menu-nowrap {
   white-space: nowrap;
 }
-/* On a phone a name too long for the column (La Dolce Vita in Southern
+/* On a phone a name still starts on a line of its own where the one before it
+   leaves no room; one too long for the column (La Dolce Vita in Southern
    Italy) wraps rather than run under the arrow or off the screen. */
 @media (max-width: 420px) {
   .menu-nowrap {
+    display: inline-block;
     white-space: normal;
   }
 }

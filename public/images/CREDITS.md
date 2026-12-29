@@ -9,12 +9,12 @@ calm light, no crowds, the right destination) and its provenance read from the
 source page itself. None of it was shot for Peaks2Shores; see
 `PHOTOGRAPHY-BRIEF.md` for what a commissioned shoot should replace first.
 
-- **127** frames from Unsplash under the
+- **150** frames from Unsplash under the
   [Unsplash License](https://unsplash.com/license): free for commercial use, no
   attribution required (credited here and on `/credits` anyway). The licence
   does not allow selling the photos unaltered or compiling them into a
   competing image service.
-- **7** frames and films from Pexels under the
+- **8** frames and films from Pexels under the
   [Pexels License](https://www.pexels.com/license/) (credited here and on
   `/credits`).
 - **16** frames remain from Wikimedia Commons.
@@ -100,6 +100,7 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `home-reel-italy` | video/home/reel-amalfi-coast.mp4 | [Pexels](https://www.pexels.com/video/drone-footage-of-the-amalfi-coast-12315324/) | Boris Ivas | Pexels License |
 | `home-reel-safari` | video/home/reel-safari-giraffes.mp4 | [Pexels](https://www.pexels.com/video/giraffe-s-standing-on-a-grass-field-5214180/) | Taryn Elliott | Pexels License |
 | `home-way-cruises` | home-way-cruises.jpg | [Unsplash](https://unsplash.com/photos/a-boat-speeds-through-crystal-blue-waters-C0iBeLnhuLU) | Héctor Mavare | Unsplash License |
+| `home-way-sports-monaco-race-start` | home/way-sports-monaco-race-start.jpg | [Unsplash](https://unsplash.com/photos/formula-one-race-cars-navigate-a-tight-track-gUtBDHvG_Pk) | Wyatt Simpson | Unsplash License |
 | `home-way-villas` | home/way-villas-sunset-pool.jpg | [Pexels](https://www.pexels.com/photo/luxury-villa-with-private-pool-and-sea-view-24807132/) | Ahmet ÇÖTÜR | Pexels License |
 | `home-way-villas-serengeti` | home/way-villas-serengeti-pool.jpg | [Unsplash](https://unsplash.com/photos/a-pool-with-a-patio-and-chairs-Ti9XCg6QOn4) | Uzuri Safaris Tanzania | Unsplash License |
 | `hotel-1` | hotel-1.jpg | [Unsplash](https://unsplash.com/photos/coastal-town-buildings-overlooking-a-vibrant-blue-sea-with-boats-GasM0nsuews) | Rafael Peier | Unsplash License |
@@ -186,6 +187,29 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `tr-2` | tr-2.jpg | [Unsplash](https://unsplash.com/photos/snow-capped-mountains-reflected-in-lake-o75824r-9HE) | Martin Leitgeb | Unsplash License |
 | `tr-3` | tr-3.jpg | [Unsplash](https://unsplash.com/photos/green-trees-on-brown-mountain-near-body-of-water-during-daytime-kJ2_a03Bp-M) | Henrique Ferreira | Unsplash License |
 | `tr-4` | tr-4.jpg | [Unsplash](https://unsplash.com/photos/silhouette-of-palm-trees-near-body-of-water-during-sunset-FQjUaIMQF3Q) | Denys Kostyuchenko | Unsplash License |
+| `villas-alps-chalet-interior` | villas/alps-chalet-interior.jpg | [Unsplash](https://unsplash.com/photos/luxurious-wooden-chalet-interior-with-dining-and-living-areas-gdhAPf_kZ14) | Valentin DUCRETTET | Unsplash License |
+| `villas-alps-courchevel-chalet` | villas/alps-courchevel-chalet.jpg | [Unsplash](https://unsplash.com/photos/a-ski-lift-is-in-the-sky-above-a-building-9uqZZFTp-Lc) | Rayyân | Unsplash License |
+| `villas-amalfi-positano-terrace` | villas/amalfi-positano-terrace.jpg | [Unsplash](https://unsplash.com/photos/terrace-with-table-overlooking-blue-sea-1zg85gkTEQI) | Jonathan Phelps | Unsplash License |
+| `villas-amalfi-positano-villa-terrace` | villas/amalfi-positano-villa-terrace.jpg | [Unsplash](https://unsplash.com/photos/terrace-overlooking-the-blue-ocean-with-lounge-chairs-iP6f8RUZIfo) | Vlada Biloboroda | Unsplash License |
+| `villas-como-boathouse` | villas/como-boathouse.jpg | [Unsplash](https://unsplash.com/photos/a-house-with-a-gate-in-the-middle-of-a-body-of-water-wpVdMXXp-B8) | Benjamin Chambon | Unsplash License |
+| `villas-como-ossuccio-villa` | villas/como-ossuccio-villa.jpg | [Unsplash](https://unsplash.com/photos/a-house-on-a-hill-by-a-body-of-water-fix8XASpE44) | Steffen Lemmerzahl | Unsplash License |
+| `villas-como-wooden-boats` | villas/como-wooden-boats.jpg | [Unsplash](https://unsplash.com/photos/a-couple-of-boats-that-are-sitting-in-the-water-mehjH3z5mIs) | Anto Grossolano | Unsplash License |
+| `villas-day-afternoon-long-pool` | villas/day-afternoon-long-pool.jpg | [Unsplash](https://unsplash.com/photos/blue-swimming-pool-near-green-grass-field-during-daytime-BgF2siDdWZI) | Bernard Hermant | Unsplash License |
+| `villas-day-coffee-terrace` | villas/day-coffee-terrace.jpg | [Unsplash](https://unsplash.com/photos/a-table-with-a-plate-of-croissants-and-a-cup-of-coffee-on-3XF2O71bRBI) | Konrad Hofmann | Unsplash License |
+| `villas-day-evening-candle` | villas/day-evening-candle.jpg | [Unsplash](https://unsplash.com/photos/champagne-flute-on-table-Rlq8BdhBYp4) | Mel Maldonado-Turner | Unsplash License |
+| `villas-day-lunch-olive-trees` | villas/day-lunch-olive-trees.jpg | [Unsplash](https://unsplash.com/photos/a-table-and-chairs-under-a-tree-frGS4Vfu8lo) | Natasha Meyer | Unsplash License |
+| `villas-ibiza-villa-pine-hill` | villas/ibiza-villa-pine-hill.jpg | [Unsplash](https://unsplash.com/photos/white-house-nestled-on-a-tree-covered-hillside-s9SDoSftFf4) | Mario Dominguez | Unsplash License |
+| `villas-ibiza-white-courtyard` | villas/ibiza-white-courtyard.jpg | [Unsplash](https://unsplash.com/photos/a-white-house-with-a-glass-table-in-front-of-it-MIhhtzH4Xw0) | Rawness Grow | Unsplash License |
+| `villas-ibiza-white-villa-pool` | villas/ibiza-white-villa-pool.jpg | [Unsplash](https://unsplash.com/photos/a-couple-of-lounge-chairs-sitting-next-to-a-swimming-pool-7XMl6DyEyGk) | Rawness Grow | Unsplash License |
+| `villas-mallorca-cliff-villa` | villas/mallorca-cliff-villa.jpg | [Unsplash](https://unsplash.com/photos/luxury-modern-home-overlooks-the-ocean-dtTlZ4DwjgA) | Tim Schmidbauer | Unsplash License |
+| `villas-mallorca-golden-hour-pool` | villas/mallorca-golden-hour-pool.jpg | [Unsplash](https://unsplash.com/photos/swimming-pool-4Ysx7HlgLJw) | Eve Ji | Unsplash License |
+| `villas-riviera-saint-paul-garden` | villas/riviera-saint-paul-garden.jpg | [Unsplash](https://unsplash.com/photos/a-beautiful-garden-overlooking-a-town-and-hills-at-sunset-Nj84jbDw4Q0) | Rich Martello | Unsplash License |
+| `villas-sicily-lemon-courtyard` | villas/sicily-lemon-courtyard.jpg | [Unsplash](https://unsplash.com/photos/a-lemon-tree-stands-in-a-courtyard-setting-diAStUhYDdw) | Sara Abilova | Unsplash License |
+| `villas-sicily-lemon-tree-pool` | villas/sicily-lemon-tree-pool.jpg | [Unsplash](https://unsplash.com/photos/lemon-tree-thrives-between-lounge-chairs-near-a-pool-AqZ8RYPaRg4) | Sara Abilova | Unsplash License |
+| `villas-sunset-modern-villa-pool` | villas/sunset-modern-villa-pool.jpg | [Pexels](https://www.pexels.com/photo/luxury-oceanview-villa-with-infinity-pool-at-sunset-31817160/) | Ahmet ÇÖTÜR | Pexels License |
+| `villas-tuscany-castelfalfi-farmhouse` | villas/tuscany-castelfalfi-farmhouse.jpg | [Unsplash](https://unsplash.com/photos/brown-and-white-concrete-house-near-green-trees-under-blue-sky-during-daytime-lbZG3-qm2ac) | Moira Nazzari | Unsplash License |
+| `villas-tuscany-pienza-pool` | villas/tuscany-pienza-pool.jpg | [Unsplash](https://unsplash.com/photos/a-pool-surrounded-by-a-lush-green-hillside-o6kjBmYeV34) | Meg von Haartman | Unsplash License |
+| `villas-umbria-assisi-window-pool` | villas/umbria-assisi-window-pool.jpg | [Unsplash](https://unsplash.com/photos/open-window-view-of-a-swimming-pool-and-tuscan-landscape-qdJCZrRT9Xo) | Alessandro Guarino | Unsplash License |
 
 ## Hotel photographs
 
@@ -194,7 +218,8 @@ data in `src/lib/data/hotels/<hotel>.ts`) show each hotel's own photographs,
 from its media library or its official website (or its group's official image
 server), resized to at most 2560px wide and saved under
 `public/images/hotels/<hotel>/` (one card photograph under
-`public/images/drive/`). `/credits` and the table below credit each as the
+`public/images/drive/`, and two on the Private Villas page under
+`public/images/villas/`). `/credits` and the table below credit each as the
 hotel gives it; the pop-up prints one line for them all, "Photos © [Hotel
 name]". `credits.json` links each to a public page of the hotel (its media
 page or its website, never a library's private share link) and records the
@@ -441,6 +466,7 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-victoria-isabella-05` | hotels/victoria-isabella/05-dining-room.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-victoria-isabella-06` | hotels/victoria-isabella/06-ship-on-the-river.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
 | `hotel-victoria-isabella-07` | hotels/victoria-isabella/07-cabin-with-balcony.jpg | [victoriacruises.com](https://www.victoriacruises.com/) | Victoria Isabella |
+| `hotel-villa-aminta-stresa-00` | villas/lake-maggiore-villa-aminta.jpg | [villa-aminta.it](https://www.villa-aminta.it/) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-01` | hotels/villa-aminta-stresa/01-villa-and-isola-bella.jpg | [villa-aminta.it](https://www.villa-aminta.it/) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-02` | hotels/villa-aminta-stresa/02-junior-suite-lake-view.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/luxury-hotel-rooms-lake-maggiore-view/junior-suite-lake-view) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-03` | hotels/villa-aminta-stresa/03-veranda.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
@@ -452,6 +478,7 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-villa-aminta-stresa-09` | hotels/villa-aminta-stresa/09-liz-taylor-suite.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-10` | hotels/villa-aminta-stresa/10-le-isole-terrace.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
 | `hotel-villa-aminta-stresa-11` | hotels/villa-aminta-stresa/11-grotta-aminta-spa.jpg | [villa-aminta.it](https://www.villa-aminta.it/en/gallery-lake-maggiore-luxury-resorts) | Villa e Palazzo Aminta |
+| `hotel-villa-athena-agrigento-00` | villas/sicily-villa-athena-temple.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/location-in-agrigento) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-01` | hotels/villa-athena-agrigento/01-villa-and-temple-of-concordia.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/location-in-agrigento) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-02` | hotels/villa-athena-agrigento/02-villa-suite.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/rooms-suites-temple-view-agrigento/villa-suite) | Villa Athena Resort |
 | `hotel-villa-athena-agrigento-03` | hotels/villa-athena-agrigento/03-terrazza-degli-dei.jpg | [hotelvillaathena.it](https://www.hotelvillaathena.it/en/terrazza-degli-dei-restaurant-agrigento) | Villa Athena Resort |
@@ -472,6 +499,7 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-waldorf-astoria-shanghai-07` | hotels/waldorf-astoria-shanghai/07-breakfast-restaurant.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-waldorf-astoria-shanghai-08` | hotels/waldorf-astoria-shanghai/08-spa-treatment-room.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-waldorf-astoria-shanghai-09` | hotels/waldorf-astoria-shanghai/09-heritage-building-at-dusk.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
+| `hotel-waldorf-astoria-shanghai-10` | hotels/waldorf-astoria-shanghai/10-historic-building-and-tower.jpg | [hilton.com](https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/) | Waldorf Astoria Shanghai on the Bund |
 | `hotel-wyndham-grand-yichang-01` | hotels/wyndham-grand-yichang/01-hotel-tower-above-the-yangtze.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
 | `hotel-wyndham-grand-yichang-02` | hotels/wyndham-grand-yichang/02-lobby-reception.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
 | `hotel-wyndham-grand-yichang-03` | hotels/wyndham-grand-yichang/03-lobby-lounge-at-dusk.jpg | [wyndhamhotels.com](https://www.wyndhamhotels.com/wyndham-grand/yichang-china/wyndham-grand-yichang-riverside/overview) | Wyndham Grand Yichang Riverside |
@@ -498,6 +526,7 @@ on a photograph, and no credit may suggest a sponsorship or an endorsement.
 | Slot | File | Source | Credit |
 | --- | --- | --- | --- |
 | `venue-amalfi-paper-museum-01` | drive/italy-amalfi-paper-museum-stampers.jpg | [museodellacarta.it](https://www.museodellacarta.it/) | Museo della Carta di Amalfi - Cartiera Medievale del XIII secolo |
+| `venue-chateau-doex-balloons-01` | drive/switzerland-chateau-doex-balloons-winter-valley.jpg | [festivaldeballons.ch](https://www.festivaldeballons.ch/) | Yanak Lopez |
 | `venue-dubrovnik-cable-car-01` | drive/croatia-dubrovnik-cable-car-old-town-lokrum.jpg | [dubrovnikcablecar.com](https://www.dubrovnikcablecar.com/press-corner/) | Dubrovnik Cable Car |
 | `venue-gold-restaurant-01` | drive/south-africa-cape-town-gold-restaurant-guests-drumming.jpg | [goldrestaurant.co.za](https://www.goldrestaurant.co.za/) | GOLD Restaurant |
 | `venue-jungfrau-railways-01` | drive/switzerland-lauterbrunnen-valley-staubbach-falls.jpg | [dam.jungfrau.ch](https://dam.jungfrau.ch/en) | © Jungfrau Railways |

@@ -321,9 +321,11 @@ export const cruises: WayPage = {
     },
     {
       // Label "Our Signature Journeys" and the button "Explore Our Signature
-      // Journeys" come from shared.ts. Once the Egypt journey has its page,
-      // `journey: '<its slug>'` on the entry below lets the catalog's own card
-      // take its place, so the two never differ (para 157).
+      // Journeys" come from shared.ts. The Egypt journey's name is the one it
+      // has among the upcoming journeys (copy.ts); its place, line and
+      // photograph are this page's own. Once that list names its page
+      // (`journey`), the catalog's own card takes its place here as well, so
+      // the two never differ (para 157).
       kind: 'journeys',
       title: 'Extraordinary voyages, beautifully shared.',
       body: [
@@ -331,8 +333,8 @@ export const cruises: WayPage = {
       ],
       soon: [
         {
-          slug: 'egypt-nile',
-          title: 'Egypt & the Nile',
+          slug: 'egypt',
+          place: 'Egypt & the Nile',
           line: 'Discover the extraordinary legacy of ancient Egypt, combining iconic cultural treasures, authentic encounters and exceptional hospitality with an elegant voyage along the legendary Nile.',
           photo: {
             src: '/images/drive/egypt-temple-columns-guest.jpg',

@@ -20,9 +20,11 @@ const SIDEWAYS = '(orientation: landscape) and (max-height: 500px) and (max-widt
  * screen in a row swiped sideways. A photograph wider in shape than its frame
  * is drawn wider than the frame, and `coverSizes` asks for that width, so a
  * wide photograph in an upright frame stays sharp and an upright one is not
- * sent a file twice as wide as it is drawn.
+ * sent a file twice as wide as it is drawn. Square pictures (`square`) are
+ * shown whole where four would stand upright, on a phone in a slightly wider
+ * card.
  */
-const framesFor = (n: number): FrameStep[] =>
+const framesFor = (n: number, square = false): FrameStep[] =>
   n === 3
     ? [
         [SIDEWAYS, '44vw', 4 / 5],
@@ -33,11 +35,11 @@ const framesFor = (n: number): FrameStep[] =>
     : n === 4
       ? [
           [SIDEWAYS, '44vw', 3 / 2],
-          ['(max-width: 600px)', '82vw', 4 / 5],
-          ['(max-width: 1100px) and (orientation: portrait)', '45vw', 4 / 5],
+          ['(max-width: 600px)', '82vw', square ? 1 : 4 / 5],
+          ['(max-width: 1100px) and (orientation: portrait)', '45vw', square ? 1 : 4 / 5],
           ['(max-width: 1100px)', '45vw', 1],
           ['(max-width: 1599px)', '46vw', 3 / 2],
-          [null, '23vw', 4 / 5],
+          [null, '23vw', square ? 1 : 4 / 5],
         ]
       : n === 2
         ? [
@@ -75,10 +77,16 @@ export function JySignature({ signature }: { signature: NonNullable<JourneyFlyer
   const items = signature.items.map((x) => ({ ...x, m: getMedia(x.media) }));
   if (items.length === 0) return null;
   const dev = process.env.NODE_ENV !== 'production';
-  const frames = framesFor(items.length);
+  const frames = framesFor(items.length, signature.square);
 
   return (
-    <section className="jy sig" id="signature" aria-labelledby="sig-h" data-n={items.length}>
+    <section
+      className="jy sig"
+      id="signature"
+      aria-labelledby="sig-h"
+      data-n={items.length}
+      data-square={signature.square ? '' : undefined}
+    >
       <div className="sig-head">
         <p className="lab">Peaks2Shores signature</p>
         <h2 id="sig-h">Signature Experiences</h2>

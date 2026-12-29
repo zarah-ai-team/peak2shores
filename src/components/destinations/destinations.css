@@ -241,6 +241,29 @@ html[data-dz-open] .dz-scroll {
     object-position: calc(var(--dz-pxn) * 100%) calc(var(--dz-py) * 100%);
   }
 }
+/* A photograph that reaches further up and down than a wide screen shows
+   (`frame`, story.ts): there it is placed by the part it keeps to, and never
+   so that it leaves the stage uncovered. An upright screen shows its whole
+   height. */
+.dz-place[data-framed] {
+  --dz-top: clamp(
+    calc(var(--dz-h) - var(--dz-dh)),
+    calc(
+      (var(--dz-h) - (var(--dz-f1) - var(--dz-f0)) * var(--dz-dh)) * var(--dz-py) - var(--dz-f0) *
+        var(--dz-dh)
+    ),
+    0px
+  );
+  --dz-sky-y: calc(var(--dz-top) + var(--dz-dh) * var(--dz-sky));
+}
+.dz-place[data-framed] .dz-img {
+  object-position: calc(var(--dz-px) * 100%) var(--dz-top);
+}
+@media (max-aspect-ratio: 1/1) {
+  .dz-place[data-framed] .dz-img {
+    object-position: calc(var(--dz-pxn) * 100%) var(--dz-top);
+  }
+}
 /* The darkening the details open over: deepest under the column of words. */
 .dz-dim {
   position: absolute;
@@ -991,331 +1014,13 @@ html[data-dz-open] .dz-scroll {
   margin-top: 1em;
 }
 
-/* -- 03 More to come: the cards (SoonCards) -------------------------------- */
-/* Four across on a laptop, two by two on a tablet, a row swiped sideways on
-   a phone. Each card is its photograph, whole, with "Coming soon" on a pill at
-   its top, going over into the card's deep blue where the words begin: the
-   place's name in the serif, its journey in small capitals, its line, and
-   "Notify me" (its link covers the card). Their own class, `.dz-sc`: the open
-   places' journey cards above are `.dz-card`, untouched.
-   Each of these begins on one line across the cards (Marc's note of 28
-   December 2026): the photographs have one shape, a place keeps to one line,
-   a journey's name takes two, and "Notify me" stands at the foot. Laid over
-   the photograph, as they were on a laptop, the words began at another height
-   on every card, and lines as long as these would have hidden most of it. */
-.dz-soon {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 1.6vw, 1.75rem);
-  max-width: 100rem;
-  margin: clamp(3rem, 5vw, 4.5rem) auto 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-/* A card's width is what its place's name is sized by (cqi, below). */
-.dz-soon > li {
-  container-type: inline-size;
-  display: grid;
-  min-width: 0;
-}
-.dz-sc {
-  /* The photograph's shape. */
-  --pic: 1;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border-radius: 1rem;
-  background: rgb(10 34 50);
-  color: #fff;
-  transition:
-    transform 0.6s var(--ease),
-    box-shadow 0.6s var(--ease);
-}
-/* The words begin a step above its foot, where it has gone over into the card. */
-.dz-sc .pic {
-  position: relative;
-  z-index: -2;
-  flex: none;
-  display: block;
-  aspect-ratio: var(--pic);
-  margin-bottom: -3.5rem;
-  overflow: hidden;
-  border-radius: 1rem 1rem 0 0;
-  -webkit-mask-image: linear-gradient(0deg, transparent 2px, #000 6px);
-  mask-image: linear-gradient(0deg, transparent 2px, #000 6px);
-}
-.dz-sc .pic img {
-  transition: scale 1.4s var(--ease);
-}
-/* Its shade, over into the card's own colour at the foot; the photograph's box
-   is let go just before it ends (the mask above), so no line of it shows there
-   on a scaled screen or as the card rises. */
-.dz-sc .pic::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgb(10 34 50 / 0.42) 0%, rgb(10 34 50 / 0) 24%),
-    linear-gradient(0deg, rgb(10 34 50) 2%, rgb(10 34 50 / 0.8) 16%, rgb(10 34 50 / 0) 46%);
-}
-.dz-sc .chip {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.4375rem 0.8125rem 0.4375rem 0.6875rem;
-  border-radius: 999px;
-  background: rgb(10 34 50 / 0.55);
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #fff;
-}
-.dz-sc .chip i {
-  position: relative;
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 50%;
-  background: var(--sky);
-}
-.dz-sc .body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(1.25rem, 1.6vw, 1.75rem);
-}
-/* By the card's width, so that the longest place, "Australia & New Zealand",
-   keeps to one line on every screen. */
-.dz-sc h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: var(--title-weight);
-  font-size: clamp(1.25rem, 7.4cqi, 1.75rem);
-  line-height: 1.05;
-  text-wrap: balance;
-}
-/* In two even lines on every card. */
-.dz-sc .jt {
-  max-width: 19em;
-  min-height: 3em;
-  margin: 0.75rem 0 0;
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 500;
-  letter-spacing: var(--caps-ls);
-  line-height: 1.5;
-  text-transform: uppercase;
-  text-wrap: balance;
-  color: var(--sky);
-}
-.dz-sc .ln {
-  margin: 0.5rem 0 0;
-  font-family: var(--sans);
-  font-weight: 300;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: rgb(255 255 255 / 0.86);
-  text-wrap: pretty;
-}
-.dz-sc .go {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin-top: auto;
-  padding-top: 1.125rem;
-  font-family: var(--sans);
-  font-size: var(--type-label);
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #fff;
-  text-decoration: none;
-}
-/* The link covers the card (the words sit in the card's flow, so the card is
-   the nearest box placed for it), and the whole card answers a click or a
-   tap. */
-.dz-sc .go::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-.dz-sc .go span {
-  display: inline-block;
-  transition: transform 0.5s var(--ease);
-}
-/* The ring for keyboard focus only (a click focuses the link too). */
-.dz-sc:has(.go:focus-visible) {
-  outline: 2px solid var(--brand);
-  outline-offset: 3px;
-}
-.dz-sc .go:focus-visible {
-  outline: none;
-}
-@media (hover: hover) {
-  .dz-sc:hover {
-    transform: translateY(-0.375rem);
-    box-shadow: 0 1.5rem 2.5rem -1.25rem rgb(14 47 66 / 0.45);
-  }
-  .dz-sc:hover .pic img {
-    scale: 1.06;
-  }
-  .dz-sc:hover .go span {
-    transform: translateX(0.3125rem);
-  }
-}
-
-/* Moving: the dot beside "Coming soon" sends out a slow ring, and the cards
-   pop up from below one after another (SoonCards marks the row `wait`, then
-   `in`): each card whole, its photograph and words together, rising from
-   its foot and growing to its size with a slight spring, as the cards come
-   in on the way pages (the user's note of 11 December 2026). */
-@media (prefers-reduced-motion: no-preference) {
-  .dz-sc .chip i::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--sky);
-    animation: dz-ping 2.4s var(--ease) infinite;
-  }
-  .dz-soon[data-anim] > li {
-    transform-origin: 50% 100%;
-    transition:
-      opacity 0.6s var(--ease),
-      translate 1s cubic-bezier(0.34, 1.32, 0.64, 1),
-      scale 1s cubic-bezier(0.34, 1.32, 0.64, 1);
-    transition-delay: calc(var(--i, 0) * 0.13s);
-  }
-  .dz-soon[data-anim='wait'] > li {
-    opacity: 0;
-    translate: 0 4rem;
-    scale: 0.9;
-  }
-}
-@keyframes dz-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  70%,
-  100% {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-/* On paper every card is there, whether or not it was scrolled to. */
-@media print {
-  .dz-soon[data-anim] > li {
-    opacity: 1;
-    translate: none;
-    scale: none;
-  }
-}
-
-/* A tablet: two by two, the photographs a little less tall. */
-@media (max-width: 1099.98px) {
-  .dz-soon {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .dz-sc {
-    --pic: 4 / 3;
-  }
-}
-/* However many cards there are, each keeps a quarter of the row on a laptop
-   and a half on an upright tablet, as when there were four, and a row that is
-   not full stands centred under the heading. The narrowest laptops have three
-   across: a quarter there is too narrow for the words. A phone keeps its
-   swiped row below. */
-@media (min-width: 640.02px) {
-  .dz-soon {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .dz-soon > li {
-    flex: 0 0 calc((100% - 3 * clamp(1rem, 1.6vw, 1.75rem)) / 4);
-  }
-  /* Room for the longest text on every card, six lines on a narrow one down to
-     three on a wide one, so that one row is as tall as the next. */
-  .dz-sc .ln {
-    min-height: 7.5em;
-  }
-  @container (max-width: 21.75rem) {
-    .dz-sc .ln {
-      min-height: 9em;
-    }
-  }
-  @container (min-width: 26rem) {
-    .dz-sc .ln {
-      min-height: 6em;
-    }
-  }
-  @container (min-width: 29rem) {
-    .dz-sc .ln {
-      min-height: 4.5em;
-    }
-  }
-}
-@media (min-width: 640.02px) and (max-width: 1239.98px) {
-  .dz-soon > li {
-    flex-basis: calc((100% - 2 * clamp(1rem, 1.6vw, 1.75rem)) / 3);
-  }
-}
-@media (min-width: 640.02px) and (max-width: 1099.98px) {
-  .dz-soon > li {
-    flex-basis: calc((100% - clamp(1rem, 1.6vw, 1.75rem)) / 2);
-  }
-}
-/* A phone: one row, swiped sideways, the next card showing at the edge. The
-   row's own padding leaves room for a card's focus ring. */
-@media (max-width: 640px) {
-  .dz-next {
-    padding-inline: 0;
-  }
-  .dz-next-in {
-    padding-inline: var(--gut);
-  }
-  .dz-soon {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    gap: 0.875rem;
-    overflow-x: auto;
-    /* Not a vertical scroller while the cards rise into place. */
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gut);
-    margin-top: calc(clamp(3rem, 5vw, 4.5rem) - 0.5rem);
-    /* Room at the foot for a card's rise, given back below, so the row
-       does not cut a card off as it pops up. */
-    margin-bottom: -2rem;
-    padding: 0.5rem var(--gut) 2.5rem;
-    scrollbar-width: none;
-  }
-  /* A shorter rise in the swiped row. */
-  .dz-soon[data-anim='wait'] > li {
-    translate: 0 2rem;
-  }
-  .dz-soon::-webkit-scrollbar {
-    display: none;
-  }
-  .dz-soon > li {
-    scroll-snap-align: start;
-  }
-  .dz-sc {
-    --pic: 1;
-  }
+/* The cards are Upcoming Journeys' own (upcoming-journeys.css), on this page's
+   measure: the gutter, and a centred 1600px on a wide screen (in the screen's
+   width and not in percent, as their type is sized by it too). */
+.dz-next .jup-cards {
+  --jup-gut: max(clamp(1.25rem, 3.39vw, 4rem), calc((100vw - 100rem) / 2));
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  text-align: start;
 }
 
 /* -- 04 Closing ---------------------------------------------------------- */

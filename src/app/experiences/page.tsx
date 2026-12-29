@@ -3,6 +3,7 @@ import Link from 'next/link';
 import '@/components/home/home.css';
 import '@/components/experiences/art.css';
 import '@/components/experiences/hero.css';
+import { PhotoCredit } from '@/components/experiences/PhotoCredit';
 import { PillarStage, type StagePillar } from '@/components/experiences/PillarStage';
 import { WayReveal } from '@/components/experiences/WayReveal';
 import { WaysRail } from '@/components/experiences/WaysRail';
@@ -17,7 +18,6 @@ import {
 } from '@/lib/content';
 import { experiencesIntro, type Experience } from '@/lib/data/copy';
 import { ways } from '@/lib/data/home';
-import { LEGAL } from '@/lib/data/legal';
 import { wayPages } from '@/lib/data/ways';
 import { photoOwners } from '@/lib/photoOwners';
 
@@ -40,13 +40,14 @@ const opening = {
   pos: '58% 50%',
 };
 
-/* Beside the introduction: the balloon festival in Château-d’Oex (the user's
-   note of 28 December 2026), and an evening on safari. */
+/* Beside the introduction: the balloon festival in Château-d’Oex, its balloons
+   over the snowy valley (the client's note of 29 December 2026), and an
+   evening on safari. */
 const beside = [
   {
-    src: '/images/drive/switzerland-chateau-doex-balloon-festival.jpg',
-    alt: 'Hot-air balloons in the shape of cartoon figures on the snow at the festival in Château-d’Oex, the crowd in front of them and dark fir slopes behind',
-    pos: '50% 60%',
+    src: '/images/drive/switzerland-chateau-doex-balloons-winter-valley.jpg',
+    alt: 'Hot-air balloons rising over the snow-covered valley and chalets of Château-d’Oex during its balloon festival, fir slopes and a snowy ridge behind',
+    pos: '50% 62%',
   },
   {
     src: '/images/drive/kenya-tsavo-lodge-deck-elephants.jpg',
@@ -221,13 +222,7 @@ export default async function ExperiencesPage() {
           </div>
         </div>
       </WayReveal>
-      {owners.length + illustrated.length > 0 && (
-        <p className="xa-credit">
-          {owners.length > 0 && `Photographs: ${owners.join(' · ')}. `}
-          {illustrated.length > 0 && `Illustrative imagery: ${illustrated.join(' · ')}. `}
-          <Link href={LEGAL.credits.href}>{LEGAL.credits.title}</Link>
-        </p>
-      )}
+      <PhotoCredit owners={owners} illustrated={illustrated} />
     </div>
   );
 }

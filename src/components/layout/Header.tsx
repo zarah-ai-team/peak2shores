@@ -190,12 +190,15 @@ export function Header({
   // into the new page, as the menu's links send it (SiteMenu), so it is not
   // left in a bar that steps aside, holding the bar in place (the owner's
   // report of 26 Nov 2026 and the independent check of the same day). The
-  // page's <main> takes it without a ring and without moving the page.
+  // page's <main> takes it without a ring and without moving the page. So
+  // too from the footer, which stays from page to page as the bar does: Tab
+  // would go on from the end of the new page, out of sight.
   const shownPath = useRef(pathname);
   useEffect(() => {
     if (shownPath.current === pathname) return;
     shownPath.current = pathname;
-    if (barRef.current?.contains(document.activeElement)) {
+    const focused = document.activeElement;
+    if (barRef.current?.contains(focused) || focused?.closest('footer')) {
       document.getElementById('main')?.focus({ preventScroll: true });
     }
   }, [pathname]);

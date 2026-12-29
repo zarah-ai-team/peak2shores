@@ -277,6 +277,7 @@ const Place = memo(function Place({
     '--dz-px': scene.x,
     '--dz-pxn': scene.xNarrow,
     '--dz-py': scene.y,
+    ...(scene.frame ? { '--dz-f0': scene.frame[0], '--dz-f1': scene.frame[1] } : {}),
     '--dz-sky': scene.skyline,
     '--dz-sink': scene.sink,
     ...(scene.shade ? { '--dz-shade': scene.shade } : {}),
@@ -299,6 +300,7 @@ const Place = memo(function Place({
       aria-labelledby={titleId}
       style={vars}
       data-lines={name.mode}
+      data-framed={scene.frame ? '' : undefined}
       data-soon={soon ? '' : undefined}
     >
       {/* The catalog's own countries gathered under this place land here too. */}

@@ -1261,40 +1261,6 @@
     );
   }
 }
-/* The photographs' owners, in one line under the last of them (never on a
-   photograph: the client's rule of 13 December 2026), on the footer's own
-   ground and in line with its column. */
-.xa .xa-credit {
-  margin: 0;
-  padding: 1.125rem max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter)));
-  background: var(--color-navy-deep);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-on-dark-muted);
-}
-.xa .xa-credit a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-@media (hover: hover) {
-  .xa .xa-credit a:hover {
-    color: #fff;
-  }
-}
-.xa .xa-credit a:focus-visible {
-  outline: 2px solid var(--sky);
-  outline-offset: 0.2rem;
-}
-/* On a phone it answers a finger over 44px; the line looks the same. */
-@media (max-width: 640px) {
-  .xa .xa-credit a {
-    display: inline-block;
-    padding-block: 0.75rem;
-    margin-block: -0.75rem;
-  }
-}
 
 /* -- Arriving --------------------------------------------------------------
    WayReveal marks a section `wait`, then `in`: its words and photographs fade

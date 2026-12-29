@@ -293,7 +293,7 @@ export const services = [
   {
     n: '04',
     title: 'Villas',
-    line: 'Houses with a strong sense of place, for families and friends.',
+    line: 'Villas with a strong sense of place, for families and friends.',
     href: '/experiences/villas',
     media: 'svc-villas' as MediaKey,
   },

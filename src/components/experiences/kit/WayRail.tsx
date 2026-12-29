@@ -13,7 +13,9 @@ const stepOf = (row: HTMLElement) => {
  * A row of cards that scrolls sideways wherever it is wider than its place:
  * always for a rail of five or more, on a phone for a row of three or four. It moves
  * by a finger, by a mouse's drag, by the arrow keys once it has the focus,
- * and by its two buttons, which show only while there is somewhere to go.
+ * and by its two buttons, which show only while there is somewhere to go
+ * (`aria-disabled`, not `disabled`, at the row's ends: a button switched off
+ * under the keyboard would lose its focus).
  * A card the Tab key reaches comes wholly into view. Nothing moves by itself.
  */
 export function WayRail({
@@ -133,10 +135,15 @@ export function WayRail({
       {at.scrolls && (
         // `data-fab-clear`: "Connect with our team" steps aside for these.
         <div className="wk-rail-nav" data-fab-clear>
-          <button type="button" aria-label="Previous" disabled={!at.prev} onClick={() => move(-1)}>
+          <button
+            type="button"
+            aria-label="Previous"
+            aria-disabled={!at.prev}
+            onClick={() => move(-1)}
+          >
             <Chevron dir="left" />
           </button>
-          <button type="button" aria-label="Next" disabled={!at.next} onClick={() => move(1)}>
+          <button type="button" aria-label="Next" aria-disabled={!at.next} onClick={() => move(1)}>
             <Chevron dir="right" />
           </button>
         </div>

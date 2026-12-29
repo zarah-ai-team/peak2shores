@@ -31,33 +31,33 @@ export const hotel: HotelRecord = {
       text: 'A spa that takes a whole floor, with a zen garden, couples’ suites and a pool; the hotel also has an indoor pool and a fitness center.',
     },
   ],
-  /* The hotel's own photographs. The card and the first of them are the lobby
-     with its lattice screens (Marc's review of 26 December 2026); the hotel
-     from outside comes last. */
+  /* The hotel's own photographs. The card and the first of them are its
+     entrance, not the lobby (Marc's note of 29 December 2026); the lobby with
+     its lattice screens follows, and the hotel's tower comes last. */
   photos: shots(
     'Photo: © The Ritz-Carlton, Xi’an',
     'https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/',
     [
+      {
+        src: '/images/hotels/ritz-carlton-xian/02-entrance-and-sculpture.jpg',
+        alt: 'The hotel’s entrance: a mirror-polished sculpture dotted with gold, reflected in a dark pool before the glass doors',
+        width: 2560,
+        height: 1706,
+        tab: 'hotel',
+        card: true,
+      },
       {
         src: '/images/hotels/ritz-carlton-xian/03-lobby-staircase.jpg',
         alt: 'The lobby staircase: lit steps rising beside tall lattice screens, a tree sculpture and armchairs before windows onto greenery',
         width: 2560,
         height: 1672,
         tab: 'hotel',
-        card: true,
       },
       {
         src: '/images/hotels/ritz-carlton-xian/04-lobby.jpg',
         alt: 'The lobby: sofas and armchairs around a long open fire, dark columns and lattice screens high above',
         width: 2560,
         height: 1800,
-        tab: 'hotel',
-      },
-      {
-        src: '/images/hotels/ritz-carlton-xian/02-entrance-and-sculpture.jpg',
-        alt: 'The hotel’s entrance: a mirror-polished sculpture dotted with gold, reflected in a dark pool before the glass doors',
-        width: 2560,
-        height: 1706,
         tab: 'hotel',
       },
       {

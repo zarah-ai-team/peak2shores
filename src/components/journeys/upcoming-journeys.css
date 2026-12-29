@@ -1,48 +1,68 @@
 /*
- * Upcoming Journeys (UpcomingJourneys), on the Journeys page under The
- * Collection (the user's note of 26 December 2026). Scoped to `.jup`.
+ * The journeys in the making: their card (UpcomingCard, `.jup-card`), one
+ * design on every page that lists one; the grid of them on the Journeys and
+ * the Destinations pages (UpcomingCards, `.jup-cards`); and the Journeys
+ * page's section around it (UpcomingJourneys, `.jup`; the user's note of 26
+ * December 2026).
  *
- * The cards are the journey card (collection-card.css) at first light: its
+ * The card is the journey card (collection-card.css) at first light: its
  * corners, its type, its photograph fading into the body and its status in
  * the same corner, but pale sky blue with navy words where a live card is
  * navy with white ones, and the photograph under a mist of that same blue.
  * Navy can be booked and pale is still to come, which the eye takes in
  * before a word is read. They are flat, and smaller than the live cards, so
  * those keep the first place on the page.
+ *
+ * `--jup-w` is a card's width, which its type is sized by: the grid works it
+ * out, and a card on its own (`.jup-one`) has it from its page (kit.css).
+ * `--jup-gut` is the room between the grid and the screen's edges; a page of
+ * another measure sets its own (destinations.css).
  */
-.jup {
+.jup,
+.jup-cards {
+  --jup-gut: clamp(1.25rem, 3.39vw, 4rem);
+  --jup-gap: clamp(1.125rem, 1.6vw, 1.75rem);
+}
+.jup,
+.jup-cards,
+.jup-one {
+  --jup-lake: var(--color-acqua-text);
+  color: var(--color-navy);
+}
+.jup-cards,
+.jup-one {
   /* The cards' one color, #dbe9f5. The body, the mist and the fade all read
      it, so each photograph settles into its card without a seam. */
   --jup-sky: 219 233 245;
-  --jup-lake: var(--color-acqua-text);
   --jup-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --jup-gut: clamp(1.25rem, 3.39vw, 4rem);
-  --jup-gap: clamp(1.125rem, 1.6vw, 1.75rem);
-  /* A card's width, which its type is sized by: on every screen the longest
-     place, "Australia & New Zealand", keeps to one line, and the last tile's
-     question to two at most. The insets are capped by it as well, here and
+  /* On every screen the longest place, "Australia & New Zealand", keeps to
+     one line. The insets are capped by the card's width as well, here and
      below, so a reader's double-size letters keep their room and nothing is
      cut off at the card's edge. */
-  --jup-cols: 4;
-  --jup-w: calc(
-    (100vw - 2 * var(--jup-gut) - (var(--jup-cols) - 1) * var(--jup-gap)) / var(--jup-cols)
-  );
   --jup-pad: min(clamp(1.25rem, 1.5vw, 1.75rem), calc(var(--jup-w) * 0.085));
   --jup-place: clamp(1.125rem, calc(var(--jup-w) * 0.077), 1.75rem);
   --jup-title: clamp(0.875rem, calc(var(--jup-w) * 0.049), 1.0625rem);
-  --jup-question: min(
-    clamp(1.375rem, calc(var(--jup-w) * 0.098), 2.5rem),
-    calc(var(--jup-w) * 0.17)
-  );
   /* The width of its photograph, which the label on it is capped by. */
   --jup-pic-w: var(--jup-w);
   /* The way the photograph fades into the card: down, to the words below. */
   --jup-to: 180deg;
+}
+.jup-cards {
+  --jup-cols: 4;
+  --jup-w: calc(
+    (100vw - 2 * var(--jup-gut) - (var(--jup-cols) - 1) * var(--jup-gap)) / var(--jup-cols)
+  );
+  /* The last tile's question, two lines at most. */
+  --jup-question: min(
+    clamp(1.375rem, calc(var(--jup-w) * 0.098), 2.5rem),
+    calc(var(--jup-w) * 0.17)
+  );
+}
+.jup {
   /* The air at the top is for a link to #upcoming, which lands the section
      flush under the page's menu bar. */
   padding: clamp(1.5rem, 2.2vw, 2.25rem) var(--jup-gut) clamp(4rem, 6.5vw, 6.5rem);
   background: var(--color-ivory);
-  color: var(--color-navy);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -103,15 +123,21 @@
   list-style: none;
 }
 .jup-cards > li {
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.jup-one {
+  grid-template-rows: auto auto auto 1fr auto;
+}
+.jup-cards > li,
+.jup-one {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
   display: grid;
-  grid-row: span 5;
-  grid-template-rows: subgrid;
   /* Never wider than the card, whatever its longest word. */
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 0;
   min-width: 0;
   overflow: hidden;
   overflow-wrap: break-word;
@@ -204,10 +230,10 @@
 }
 
 /* -- Their words ---------------------------------------------------------- */
-.jup-cards :is(h3, .jup-name, .jup-line, .jup-go) {
+.jup-card :is(h3, .jup-name, .jup-line, .jup-go) {
   margin: 0 var(--jup-pad);
 }
-.jup-cards h3 {
+.jup-card h3 {
   position: relative;
   z-index: 1;
   font-family: var(--font-display);
@@ -219,7 +245,7 @@
 /* Each name in two even lines, wherever its card is: as wide as they run, some
    kept to one line and others took two, and the lines under them began at two
    heights. */
-.jup-cards .jup-name {
+.jup-card .jup-name {
   max-width: 12.5em;
   min-height: 2.7em;
   margin-top: 0.4375rem;
@@ -230,7 +256,7 @@
   color: var(--jup-lake);
   text-wrap: balance;
 }
-.jup-cards .jup-line {
+.jup-card .jup-line {
   margin-top: 0.625rem;
   font-size: 0.875rem;
   line-height: 1.55;
@@ -239,11 +265,11 @@
 }
 /* A journey that has no name yet: its line follows the place, level with the
    names beside it. */
-.jup-cards h3 + .jup-line {
+.jup-card h3 + .jup-line {
   grid-row: span 2;
   margin-top: 0.3125rem;
 }
-.jup-cards .jup-go {
+.jup-card .jup-go {
   align-self: end;
   margin-block: 1.25rem var(--jup-pad);
 }
@@ -266,8 +292,8 @@
   background: var(--color-navy);
   color: #fff;
 }
-/* The whole card answers, as on the Destinations page: the button's cover
-   lies over the photograph and the words (the card clips it). */
+/* The whole card answers: the button's cover lies over the photograph and the
+   words (the card clips it). */
 .jup-btn::after {
   content: '';
   position: absolute;
@@ -344,10 +370,12 @@
 /* -- Arriving ------------------------------------------------------------- */
 /* Each card rises as it comes up the screen, a step after the one before it,
    as the live cards do (globals.css, "Smooth by default", whose keyframes and
-   conditions these are). */
+   conditions these are). The card the page is opened at (/destinations#peru)
+   stands still: the browser stops where it finds the card, and a rise begun
+   by then left it under the header once it had ended. */
 @supports (animation-timeline: view()) {
   @media (min-width: 560px) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    .jup-cards > li {
+    .jup-cards > li:not(:target) {
       animation: p2s-settle linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 50%;
@@ -366,10 +394,10 @@
 
 /* -- A tablet: two across ------------------------------------------------- */
 @media (max-width: 1099.98px) {
-  .jup {
+  .jup-cards {
     --jup-cols: 2;
   }
-  .jup-pic {
+  .jup-cards .jup-pic {
     aspect-ratio: 3 / 2;
   }
 }
@@ -379,7 +407,7 @@
     grid-column: 1 / -1;
     grid-template-columns: var(--jup-w) minmax(0, 1fr);
   }
-  .jup-ask:nth-child(odd) .jup-pic {
+  .jup-cards > .jup-ask:nth-child(odd) .jup-pic {
     grid-row: 1 / -1;
     aspect-ratio: auto;
     min-height: calc(var(--jup-w) * 2 / 3);
@@ -395,7 +423,7 @@
 /* -- A phone: one row, swiped sideways ------------------------------------ */
 @media (max-width: 559.98px),
   (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) {
-  .jup {
+  .jup-cards {
     --jup-gap: 0.875rem;
     --jup-w: 78vw;
   }
@@ -444,10 +472,9 @@
       scroll-snap-align: none;
     }
   }
-  /* A square, as on the Destinations page's cards there, for more of each
-     photograph; the label moves closer to its corner, off the dancer's raised
-     hand. */
-  .jup-pic {
+  /* A square, for more of each photograph; the label moves closer to its
+     corner, off the dancer's raised hand. */
+  .jup-cards .jup-pic {
     aspect-ratio: 1;
   }
   .jup-chip {
@@ -459,7 +486,7 @@
    photograph at the left, its words beside it, the whole of it on the screen
    at once with the edge of the next. */
 @media (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) {
-  .jup {
+  .jup-cards {
     --jup-w: min(clamp(25rem, 72vw, 36rem), calc(100vw - 2 * var(--jup-gut)));
     --jup-pic-w: calc(var(--jup-w) * 0.36);
     --jup-place: clamp(1.125rem, calc(var(--jup-w) * 0.046), 1.5rem);
@@ -474,18 +501,18 @@
     grid-template-rows: auto auto 1fr auto;
     grid-template-columns: 36% minmax(0, 1fr);
   }
-  .jup-pic {
+  .jup-cards .jup-pic {
     grid-row: 1 / -1;
     aspect-ratio: auto;
   }
-  .jup-chip {
+  .jup-cards .jup-chip {
     top: 0.5rem;
     right: calc(64% + 0.75rem);
   }
   .jup-cards .jup-card h3 {
     margin-top: var(--jup-pad);
   }
-  .jup-card > :is(h3, .jup-name, .jup-line, .jup-go) {
+  .jup-cards > .jup-card > :is(h3, .jup-name, .jup-line, .jup-go) {
     grid-column: 2;
   }
   /* The statue clear of the fade beside it. */
@@ -502,5 +529,16 @@
   .jup-head h2 {
     margin-top: 0.4375rem;
     font-size: min(1.9375rem, 8.8vw);
+  }
+}
+
+/* -- On paper ------------------------------------------------------------- */
+/* The tint and the fade lie over the photograph, and a browser that prints
+   without background colors paints both white: it would take the photograph
+   with them. */
+@media print {
+  .jup-card {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

@@ -37,8 +37,9 @@ export const hotel: HotelRecord = {
     },
   ],
   /* The hotel's own photographs, most of them 1,400 pixels high. The card is
-     the lobby of its historic building, and the building itself follows, cut
-     from a wider view along the Bund (Marc's review of 26 December 2026).
+     the hotel itself, its historic building with its tower behind, cut from a
+     wider view along the Bund; the lobby follows (Marc's note of 29 December
+     2026).
      Their own names say only "Chinese restaurant" and "breakfast restaurant",
      so the alt texts do too. None shows the Long Bar, the pool or the streets
      around the hotel, so Nearby has no photograph and does not show. */
@@ -47,24 +48,24 @@ export const hotel: HotelRecord = {
     'https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/',
     [
       {
-        // The card. An upright photograph: `pos` keeps the glass vault and both
-        // chandeliers in the card's and the pop-up's frames.
+        src: '/images/hotels/waldorf-astoria-shanghai/10-historic-building-and-tower.jpg',
+        alt: 'Waldorf Astoria Shanghai on the Bund at dusk, from above: the hotel’s white stone building with its columns, lit windows and two small domed turrets, its tower with the lit sign behind at the left, and the Bund curving away to the clock tower of the Custom House',
+        width: 1760,
+        height: 1100,
+        tab: 'hotel',
+        card: true,
+        // On a phone the frame is narrower: the cut keeps the hotel's side.
+        pos: '0% 50%',
+      },
+      {
+        // An upright photograph: `pos` keeps the glass vault and both
+        // chandeliers in the pop-up's frame.
         src: '/images/hotels/waldorf-astoria-shanghai/02-columned-lobby.jpg',
         alt: 'The hotel’s columned lobby: white columns and curved balconies with iron railings beneath a vaulted glass ceiling, and two crystal chandeliers one behind the other',
         width: 1272,
         height: 1400,
         tab: 'hotel',
-        card: true,
         pos: '50% 24%',
-      },
-      {
-        src: '/images/hotels/waldorf-astoria-shanghai/09-heritage-building-at-dusk.jpg',
-        alt: 'Waldorf Astoria Shanghai on the Bund at dusk, from above: the hotel’s white stone building with its columns, lit windows and two small domed turrets, the Bund’s other buildings beside it, and the hotel’s tower behind at the left',
-        width: 1383,
-        height: 922,
-        tab: 'hotel',
-        // On a phone the frame is narrower: the cut keeps the hotel's side.
-        pos: '0% 50%',
       },
       {
         src: '/images/hotels/waldorf-astoria-shanghai/03-lobby.jpg',
