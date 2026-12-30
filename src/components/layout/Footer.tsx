@@ -139,9 +139,9 @@ export function Footer({ nav }: { nav: Pick<Navigation, 'footer' | 'legal'> }) {
             <span className="flex items-center gap-2.5">
               Powered by
               <Image
-                src="/images/brand/zarah-ai.svg"
+                src="/images/brand/zarah-ai-2027.svg"
                 alt="Zarah AI"
-                width={95}
+                width={142}
                 height={64}
                 unoptimized
                 className="h-8 w-auto lg:h-9"
