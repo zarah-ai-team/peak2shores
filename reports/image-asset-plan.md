@@ -404,7 +404,7 @@ From his Drive, and his own choices, but for those marked "ours". Two files are 
 
 The Destinations page shows journey cards alone since then: where a row above says Destinations ("ITALY"), ("SWITZERLAND") or ("CROATIA"), the photograph is no longer there. `drive/croatia-dubrovnik-rooftops.jpg` and `drive/zimbabwe-victoria-falls-bridge.jpg` are now on no page.
 
-**The flyers.** `public/flyers/Peaks2Shores-….pdf` are the client's PDFs, unchanged, five of them so far. The photographs inside them are the client's own choice.
+**The flyers.** `public/flyers/Peaks2Shores-….pdf` are the client's PDFs, unchanged, five of them so far. The photographs inside them are the client's own choice. One exception: The Rhythm of Southern Africa's gives its price on the first page and, on the last, its dates, its price and what goes with it (double and single occupancy, the flights, the minimum of 10 guests), set in the flyer's own typefaces (Gelasio and Poppins), its two short notes reworded for them; its photographs, links and other pages are as they were.
 
 ## The stays of China Reimagined, 27 December 2026
 
@@ -588,3 +588,53 @@ New files from the client's photo library, and Marc's own photograph. Those with
 **Private Villas, rebuilt as one story.** Free stock (each in `credits.json`): the files of `villas/` but the three in the table above, of which `sunset-modern-villa-pool.jpg` (the closing band) is from Pexels and the others from Unsplash, and, from Unsplash as well, `am-h1.jpg`, `ma-6.jpg` and `home/way-villas-serengeti-pool.jpg` (the opening, as before). On the page before as well: `drive/france-riviera-seaside-villa.jpg`, `drive/switzerland-zermatt-chalets.jpg`. No page shows `ce-1.jpg`, `cp-3.jpg`, `d4.jpg`, `g3.jpg`, `home/way-villas-como.jpg` and `jn-3.jpg` any more.
 
 **Sports & Events, the first of the featured events.** `home/way-sports-monaco-race-start.jpg` (Unsplash, in `credits.json`) in place of `drive/monaco-grand-prix-quayside-race.jpg`, a closer cut of the photograph the page opens with, which no page shows any more.
+
+## The second round of 30 December 2026
+
+**The card of Peru, and the travel books.** New files, each a cut of a photograph from the client's Drive or supplied with his note; the photographs of people are cut and scaled, nothing more.
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `drive/peru-machu-picchu-terraces.jpg` (new) | Machu Picchu by day, its green terraces below Huayna Picchu | Supplied by the client, 30 December 2026 | Journeys and Destinations, the card of Peru, in place of `journeys/jy-peru-machu-picchu-sunrise.jpg`, which no page shows any more |
+| `journal/colombia/05-la-enterradora-front.jpg` (new) | The whole front of La Enterradora, its lit entrance under a roof of bamboo | Drive, the photograph of `05-la-enterradora-entrance.jpg`, seen whole | Colombia, page 5, the left page |
+| `journal/colombia/05-la-enterradora-bar-wide.jpg` (new) | The long wooden bar under open rafters and lamps, in a wide frame | Drive, the photograph of `05-la-enterradora-bar.jpg` | Colombia, page 5, above the words, beside `05-la-enterradora-cable-bikes.jpg` |
+| `journal/colombia/09-horseback-group-medellin.jpg` (new) | The group in the stable, back from the ride above Medellín | Supplied by the client, 30 December 2026 | Colombia, page 9, the second card |
+| `journal/puerto-rico/03-raices-mofongo.jpg` (new) | Mofongo with shrimp and grilled steak on a table at Raíces | Supplied by the client, 30 December 2026 | Puerto Rico, page 3 |
+| `journal/puerto-rico/03-old-san-juan-street.jpg` (new) | A cobbled street of Old San Juan between painted houses | Supplied by the client, "Old San Juan shutterstock_2770700791.jpg" | Puerto Rico, page 3, beside it |
+| `journal/puerto-rico/06-marc-boat-culebrita-tshirt.jpg` (new) | Marc on the boat to Culebrita in his Peaks2Shores T-shirt | Drive, the photograph of `06-marc-boat-to-culebrita.jpg`, seen whole | Puerto Rico, page 6, the postcard |
+| `journal/southern-africa/03-marc-ennie-cape-point.jpg` (new) | Marc and Ennie above the cliffs of Cape Point | Supplied by the client, 30 December 2026 | Southern Africa, page 3, the postcard's print; the postcard lies on `drive/south-africa-cape-point-cliffs.jpg` |
+| `journal/southern-africa/04-hout-bay-boat-group.jpg` (new) | The group on the private boat around Hout Bay | Supplied by the client, 30 December 2026 | Southern Africa, page 4 (new) |
+| `journal/switzerland/09-caumasee-turquoise.jpg` (new) | Caumasee from the air, its turquoise water among the firs | Drive, the photograph of `09-caumasee-from-the-air.jpg`; the lake's blues a little brighter and fuller, the forest as it is | Switzerland, page 9 |
+| `journal/india/01-amber-fort-turban-group.jpg` (new) | The group in bright turbans in the courtyard of Amber Fort | Drive: the photograph of `09-amber-fort-group.jpg`, under a new name | India, page 1 |
+| `journal/india/09-painted-hall-evening.jpg` (new) | An evening in a hall of painted walls in Jaipur | Supplied by the client, 30 December 2026 | India, page 10 |
+
+Photographs already listed that moved: `drive/croatia-hvar-sailing.jpg` has a page of its own in the Adriatic book (page 3) and lies, softened, under the postcard after it; `journal/india/06-jaipur-bazaar.jpg` has a page of its own (page 6) and the postcard after it lies on the sky of `06-marc-hawa-mahal.jpg`; `home/italian-experience.jpg` stands whole on the card of Cavallino (Italy, page 4); `drive/italy-venice-gondola-craftsman.jpg` is the fourth card of Italy's page 8. The books on China and on Las Vegas are off the shelf for now; their files stay.
+
+No page shows these any more: `journal/colombia/`: `05-la-enterradora-entrance`, `05-la-enterradora-bar`, `09-marc-horseback-medellin`; `journal/puerto-rico/`: `03-old-san-juan-cobblestones`, `03-san-juan-gate`, `06-marc-boat-to-culebrita`; `journal/southern-africa/03-marc-boat-cape-coast`; `journal/switzerland/09-caumasee-from-the-air`; `journal/italy/`: `06-tortellini-fresh`, `08-gondola-workshop`; `journal/india/`: `01-jaipur-hill-fort`, `04-amber-fort-maota-lake`, `09-amber-fort-group`; `journeys/jy-peru-machu-picchu-sunrise`.
+
+**Private Villas: wide photographs of villas only.** The introduction has one wide photograph under its words, the regions' cards are larger and their photographs wide, and the closing photograph stands clear of the words. Every new photograph of the regions is free stock (each in `credits.json`), 2000 x 1333, cut from the photographer's original; `drive/france-riviera-seaside-villa.jpg`, `am-h1.jpg` and `ma-6.jpg` stay as they were; a place is named in a description only where the photograph's own record names it.
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `villas/modern-villa-pool-lawn.jpg` (new) | A modern white villa on two floors, its pool and its lawn | Unsplash, John Fornander (2880 x 1920) | The introduction, in place of `villas/lake-maggiore-villa-aminta.jpg` |
+| `villas/como-ossuccio-villa-lakefront.jpg` (new) | A pale villa with blue shutters at the edge of Lake Como | Unsplash, Steffen Lemmerzahl: the photograph of `como-ossuccio-villa.jpg`, cut wide | Lake Como, first |
+| `villas/como-wooden-boats-village.jpg` (new) | Wooden motorboats on Lake Como, a village across the water | Unsplash, Anto Grossolano: the photograph of `como-wooden-boats.jpg`, cut wide | Lake Como, second |
+| `villas/villa-cypress-garden-pool.jpg` (new) | A stone villa among cypresses, its pool on the lawn | Unsplash, Nick George | Tuscany & Umbria, first |
+| `villas/tuscany-farmhouse-pool-loungers.jpg` (new) | A stone farmhouse, its pool and the rolling hills | Pexels, matteo-milan | Tuscany & Umbria, second |
+| `villas/tuscany-villa-olive-groves-aerial.jpg` (new) | A Tuscan villa among olive groves, from the air | Pexels, kubranurcakiroglu | Tuscany & Umbria, third |
+| `villas/amalfi-positano-terrace-above-sea.jpg` (new) | The terrace of a white villa high above the sea in Positano | Unsplash, Jonathan Phelps: the photograph of `amalfi-positano-terrace.jpg`, cut wide | Amalfi Coast, first; `am-h1.jpg` follows it, as before |
+| `villas/villa-pink-terraces-pine.jpg` (new) | A rose-colored villa above its garden | Pexels, Chris R. | Sicily, first |
+| `villas/villa-pergola-table-garden.jpg` (new) | A long table in the shade of a pergola, the garden beyond | Pexels, hi room | Sicily, second |
+| `villas/riviera-var-villa-pool.jpg` (new) | A modern white villa and its pool in the Var | Unsplash, elisadventure | French Riviera, second, after `drive/france-riviera-seaside-villa.jpg` |
+| `villas/riviera-cap-dail-villas-sea.jpg` (new) | Villas above the sea at Cap-d'Ail | Unsplash, Armand Khoury | French Riviera, third |
+| `villas/mallorca-modern-villa-cliffs.jpg` (new) | A modern villa above the cliffs of Mallorca | Unsplash, Tim Schmidbauer: the photograph of `mallorca-cliff-villa.jpg`, cut wide | Mallorca, first; `ma-6.jpg` is the second |
+| `villas/mallorca-pool-above-sea.jpg` (new) | A curved pool high above the sea in Mallorca | Unsplash, Margo Evardson | Mallorca, third |
+| `villas/ibiza-white-villa-gateway-pool.jpg` (new) | A modern white villa in Ibiza, its gateway mirrored in the pool | Unsplash, Rawness Grow: the photograph of `ibiza-white-courtyard.jpg`, cut wide | Ibiza, first |
+| `villas/ibiza-white-villa-loungers.jpg` (new) | Two daybeds under a parasol by the pool | Unsplash, Rawness Grow | Ibiza, third |
+| `villas/ibiza-white-villa-sofa-pool.jpg` (new) | A long white sofa mirrored in the pool | Unsplash, Rawness Grow | Ibiza, second |
+| `villas/alps-courchevel-chalet-gondola.jpg` (new) | A timber chalet in Courchevel under snow | Unsplash, Rayyân: the photograph of `alps-courchevel-chalet.jpg`, cut wide | Swiss & French Alps, first |
+| `villas/alps-modern-chalet-snow.jpg` (new) | A modern chalet of timber and glass among snow-covered firs | Pexels, freestockpro | Swiss & French Alps, second |
+| `villas/alps-chalet-living-fireplace.jpg` (new) | The living and dining room of a timber chalet | Unsplash, Valentin Ducrettet: the photograph of `alps-chalet-interior.jpg`, cut wide | Swiss & French Alps, third |
+| `villas/alps-chalet-dining-panorama.jpg` (new) | A dining room in pale timber, its windows open to the mountains | Unsplash, Fabian Kühne | Swiss & French Alps, fourth |
+
+No page shows these any more: `villas/`: `lake-maggiore-villa-aminta`, `sicily-villa-athena-temple`, `sicily-villa-athena-palms`, `sicily-lemon-courtyard`, `como-ossuccio-villa`, `como-boathouse`, `como-wooden-boats`, `tuscany-castelfalfi-farmhouse`, `tuscany-pienza-pool`, `umbria-assisi-window-pool`, `amalfi-positano-terrace`, `amalfi-positano-villa-terrace`, `riviera-saint-paul-garden`, `mallorca-cliff-villa`, `mallorca-golden-hour-pool`, `ibiza-villa-pine-hill`, `ibiza-white-courtyard`, `alps-courchevel-chalet`, `alps-chalet-interior`. `drive/switzerland-zermatt-chalets.jpg` has left the page as well. With no hotel's photograph on it, the page has no credits line of its own.

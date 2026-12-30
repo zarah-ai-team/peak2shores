@@ -84,7 +84,8 @@ export const planFaq: FaqItem[] = [
  * his words (his review of 26 December 2026). Six questions were there before
  * and keep his earlier answers under their new wording, but for the one on
  * when a journey is guaranteed, which answers with the table's own sentences.
- * No question on traveling alone (the user's note of 27 December 2026).
+ * The question on traveling alone is back (the client's note of 30 December
+ * 2026): its last sentence names no figure.
  */
 export const journeysFaq: FaqGroup[] = [
   {
@@ -93,6 +94,11 @@ export const journeysFaq: FaqGroup[] = [
       {
         question: 'How many guests travel on each small luxury group journey?',
         answer: GROUPS,
+      },
+      {
+        question: 'Can I travel on my own?',
+        answer:
+          'Absolutely! Our Small Luxury Group Journeys offer a wonderful opportunity for solo travelers to discover extraordinary destinations alongside like-minded guests while enjoying the comfort and privacy of their own accommodation. A single supplement is available upon request.',
       },
       {
         question: 'What is the pace of a Peaks2Shores journey?',

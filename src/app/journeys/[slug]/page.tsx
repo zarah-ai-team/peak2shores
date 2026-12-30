@@ -50,8 +50,8 @@ import { availability, groupSizeLabel, limitedAvailability } from '@/lib/availab
 import { ratesOf } from '@/lib/data/journeyRates';
 import { preloadJourneyFonts } from '@/lib/fontPreloads';
 import { DIFFERENCE_TAB, differencePoints } from '@/lib/journeyDifference';
-import { fromPriceLabel } from '@/lib/journeyPrice';
-import { journeyAvailabilityOf } from '@/lib/journeys';
+import { priceFigure } from '@/lib/journeyPrice';
+import { journeyAvailabilityOf, journeyPriceOf, PRICE_ON_REQUEST } from '@/lib/journeys';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -124,22 +124,13 @@ export default async function JourneyPage({ params }: Params) {
   const status = journeyAvailabilityOf(journey);
   const days = journey.detail?.days ?? journey.itinerary ?? [];
   const heroMedia = getMedia(journey.detail?.heroMedia ?? journey.heroMedia ?? journey.listMedia);
-  /** A price as a figure, "14950", from '$14,950', '14,950' or 'USD 14,950'; none if it is no figure. */
-  const figureOf = (written?: string) => {
-    const figure = written
-      ?.trim()
-      .replace(/^(?:USD|US\$|\$)\s*/i, '')
-      .replace(/,/g, '');
-    return figure && Number.isFinite(Number(figure)) ? figure : undefined;
-  };
-  const price = figureOf(journey.priceFrom);
   /** A price per person, as an Offer states it: "14950", in US dollars. */
-  const perPerson = (amount: string) => ({
+  const perPerson = (amount: number) => ({
     priceCurrency: 'USD',
-    price: amount,
+    price: String(amount),
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
-      price: Number(amount),
+      price: amount,
       priceCurrency: 'USD',
       unitText: 'per person',
     },
@@ -151,49 +142,30 @@ export default async function JourneyPage({ params }: Params) {
      for its dates), with the departure's status and, once Marc sets it, its
      price. An Offer needs no price in schema.org; the search engines' product
      results, which ask for one, do not read a TouristTrip. A journey without
-     a published date has an Offer only once it has a from-price, as before. */
+     a published date has no Offer. */
   const runs = journey.status === 'past' ? [] : departureRuns(journey);
-  const offers = runs.length
-    ? runs.map((d) => {
-        const amount = figureOf(d.price);
-        return {
-          '@type': 'Offer',
-          url: `${url}#dates`,
-          // LimitedAvailability once only a few places remain (the client's list of 21 December 2026).
-          availability:
-            d.status === 'sold-out'
-              ? 'https://schema.org/SoldOut'
-              : d.limited
-                ? 'https://schema.org/LimitedAvailability'
-                : 'https://schema.org/InStock',
-          ...(amount ? perPerson(amount) : {}),
-          offeredBy: { '@id': `${site.url}/#organization` },
-          itemOffered: {
-            '@type': 'TouristTrip',
-            name: `${journey.title}, ${d.dates}`,
-            departureTime: d.start,
-            arrivalTime: d.end,
-          },
-        };
-      })
-    : price
-      ? [
-          {
-            '@type': 'Offer',
-            url,
-            ...perPerson(price),
-            availability:
-              journey.status === 'past'
-                ? 'https://schema.org/Discontinued'
-                : status.status === 'sold-out'
-                  ? 'https://schema.org/SoldOut'
-                  : status.limited
-                    ? 'https://schema.org/LimitedAvailability'
-                    : 'https://schema.org/InStock',
-            ...(journey.departureISO ? { validThrough: journey.departureISO } : {}),
-          },
-        ]
-      : [];
+  const offers = runs.map((d) => {
+    const amount = priceFigure(d.price);
+    return {
+      '@type': 'Offer',
+      url: `${url}#dates`,
+      // LimitedAvailability once only a few places remain (the client's list of 21 December 2026).
+      availability:
+        d.status === 'sold-out'
+          ? 'https://schema.org/SoldOut'
+          : d.limited
+            ? 'https://schema.org/LimitedAvailability'
+            : 'https://schema.org/InStock',
+      ...(amount ? perPerson(amount) : {}),
+      offeredBy: { '@id': `${site.url}/#organization` },
+      itemOffered: {
+        '@type': 'TouristTrip',
+        name: `${journey.title}, ${d.dates}`,
+        departureTime: d.start,
+        arrivalTime: d.end,
+      },
+    };
+  });
   /* Itinerary steps for structured data: the day by day, or the flyer's stays. */
   const steps = days.length
     ? days.map((day) => ({ position: day.n, name: day.title, description: day.body }))
@@ -257,7 +229,7 @@ export default async function JourneyPage({ params }: Params) {
      still in "The journey", above them, it stays the current tab
      (JourneyTabs). A journey without highlights keeps "Overview", which
      leads to the top of its overview as before. The bar's booking block
-     carries the journey's days, group size and from-price, and the button
+     carries the journey's days, group size and price, and the button
      its status names, "Request your place" while booking now (Ishika's notes
      of 9 November 2026, item 17a; Marc's review of 23 November 2026). */
   const hasStays = flyer
@@ -321,7 +293,7 @@ export default async function JourneyPage({ params }: Params) {
   const glance = {
     days: `${journey.days} days`,
     group: site.groupSize,
-    price: fromPriceLabel(journey),
+    price: journeyPriceOf(journey) ?? PRICE_ON_REQUEST,
     status: past ? ('sold-out' as const) : status.status,
   };
   const departures = departureOptions(journey);

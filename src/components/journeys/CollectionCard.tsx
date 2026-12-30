@@ -159,15 +159,17 @@ const PHOTO_EASE = 13;
  * How the words give way where a card would not fit its screen, a step at a
  * time (`data-tight` on the list, or on the card's own place in it:
  * collection-card.css): 0, the itineraries of a row start each under its own
- * description, no longer level; 1, the description is held to three lines; 2,
- * the line about combining journeys goes; 3, the description goes; 4, the
- * tagline goes. The Collection on a phone held upright, which has neither the
- * description nor the tagline, draws its parts closer together at 0 and 3
+ * description, no longer level; price, a card with a price holds its own
+ * description to three lines, so the cards beside it keep theirs; 1, every
+ * description is held to three lines; price-2, that of a card with a price to
+ * two; 2, the line about combining journeys goes; 3, the description goes; 4,
+ * the tagline goes. The Collection on a phone held upright, which has neither
+ * the description nor the tagline, draws its parts closer together at 0 and 3
  * instead, and at 4 sets the name a little smaller and lets the photograph
  * give way further. The name, the itinerary, the days and the button always
  * stay.
  */
-const TIGHTEST = 4;
+const STEPS = ['0', 'price', '1', 'price-2', '2', '3', '4'] as const;
 
 /** How a list, or one card's own place in it, was fitted. */
 type Fit = { words: string | null; tight: string | null };
@@ -235,10 +237,10 @@ function fitGroup(at: HTMLElement, cards: HTMLElement[], room: number, rem: numb
   const fits = (photo: number) =>
     m.side ? m.tallest <= room : room - m.words >= Math.max(photo, m.least);
   if (!fits(PHOTO_EASE * rem)) {
-    for (let step = 0; step <= TIGHTEST; step++) {
-      at.dataset.tight = String(step);
+    for (const step of STEPS) {
+      at.dataset.tight = step;
       m = measure();
-      if (fits(step ? 0 : PHOTO_EASE * rem)) break;
+      if (fits(step === '0' || step === 'price' ? PHOTO_EASE * rem : 0)) break;
     }
   }
   const fit = { words: m.side ? null : `${m.words}px`, tight: at.dataset.tight ?? null };
@@ -259,7 +261,7 @@ function fitGroup(at: HTMLElement, cards: HTMLElement[], room: number, rem: numb
  * or even the smallest photograph would leave a card taller than the room (a
  * small phone), or a card set out side by side is taller than the room (a
  * small phone held sideways), the cards are marked `data-tight` and the words
- * give way a step at a time (TIGHTEST).
+ * give way a step at a time (STEPS).
  */
 function fitWords(list: HTMLElement) {
   // Not on show (the Map view): nothing to fit, and nothing is undone, so the
@@ -344,8 +346,8 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
  *
  * The pill gives the days alone: no nights, and no departure month (the
  * dates are on the journey's own page). There is no price line until Marc
- * sets a rate (`price`); it then reads "From $12,400 per person" over a
- * hairline, above the button, with nothing to change here.
+ * sets one (`price`); it then reads "USD 12,400 per person" above the days
+ * and the button, with nothing to change here.
  *
  * On a phone held upright The Collection's cards are set out as the client
  * drew them on 24 December 2026: the name centered under the photograph, the

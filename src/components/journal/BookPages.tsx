@@ -32,6 +32,8 @@ import type {
 /** A spread is up to 78% of a 1280px book. */
 const SPREAD = '(max-width: 1279px) 78vw, 1000px';
 const HALF = '(max-width: 1279px) 39vw, 500px';
+/** One of two photographs side by side on a page's paper. */
+const PAIR = '(max-width: 1279px) 18vw, 290px';
 /** A photograph across a phone's screen, at most 40rem wide. */
 const PHONE = '(max-width: 640px) 100vw, 640px';
 
@@ -142,13 +144,24 @@ function ScenicSpread({ p, eager }: { p: ScenicPage; eager: boolean }) {
         {p.text && <p className="jb-cap-text">{p.text}</p>}
       </div>
       {p.print && (
-        <div className={`jb-sc-print${p.print.shape === 'wide' ? ' jb-sc-print-wide' : ''}`}>
+        <div
+          className={[
+            'jb-sc-print',
+            p.print.shape === 'wide' && 'jb-sc-print-wide',
+            p.printLarge && 'jb-sc-print-large',
+            p.printLeft && 'jb-sc-print-left',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
           <Print
             p={p.print}
             sizes={
-              p.print.shape === 'wide'
-                ? '(max-width: 1279px) 24vw, 310px'
-                : '(max-width: 1279px) 17vw, 220px'
+              p.printLarge
+                ? '(max-width: 1279px) 34vw, 440px'
+                : p.print.shape === 'wide'
+                  ? '(max-width: 1279px) 24vw, 310px'
+                  : '(max-width: 1279px) 17vw, 220px'
             }
           />
         </div>
@@ -224,9 +237,12 @@ function PostcardSpread({ p }: { p: PostcardPage }) {
 function PostcardPhone({ p }: { p: PostcardPage }) {
   return (
     <div className="jb-ph">
-      <div className="jb-ph-photo">
-        <JImage img={p.bg} sizes={PHONE} />
-      </div>
+      {/* A soft echo of the page before is a double page's ground only. */}
+      {!p.bg.blur && (
+        <div className="jb-ph-photo">
+          <JImage img={p.bg} sizes={PHONE} />
+        </div>
+      )}
       <div className="jb-ph-body jb-ph-pc">
         <p className="jb-ph-lb">Marc’s postcard</p>
         {p.marc && <Print p={p.marc} sizes={PHONE} />}
@@ -454,9 +470,9 @@ function BookmarkIcon() {
 }
 
 /** The place card: its photographs (one wide over two or three square ones, or
-    two side by side), the name, what it is and that Marc keeps it. The
-    concept's rating, travel time and map buttons are left out: they were
-    placeholders and did nothing. */
+    two wide ones, one under the other), the name, what it is and that Marc
+    keeps it. The concept's rating, travel time and map buttons are left out:
+    they were placeholders and did nothing. */
 function PlaceCard({
   p,
   photos,
@@ -468,13 +484,15 @@ function PlaceCard({
   wide: string;
   tile: string;
 }) {
+  // Two photographs on the card: each across it, so neither is cut to a tile.
+  const rows = p.grid?.length === 2;
   return (
     <div className="jb-place">
       {photos && (
-        <ul className={`jb-grid jb-grid-${photos.length}`}>
+        <ul className={`jb-grid jb-grid-${photos.length}${rows ? ' jb-grid-rows' : ''}`}>
           {photos.map((g, i) => (
             <li key={i}>
-              <JImage img={g} sizes={i === 0 && photos.length !== 2 ? wide : tile} />
+              <JImage img={g} sizes={rows || (i === 0 && photos.length !== 2) ? wide : tile} />
             </li>
           ))}
         </ul>
@@ -492,38 +510,82 @@ function PlaceCard({
 }
 
 function TableSpread({ p }: { p: TablePage }) {
+  // With `photo` on a page of its own, the place's other photograph and the
+  // print stand side by side above the words.
+  const pair = p.photoPage && p.print;
+  const paper = (
+    <div className="jb-paper">
+      {pair ? (
+        <div className="jb-tb-pair">
+          <div className="jb-tb-photo">
+            <JImage img={p.side} sizes={PAIR} />
+          </div>
+          <div className="jb-tb-photo">
+            <JImage img={pair.img} sizes={PAIR} />
+          </div>
+        </div>
+      ) : (
+        <div className="jb-tb-photo">
+          <JImage img={p.photoPage ? p.side : p.photo} sizes="(max-width: 1279px) 34vw, 440px" />
+        </div>
+      )}
+      <p className="jb-lb">At the table</p>
+      <h2 className="jb-tb-name">{p.title}</h2>
+      <p className="jb-tb-where">{dotted(p.where)}</p>
+      <p className="jb-tb-intro">{p.intro}</p>
+      <Rows p={p} />
+    </div>
+  );
+  if (p.photoPage) {
+    return (
+      <div className="jb-sp jb-sp-table jb-sp-table-photo">
+        <div className="jb-tb-side">
+          <JImage img={p.photo} sizes={HALF} />
+        </div>
+        {paper}
+        <Credit text={p.credit} />
+      </div>
+    );
+  }
+  const card = (
+    <PlaceCard
+      p={p}
+      photos={p.grid}
+      wide="(max-width: 1279px) 26vw, 340px"
+      tile="(max-width: 1279px) 13vw, 170px"
+    />
+  );
+  const print = p.print && <Print p={p.print} sizes="(max-width: 1279px) 22vw, 300px" />;
   return (
     <div className="jb-sp jb-sp-table">
-      <div className="jb-paper">
-        <div className="jb-tb-photo">
-          <JImage img={p.photo} sizes="(max-width: 1279px) 34vw, 440px" />
+      {paper}
+      {p.cardAbove ? (
+        <div className="jb-tb-side jb-tb-side-open">
+          {card}
+          <div className="jb-tb-view">
+            <JImage img={p.side} sizes={HALF} />
+            {print}
+          </div>
         </div>
-        <p className="jb-lb">At the table</p>
-        <h2 className="jb-tb-name">{p.title}</h2>
-        <p className="jb-tb-where">{dotted(p.where)}</p>
-        <p className="jb-tb-intro">{p.intro}</p>
-        <Rows p={p} />
-      </div>
-      <div className="jb-tb-side">
-        <JImage img={p.side} sizes={HALF} />
-        <PlaceCard
-          p={p}
-          photos={p.grid}
-          wide="(max-width: 1279px) 26vw, 340px"
-          tile="(max-width: 1279px) 13vw, 170px"
-        />
-        {p.print && <Print p={p.print} sizes="(max-width: 1279px) 22vw, 300px" />}
-      </div>
+      ) : (
+        <div className="jb-tb-side">
+          <JImage img={p.side} sizes={HALF} />
+          {card}
+          {print}
+        </div>
+      )}
       <Credit text={p.credit} />
     </div>
   );
 }
 
 /** The card's photographs on a phone, with the one that lies behind the card on
-    a double page: as the large one, or as the first of the small ones. */
+    a double page: as the large one, or as the first of the small ones. A card
+    of two wide photographs keeps to those two. */
 function phonePhotos({ side, sideLeads, grid }: TablePage): JImg[] {
   const ground = onPhone(side);
   if (!grid) return [ground];
+  if (grid.length === 2) return grid;
   const [first, ...rest] = grid;
   return sideLeads ? [ground, first, ...rest] : [first, ground, ...rest];
 }
@@ -532,8 +594,8 @@ function TablePhone({ p }: { p: TablePage }) {
   const photos = phonePhotos(p);
   return (
     <div className="jb-ph">
-      <div className="jb-ph-photo jb-ph-photo-table">
-        <JImage img={p.photo} sizes={PHONE} />
+      <div className={`jb-ph-photo ${p.photoPage ? 'jb-ph-photo-upright' : 'jb-ph-photo-table'}`}>
+        <JImage img={onPhone(p.photo)} sizes={PHONE} />
       </div>
       <div className="jb-ph-body">
         <p className="jb-ph-lb">At the table</p>

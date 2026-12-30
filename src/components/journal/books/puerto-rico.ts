@@ -36,8 +36,8 @@ export const puertoRico: JournalBook = {
     {
       kind: 'table',
       photo: {
-        src: '/images/journal/puerto-rico/03-old-san-juan-cobblestones.jpg',
-        alt: 'The blue cobblestones of a narrow street in Old San Juan',
+        src: '/images/journal/puerto-rico/03-raices-mofongo.jpg',
+        alt: 'Mofongo crowned with shrimp beside grilled steak at Raíces, the restaurant’s sign and the flag of Puerto Rico on the wall behind',
       },
       title: 'Raíces',
       where: 'Old\u00a0San\u00a0Juan · Puerto\u00a0Rico',
@@ -62,12 +62,12 @@ export const puertoRico: JournalBook = {
         },
       ],
       side: {
-        src: '/images/journal/puerto-rico/03-san-juan-gate.jpg',
-        alt: 'The red San Juan Gate in the old city wall, the colorful houses of Old San Juan above it',
-        zoom: 1.6,
-        origin: '88% 84%',
-        phone: { pos: '50% 74%', zoom: 1.3, origin: '75% 60%' },
+        src: '/images/journal/puerto-rico/03-old-san-juan-street.jpg',
+        alt: 'A cobbled street in Old San Juan between houses in coral, terracotta and green, the bay at its end',
+        pos: '46% 50%',
       },
+      // As much of the street as the page holds: the card stands above it.
+      cardAbove: true,
       kindLine: 'Restaurant · Old\u00a0San\u00a0Juan',
     },
     {
@@ -122,8 +122,8 @@ export const puertoRico: JournalBook = {
       },
       marc: {
         img: {
-          src: '/images/journal/puerto-rico/06-marc-boat-to-culebrita.jpg',
-          alt: 'Marc on the boat to Culebrita',
+          src: '/images/journal/puerto-rico/06-marc-boat-culebrita-tshirt.jpg',
+          alt: 'Marc in his Peaks2Shores T-shirt on the boat to Culebrita',
         },
       },
       note: [

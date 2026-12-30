@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { UpcomingCard } from '@/components/journeys/UpcomingCard';
 import { Arrow } from '@/components/ui/Button';
+import { Facts } from '@/components/ui/Facts';
 import { getJourneys } from '@/lib/content';
 import { horizon } from '@/lib/data/copy';
 import { SIGNATURE_JOURNEYS } from '@/lib/data/ways/shared';
@@ -42,8 +43,11 @@ type CardBase = {
   photo?: WayPhoto;
   go: WayLink;
 };
-/** A journey of the catalog, with its small caps line: "Booking Now · 12 days · July 2027". */
-type LiveCard = CardBase & { soon?: false; kicker: string };
+/**
+ * A journey of the catalog, with the facts of its small caps line: "Booking
+ * Now · 12 days · July 2027", and its price after them where it has one.
+ */
+type LiveCard = CardBase & { soon?: false; facts: string[] };
 /** A journey in the making, with the place it goes to. */
 type SoonCard = CardBase & { soon: true; place?: string };
 type JourneyCard = LiveCard | SoonCard;
@@ -72,12 +76,14 @@ export async function WayJourneys({ section, n }: { section: WayJourneysSection;
     if (!journey) return null;
     const card = toCollectionCard(journey);
     // The status in its own words ("Booking Now", "Guaranteed", "Guaranteed |
-    // Limited Availability", "Sold Out"), then the length and the departure
-    // once it is set.
-    const facts = [card.status.split(' · ')[0], ...card.facts].filter((f) => f && !unset(f));
+    // Limited Availability", "Sold Out"), then the length, and the departure
+    // and the price once they are set.
+    const facts = [card.status.split(' · ')[0], ...card.facts, card.price ?? ''].filter(
+      (f) => f && !unset(f),
+    );
     return {
       key: journey.slug,
-      kicker: facts.join(' · '),
+      facts,
       title: card.title,
       line: card.tagline,
       photo: card.imgs[0],
@@ -156,7 +162,9 @@ export async function WayJourneys({ section, n }: { section: WayJourneysSection;
                 <article className="wk-jcard" aria-labelledby={`${id}-${card.key}`}>
                   {card.photo && <WayPicture photo={card.photo} frame={frame} />}
                   <div className="wk-jtxt">
-                    <p className="k">{card.kicker}</p>
+                    <p className="k">
+                      <Facts facts={card.facts} />
+                    </p>
                     <h3 id={`${id}-${card.key}`}>{card.title}</h3>
                     {card.line && <p className="f">{card.line}</p>}
                     {/* The whole card leads where its link does (kit.css).

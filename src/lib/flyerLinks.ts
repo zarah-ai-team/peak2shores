@@ -2,11 +2,16 @@
  * The journey flyers (PDF), by journey slug: a path the site serves
  * (public/flyers) or a full https address.
  *
- * The client's own files of 26 December 2026, as they came. La Dolce Vita's
- * and The Soul of Sicily's follow: add their lines once their PDFs are in
- * place.
+ * The client's own files of 26 December 2026; one has its price set into it
+ * (below). La Dolce Vita's and The Soul of Sicily's follow: add their lines
+ * once their PDFs are in place.
  * To renew a flyer, put the new file in the old one's place. A file's name is
  * the name it is saved under on the guest's device, so it begins with ours.
+ *
+ * A flyer prints its journey's price, once there is one, by itself: it does
+ * not follow the journey's rates.ts. Southern Africa's gives its price on the
+ * first page, and its dates, price and terms on the last, set into the client's
+ * file; a new price, or a new file from the client, needs them again.
  *
  * A journey listed here has "Download the flyer" in its page's hero
  * (JyHero), and its band under Essential information gives the flyer for an

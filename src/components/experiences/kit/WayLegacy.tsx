@@ -2,14 +2,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { WayReveal } from '@/components/experiences/WayReveal';
+import { Facts } from '@/components/ui/Facts';
 import { Tied } from '@/components/ui/Tied';
 import { availabilityText } from '@/lib/availability';
 import { getJourneys } from '@/lib/content';
 import { horizon, type HorizonJourney } from '@/lib/data/copy';
 import { flipbook } from '@/lib/data/flipbook';
 import type { WayLegacyPage, WayPhoto } from '@/lib/data/ways/types';
-import { fromPriceLine } from '@/lib/journeyPrice';
-import { journeyAvailabilityOf } from '@/lib/journeys';
+import { journeyAvailabilityOf, journeyPriceOf } from '@/lib/journeys';
 import { getMedia } from '@/lib/media';
 import { site, whatsappHref } from '@/lib/site';
 import { WayMore } from './WayMore';
@@ -111,10 +111,10 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
             {journeys.map((journey) => {
               const photo = getMedia(journey.cardMedia ?? journey.listMedia);
               // The departure, and the price once Marc has set one, written
-              // as everywhere ("From USD 12,400 per person"). Without a
-              // price nothing is printed in its place (the client's review
-              // of 9 Dec 2026).
-              const facts = [journey.departureWindow, fromPriceLine(journey)].filter(
+              // as everywhere ("USD 12,400 per person"). Without a price
+              // nothing is printed in its place (the client's review of 9
+              // Dec 2026).
+              const facts = [journey.departureWindow, journeyPriceOf(journey)].filter(
                 (fact) => !unset(fact),
               );
               return (
@@ -137,7 +137,11 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
                     <span className="t">
                       <Tied>{journey.title}</Tied>
                     </span>
-                    {facts.length > 0 && <span className="f">{facts.join(' · ')}</span>}
+                    {facts.length > 0 && (
+                      <span className="f">
+                        <Facts facts={facts} />
+                      </span>
+                    )}
                   </Link>
                 </li>
               );
@@ -170,7 +174,9 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
             {bookingNow.map((journey) => {
               const photo = getMedia(journey.cardMedia ?? journey.listMedia);
               const tagline = flipbook[journey.slug]?.tagline ?? journey.lead;
-              const facts = [tagline, journey.departureWindow].filter((fact) => !unset(fact));
+              const facts = [tagline, journey.departureWindow, journeyPriceOf(journey)].filter(
+                (fact) => !unset(fact),
+              );
               return (
                 <li key={journey.slug}>
                   <Link href={`/journeys/${journey.slug}`} className="wy-jcard">
@@ -195,7 +201,11 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
                     <span className="t">
                       <Tied>{journey.title}</Tied>
                     </span>
-                    {facts.length > 0 && <span className="f">{facts.join(' · ')}</span>}
+                    {facts.length > 0 && (
+                      <span className="f">
+                        <Facts facts={facts} />
+                      </span>
+                    )}
                   </Link>
                 </li>
               );

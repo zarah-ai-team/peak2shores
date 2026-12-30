@@ -32,15 +32,26 @@ export const adriatic: JournalBook = {
       headline: 'A palace by the sea.',
       at: 'top',
     },
+    // The sailboat on a double page of its own, no card or print on it (the
+    // client's note of 30 December 2026); the postcard follows on its echo.
+    {
+      kind: 'scenic',
+      name: 'Under sail',
+      img: {
+        src: '/images/drive/croatia-hvar-sailing.jpg',
+        alt: 'A white sailboat in a turquoise cove off Hvar',
+      },
+      place: 'Pakleni\u00a0Islands · Croatia',
+      headline: 'Under sail off Hvar.',
+      at: 'bottom',
+    },
     {
       kind: 'postcard',
       bg: {
         src: '/images/drive/croatia-hvar-sailing.jpg',
-        alt: 'A white sailboat in a turquoise cove off Hvar',
-        zoom: 1.12,
-        origin: '0% 0%',
+        alt: '',
+        blur: true,
       },
-      low: true,
       marc: {
         img: {
           src: '/images/journal/adriatic/03-marc-sailing-hvar.jpg',
@@ -154,7 +165,7 @@ export const adriatic: JournalBook = {
             src: '/images/journal/adriatic/08-elafiti-boats.jpg',
             alt: 'Boats anchored below wooded cliffs on the Adriatic',
           },
-          title: 'Exploring the Adriatic by sea',
+          title: 'Exploring the Elaphiti\u00a0Islands',
           where: 'Dubrovnik\u00a0coast, Croatia',
         },
       ],

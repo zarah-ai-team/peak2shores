@@ -320,6 +320,12 @@
 .wk-intro-pic .wk-intro-copy .wk-p {
   max-width: 40rem;
 }
+/* One wide photograph under the words (`wide`), as wide as the page: its
+   subject is seen whole. */
+.wk-intro-wide {
+  aspect-ratio: 16 / 9;
+  margin-top: clamp(2rem, 3.6vw, 4rem);
+}
 /* An upright photograph, kept modest: the words lead. */
 .wk-intro-ph {
   aspect-ratio: 4 / 5;
@@ -616,6 +622,7 @@
   .wk-split-pics .wk-pic:hover img,
   .wk-side .wk-pic:hover img,
   .wk-intro-ph:hover img,
+  .wk-intro-wide:hover img,
   .wk-jcard:hover .wk-pic img {
     transform: scale(1.04);
   }
@@ -659,6 +666,20 @@
   .wk-g-rail,
   .wk-gal-list.wk-g-rail.wk-scrolls {
     --across: 4;
+  }
+}
+/* A rail with larger cards (`large`): two fill the page's width, and beyond
+   the margin the edge of the third shows. */
+@media (min-width: 641px) and (max-width: 739.98px) {
+  .wk-g-rail.wk-g-large,
+  .wk-gal-list.wk-g-rail.wk-g-large.wk-scrolls {
+    grid-auto-columns: 24rem;
+  }
+}
+@media (min-width: 740px) {
+  .wk-g-rail.wk-g-large,
+  .wk-gal-list.wk-g-rail.wk-g-large.wk-scrolls {
+    --across: 2;
   }
 }
 .wk-g-rail > li,
@@ -1295,15 +1316,13 @@
     margin-top: 0;
   }
 }
-/* Over a photograph (`photo`): it runs from edge to edge behind the band. The
-   words stand in the middle of it, under a navy that deepens towards them and
-   towards the foot, where it goes over into the footer's own ground; on a
-   laptop its two sides stay clear. */
+/* With a photograph (`photo`): it stands first, from edge to edge and clear of
+   every word, and goes over into the band's navy only at its foot; the words
+   follow under it, as the Experiences page closes. */
 .wk-cta-ph {
+  --high: clamp(24rem, 50vw, 54rem);
   position: relative;
-  display: grid;
-  align-items: center;
-  min-height: clamp(38rem, 50vw, 54rem);
+  padding-top: var(--high);
   background: var(--color-navy-deep);
 }
 .wk-cta-ph .wk-cta-in {
@@ -1324,48 +1343,26 @@
 }
 .wk-cta-view {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: var(--high);
   overflow: hidden;
 }
 .wk-cta-view::after {
   content: '';
   position: absolute;
   inset: 0;
-  /* The oval behind the words in small steps, so that it has no edge in the
-     sky, and in a blue with less green than the navy, which would turn the
-     yellow of the sunset olive. */
-  background:
-    linear-gradient(180deg, rgb(10 34 50 / 0) 66%, rgb(10 34 50)),
-    radial-gradient(
-      ellipse 38rem 36rem at 50% 46%,
-      rgb(20 24 44 / 0.74),
-      rgb(20 24 44 / 0.72) 36%,
-      rgb(20 24 44 / 0.61) 54%,
-      rgb(20 24 44 / 0.38) 72%,
-      rgb(20 24 44 / 0.14) 88%,
-      rgb(20 24 44 / 0)
-    );
+  background: linear-gradient(
+    180deg,
+    rgb(10 34 50 / 0) 70%,
+    rgb(10 34 50 / 0.62) 88%,
+    rgb(10 34 50)
+  );
 }
-/* A tablet upright and a phone: the photograph first, the words under it,
-   where it has gone over into the navy, as the Experiences page closes. */
+/* A tablet upright and a phone: the photograph in its own shape, three to
+   two, a little taller than that on a narrow phone. */
 @media (max-width: 900px) {
   .wk-cta-ph {
-    --high: min(92vw, 30rem);
-    display: block;
-    min-height: 0;
-    padding-top: var(--high);
-  }
-  .wk-cta-view {
-    bottom: auto;
-    height: calc(var(--high) + 5rem);
-  }
-  .wk-cta-view::after {
-    background: linear-gradient(
-      180deg,
-      rgb(10 34 50 / 0) 46%,
-      rgb(10 34 50 / 0.74) 80%,
-      rgb(10 34 50)
-    );
+    --high: clamp(18rem, 66.667vw, 36rem);
   }
 }
 
@@ -1611,6 +1608,15 @@
   .wk-g-rail,
   .wk-gal-list.wk-g-rail.wk-scrolls {
     grid-auto-columns: 76vw;
+  }
+  /* The larger cards take more of the screen's width: their photographs
+     are lower. */
+  .wk-g-rail.wk-g-large,
+  .wk-gal-list.wk-g-rail.wk-g-large.wk-scrolls {
+    grid-auto-columns: 86vw;
+  }
+  .wk-intro-wide {
+    aspect-ratio: 4 / 3;
   }
   /* In a rail the dots belong to their card, not to the row: they start with
      the words under them (a dot is drawn in the middle of its button). */

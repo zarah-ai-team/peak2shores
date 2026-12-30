@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HIDE_AFTER } from '@/components/layout/Header';
 import { ButtonLink } from '@/components/ui/Button';
 import { availability, type DepartureStatus } from '@/lib/availability';
+import { PER_PERSON } from '@/lib/journeyPrice';
 import { PRICE_ON_REQUEST } from '@/lib/journeyTypes';
 import { OpenJourneyForm } from './forms/JourneyForms';
 import './journey-tabs.css';
@@ -36,15 +37,25 @@ const NAME_AWAY = 'invisible absolute';
 /**
  * The bar's price while a journey has none. A price slot elsewhere reads "On
  * request" beside its label ("Price"); the bar has no label, so it says what
- * is on request. A journey with a price reads "From USD 12,400 per person",
- * as it is given.
+ * is on request. A journey with a price reads "USD 12,400 per person", as it
+ * is given; on a phone "per person" is small, and stands under the figure
+ * where the line has no room for both (`.per`, journey-editorial.css).
  */
 const BAR_PRICE_ON_REQUEST = 'Price on request';
-const barPrice = (price: string) => (price === PRICE_ON_REQUEST ? BAR_PRICE_ON_REQUEST : price);
+function BarPrice({ price }: { price: string }) {
+  if (price === PRICE_ON_REQUEST) return BAR_PRICE_ON_REQUEST;
+  if (!price.endsWith(` ${PER_PERSON}`)) return price;
+  return (
+    <>
+      {price.slice(0, -PER_PERSON.length)}
+      <span className="per">{PER_PERSON}</span>
+    </>
+  );
+}
 
 /**
  * A journey at a glance, in words: "13 days", "10–18 guests" and its
- * from-price, and its booking status (the best of its departures, from
+ * price, and its booking status (the best of its departures, from
  * journeyAvailability() in lib/availability.ts), which names the button:
  * "Request your place" while booking now, "Secure your place" once
  * guaranteed, "Explore other journeys" once sold out. Without a status the
@@ -158,9 +169,9 @@ function arrivalKind(): 'visit' | 'traverse' | 'restore' {
  * With `glance` (a journey's own page), the bar also carries the journey's
  * booking (Ishika's notes of 9 November 2026, item 17a; the owner's decisions
  * of 18 November): from 1024px, at its right end, the journey's days, group
- * size and from-price and the booking button its status names; on a phone or
+ * size and price and the booking button its status names; on a phone or
  * a tablet, a slim bar fixed to the foot of the screen with the days, the
- * group size (not under 410px wide), the from-price and the same button,
+ * group size (not under 430px wide), the price and the same button,
  * shown once the hero has gone and hidden while the footer is on the screen,
  * so that there the tabs keep the menu bar's whole width. That bar is marked
  * `data-fab-away`, so the floating "Connect with our team" steps aside while
@@ -188,7 +199,7 @@ export function JourneyTabs({
   label = 'This journey',
 }: {
   tabs: JourneyTab[];
-  /** The journey's days, group size, from-price and status, for its booking block. */
+  /** The journey's days, group size, price and status, for its booking block. */
   glance?: JourneyGlance;
   /** The button's label. Leave it out and the bar carries the tabs alone. */
   cta?: string;
@@ -684,7 +695,9 @@ export function JourneyTabs({
               <ul className="jt-glance" aria-label="This journey at a glance">
                 <li>{glance.days}</li>
                 <li>{glance.group}</li>
-                <li className="v">{barPrice(glance.price)}</li>
+                <li className="v">
+                  <BarPrice price={glance.price} />
+                </li>
               </ul>
               {pill}
             </div>
@@ -704,7 +717,9 @@ export function JourneyTabs({
           <ul className="jt-glance" aria-label="This journey at a glance">
             <li>{glance.days}</li>
             <li>{glance.group}</li>
-            <li className="v">{barPrice(glance.price)}</li>
+            <li className="v">
+              <BarPrice price={glance.price} />
+            </li>
           </ul>
           {pill}
         </div>

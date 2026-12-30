@@ -591,7 +591,7 @@ export type JourneyDeparture = {
   start: string;
   /** The last day, 'YYYY-MM-DD'. */
   end: string;
-  /** The rate for this departure per person, e.g. '$12,400'. Absent: the journey's from-price. */
+  /** The price of this departure per person, e.g. '12,400'. Absent until Marc sets it. */
   price?: string;
   /**
    * The guests confirmed on this departure: reservations that meet the agreed
@@ -709,8 +709,6 @@ export type Journey = {
   /** How the size of its group is shown: "10–18 guests" (groupSizeLabel). */
   group: string;
   groupMax: number;
-  /** e.g. '$12,400'. Absent until Marc sets the rate. */
-  priceFrom?: string;
   hostedByMarc: boolean;
   season?: Season;
   who: Party[];

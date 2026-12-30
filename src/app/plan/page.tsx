@@ -10,7 +10,7 @@ import { Section } from '@/components/ui/Section';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { Tied } from '@/components/ui/Tied';
 import { EnquiryForm, type EnquiryJourney } from '@/components/journeys/EnquiryForm';
-import { fromPriceLabel } from '@/lib/journeyPrice';
+import { PRICE_ON_REQUEST } from '@/lib/journeyTypes';
 import { departureOf } from '@/lib/requestInput';
 import {
   getDestinations,
@@ -155,8 +155,8 @@ const TITLE_TARGET =
  * The departures as a ledger: a real table from 768px (Journey · Window ·
  * Days · Group · Price · Status), stacked rows on a phone. Each title links to
  * its journey. The group is its size, "10–18 guests"; the price is the
- * journey's from-price line, "From USD 12,400 per person", or "On request"
- * until Marc supplies it (fromPriceLabel); the status is one of Marc's three
+ * journey's price line, "USD 12,400 per person", or "On request" until Marc
+ * supplies it (journeyPriceOf); the status is one of Marc's three
  * (his review of 9 December 2026), the best of its departures, drawn as on
  * its page: "Booking Now".
  */
@@ -196,7 +196,7 @@ function Ledger({ journeys }: { journeys: JourneySummary[] }) {
               <td className="meta py-6 pr-6 text-body">{journey.departureWindow}</td>
               <td className="meta py-6 pr-6 text-body">{journey.days}</td>
               <td className="meta py-6 pr-6 text-body">{site.groupSize}</td>
-              <td className="meta py-6 pr-6 text-body">{fromPriceLabel(journey)}</td>
+              <td className="meta py-6 pr-6 text-body">{journey.price ?? PRICE_ON_REQUEST}</td>
               <td className="py-6">{status(journey)}</td>
             </tr>
           ))}
@@ -232,7 +232,7 @@ function Ledger({ journeys }: { journeys: JourneySummary[] }) {
               </div>
               <div>
                 <dt className="kicker-sm mb-1">Price</dt>
-                <dd className="m-0">{fromPriceLabel(journey)}</dd>
+                <dd className="m-0">{journey.price ?? PRICE_ON_REQUEST}</dd>
               </div>
               <div>
                 <dt className="kicker-sm mb-1">Status</dt>

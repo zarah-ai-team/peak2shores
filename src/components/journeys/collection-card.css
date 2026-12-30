@@ -437,16 +437,19 @@
 }
 /* Where a card would not fit its screen, or its photograph would be left
    too slight, the words give way a step at a time (CollectionCard marks the
-   list, or the card's own place in it, `data-tight`, 0 to 4), so the picture
+   list, or the card's own place in it, `data-tight`), so the picture
    keeps its share of the card:
    0. where cards stand in a row, their itineraries no longer start level, and
       the parts of the card stand a little closer;
+   price. there too, a card with a price holds its own description to three
+      lines, so the cards beside it keep theirs;
    1. the description is held to three lines (the journey's page has it all);
+   price-2. in a row, to two on a card with a price;
    2. the line about combining journeys goes;
    3. the description goes (a small phone, or a short laptop screen);
    4. the tagline goes (a small phone, upright at 320x568 or held sideways).
    The name, the itinerary, the days and the button always stay. */
-[data-tight]:where(:not([data-tight='0'])) .pc .d {
+[data-tight]:where(:not([data-tight='0'], [data-tight='price'])) .pc .d {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -633,15 +636,14 @@
   line-height: 1.2;
   white-space: nowrap;
 }
-/* The price, after A&K's cards: one line over a hairline, above the days
-   and the button. Only drawn once the journey has a rate: until then the
-   card has no price line and no hairline (no "Rates to be announced"). */
+/* The price, one plain line above the days and the button, no taller than
+   its words, so the photograph and the description keep their share of the
+   card. Only drawn once the journey has a price (until then no "Rates to be
+   announced"). */
 .pc .pprice {
   order: -1;
   flex: 0 0 100%;
-  margin: 0 0 0.25rem;
-  padding-top: 0.875rem;
-  border-top: 1px solid rgb(255 255 255 / 0.18);
+  margin: 0;
   font-family: var(--font-ui);
   font-size: 0.875rem;
   font-weight: 500;
@@ -807,6 +809,24 @@
     }
     [data-tight] .pc:not(.compact) .pfoot {
       padding-top: 1.25rem;
+    }
+    /* A price's line finds its room on its own card, so the cards beside it
+       keep their words: its foot stands closer, its description is held to
+       three lines before theirs are, and to two before the line about
+       combining journeys goes. */
+    [data-tight] .pc:not(.compact) .pfoot:has(.pprice) {
+      row-gap: 0.5rem;
+      padding-top: 0.75rem;
+    }
+    [data-tight='price'] .pc:not(.compact):has(.pprice) .d {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    [data-tight='price-2'] .pc:not(.compact):has(.pprice) .d,
+    [data-tight='2'] .pc:not(.compact):has(.pprice) .d {
+      -webkit-line-clamp: 2;
     }
   }
   @media screen and (min-height: 500.02px), screen and (min-width: 1100.02px) {
@@ -1109,14 +1129,14 @@
     padding: 1rem var(--pc-side) 0;
     border-top: var(--pc-hair);
   }
-  /* A price, once there is one, has the first line of the foot to itself. */
+  /* A price, once there is one, has the first line of the foot to itself; the
+     days and the button share the next, on the narrowest phones too. */
   .pc:not(.compact) .pfoot:has(.pprice) {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: max-content max-content;
   }
   .pc:not(.compact) .pprice {
-    margin: 0;
-    padding: 0;
-    border: 0;
+    grid-column: 1 / -1;
   }
   .pc:not(.compact) .ptags span {
     padding: 0.625rem 1rem;
@@ -1180,6 +1200,10 @@
   [data-tight='4'] .pc:not(.compact) .pcm {
     --pc-least: 53cqi;
   }
+  /* A price's line comes out of the photograph too, so the card still fits. */
+  [data-tight='4'] .pc:not(.compact):has(.pprice) .pcm {
+    --pc-least: 43cqi;
+  }
   [data-tight='4'] .pc:not(.compact) .pcb h3 {
     font-size: min(1.5625rem, 8.55cqi);
   }
@@ -1211,6 +1235,10 @@
 @media (max-width: 15.5em) {
   .pc:not(.compact) .pfoot {
     flex-wrap: wrap;
+  }
+  .pc:not(.compact) .pfoot:has(.pprice) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
   }
   .pc:not(.compact) .pbtn {
     flex-shrink: 1;
@@ -1300,13 +1328,32 @@
   .pc .pprice {
     order: 0;
     flex: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
   }
   .pc .pbtn {
     flex: none;
     padding-inline: 1.25rem;
+  }
+  /* A price stands beside the days. It stands over them on the smallest
+     cards, too narrow for both on one line, and on those with the width for
+     the button at the right, which keeps its place beside them both. */
+  @container pc (width < 30rem) {
+    .pc .pfoot .pprice {
+      order: -1;
+    }
+  }
+  @container pc (width >= 37rem) {
+    .pc .pfoot:has(.pprice) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 0.375rem 1rem;
+    }
+    .pc .pfoot .pprice {
+      order: -1;
+    }
+    .pc .pfoot:has(.pprice) .pbtn {
+      grid-area: 1 / 2 / span 2;
+    }
   }
 }
 /* Keyboard focus on the dark photo cards: a white ring (about 9:1), not ink. */

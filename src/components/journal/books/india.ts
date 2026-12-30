@@ -14,11 +14,11 @@ export const india: JournalBook = {
     {
       kind: 'scenic',
       img: {
-        src: '/images/journal/india/01-jaipur-hill-fort.jpg',
-        alt: 'The ramparts and domed towers of a hill fort above Jaipur, green hills under a stormy sky',
+        src: '/images/journal/india/01-amber-fort-turban-group.jpg',
+        alt: 'The group in bright turbans in front of the painted gate of Amber Fort',
       },
-      place: 'Jaipur · Rajasthan',
-      headline: 'The forts on the hills.',
+      place: 'Amber\u00a0Fort · Jaipur',
+      headline: 'A dozen turbans in the courtyard.',
       at: 'bottom',
     },
     {
@@ -99,11 +99,27 @@ export const india: JournalBook = {
         },
       },
     },
+    // The bazaar on a double page of its own, no card or print on it (the
+    // client's note of 30 December 2026); the postcard follows on the soft
+    // sky of Marc's own photograph.
+    {
+      kind: 'scenic',
+      name: 'In the bazaar',
+      img: {
+        src: '/images/journal/india/06-jaipur-bazaar.jpg',
+        alt: 'A crowded bazaar street in Jaipur between shops of bright dresses',
+      },
+      place: 'Jaipur · Rajasthan',
+      headline: 'Into the bazaars of the Pink\u00a0City.',
+      at: 'bottom',
+    },
     {
       kind: 'postcard',
       bg: {
-        src: '/images/journal/india/06-jaipur-bazaar.jpg',
-        alt: 'A crowded bazaar street in Jaipur between shops of bright dresses',
+        src: '/images/journal/india/06-marc-hawa-mahal.jpg',
+        alt: '',
+        blur: true,
+        pos: '50% 0%',
       },
       marc: {
         img: {
@@ -151,31 +167,18 @@ export const india: JournalBook = {
         },
       },
     },
+    // The turbans open the book now; this page shows an evening of the same
+    // journey in full (the client's note of 30 December 2026).
     {
-      kind: 'album',
+      kind: 'scenic',
       name: 'Living traditions',
-      bg: {
-        src: '/images/journal/india/04-amber-fort-maota-lake.jpg',
-        alt: 'Amber Fort and its palace walls above Maota Lake, fishermen in the shallows',
-        zoom: 1.28,
-        origin: '30% 100%',
+      img: {
+        src: '/images/journal/india/09-painted-hall-evening.jpg',
+        alt: 'Guests standing for a welcome in a banquet hall in Jaipur, its walls and arches painted with court scenes, peacocks and flowers, a long table laid for dinner',
       },
-      place: 'Amber\u00a0Fort · Jaipur',
-      headline: 'A dozen turbans in the courtyard.',
-      note: [
-        'In front of the painted gate of Amber\u00a0Fort, almost everyone put on a turban. Some traditions are simply more joyful when they are shared.',
-      ],
-      prints: [
-        {
-          img: {
-            src: '/images/journal/india/09-amber-fort-group.jpg',
-            alt: 'The group in bright turbans in front of the painted gate of Amber Fort',
-          },
-          shape: 'wide',
-        },
-      ],
-      side: 'left',
-      credit: 'Background: Arian Zwegers, Wikimedia Commons, CC\u00a0BY\u00a02.0',
+      place: 'Jaipur · Rajasthan',
+      headline: 'An evening among painted walls.',
+      at: 'bottom',
     },
     {
       kind: 'film',

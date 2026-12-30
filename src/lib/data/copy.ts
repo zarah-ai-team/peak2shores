@@ -510,19 +510,21 @@ export type HorizonJourney = {
  * Andalusia & Morocco, Australia & New Zealand, Southern Italy and China are
  * the Journey Book's ("Our curated collection", pages 21-28), with its own
  * photographs, and Kenya & Tanzania with another. Egypt, Peru, Thailand and
- * India are not in it (the user's list of 26 December 2026): Egypt's and
- * Thailand's photographs are Marc's; Peru's is a free stock one, chosen for
- * the light the others are in (the user's note of 27 December 2026).
+ * India are not in it (the user's list of 26 December 2026): Egypt's, Peru's
+ * and Thailand's photographs are Marc's (Peru's is the daytime view he chose,
+ * the client's note of 30 December 2026).
  *
- * The names and lines of the first seven are Marc's, all of a length, so their
- * cards stand alike (his note of 28 December 2026).
+ * The names and lines of the first seven are Marc's. Egypt's, Peru's and
+ * Thailand's lines are the shorter ones of his earlier notes, word for word
+ * (the client's note of 30 December 2026); the others are those of his note
+ * of 28 December 2026.
  */
 export const horizon: HorizonJourney[] = [
   {
     slug: 'egypt',
     place: 'Egypt',
     title: 'Ancient Splendors & the Magic of the Nile',
-    line: 'From Cairo’s legendary pyramids to the magnificent temples of Luxor and Aswan, discover the timeless wonders of Egypt along the Nile.',
+    line: 'From Cairo’s legendary pyramids to the magnificent temples of Luxor and the timeless beauty of the Nile.',
     photo: {
       src: '/images/drive/egypt-cairo-pyramid-camel.jpg',
       alt: 'A traveler on a camel with an embroidered saddle before one of the pyramids of Giza, under a blue sky',
@@ -557,11 +559,11 @@ export const horizon: HorizonJourney[] = [
     slug: 'peru',
     place: 'Peru',
     title: 'From the Andes to the Heart of the Inca Empire',
-    line: 'Discover Lima’s celebrated culinary heritage, the enchanting landscapes of the Sacred Valley and the mystical wonders of Machu Picchu.',
+    line: 'Discover Lima’s celebrated culinary heritage, the enchanting Sacred Valley and the mystical wonders of Machu Picchu.',
     photo: {
-      src: '/images/journeys/jy-peru-machu-picchu-sunrise.jpg',
-      alt: 'The first sun on the terraces of Machu Picchu and the peak of Huayna Picchu, the blue ridges of the Andes behind them',
-      pos: '24% 50%',
+      src: '/images/drive/peru-machu-picchu-terraces.jpg',
+      alt: 'Machu Picchu by day: its stone walls and green terraces below the peak of Huayna Picchu, clouds over the Andes',
+      pos: '46% 50%',
     },
   },
   {
@@ -579,7 +581,7 @@ export const horizon: HorizonJourney[] = [
     slug: 'thailand',
     place: 'Thailand',
     title: 'Golden Temples & Turquoise Shores',
-    line: 'From the vibrant energy of Bangkok to the cultural treasures of northern Thailand and the natural beauty of idyllic tropical island retreats.',
+    line: 'From the vibrant energy of Bangkok to the cultural treasures of northern Thailand and idyllic tropical island retreats.',
     photo: {
       src: '/images/drive/thailand-bangkok-wat-arun-sunset.jpg',
       alt: 'Wat Arun, the Temple of Dawn, lit in gold beside the Chao Phraya river in Bangkok at sunset',

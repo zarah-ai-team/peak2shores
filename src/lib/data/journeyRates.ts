@@ -15,7 +15,9 @@
  * Out. Only confirmed reservations count, never inquiries or requested
  * places, and the count is never shown. These rows set the journey's status
  * everywhere (statusDepartures) and are the dates its booking form offers
- * (scheduledDepartures); keep the journey's own `departures`, `departure`,
+ * (scheduledDepartures); the price entered on a departure is the journey's
+ * price everywhere too (departurePrices), so it is typed in no other place.
+ * Keep the journey's own `departures`, `departure`,
  * `departureWindow`, `departureISO` and `departureMonths` in its record
  * (journey.ts) in step with them, since the hero and the cards' filters read
  * those; the structured data reads these rows (one offer per departure still
@@ -27,7 +29,7 @@
  * (re-exported here).
  */
 
-import { isUpcoming, type GuestCount } from '@/lib/availability';
+import { departureAvailability, isUpcoming, type GuestCount } from '@/lib/availability';
 import { journeyModules } from '@/lib/journeyData';
 import type { JourneyRates } from './journeyRateTypes';
 
@@ -66,4 +68,19 @@ export function statusDepartures(
 ): readonly GuestCount[] {
   const from = journeyRates[slug]?.departures ?? departures ?? [];
   return from.filter((d) => isUpcoming(d));
+}
+
+/**
+ * The prices a journey's own price is read from (journeyPriceOf): one for each
+ * scheduled departure still to come, undefined where Marc has not set it. A
+ * sold-out departure's price counts only when no other can be booked.
+ */
+export function departurePrices(
+  slug: string,
+  departures?: readonly (GuestCount & { start: string; price?: string })[],
+): (string | undefined)[] {
+  const from = journeyRates[slug]?.departures ?? departures ?? [];
+  const upcoming = from.filter((d) => isUpcoming(d));
+  const open = upcoming.filter((d) => departureAvailability(d).status !== 'sold-out');
+  return (open.length > 0 ? open : upcoming).map((d) => d.price);
 }

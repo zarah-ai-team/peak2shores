@@ -25,8 +25,7 @@ import { preloadNameFont } from '@/lib/fontPreloads';
 import { toCollectionCard } from '@/lib/journeyCards';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { getMedia, type MediaKey } from '@/lib/media';
-import { fromPriceLine } from '@/lib/journeyPrice';
-import { journeyAvailabilityOf } from '@/lib/journeys';
+import { journeyAvailabilityOf, journeyPriceOf } from '@/lib/journeys';
 
 export const metadata = pageMetadata({
   title: 'Destinations',
@@ -280,8 +279,8 @@ function storyPlace(place: OpenPlace, catalog: Journey[]): StoryPlace {
     region: journey.region,
     days: journey.days,
     departureWindow: journey.departureWindow,
-    // Only a rate Marc has set: a journey without one has no price here.
-    price: fromPriceLine(journey),
+    // Only a price Marc has set: a journey without one has none here.
+    price: journeyPriceOf(journey),
     tag: journeyBookingTag(journey.status, journeyAvailabilityOf(journey)),
     photo: fresh(
       photoOf(CARD_PHOTO[journey.slug]),

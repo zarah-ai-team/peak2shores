@@ -100,6 +100,12 @@ export type WayIntroSection = SectionBase & {
   photo?: WayPhoto;
   /** With a photograph: the photograph on the left, the words on the right. */
   flip?: boolean;
+  /**
+   * With a photograph: wide and as wide as the page, under the words, instead
+   * of upright beside them. The headline and the paragraphs share the width
+   * above it, as they do without a photograph.
+   */
+  wide?: boolean;
 };
 
 /** "The Peaks2Shores Difference": features, each a line drawing, a title and a line. */
@@ -148,8 +154,16 @@ export type WayGallerySection = SectionBase & {
    * sideways on a phone. `rail`: a row that scrolls sideways, for five or more.
    */
   layout: 'two' | 'three' | 'four' | 'grid' | 'rail';
-  /** The frame of every photograph. Without one: upright, or landscape for `two` and `grid`. */
+  /**
+   * The frame of every photograph. Without one: upright, or landscape for
+   * `two` and `grid`.
+   */
   shape?: 'upright' | 'landscape' | 'square';
+  /**
+   * A `rail` with larger cards, two to the page's width, for wide photographs
+   * that are to be seen large. Without it a rail has four to the page.
+   */
+  large?: boolean;
   /**
    * Four squares keep one size on a phone too, two to a row. Without it they
    * stand one across the page, two side by side, one across.
@@ -272,7 +286,7 @@ export type WayMoreSection = {
   title?: string;
 };
 
-/** The closing band on navy, over a photograph where the page has one for it. */
+/** The closing band on navy, under a photograph where the page has one for it. */
 export type WayCtaSection = {
   kind: 'cta';
   /** "Let’s create something extraordinary" unless given. */
@@ -282,9 +296,9 @@ export type WayCtaSection = {
   body: string[];
   button: WayLink;
   /**
-   * From edge to edge behind the words, under a navy shade; on a phone and an
-   * upright tablet it stands above them. An evening photograph serves it
-   * best: white words are read on it.
+   * From edge to edge above the words and clear of them: two to one on a
+   * laptop, about three to two on a tablet and a phone. Its foot goes over
+   * into the band's navy, so an evening photograph serves it best.
    */
   photo?: WayPhoto;
 };

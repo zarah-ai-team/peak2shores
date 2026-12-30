@@ -5,11 +5,11 @@ import { WayShots } from './WayShots';
 import { WayHead, WayPicture, WaySectionFrame, buttonOn, headingId, turn } from './parts';
 import { coverSizes, frameOf, type FrameStep, type FrameWidth } from './sizes';
 
+/** A frame's width on screen at each screen width, widest screens first. */
+type Widths = readonly (readonly [media: string | null, width: FrameWidth])[];
+
 /** Each layout's frame width on screen (kit.css), at each screen width. */
-const WIDTHS: Record<
-  WayGallerySection['layout'],
-  readonly (readonly [media: string | null, width: FrameWidth])[]
-> = {
+const WIDTHS: Record<WayGallerySection['layout'], Widths> = {
   two: [
     ['(min-width: 1100px)', '640px'],
     ['(min-width: 641px)', '50vw'],
@@ -42,6 +42,17 @@ const WIDTHS: Record<
   ],
 };
 
+/**
+ * A rail with larger cards (`large`, kit.css): two across the page, 650px
+ * each at most; 384px each on a small tablet; most of a phone's screen.
+ */
+const RAIL_LARGE: Widths = [
+  ['(min-width: 1410px)', '650px'],
+  ['(min-width: 740px)', '47vw'],
+  ['(min-width: 641px)', '384px'],
+  [null, '86vw'],
+];
+
 /** The frames' shapes, width over height. */
 const SHAPES = { upright: 4 / 5, landscape: 3 / 2, square: 1 };
 /** On a phone a landscape frame stands a little taller (kit.css). */
@@ -72,11 +83,13 @@ export function WayGallery({ section, n }: { section: WayGallerySection; n: numb
   const shape = section.shape ?? (layout === 'two' || layout === 'grid' ? 'landscape' : 'upright');
   // Always a sideways row (`rail`), or one on a phone alone (kit.css).
   const scrolls = layout !== 'two';
-  const widths = WIDTHS[layout];
+  const large = layout === 'rail' && section.large === true;
+  const widths = large ? RAIL_LARGE : WIDTHS[layout];
   const wide = frameOf(SHAPES[shape], widths.slice(0, -1));
   const frame = [...wide, ...frameOf(PHONE_SHAPES[shape], widths.slice(-1))];
   const squares = layout === 'four' && shape === 'square';
-  const listClass = `wk-gal-list wk-g-${layout} wk-s-${shape}${section.even ? ' wk-even' : ''}`;
+  const marks = `${section.even ? ' wk-even' : ''}${large ? ' wk-g-large' : ''}`;
+  const listClass = `wk-gal-list wk-g-${layout} wk-s-${shape}${marks}`;
   const cards = section.items.map((item, i) => (
     <li key={item.photo.src} className="wk-r" style={turn(i + 2)}>
       <Card

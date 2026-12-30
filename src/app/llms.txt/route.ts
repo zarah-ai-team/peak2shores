@@ -7,8 +7,7 @@ import {
 } from '@/lib/availability';
 import { getJourneys, getSiteSettings } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
-import { fromPriceLine } from '@/lib/journeyPrice';
-import { journeyAvailabilityOf } from '@/lib/journeys';
+import { journeyAvailabilityOf, journeyPriceOf } from '@/lib/journeys';
 
 /* Rebuilt hourly, with the journeys, so a released journey is listed on time. */
 export const revalidate = 3600;
@@ -28,7 +27,6 @@ export async function GET() {
      where there is neither. Its price once it has one; until then none is
      named. */
   const facts = (j: (typeof journeys)[number]) => {
-    const price = fromPriceLine(j);
     return [
       `${j.days} days`,
       j.departureISO
@@ -36,7 +34,7 @@ export async function GET() {
         : /^\d{4}$/.test(j.departure)
           ? `departs in ${j.departure}`
           : undefined,
-      price ? inline(price) : undefined,
+      journeyPriceOf(j)?.replace(/^From/, 'from').replaceAll('\u00a0', ' '),
       site.groupSize,
       j.hostedByMarc ? 'hosted by Marc' : undefined,
       j.status === 'past' ? 'departed' : availabilityText(journeyAvailabilityOf(j)),
@@ -62,7 +60,7 @@ export async function GET() {
       `Each departure shows one of three statuses: ${STATUSES.map((s) => `${availability[s].label} (${inline(availability[s].meaning)})`).join(', ')}. ` +
       // The client's list of 21 December 2026.
       `When only a few places remain, a guaranteed departure also shows ${limitedAvailability.label}. ` +
-      `Prices are per person in US dollars. A place is secured with a booking deposit of ${BOOKING_DEPOSIT} per person. ` +
+      `Prices are per person in US dollars, based on double occupancy. A place is secured with a booking deposit of ${BOOKING_DEPOSIT} per person. ` +
       'Inquiring commits the traveler to nothing.',
     '',
     '## Journeys',

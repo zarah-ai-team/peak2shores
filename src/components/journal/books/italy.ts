@@ -90,7 +90,6 @@ export const italy: JournalBook = {
         alt: 'The Ferrari works in Maranello, across the road from Cavallino',
         zoom: 1.9,
         origin: '51% 1%',
-        phone: { pos: '50% 0%', zoom: 1.9, origin: '48% 39%' },
       },
       grid: [
         {
@@ -99,14 +98,8 @@ export const italy: JournalBook = {
           pos: '50% 70%',
         },
         {
-          src: '/images/journal/italy/06-tortellini-fresh.jpg',
-          alt: 'Freshly folded tortellini',
-        },
-        {
           src: '/images/home/italian-experience.jpg',
-          alt: 'A board of Parma ham and cheese with an aperitivo',
-          zoom: 2,
-          origin: '40% 92%',
+          alt: 'A woman serving a board of Parma ham and cheese, an aperitivo beside it',
         },
       ],
       kindLine: 'Restaurant · Maranello, Emilia-Romagna',
@@ -130,7 +123,7 @@ export const italy: JournalBook = {
       place: 'Rome · Italy',
       headline: 'La\u00a0Dolce\u00a0Vita on two wheels.',
       note: [
-        'Exploring the Eternal City on a Vespa with Ennie\u00a0— an unforgettable way to experience the charm, energy and timeless romance of Rome.',
+        'Exploring the Eternal City on a Vespa\u00a0— an unforgettable way to experience the charm, energy and timeless romance of Rome.',
       ],
       sign: '— Marc',
       prints: [
@@ -202,8 +195,9 @@ export const italy: JournalBook = {
         },
         {
           img: {
-            src: '/images/journal/italy/08-gondola-workshop.jpg',
-            alt: 'A craftsman shaping a wooden gondola',
+            src: '/images/drive/italy-venice-gondola-craftsman.jpg',
+            alt: 'A craftsman planing the hull of a gondola in his boatyard, the canal and a domed church beyond',
+            pos: '15% 50%',
           },
           title: 'The craftsmanship of Venice',
           where: 'Venice, Italy',

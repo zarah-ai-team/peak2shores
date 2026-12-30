@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Arrow } from '@/components/ui/Button';
 import { availabilityText } from '@/lib/availability';
 import type { JourneySummary } from '@/lib/content';
-import { fromPriceLabel } from '@/lib/journeyPrice';
 import { DATE_ON_REQUEST } from '@/lib/journeys';
 import { comingSoon, flipbook, journeyRank } from '@/lib/data/flipbook';
 import { getMedia, type MediaKey } from '@/lib/media';
@@ -168,7 +167,7 @@ export function FeaturedJourneys({ journeys }: { journeys: JourneySummary[] }) {
       lead: book?.tagline ?? j.lead,
       facts: [
         ...(j.departure && j.departure !== DATE_ON_REQUEST ? [j.departure] : []),
-        ...(j.priceFrom ? [fromPriceLabel(j)] : []),
+        ...(j.price ? [j.price] : []),
       ],
       // The slide's one status (the owner's request of 26 Nov), the best of
       // its departures, in Marc's words (his review of 9 Dec 2026): "Booking

@@ -33,20 +33,19 @@ export const southernAfrica: JournalBook = {
     },
     {
       kind: 'postcard',
+      // Cape Point, not Cape Town a second time (the client's note of
+      // 30 December 2026): the cape stands clear above the card.
       bg: {
-        src: '/images/drive/south-africa-lions-head-table-mountain.jpg',
-        alt: 'Lion’s Head and Cape Town from above, the Atlantic beyond',
-        pos: '50% 66%',
-        zoom: 1.14,
+        src: '/images/drive/south-africa-cape-point-cliffs.jpg',
+        alt: 'Cape Point: the headland and Dias Beach above a turquoise sea',
+        pos: '50% 43%',
       },
+      low: true,
       marc: {
         img: {
-          src: '/images/journal/southern-africa/03-marc-boat-cape-coast.jpg',
-          alt: 'Marc on a boat off the Cape coast',
-          zoom: 1.35,
-          origin: '45% 100%',
+          src: '/images/journal/southern-africa/03-marc-ennie-cape-point.jpg',
+          alt: 'Marc and Ennie at Cape Point, Dias Beach and the headland below them',
         },
-        shape: 'wide',
       },
       note: [
         'Southern\u00a0Africa has a very special place in my heart. From Cape\u00a0Town’s spectacular coastline and extraordinary wildlife encounters to the magic of the Zambezi, it is the warmth of its people and the memories we shared that make this part of the world so unforgettable.',
@@ -58,7 +57,18 @@ export const southernAfrica: JournalBook = {
         alt: '',
         pos: '51% 50%',
       },
-      place: 'Cape\u00a0Town, South\u00a0Africa',
+      place: 'Cape\u00a0Point, South\u00a0Africa',
+    },
+    {
+      kind: 'scenic',
+      name: 'Around Hout Bay',
+      img: {
+        src: '/images/journal/southern-africa/04-hout-bay-boat-group.jpg',
+        alt: 'Our group on the deck of a boat in Hout Bay, a steep rocky peak rising from the sea behind them',
+      },
+      place: 'Hout\u00a0Bay · South\u00a0Africa',
+      headline: 'Our private boat tour around the bay.',
+      at: 'top',
     },
     {
       kind: 'guests',

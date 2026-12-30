@@ -589,6 +589,15 @@
 .jb .jb-sc-print-wide {
   width: 24cqw;
 }
+/* A group to be seen: a larger print, and at the left foot where what the
+   photograph shows stands on the right. */
+.jb .jb-sc-print.jb-sc-print-large {
+  width: 34cqw;
+}
+.jb .jb-sc-print.jb-sc-print-left {
+  right: auto;
+  left: 3cqw;
+}
 /* A photograph's credit, bottom right, on a shade of its own that fades out
    upward and to the left of the words. */
 .jb .jb-cr {
@@ -1018,6 +1027,19 @@
   overflow: hidden;
   border-radius: 0.6cqw;
 }
+/* Two photographs side by side above the words (`photoPage`): no taller than
+   lets each keep its width. */
+.jb .jb-tb-pair {
+  display: grid;
+  grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+  gap: 0.9cqw;
+  flex: 1 1 0;
+  min-height: 6cqw;
+  max-height: 12.4cqw;
+}
+.jb .jb-tb-pair .jb-tb-photo {
+  min-height: 0;
+}
 /* A small book (a window under about 700px high): the words keep their 12px
    floor, so their page takes the wider part of the double page and closes up
    around them, and the photograph may shrink further. Every table page then
@@ -1026,6 +1048,9 @@
 @container jb-book (max-width: 880px) {
   .jb .jb-sp-table {
     grid-template-columns: 1.45fr 1fr;
+  }
+  .jb .jb-sp-table.jb-sp-table-photo {
+    grid-template-columns: 1fr 1.45fr;
   }
   .jb .jb-sp-table .jb-cr {
     max-width: 40.8%;
@@ -1036,6 +1061,10 @@
   }
   .jb .jb-tb-photo {
     min-height: 0;
+  }
+  .jb .jb-tb-pair {
+    min-height: 0;
+    max-height: 15cqw;
   }
 }
 .jb :is(.jb-paper, .jb-al-card) .jb-lb {
@@ -1109,6 +1138,27 @@
   transform: translateX(-50%);
   box-shadow: 0 0.6cqw 1.8cqw rgb(0 0 0 / 0.22);
 }
+/* The card above its photograph, on the page's paper: nothing lies on what
+   the photograph shows. */
+.jb .jb-tb-side.jb-tb-side-open {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(200deg, #fcfeff 0%, #eef5f9 55%, #e2edf3 100%);
+}
+.jb .jb-tb-side.jb-tb-side-open .jb-place {
+  position: static;
+  flex: none;
+  align-self: center;
+  margin: 1.5cqw 0;
+  transform: none;
+  box-shadow: 0 0.4cqw 1.2cqw rgb(10 34 50 / 0.14);
+}
+.jb .jb-tb-view {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
 /* A print of our own days there, on the photograph's foot. */
 .jb .jb-tb-side .jb-print {
   position: absolute;
@@ -1139,6 +1189,11 @@
 }
 .jb .jb-grid-4 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* Two photographs on a card: each across it. */
+.jb .jb-grid.jb-grid-rows li {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
 }
 .jb .jb-place-text {
   display: flex;
@@ -1591,13 +1646,15 @@
   color: var(--color-body);
   text-wrap: balance;
 }
+/* Each journey's name on a line of its own, with air between them. */
 .jb .jb-cl-journeys {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5cqw;
+  gap: max(0.8rem, 1.9cqw);
 }
 .jb .jb-cl-journeys .jb-lb {
+  margin-bottom: 0.4cqw;
   color: var(--color-acqua-text);
 }
 .jb .jb-cl-link {
@@ -1740,6 +1797,9 @@
 }
 .jb .jb-ph-photo-tall {
   aspect-ratio: 4 / 5;
+}
+.jb .jb-ph-photo-upright {
+  aspect-ratio: 3 / 4;
 }
 .jb .jb-ph-body {
   display: flex;

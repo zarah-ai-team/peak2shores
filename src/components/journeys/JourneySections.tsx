@@ -10,8 +10,7 @@ import { StatusTag } from '@/components/ui/StatusTag';
 import { journeyTagStatus } from '@/components/pages/journeyStatus';
 import { isNew, type Journey, type JourneyDetail, type JourneySummary } from '@/lib/content';
 import { LEGAL } from '@/lib/data/legal';
-import { fromPriceLabel } from '@/lib/journeyPrice';
-import { journeyStays } from '@/lib/journeys';
+import { journeyPriceOf, journeyStays, PRICE_ON_REQUEST } from '@/lib/journeys';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { enterAt } from '@/lib/motion';
 import { site } from '@/lib/site';
@@ -27,7 +26,7 @@ function journeyFacts(journey: Journey): { label: string; value: React.ReactNode
     { label: 'Days', value: `${journey.days} days · ${journey.days - 1} nights` },
     { label: 'Departure', value: journey.departureWindow },
     { label: 'Group', value: site.groupSize },
-    { label: 'Price', value: fromPriceLabel(journey) },
+    { label: 'Price', value: journeyPriceOf(journey) ?? PRICE_ON_REQUEST },
     {
       label: 'Hosted by',
       value: journey.hostedByMarc ? site.founder.name : 'Our team on the ground',
@@ -397,7 +396,7 @@ export function DatesAndRates({ journey, cta }: { journey: Journey; cta: string 
               </td>
               <td className="meta py-0 pr-6 text-body md:py-6">
                 <span className="kicker-sm mb-1.5 block md:hidden">Price</span>
-                {fromPriceLabel(journey)}
+                {journeyPriceOf(journey) ?? PRICE_ON_REQUEST}
                 {journey.flyer?.ratesNote && (
                   <span className="mt-1 block text-muted">{journey.flyer.ratesNote}</span>
                 )}

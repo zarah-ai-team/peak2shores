@@ -7,11 +7,11 @@ import { site } from '@/lib/site';
 import { turn } from './parts';
 import { coverSizes, type FrameStep } from './sizes';
 
-/** The photograph's frame on screen (kit.css): the whole band, or its upper part. */
+/** The photograph's frame on screen (kit.css): the band's upper part, from edge to edge. */
 const BAND: FrameStep[] = [
-  ['(min-width: 901px)', '100vw', 3 / 2],
-  ['(min-width: 641px)', '100vw', 1.35],
-  [null, '100vw', 0.9],
+  ['(min-width: 901px)', '100vw', 2],
+  ['(min-width: 641px)', '100vw', 1.5],
+  [null, '100vw', 1.2],
 ];
 
 /**
@@ -19,8 +19,8 @@ const BAND: FrameStep[] = [
  * the headline, two short paragraphs, the page's own button, then "Connect
  * with Our Team" (a link to the team's form) standing over the telephone
  * number and the email address, which come from site.ts. Where the page has a
- * photograph for it (`photo`), the band stands over that, on a laptop with the
- * words in the middle of it.
+ * photograph for it (`photo`), that stands first, from edge to edge and clear
+ * of the words, which follow under it.
  *
  * `data-fab-away`: the floating "Connect with our team" steps aside while
  * the band is on screen, as it does for the footer below it.

@@ -7,8 +7,8 @@ import { experience, type Journey } from '@/lib/journeyTypes';
  * place everywhere, as he asks: he expects it to be one of the bestsellers.
  * Its main message (Marc, 28 Nov): four countries, just three hotels. The
  * July 2027 departure is his primary one; May and June departures may follow
- * once the hotels and lodges are reconfirmed, so none is entered. No price is
- * supplied yet, so none is entered, and no guest count is ever shown. The
+ * once the hotels and lodges are reconfirmed, so none is entered. Its price
+ * stands with its departure (rates.ts), and no guest count is ever shown. The
  * words are Marc's own, his short paragraphs joined; "venturing into
  * Botswana's on the next day" in his introduction reads "venturing into
  * Botswana the next day".

@@ -1587,7 +1587,7 @@
 
 /* -- The in-page menu's booking (JourneyTabs) ---------------------------------------
    From 1024px the bar's right end holds the journey at a glance (its days and
-   group size over its from-price) and the booking pill its status names
+   group size over its price) and the booking pill its status names
    ("Request your place", "Secure your place", "Explore other journeys"); on
    a phone or a tablet the same facts and pill sit in a slim bar fixed to the
    foot of the screen, so that the tabs keep the menu bar's whole width
@@ -1613,9 +1613,11 @@
     padding-inline: calc(var(--pill-px) - 0.1875em);
   }
 }
+/* The first column takes the room a longer price leaves, so the days stay
+   beside the group size and the hairline between them keeps its middle. */
 .jt-glance {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: 1fr auto;
   justify-content: end;
   margin: 0;
   padding: 0;
@@ -1743,11 +1745,11 @@
   }
   /* The pill's sides are 2px under the house pill's, so the facts keep
      their room beside the status's labels. However long the label, the facts
-     keep 5rem, the width of the price's longest word ("announced"): a label
-     that would leave them less (the longest, "Explore other journeys", on
-     the narrowest phones) takes two lines in its pill instead. */
+     keep 5.6875rem, the width of a price of five figures ("USD 13,995"): a
+     label that would leave them less (the longest, "Explore other journeys",
+     on the narrowest phones) takes two lines in its pill instead. */
   .jt-ibar .jt-pill {
-    max-width: calc(100% - 5.75rem);
+    max-width: calc(100% - 6.4375rem);
     padding-inline: 1.375rem;
     line-height: 1.2;
     text-align: center;
@@ -1763,12 +1765,18 @@
 /* On a phone the facts' capitals stand closer, so they keep one line beside
    the pill. Under 430px the days and the group size no longer fit side by side
    next to it: the group size gives way and the days stand over the price (the
-   owner's decision of 19 November 2026), so the bar keeps to two lines, three
-   where the price wraps too. In em, so the switch follows the browser's text
+   owner's decision of 19 November 2026), so the bar keeps to two lines, and
+   a small third where a price has its "per person" under it (one more where
+   it begins with "From"). In em, so the switch follows the browser's text
    size (429.92px at the usual 16px). */
 @media (max-width: 600px) {
   .jt-ibar .jt-glance li:not(.v) {
     letter-spacing: 0.08em;
+  }
+  .jt-ibar .jt-glance .per {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--color-muted);
   }
 }
 @media (max-width: 26.87em) {
@@ -1782,11 +1790,14 @@
   .jt-ibar .jt-glance li:nth-child(2) {
     display: none;
   }
+  .jt-ibar .jt-glance .per {
+    display: block;
+  }
 }
 /* Under 390px the pill's sides and the gap tighten a little, so a 375px phone
-   keeps the price on one line. In em, as above (389.92px at 16px). Under
-   360px they tighten once more, so "Request your place" holds one line
-   beside the facts' 5rem on a 320px phone. */
+   keeps "Price on request" on one line. In em, as above (389.92px at 16px).
+   Under 360px they tighten once more, so "Request your place" holds one line
+   beside the facts' 5.6875rem on a 320px phone. */
 @media (max-width: 24.37em) {
   .jt-ibar {
     gap: 0.75rem;
@@ -1797,7 +1808,7 @@
 }
 @media (max-width: 22.49em) {
   .jt-ibar .jt-pill {
-    padding-inline: 0.875rem;
+    padding-inline: 0.8125rem;
     letter-spacing: 0.07em;
   }
 }
@@ -1809,7 +1820,7 @@
 }
 /* A short screen under 1024px wide (a phone held sideways, a laptop window
    zoomed in): a third bar would leave the page about half the screen, so the
-   journey's days, group size and from-price and the pill move into the pinned
+   journey's days, group size and price and the pill move into the pinned
    menu bar, as they sit from 1024px (the owner's decision of 19 November
    2026), two lines that keep the bar at its height. The tabs keep about
    210px at 640px wide, more on wider screens, and scroll sideways. The slim

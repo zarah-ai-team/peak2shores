@@ -1,9 +1,9 @@
-import { Fragment, type ReactNode } from 'react';
 import Link from 'next/link';
 import { CountryLine } from '@/components/journeys/CountryLine';
 import { Frame } from '@/components/ui/Frame';
 import { Arrow } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/Editorial';
+import { Facts } from '@/components/ui/Facts';
 import { StatusTag } from '@/components/ui/StatusTag';
 import { journeyBookingTag } from '@/components/pages/journeyStatus';
 import {
@@ -47,7 +47,12 @@ export default async function LinksPage() {
     ...journeys.map((journey) => ({
       href: `/journeys/${journey.slug}`,
       title: journey.title,
-      meta: [placesLabel(journey.country), `${journey.days} days`, journey.departure],
+      meta: [
+        placesLabel(journey.country),
+        `${journey.days} days`,
+        journey.departure,
+        ...(journey.price ? [journey.price] : []),
+      ],
       tag: journeyBookingTag(journey.status, journey.availability),
     })),
     { href: '/plan', title: 'Plan your journey', meta: ['Inquire, or design a private trip'] },
@@ -94,13 +99,15 @@ export default async function LinksPage() {
             />
             {/* The journey's countries as its page's hero sets them out, a
                 round bullet between them ("South Africa ● Zimbabwe ●
-                Botswana ● Zambia"), then its days and its departure. */}
-            <span className="kicker-sm mb-2 block">
+                Botswana ● Zambia"), then its days, its departure and, once
+                it is set, its price. */}
+            <span className="kicker-sm mb-2 block leading-[1.5]">
               <Facts
                 facts={[
                   <CountryLine key="c" country={lead.country} caps />,
                   `${lead.days} days`,
                   lead.departure,
+                  ...(lead.price ? [lead.price] : []),
                 ]}
               />
             </span>
@@ -135,7 +142,7 @@ export default async function LinksPage() {
                   <span className="h5 block transition-colors duration-300 group-hover:text-brand">
                     {link.title}
                   </span>
-                  <span className="kicker-sm mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="kicker-sm mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 leading-[1.5]">
                     <Facts facts={link.meta} />
                   </span>
                   {/* A journey's booking status, as the Journeys page's cards
@@ -154,36 +161,5 @@ export default async function LinksPage() {
         </ul>
       </div>
     </section>
-  );
-}
-
-/**
- * A caps line of facts, "Switzerland & Italy · 13 days · 2027". A line breaks
- * between facts, not inside one (but a fact too long for a line of its own,
- * where it wraps between its countries), and a fact that begins a line drops
- * its dot: the dot sits in the fact's own left padding, and the facts start
- * that much to the left inside a clipping box. A single fact is plain words,
- * balanced when they wrap so no word is left alone.
- */
-function Facts({ facts }: { facts: ReactNode[] }) {
-  if (facts.length < 2) return <span className="text-balance">{facts[0]}</span>;
-  return (
-    <span className="block min-w-0 overflow-hidden">
-      {/* 1em is the room " · " took in the caps (a space either side of the
-          dot, each with the letter-spacing), so the line spacing is unchanged. */}
-      <span className="-ml-[1em] flex flex-wrap">
-        {facts.map((fact, i) => (
-          <Fragment key={i}>
-            {i > 0 && ' '}
-            <span className="relative pl-[1em] text-balance">
-              <span aria-hidden className="absolute left-0 top-0 w-[1em] text-center">
-                ·
-              </span>
-              {fact}
-            </span>
-          </Fragment>
-        ))}
-      </span>
-    </span>
   );
 }

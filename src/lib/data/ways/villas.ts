@@ -4,7 +4,7 @@
  * of your own; what Peaks2Shores brings to it; where it may stand, region by
  * region, Italy first; a day in it, from breakfast to the candles; who
  * looks after it; what lies around it; how it is found; the other ways; and
- * the closing band, over a villa at dusk.
+ * the closing band, under a villa at dusk.
  *
  * The page speaks of villas, never of houses (the same meeting). Kept from its
  * first version (23 Nov 2026) are the opening line, the introduction's second
@@ -13,13 +13,16 @@
  * Private Travel. The other labels, headlines and sentences came with the
  * sections.
  *
- * Each photograph stands once, with `pos` keeping the subject in its frame:
- * in Italy the villas are traditional ones, on the islands white, modern or of
- * old stone, in the closing band modern. The introduction has a wide view, and
- * Sicily and Ibiza open with the villa itself, seen from outside (the user's
- * note of 29 December 2026). The introduction's photograph and Sicily's first
- * two are the hotels' own, so the page's line of credits names them. A place is
- * named only where the photograph's own record names it.
+ * Each photograph stands once. The page opens with the homepage card's
+ * photograph, as every way does; after it the introduction and the regions
+ * show villas only, their pools, terraces and rooms, never a hotel (the
+ * client's note of 30 December 2026).
+ * The introduction has one wide photograph of a modern villa under its words.
+ * The regions' photographs are wide too, in larger cards: a region opens with
+ * a villa seen from outside and goes on to its pool, its terrace or its rooms
+ * (the Amalfi Coast opens on a terrace above the sea), modern villas where the
+ * region has them. A place is named only where the photograph's own record
+ * names it.
  */
 import { PRIVATE_TRAVEL_HREF } from '../../links';
 import { HERO_LABEL } from './shared';
@@ -55,9 +58,11 @@ export const villas: WayPage = {
         'Villas with a strong sense of place, for families and friends: chosen for their setting and their character, and looked after so the time is entirely yours.',
         'No timetable: only the view, your own table and the people you came with.',
       ],
+      // Wide, under the words: the villa is seen whole.
+      wide: true,
       photo: {
-        src: '/images/villas/lake-maggiore-villa-aminta.jpg',
-        alt: 'Villa e Palazzo Aminta on Lake Maggiore, palms and a sailing boat below, Isola Bella and the mountains beyond',
+        src: '/images/villas/modern-villa-pool-lawn.jpg',
+        alt: 'A modern white villa on two floors, its living room and terraces open to a turquoise pool and a lawn',
       },
     },
     {
@@ -101,8 +106,11 @@ export const villas: WayPage = {
     {
       // The regions in the order the client gave them: Italy first, from its
       // lakes to Sicily, then the French Riviera, the islands and the Alps.
+      // Wide photographs in larger cards, two to the page (`large`).
       kind: 'gallery',
       layout: 'rail',
+      shape: 'landscape',
+      large: true,
       label: 'Extraordinary settings',
       title: 'The setting makes the stay.',
       body: [
@@ -112,17 +120,13 @@ export const villas: WayPage = {
       items: [
         {
           photo: {
-            src: '/images/villas/como-ossuccio-villa.jpg',
-            alt: 'A pale villa with blue shutters at the edge of Lake Como, its garden wall rising from the water, wooded mountains behind',
+            src: '/images/villas/como-ossuccio-villa-lakefront.jpg',
+            alt: 'A pale villa with blue shutters at the edge of Lake Como, clipped hedges above its stone wall on the water, wooded mountains behind',
           },
           more: [
             {
-              src: '/images/villas/como-boathouse.jpg',
-              alt: 'A stone boathouse on Lake Como under ivy and red autumn leaves, its iron gate at the water and cypresses behind',
-            },
-            {
-              src: '/images/villas/como-wooden-boats.jpg',
-              alt: 'Two wooden motorboats moored below pink flowers on Lake Como, a village and steep green slopes across the water',
+              src: '/images/villas/como-wooden-boats-village.jpg',
+              alt: 'Two wooden motorboats moored on Lake Como, a village at the foot of the mountain across the water',
             },
           ],
           kicker: 'Lake Como',
@@ -131,17 +135,17 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/tuscany-castelfalfi-farmhouse.jpg',
-            alt: 'A stone farmhouse with green shutters among cypresses and an umbrella pine, the Tuscan hills behind it',
+            src: '/images/villas/villa-cypress-garden-pool.jpg',
+            alt: 'A stone villa with green shutters among cypresses and umbrella pines, its pool and sun loungers on the lawn below, hills beyond',
           },
           more: [
             {
-              src: '/images/villas/tuscany-pienza-pool.jpg',
-              alt: 'A garden pool edged with dahlias and a terracotta urn, vineyards and fields rising behind it near Pienza',
+              src: '/images/villas/tuscany-farmhouse-pool-loungers.jpg',
+              alt: 'A stone farmhouse with a vine-covered pergola, sun loungers on the lawn beside its pool, bare rolling hills in the evening light',
             },
             {
-              src: '/images/villas/umbria-assisi-window-pool.jpg',
-              alt: 'A pool and a tall cypress in the Umbrian countryside, seen through an open window near Assisi',
+              src: '/images/villas/tuscany-villa-olive-groves-aerial.jpg',
+              alt: 'A Tuscan villa and its farm buildings from the air, a formal garden before it, cypresses and olive groves all around',
             },
           ],
           kicker: 'Tuscany & Umbria',
@@ -150,14 +154,10 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/amalfi-positano-terrace.jpg',
-            alt: 'A terracotta terrace with a painted table high above a beach and the turquoise sea in Positano',
+            src: '/images/villas/amalfi-positano-terrace-above-sea.jpg',
+            alt: 'The terracotta terrace of a white villa in Positano, a painted table and white chairs high above the turquoise sea',
           },
           more: [
-            {
-              src: '/images/villas/amalfi-positano-villa-terrace.jpg',
-              alt: 'The terraces of a villa in Positano from above, with a shaded daybed, blue sun loungers and a round table beside the sea',
-            },
             {
               src: '/images/am-h1.jpg',
               alt: 'A sunny tiled terrace with a painted table and chairs, Positano climbing the hillside behind it',
@@ -169,17 +169,13 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/sicily-villa-athena-temple.jpg',
-            alt: 'Villa Athena near Agrigento, palms beside its front door and the Temple of Concordia on the ridge above its roof',
+            src: '/images/villas/villa-pink-terraces-pine.jpg',
+            alt: 'A rose-colored villa with tiled roofs and arched terraces above its garden, a pine bough against the blue sky',
           },
           more: [
             {
-              src: '/images/villas/sicily-villa-athena-palms.jpg',
-              alt: 'Villa Athena among palms and gardens, the Sicilian hills behind it',
-            },
-            {
-              src: '/images/villas/sicily-lemon-courtyard.jpg',
-              alt: 'A courtyard with ocher walls in Sicily, a lemon tree full of fruit and an old iron cradle lined with white cloth beside it',
+              src: '/images/villas/villa-pergola-table-garden.jpg',
+              alt: 'A long table with a bowl of lemons in the shade of a vine-covered pergola, the garden and a strip of sea beyond',
             },
           ],
           kicker: 'Sicily',
@@ -190,12 +186,15 @@ export const villas: WayPage = {
           photo: {
             src: '/images/drive/france-riviera-seaside-villa.jpg',
             alt: 'A villa with a pool and a lawn on a headland of the French Riviera, waves breaking below',
-            pos: '48% 50%',
           },
           more: [
             {
-              src: '/images/villas/riviera-saint-paul-garden.jpg',
-              alt: 'A garden with an olive tree, a lawn and a pool at Saint-Paul-de-Vence, the hills under a pink evening sky',
+              src: '/images/villas/riviera-var-villa-pool.jpg',
+              alt: 'A modern white villa in the south of France, its glass walls open to a pool and white daybeds, seen past a cactus',
+            },
+            {
+              src: '/images/villas/riviera-cap-dail-villas-sea.jpg',
+              alt: 'Villas with terracotta roofs among palms at Cap-d’Ail, a yacht on the blue sea beyond',
             },
           ],
           kicker: 'French Riviera',
@@ -204,18 +203,17 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/mallorca-cliff-villa.jpg',
-            alt: 'A modern villa of stone and glass above the cliffs of a rocky coast, the sea at its foot',
+            src: '/images/villas/mallorca-modern-villa-cliffs.jpg',
+            alt: 'A modern villa of stone and glass among pines and palms above the ocher cliffs of Mallorca, the sea at its foot',
           },
           more: [
             {
-              src: '/images/villas/mallorca-golden-hour-pool.jpg',
-              alt: 'A villa’s pool and terrace at sunset, golden light over the fields and hills of Mallorca',
-            },
-            {
               src: '/images/ma-6.jpg',
               alt: 'A long stone-edged pool beside an old stone finca in Mallorca, a palm tree and wooded hills behind',
-              pos: '18% 50%',
+            },
+            {
+              src: '/images/villas/mallorca-pool-above-sea.jpg',
+              alt: 'A curved pool on a tiled terrace high above the deep blue sea in Mallorca, pines on the slope below',
             },
           ],
           kicker: 'Mallorca',
@@ -224,13 +222,17 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/ibiza-villa-pine-hill.jpg',
-            alt: 'A white villa in Ibiza with arched green shutters beneath tall pines, in low golden sunlight',
+            src: '/images/villas/ibiza-white-villa-gateway-pool.jpg',
+            alt: 'A modern white villa in Ibiza, its gateway between palms mirrored in a raised pool on a white terrace',
           },
           more: [
             {
-              src: '/images/villas/ibiza-white-courtyard.jpg',
-              alt: 'A white gateway between two palms, mirrored in a raised pool with a stone edge in Ibiza',
+              src: '/images/villas/ibiza-white-villa-sofa-pool.jpg',
+              alt: 'A long white sofa built into the wall beside the pool of a villa in Ibiza, mirrored in the still water',
+            },
+            {
+              src: '/images/villas/ibiza-white-villa-loungers.jpg',
+              alt: 'Two daybeds with rolled towels under a parasol against a white wall in Ibiza, the edge of the pool before them',
             },
           ],
           kicker: 'Ibiza',
@@ -239,18 +241,21 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/alps-courchevel-chalet.jpg',
+            src: '/images/villas/alps-courchevel-chalet-gondola.jpg',
             alt: 'A timber chalet in Courchevel, snow along its carved balconies, a gondola passing above the slopes',
           },
           more: [
             {
-              src: '/images/villas/alps-chalet-interior.jpg',
-              alt: 'The dining room of a modern timber chalet, a table laid beside the fireplace, tall windows to the trees',
+              src: '/images/villas/alps-modern-chalet-snow.jpg',
+              alt: 'A modern chalet of timber and glass among snow-covered firs, its tall gable windows looking down the slope',
             },
             {
-              src: '/images/drive/switzerland-zermatt-chalets.jpg',
-              alt: 'An old larch chalet in Zermatt, flower boxes under its windows',
-              pos: '10% 50%',
+              src: '/images/villas/alps-chalet-living-fireplace.jpg',
+              alt: 'The living and dining room of a timber chalet, a table laid by tall windows to the trees, sofas beyond the fireplace',
+            },
+            {
+              src: '/images/villas/alps-chalet-dining-panorama.jpg',
+              alt: 'A kitchen and dining room in pale timber, wide windows along two walls open to meadows and snow-covered mountains',
             },
           ],
           kicker: 'Swiss & French Alps',
@@ -376,7 +381,7 @@ export const villas: WayPage = {
       photo: {
         src: '/images/villas/sunset-modern-villa-pool.jpg',
         alt: 'A modern villa just after sunset, its windows lit, two loungers in a long pool that reaches out to the hills and the sea',
-        pos: '72% 60%',
+        pos: '72% 34%',
       },
     },
   ],

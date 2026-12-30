@@ -96,10 +96,12 @@ export const colombia: JournalBook = {
     },
     {
       kind: 'table',
+      // The entrance has the left page to itself (the client's note of
+      // 30 December 2026); the bar and the cable bikes stand above the words.
+      photoPage: true,
       photo: {
-        src: '/images/journal/colombia/05-la-enterradora-entrance.jpg',
-        alt: 'The lit entrance of La Enterradora under a roof of bamboo',
-        pos: '50% 22%',
+        src: '/images/journal/colombia/05-la-enterradora-front.jpg',
+        alt: 'The entrance of La Enterradora: its lit sign under a roof of bamboo, the dining hall behind the glass front and a bull statue on the steps',
       },
       title: 'La Enterradora Restaurante Bar',
       where: 'Medellín region · Colombia',
@@ -124,7 +126,7 @@ export const colombia: JournalBook = {
         },
       ],
       side: {
-        src: '/images/journal/colombia/05-la-enterradora-bar.jpg',
+        src: '/images/journal/colombia/05-la-enterradora-bar-wide.jpg',
         alt: 'The long wooden bar of La Enterradora under open rafters and lamps',
       },
       print: {
@@ -146,7 +148,7 @@ export const colombia: JournalBook = {
       place: 'Cartagena de Indias · Colombia',
       headline: 'Where colonial elegance meets Caribbean soul.',
       text: 'Colorful balconies, hidden courtyards, atmospheric plazas and the irresistible rhythm of Caribbean life make Cartagena one of Colombia’s most captivating destinations.',
-      at: 'bottom',
+      at: 'top',
       print: {
         img: {
           src: '/images/journal/colombia/06-cartagena-group.jpg',
@@ -154,6 +156,9 @@ export const colombia: JournalBook = {
         },
         shape: 'wide',
       },
+      // The group in a larger format, clear of the cathedral's tower.
+      printLarge: true,
+      printLeft: true,
     },
     {
       kind: 'fact',
@@ -212,8 +217,8 @@ export const colombia: JournalBook = {
         },
         {
           img: {
-            src: '/images/journal/colombia/09-marc-horseback-medellin.jpg',
-            alt: 'Marc swinging himself into the saddle, laughing, while a guide holds the horse',
+            src: '/images/journal/colombia/09-horseback-group-medellin.jpg',
+            alt: 'Marc and five friends in riding hats, back from their ride, in a barn hung with garlands',
           },
           title: 'Horseback riding with friends',
           where: 'Medellín',

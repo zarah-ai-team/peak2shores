@@ -7,8 +7,7 @@ import type { Journey } from '@/lib/content';
 import { flipbook } from '@/lib/data/flipbook';
 import { scheduledDepartures } from '@/lib/data/journeyRates';
 import { flyerLinks } from '@/lib/flyerLinks';
-import { fromPriceLabel } from '@/lib/journeyPrice';
-import { journeyAvailabilityOf } from '@/lib/journeys';
+import { journeyAvailabilityOf, journeyPriceOf, PRICE_ON_REQUEST } from '@/lib/journeys';
 import type { RouteStop } from '@/lib/journeyTypes';
 import { getMedia } from '@/lib/media';
 import { site } from '@/lib/site';
@@ -212,7 +211,7 @@ export function JyHero({ journey }: { journey: Journey }) {
       v: <DepartureWindow text={journey.departureWindow} />,
     },
     { k: 'Group', v: site.groupSize },
-    { k: 'Price', v: fromPriceLabel(journey) },
+    { k: 'Price', v: journeyPriceOf(journey) ?? PRICE_ON_REQUEST },
     {
       k: countries === 1 ? 'Country' : 'Countries',
       v: <CountryLine country={journey.country} />,

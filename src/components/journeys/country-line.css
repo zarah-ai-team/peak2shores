@@ -17,6 +17,11 @@
 .ctys-n {
   margin-right: calc(-1 * var(--ctys-ls, 0em));
 }
+/* On /links the days follow the last country, after a dot of their own: it
+   keeps its spacing there, as every fact on that line does. */
+.kicker-sm .ctys-n:not(.more) {
+  margin-right: 0;
+}
 .kicker .ctys {
   --ctys-ls: 0.18em;
 }

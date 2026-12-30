@@ -17,7 +17,7 @@ export type StoryJourney = {
   region: string;
   days: number;
   departureWindow: string;
-  /** 'From USD 12,400 per person', once Marc has set a rate; absent until then. */
+  /** 'USD 12,400 per person', once Marc has set a price; absent until then. */
   price?: string;
   /** Its booking status, as the Journeys page's cards show it (journeyBookingTag). */
   tag: JourneyBookingTag;

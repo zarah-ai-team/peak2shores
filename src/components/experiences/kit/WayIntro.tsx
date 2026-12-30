@@ -14,10 +14,18 @@ const FRAME: FrameStep[] = [
   [null, '92vw', 4 / 5],
 ];
 
+/** A wide photograph under the words (`wide`, kit.css): the page's width, 16:9; on a phone 4:3. */
+const WIDE: FrameStep[] = [
+  ['(min-width: 1410px)', '1312px', 16 / 9],
+  ['(min-width: 641px)', '94vw', 16 / 9],
+  [null, '92vw', 4 / 3],
+];
+
 /**
  * The introduction under the opening: a label, a headline and a few
  * paragraphs. Without a photograph the headline stands on the left and the
- * paragraphs on the right; with one, the words stand beside it.
+ * paragraphs on the right; with one, the words stand beside it, or over it
+ * where it is a wide one (`wide`).
  */
 export function WayIntro({ section, n }: { section: WayIntroSection; n: number }) {
   const id = headingId(n);
@@ -33,7 +41,7 @@ export function WayIntro({ section, n }: { section: WayIntroSection; n: number }
   );
   return (
     <WaySectionFrame kind="intro" tone={section.tone} id={section.id} labelledBy={id}>
-      {section.photo ? (
+      {section.photo && !section.wide ? (
         <div className={`wk-intro-pic ${section.flip ? 'wk-flip' : ''}`}>
           <div className="wk-intro-copy">
             {head}
@@ -48,6 +56,9 @@ export function WayIntro({ section, n }: { section: WayIntroSection; n: number }
             <WayCopy body={section.body} from={2} />
           </div>
         </div>
+      )}
+      {section.photo && section.wide && (
+        <WayPicture photo={section.photo} frame={WIDE} className="wk-intro-wide wk-r" />
       )}
     </WaySectionFrame>
   );

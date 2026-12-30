@@ -1,7 +1,8 @@
 import { availabilityOf, type DepartureAvailability } from './availability';
-import { statusDepartures } from './data/journeyRates';
+import { departurePrices, statusDepartures } from './data/journeyRates';
 import { DESTINATION_GROUPS } from './destinationGroups';
 import { journeyModules } from './journeyData';
+import { pricePerPerson } from './journeyPrice';
 import type { Journey } from './journeyTypes';
 
 export * from './journeyTypes';
@@ -72,6 +73,16 @@ export function journeyAvailabilityOf(
 }
 
 /**
+ * A journey's price in a line, "USD 13,995 per person", read from its
+ * departures (departurePrices): the one price for its page's hero and sticky
+ * bar, its cards, the home slider and the Plan page. Nothing while Marc has
+ * set none (journeyPrice.ts says what a page shows then).
+ */
+export function journeyPriceOf(journey: Pick<Journey, 'slug' | 'departures'>): string | undefined {
+  return pricePerPerson(departurePrices(journey.slug, journey.departures));
+}
+
+/**
  * What an index card or row needs — and nothing a detail page needs. The
  * journeys list is a client component (it filters), so this is the shape that
  * crosses to the browser; the itineraries, hotel notes and quotes stay on the
@@ -93,7 +104,6 @@ export type JourneySummary = Pick<
   | 'departureISO'
   | 'group'
   | 'groupMax'
-  | 'priceFrom'
   | 'season'
   | 'who'
   | 'inspire'
@@ -107,6 +117,8 @@ export type JourneySummary = Pick<
   stays: JourneyStay[];
   /** Its booking status, the best of its departures' (availabilityOf). */
   availability: DepartureAvailability;
+  /** Its price in a line, "USD 13,995 per person" (journeyPriceOf); absent until Marc sets it. */
+  price?: string;
 };
 
 /** One stop of a journey: where we sleep, and for how long. */
@@ -158,7 +170,6 @@ export function toSummary(journey: Journey): JourneySummary {
     departureISO,
     group,
     groupMax,
-    priceFrom,
     season,
     who,
     inspire,
@@ -183,7 +194,6 @@ export function toSummary(journey: Journey): JourneySummary {
     departureISO,
     group,
     groupMax,
-    priceFrom,
     season,
     who,
     inspire,
@@ -195,6 +205,7 @@ export function toSummary(journey: Journey): JourneySummary {
     isNew: isNew(journey),
     stays: journeyStays(journey),
     availability: journeyAvailabilityOf(journey),
+    price: journeyPriceOf(journey),
   };
 }
 

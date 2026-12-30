@@ -4,10 +4,10 @@ import { notIncluded, type JourneyRates } from '@/lib/data/journeyRateTypes';
  * The Rhythm of Southern Africa: Marc's primary departure (his email of 28
  * November 2026), Saturday July 10 to Wednesday July 21, 2027, beginning in
  * Cape Town and ending in Johannesburg (the client's copy document of 5
- * December 2026). The selling price is to be provided separately, so the
- * table reads "On request"; further departures in May and June may be added
- * once the hotels and lodges are reconfirmed. No single supplement and no
- * guest count is ever shown. Pricing & Journey Details and Booking &
+ * December 2026), at the selling price he set, per person and based on
+ * double occupancy; further departures in May and June may be added once the
+ * hotels and lodges are reconfirmed. No single supplement and no guest count
+ * is ever shown. Pricing & Journey Details and Booking &
  * Payment are the texts every journey shares (journeyRateTypes.ts);
  * `details` holds only this journey's own line, in Marc's words (his review
  * of 9 December 2026).
@@ -26,6 +26,8 @@ export const rates: JourneyRates = {
     {
       start: '2027-07-10',
       end: '2027-07-21',
+      // The flyer prints it too (lib/flyerLinks.ts).
+      price: '13,995',
       confirmed: 0,
       notes: [
         'July 10–15: Cape Town.',

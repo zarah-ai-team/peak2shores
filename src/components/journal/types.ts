@@ -39,10 +39,18 @@ export type ScenicPage = PageBase & {
   at: 'top' | 'bottom';
   /** Marc's own photograph of the place, as a print on the page. */
   print?: JPrint;
+  /** The print in a larger format: a group that should be seen. */
+  printLarge?: boolean;
+  /** The print at the left foot, where what the photograph shows stands on
+      the right. */
+  printLeft?: boolean;
 };
 
 export type PostcardPage = PageBase & {
   kind: 'postcard';
+  /** What lies under the card. Where the photograph has a double page of its
+      own just before, this is its soft echo (`blur`), and a phone's page
+      shows the card without it. */
   bg: JImg;
   /** Marc's own photograph, as a print beside the card. */
   marc?: JPrint;
@@ -94,14 +102,23 @@ export type TablePage = PageBase & {
   /** "Why we go", "Marc orders", "Best time", "The table": only those written. */
   rows?: { label: string; text: string }[];
   /** Behind the place card. On a phone nothing lies behind it: there this one
-      joins the card's own photographs. */
+      joins the card's own photographs, unless the card has two wide ones. */
   side: JImg;
-  /** On the place card: one wide photograph, alone or over two square ones. */
-  grid?: [JImg] | [JImg, JImg, JImg];
+  /** On the place card: one wide photograph, alone, over a second wide one,
+      or over two square ones. */
+  grid?: [JImg] | [JImg, JImg] | [JImg, JImg, JImg];
   /** On a phone's card `side` is the large photograph, not one of the small. */
   sideLeads?: boolean;
   /** A print of our own days there, under the card. */
   print?: JPrint;
+  /** On a double page `photo` has the left page to itself and the words stand
+      on the right, under `side` and the print, side by side. The place card
+      then keeps to a phone's page, which shows `photo` upright. Such a page
+      takes no `credit`, and the print's caption shows on a phone only. */
+  photoPage?: boolean;
+  /** The place card stands on the page's paper above its photograph, not on
+      it, so that nothing covers what the photograph shows. */
+  cardAbove?: boolean;
   /** The name on the place card, where it is not the title. */
   cardName?: string;
   /** "Restaurant · Johri Bazaar, Jaipur". */

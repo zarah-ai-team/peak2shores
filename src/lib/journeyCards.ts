@@ -1,9 +1,14 @@
 import { availabilityText, type DepartureAvailability } from '@/lib/availability';
 import { flipbook } from '@/lib/data/flipbook';
 import { placesLabel } from '@/lib/destinationGroups';
-import { fromPriceLine } from '@/lib/journeyPrice';
 import { journeyModules } from '@/lib/journeyData';
-import { getJourney, isLive, journeyAvailabilityOf, type Journey } from '@/lib/journeys';
+import {
+  getJourney,
+  isLive,
+  journeyAvailabilityOf,
+  journeyPriceOf,
+  type Journey,
+} from '@/lib/journeys';
 import { DATE_ON_REQUEST, type CardPhoto } from '@/lib/journeyTypes';
 
 export type { CardPhoto } from '@/lib/journeyTypes';
@@ -50,9 +55,10 @@ export type CollectionCardData = {
    */
   facts: string[];
   /**
-   * The price line, "From USD 12,400 per person", once Marc has set the rate
-   * (`priceFrom`). Absent until then, and the card then has no price line
-   * at all (Marc's review of December 2026: no "Rates to be announced").
+   * The price line, "USD 12,400 per person", once Marc has set the price of a
+   * departure (journeyPriceOf). Absent until then, and the card then has no
+   * price line at all (Marc's review of December 2026: no "Rates to be
+   * announced").
    */
   price?: string;
   /**
@@ -188,7 +194,7 @@ export function toCollectionCard(j: Journey): CollectionCardData {
     duration,
     facts: [duration, ...(j.departure && j.departure !== DATE_ON_REQUEST ? [j.departure] : [])],
     // Only a rate Marc has set: no placeholder stands in for one.
-    price: fromPriceLine(j),
+    price: journeyPriceOf(j),
     combine: cardCombine(j),
     status: availabilityText(availability),
     availability,

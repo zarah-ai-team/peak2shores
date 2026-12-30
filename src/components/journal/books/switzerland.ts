@@ -159,7 +159,7 @@ export const switzerland: JournalBook = {
       kind: 'scenic',
       name: 'Beyond the familiar',
       img: {
-        src: '/images/journal/switzerland/09-caumasee-from-the-air.jpg',
+        src: '/images/journal/switzerland/09-caumasee-turquoise.jpg',
         alt: 'Turquoise Caumasee and its small island among dark green firs, seen from the air',
       },
       place: 'Caumasee · Flims · Graubünden',
