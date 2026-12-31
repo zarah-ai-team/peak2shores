@@ -16,7 +16,9 @@
  *
  * Every private way's call to action opens the Private Travel form
  * (PRIVATE_TRAVEL_HREF), in place of the old intake section (Marc's review
- * of 23 Nov 2026).
+ * of 23 Nov 2026), but Private Villas': its "Find a Villa" buttons lead to
+ * the villa inquiry form (VILLA_INQUIRY_HREF, the client's review of
+ * 30 December 2026).
  */
 import { cruises } from './ways/cruises';
 import { privateTravel } from './ways/private';

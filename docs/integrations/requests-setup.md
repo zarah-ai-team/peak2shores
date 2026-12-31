@@ -2,7 +2,7 @@
 
 This sets up what happens behind every form on the website (the client’s list of 21 December 2026, B1, B3, B4 and B5):
 
-- each request goes into **one Google Sheet**, on its own tab: **Requests** (the request pop-up and the /plan form), **Circle**, **Flyers** and **Notify**. A guest who asks for a flyer and joins The Circle with it is written to **Flyers** and to **Circle**;
+- each request goes into **one Google Sheet**, on its own tab: **Requests** (the request pop-up, the /plan form and the villa inquiry form), **Circle**, **Flyers** and **Notify**. A guest who asks for a flyer and joins The Circle with it is written to **Flyers** and to **Circle**; a villa inquiry with the newsletter box ticked is written to **Requests** (column **Newsletter**: Yes) and to **Circle**;
 - the guest gets an **automatic reply from welcome@peaks2shores.com**, once per form and per journey every six hours (see [Limits](#limits));
 - **welcome@** gets an email with every detail: the journey, the date, the page it came from and the source (for example Instagram). Replying to that email answers the guest;
 - a guest’s **acceptance of the booking conditions** (Marc’s review of 26 December 2026) goes onto the tab **Acceptances**, with a confirmation to the guest and a note to welcome@. The payment link is sent only after that: see [step 9](#9-let-a-guest-accept-the-booking-conditions).
@@ -69,7 +69,7 @@ Check it: open the URL in a browser. It should say **Peaks2Shores requests: read
 | `ENQUIRY_WEBHOOK_URL`         | the Web app URL from step 5                                                                                                      |
 | `SUBSCRIBE_WEBHOOK_URL`       | the same URL                                                                                                                     |
 | `WEBHOOK_SECRET`              | the same random string as the script property                                                                                    |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | optional: the number that takes WhatsApp, for example `+1 786 253 5050`. While it is empty, the pop-up shows no WhatsApp option. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | optional: the number that takes WhatsApp, for example `+1 786 722 6632`. While it is empty, the pop-up shows no WhatsApp option. |
 
 3. Redeploy the site (**Deployments › … › Redeploy**). Environment variables only take effect on a new deployment.
 
@@ -147,6 +147,7 @@ Good to know:
 - **“unauthorized”**: the secret in Vercel and the script property differ. They must match exactly.
 - **The site says “That didn’t send”** with no execution listed: the deployment’s access is not **Anyone**, or the URL is not the `/exec` one. The site waits 25 seconds for the script; an execution that took longer than that shows in **Executions** with its time.
 - **“Anyone” is not offered** in step 5: the Google Workspace administrator has to allow it (Admin console › Apps › Google Workspace › Drive and Docs › Sharing settings: let users share outside the organization).
+- **Was the script pasted before 31 December 2026?** Replace the whole script with the new one (step 2), change again any setting you had changed at its top, and deploy a new version (see below). The **Newsletter** column then appears at the end of **Requests** by itself. Until then a villa inquiry is filed as **Private**, and its newsletter box is not carried to **Circle**.
 - **After changing the script**, deploy again: **Deploy › Manage deployments**, the pencil icon, **Version: New version**, **Deploy**. The URL stays the same. Saving alone does not change what the website reaches.
 - **No link appears in Acceptance links**: run **setup** again, which writes every link in the tab. If new rows still get none, the script was not opened from the Sheet (**Extensions › Apps Script**), and Google does not tell it about what you type.
 - **A guest says the reply never came**: look at **Guest emailed** in their row. **No (check the link)** stands beside an acceptance whose reference or document is not in **Acceptance links** (step 9). **No (already emailed)** means the same mailbox had the same reply, or ten others, in the last six hours; **No (daily limit)** means the day’s emails were nearly used up (see below); **No** means sending failed, and **Executions** shows why.
@@ -164,14 +165,14 @@ One JSON object per request, the same for every form but the acceptance (`src/li
 | Field                                         | What it holds                                                                                                                 |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `kind`                                        | `request`, `circle`, `flyer` or `notify`: the tab it goes to                                                                  |
-| `form`                                        | the form on the site: `request` (the pop-up), `plan`, `circle`, `flyer`, `notify-departure`, `notify-destination`             |
+| `form`                                        | the form on the site: `request` (the pop-up), `plan`, `villa`, `circle`, `flyer`, `notify-departure`, `notify-destination`    |
 | `name`, `email`, `phone`, `guests`, `message` | what the guest typed (`email` always; the rest when the form has them)                                                        |
 | `journey`, `journeySlug`, `date`              | the journey and the date clicked                                                                                              |
 | `way`                                         | the Experiences page (“Safari”)                                                                                               |
 | `topic`                                       | a featured voyage or event, a collection, or a journey in the making                                                          |
 | `destination`                                 | a destination still to come (“Kenya & Tanzania”)                                                                              |
 | `addOn`                                       | the journey’s add-ons the guest asked about, by name; more than one are joined with commas (“Continue to The Soul of Sicily”) |
-| `joinCircle`, `flyerUrl`                      | flyer requests: whether the guest also joins The Circle, and the flyer’s link once there is one                               |
+| `joinCircle`, `flyerUrl`                      | whether the guest also joins The Circle (a flyer; a villa inquiry’s newsletter box), and the flyer’s link                     |
 | `page`, `pageUrl`                             | the page it was sent from                                                                                                     |
 | `source`                                      | where this visit came from, for example “Instagram (story)” or “Direct”                                                       |
 | `utm`                                         | this visit’s `source`, `medium`, `campaign`, `content` and `term`                                                             |

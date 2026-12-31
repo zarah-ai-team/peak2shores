@@ -28,7 +28,7 @@ export default function PrivacyPage() {
         {
           heading: 'What we collect',
           body: [
-            'Information you give us. When you send an inquiry, ask a question or join our newsletter: your name, email address, phone number, preferred travel dates, number of travelers, and anything you choose to tell us in your message.',
+            'Information you give us. When you send an inquiry, ask a question or join our newsletter: your name, email address, phone number, preferred travel dates, number of travelers, what you are looking for in a stay (for a villa: the destination, the bedrooms, an indicative budget and the services you would like), and anything you choose to tell us in your message.',
             'When you book a journey. The details needed to arrange your travel: passport and nationality details, date of birth, emergency contact, dietary requirements, accessibility needs and relevant health information, room preferences, and payment records. Health and passport details are used only to make your journey safe and possible.',
             'Information collected automatically. When you visit the site: the pages you view, how you arrived (for example from an Instagram post or an advertisement, remembered in a first-party cookie for 90 days), your device and browser type, and an approximate location derived from your IP address.',
           ],

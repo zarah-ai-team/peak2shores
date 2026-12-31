@@ -12,3 +12,9 @@
  * still leads without the script, and on /plan.
  */
 export const PRIVATE_TRAVEL_HREF = '/plan?travel=private#contact';
+
+/**
+ * The villa inquiry form, a page of its own: every "Find a Villa" button of
+ * Private Villas leads here (the client's review of 30 December 2026).
+ */
+export const VILLA_INQUIRY_HREF = '/experiences/villas/inquiry';

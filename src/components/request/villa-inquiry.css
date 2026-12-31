@@ -1,0 +1,225 @@
+/*
+ * /experiences/villas/inquiry (VillaInquiryForm): on the pale blue ground of
+ * /plan, the words and a photograph beside a white card that holds the form,
+ * on top of the journey forms' look (journeys/forms/journey-forms.css, scoped
+ * to `.jf`). Every rule for the form is scoped `.jf.vi`, so it wins by
+ * specificity whatever order the stylesheets load in.
+ */
+
+.vi-page {
+  background: var(--color-stone);
+}
+.vi-page .vi-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 5.08vw, 6rem) clamp(4rem, 7vw, 7rem);
+}
+@media (min-width: 64rem) {
+  .vi-page .vi-in {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 5vw, 6rem);
+    align-items: start;
+  }
+  /* The words stay beside the form while it is filled in. */
+  .vi-page .vi-words {
+    position: sticky;
+    top: clamp(5.5rem, 7vw, 7rem);
+  }
+}
+/* A laptop's rem is 14.4px: the small words, here and in the form, stop at 12px. */
+.vi-page .vi-label {
+  font-size: max(var(--type-label), 12px);
+}
+.vi-page .vi-label a {
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .vi-page .vi-label a:hover {
+    color: var(--color-acqua-text);
+  }
+}
+/* The title keeps to two lines beside the card, and with doubled text on a
+   phone its longest word still fits the line. */
+.vi-page .page-title {
+  font-size: min(clamp(2.125rem, 3.6vw, 3.875rem), 13vw);
+}
+
+/* The other ways to reach us, under the words: by phone and by email. */
+.vi-page .vi-reach {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(20 29 36 / 0.14);
+  font-size: max(0.9375rem, 14px);
+  line-height: 1.5;
+  color: var(--color-body);
+}
+.vi-page .vi-reach a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-acqua-deep);
+  text-underline-offset: 0.22em;
+}
+@media (hover: hover) {
+  .vi-page .vi-reach a:hover {
+    color: var(--color-acqua-text);
+  }
+}
+/* Under a finger each of the two is 44px tall. */
+@media (pointer: coarse) {
+  .vi-page .vi-reach {
+    gap: 0;
+  }
+  .vi-page .vi-reach a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* A villa beside the form, where there is room for both: the form comes first
+   on a phone or a tablet. */
+.vi-page .vi-photo {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .vi-page .vi-photo {
+    position: relative;
+    display: block;
+    /* As wide as its column. Pinned with the words, it is never taller than
+       the screen leaves under them: a shorter screen cuts the picture, and a
+       very short one goes without it (below). */
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: max(10rem, calc(100svh - clamp(5.5rem, 7vw, 7rem) - 27rem));
+    margin-top: 2.25rem;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: var(--color-panel);
+  }
+  .vi-page .vi-photo img {
+    object-fit: cover;
+  }
+}
+@media (min-width: 64rem) and (max-height: 40rem) {
+  .vi-page .vi-photo {
+    display: none;
+  }
+}
+
+.jf.vi {
+  min-width: 0;
+  padding: clamp(1.5rem, 2.4vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.75rem);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 2rem 4.5rem -1.5rem rgb(14 47 66 / 0.16);
+  overflow-wrap: break-word;
+}
+.jf.vi .jf-label {
+  font-size: max(var(--type-label), 12px);
+}
+.jf.vi :is(.jf-error, .jf-reply) {
+  font-size: max(0.8125rem, 12px);
+}
+/* A group of choices is a fieldset: without the browser's own frame. */
+.jf.vi fieldset.jf-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.jf.vi fieldset.jf-field > legend {
+  padding: 0;
+  margin-bottom: 0.625rem;
+}
+/* The choices take a narrower pill here, so a phone shows two to a line. */
+.jf.vi .jf-chip span {
+  padding: 0 1.0625rem;
+}
+/* Two fields in one row whose labels may take one line or two: their boxes
+   stand on one line. */
+.jf.vi .vi-low {
+  justify-content: flex-end;
+}
+
+/* -- The two tick boxes: each sentence may take several lines, its box stands on the first -- */
+.jf.vi .vi-boxes {
+  display: grid;
+  gap: 0.875rem;
+}
+.jf.vi .jf-consent {
+  align-items: flex-start;
+  font-size: max(0.9375rem, 14px);
+  color: var(--jf-ink);
+}
+.jf.vi .jf-consent input {
+  margin-top: 0.0625rem;
+}
+/* A sentence of two lines breaks evenly, so "(optional)" never stands alone. */
+.jf.vi .jf-consent > span {
+  text-wrap: balance;
+}
+
+/* "Prefer to chat? Message us on WhatsApp", under the form, as in the request
+   pop-up (request.css). */
+.jf.vi .rq-chat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -0.25rem 0 0;
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.875rem;
+  background: var(--color-panel);
+  font-size: max(0.9375rem, 14px);
+  line-height: 1.5;
+  color: var(--jf-body);
+}
+.jf.vi .rq-chat svg {
+  flex: none;
+  color: var(--color-brand-deep);
+}
+
+/* -- The result --------------------------------------------------------------- */
+/* With doubled text an email address is wider than a phone's card. */
+.jf.vi .jf-done {
+  overflow-wrap: anywhere;
+}
+.jf.vi .jf-done-h {
+  max-width: none;
+}
+/* What was written, to copy where no mail program opens: one answer to a line. */
+.jf.vi .vi-copy {
+  width: 100%;
+  max-width: none;
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.875rem;
+  background: var(--color-panel);
+  white-space: pre-line;
+}
+
+/* Without JavaScript the form cannot be sent (lib/intro sets `data-js`). */
+html:not([data-js]) .jf.vi .jf-form {
+  display: none;
+}
+@media (forced-colors: active) {
+  .jf.vi,
+  .jf.vi .vi-copy,
+  .jf.vi .rq-chat {
+    border: 1px solid CanvasText;
+  }
+  /* The halo that marks the field in use is a shadow, which this mode leaves out. */
+  .jf.vi .jf-control:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  /* A ticked choice keeps its own colors there (journey-forms.css), its focus
+     ring too: in the system's text color it shows on a dark ground as well. */
+  .jf.vi .jf-chip input:focus-visible + span {
+    outline-color: CanvasText;
+  }
+}

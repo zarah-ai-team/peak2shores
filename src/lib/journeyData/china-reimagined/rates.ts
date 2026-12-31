@@ -4,9 +4,10 @@ import { chinaDepartures } from './dates';
 /*
  * China Reimagined: four departures in 2027, each of 15 days, from the day
  * of arrival in Beijing to the day of departure from Shanghai (dates.ts; the
- * client's list of 12 December 2026): April 11–25, May 16–30, September
- * 12–26 and October 17–31. None has confirmed guests yet, so each is Booking
- * Now. The selling price is to follow, so the table reads "On request".
+ * client's list of 31 December 2026): April 10–24, May 15–29, September
+ * 11–25 and October 16–30. None has confirmed guests yet, so each is Booking
+ * Now. All four carry the one selling price he set, per person and based on
+ * double occupancy. No single supplement and no guest count is ever shown.
  *
  * What's Included (ten lines, in the order every journey keeps:
  * accommodation, meals, transport, experiences, people) and What's Not
@@ -20,7 +21,8 @@ export const rates: JourneyRates = {
   currency: 'USD',
   begins: 'Beijing',
   ends: 'Shanghai',
-  departures: chinaDepartures.map((d) => ({ ...d, confirmed: 0 })),
+  // One price for all four departures. The flyer prints it too (lib/flyerLinks.ts).
+  departures: chinaDepartures.map((d) => ({ ...d, price: '10,495', confirmed: 0 })),
   included: [
     {
       icon: 'hotel',

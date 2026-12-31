@@ -6,25 +6,26 @@
  * looks after it; what lies around it; how it is found; the other ways; and
  * the closing band, under a villa at dusk.
  *
- * The page speaks of villas, never of houses (the same meeting). Kept from its
- * first version (23 Nov 2026) are the opening line, the introduction's second
- * sentence and the points that are the six features now; the introduction's
- * first sentence and the one that closes the page are the client's too, from
- * Private Travel. The other labels, headlines and sentences came with the
- * sections.
+ * The page speaks of villas, never of houses (the same meeting). Its opening
+ * line is kept from the first version (23 Nov 2026). The introduction, the six
+ * features, the words above the settings, the day, the two sections after it
+ * and the three steps are worded as in the client's review of 30 December
+ * 2026; the regions' titles and lines came with the sections.
  *
- * Each photograph stands once. The page opens with the homepage card's
- * photograph, as every way does; after it the introduction and the regions
- * show villas only, their pools, terraces and rooms, never a hotel (the
- * client's note of 30 December 2026).
+ * Each photograph stands once. The page opens on the balcony of a chalet in
+ * the snow, a photograph for the season that may change with it; after it
+ * the introduction and the regions show villas and the views around them,
+ * their pools, terraces and rooms, never a hotel (the client's notes of
+ * 30 December 2026).
  * The introduction has one wide photograph of a modern villa under its words.
  * The regions' photographs are wide too, in larger cards: a region opens with
- * a villa seen from outside and goes on to its pool, its terrace or its rooms
- * (the Amalfi Coast opens on a terrace above the sea), modern villas where the
- * region has them. A place is named only where the photograph's own record
+ * a villa seen from outside and goes on to its pool, its terrace, its rooms
+ * or the view around it (the Amalfi Coast opens on a terrace above the sea),
+ * modern villas where the region has them. Two photographs to a region as a
+ * rule, the best it has, rather than more. A place is named only where the photograph's own record
  * names it.
  */
-import { PRIVATE_TRAVEL_HREF } from '../../links';
+import { VILLA_INQUIRY_HREF } from '../../links';
 import { HERO_LABEL } from './shared';
 import type { WayPage } from './types';
 
@@ -34,19 +35,20 @@ export const villas: WayPage = {
   short: 'Handpicked villas, privacy, personal service.',
   line: 'Handpicked villas in extraordinary settings — where privacy, personalized service and unforgettable moments come together.',
   hero: {
-    // The homepage card's photograph, as for every way: Marc's choice of
-    // 28 Nov 2026 (point 4), the large pool of a Serengeti lodge (home.ts).
-    src: '/images/home/way-villas-serengeti-pool.jpg',
-    alt: 'An infinity pool curving along a lodge terrace, wooded hills and the Serengeti beyond, Tanzania',
-    // Upright, one whole chair beside the pool. On a wide screen the sky at
-    // the top, for the words.
-    pos: '30% 12%',
+    // A chalet in the French Alps on a winter evening, the client's choice
+    // (his review of 30 December 2026). The homepage's card keeps its own
+    // photograph (home.ts).
+    src: '/images/drive/france-alps-chalet-balcony-snow-dusk.jpg',
+    alt: 'The snow-covered balcony of a timber chalet in the French Alps at dusk, deck chairs and champagne on ice before its lit living room, a mountain across the valley',
+    // Upright, the deck chairs and the fir between the mountain and the windows.
+    pos: '45% 50%',
     label: HERO_LABEL,
-    button: { label: 'Find a Villa', href: PRIVATE_TRAVEL_HREF },
+    // Every "Find a Villa" button leads to the villa inquiry form.
+    button: { label: 'Find a Villa', href: VILLA_INQUIRY_HREF },
     // The words at the top and the button at the foot, as on Safari and
-    // Cruises: the pool stays clear between them.
+    // Cruises: the balcony stays clear between them.
     place: 'top',
-    shade: 'pale',
+    shade: 'deep',
   },
   sections: [
     {
@@ -55,8 +57,8 @@ export const villas: WayPage = {
       title: 'The luxury of feeling at home.',
       body: [
         'We believe where you stay is an integral part of how you experience a destination.',
-        'Villas with a strong sense of place, for families and friends: chosen for their setting and their character, and looked after so the time is entirely yours.',
-        'No timetable: only the view, your own table and the people you came with.',
+        'Our handpicked villas are chosen for their exceptional settings, distinctive character and the freedom they offer families and friends to spend meaningful time together.',
+        'No fixed schedules. Just beautiful surroundings, personalized service and the luxury of time entirely your own.',
       ],
       // Wide, under the words: the villa is seen whole.
       wide: true,
@@ -74,38 +76,39 @@ export const villas: WayPage = {
         {
           icon: 'bed',
           title: 'Exceptional Stays',
-          text: 'Handpicked villas in extraordinary settings.',
+          text: 'Handpicked villas and chalets in extraordinary settings.',
         },
         {
           icon: 'clock',
           title: 'The Luxury of Time',
-          text: 'Terraces, gardens and views worth staying home for.',
+          text: 'Beautiful surroundings and the freedom to enjoy them at your own pace.',
         },
         {
           icon: 'glass',
           title: 'Private Dining',
-          text: 'Private chefs and in-villa dining on request.',
+          text: 'Private chefs, local flavors and memorable in-villa dining experiences on request.',
         },
         {
           icon: 'handshake',
-          title: 'Personal Care',
-          text: 'Personal service, arranged around your stay.',
+          title: 'Personalized Service',
+          text: 'Thoughtful arrangements and personal assistance tailored to your stay.',
         },
         {
           icon: 'route',
-          title: 'Door to Door',
-          text: 'Private transfers on arrival and departure.',
+          title: 'Seamless Arrivals',
+          text: 'Private transfers and arrival arrangements, tailored to your needs.',
         },
         {
           icon: 'compass',
           title: 'Local Expertise',
-          text: 'Local guides and specialists for tastings, boat days and excursions.',
+          text: 'Trusted local specialists for authentic discoveries, private excursions and exceptional experiences.',
         },
       ],
     },
     {
       // The regions in the order the client gave them: Italy first, from its
-      // lakes to Sicily, then the French Riviera, the islands and the Alps.
+      // lakes to Sicily, then the French Riviera, the islands and the Alps, and
+      // across the Atlantic the Bahamas and the Caribbean.
       // Wide photographs in larger cards, two to the page (`large`).
       kind: 'gallery',
       layout: 'rail',
@@ -115,7 +118,7 @@ export const villas: WayPage = {
       title: 'The setting makes the stay.',
       body: [
         'Where a villa stands shapes every day you spend in it: the light in the morning, the walk to the water, the view at dinner.',
-        'We begin in Italy, on its lakes, in its hills and along its southern coasts, and go on to the French Riviera, Mallorca and Ibiza, and the Alps.',
+        'From Italy’s enchanting lakes, rolling countryside and Mediterranean shores to the French Riviera, the Balearic Islands and the majestic Alps — and across the Atlantic to the turquoise waters of the Bahamas and Caribbean — our villa collection celebrates extraordinary settings and the luxury of experiencing them entirely at your own pace.',
       ],
       items: [
         {
@@ -140,12 +143,12 @@ export const villas: WayPage = {
           },
           more: [
             {
-              src: '/images/villas/tuscany-farmhouse-pool-loungers.jpg',
-              alt: 'A stone farmhouse with a vine-covered pergola, sun loungers on the lawn beside its pool, bare rolling hills in the evening light',
-            },
-            {
               src: '/images/villas/tuscany-villa-olive-groves-aerial.jpg',
               alt: 'A Tuscan villa and its farm buildings from the air, a formal garden before it, cypresses and olive groves all around',
+            },
+            {
+              src: '/images/villas/tuscany-farmhouse-pool-evening.jpg',
+              alt: 'A stone farmhouse with a vine-covered pergola, sun loungers on the lawn beside its pool, bare rolling hills in the evening light',
             },
           ],
           kicker: 'Tuscany & Umbria',
@@ -154,13 +157,13 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/amalfi-positano-terrace-above-sea.jpg',
-            alt: 'The terracotta terrace of a white villa in Positano, a painted table and white chairs high above the turquoise sea',
+            src: '/images/villas/amalfi-terrace-rattan-sea.jpg',
+            alt: 'Rattan armchairs around a small table on a terrace in Positano, wisteria in flower beside them, the open sea beyond the railing',
           },
           more: [
             {
-              src: '/images/am-h1.jpg',
-              alt: 'A sunny tiled terrace with a painted table and chairs, Positano climbing the hillside behind it',
+              src: '/images/villas/amalfi-terrace-railing-boats.jpg',
+              alt: 'The white iron railing of a terrace and a tree in pink flower, small boats crossing the blue sea far below',
             },
           ],
           kicker: 'Amalfi Coast',
@@ -211,10 +214,6 @@ export const villas: WayPage = {
               src: '/images/ma-6.jpg',
               alt: 'A long stone-edged pool beside an old stone finca in Mallorca, a palm tree and wooded hills behind',
             },
-            {
-              src: '/images/villas/mallorca-pool-above-sea.jpg',
-              alt: 'A curved pool on a tiled terrace high above the deep blue sea in Mallorca, pines on the slope below',
-            },
           ],
           kicker: 'Mallorca',
           title: 'Mountains, coves and golden light.',
@@ -227,12 +226,8 @@ export const villas: WayPage = {
           },
           more: [
             {
-              src: '/images/villas/ibiza-white-villa-sofa-pool.jpg',
-              alt: 'A long white sofa built into the wall beside the pool of a villa in Ibiza, mirrored in the still water',
-            },
-            {
-              src: '/images/villas/ibiza-white-villa-loungers.jpg',
-              alt: 'Two daybeds with rolled towels under a parasol against a white wall in Ibiza, the edge of the pool before them',
+              src: '/images/villas/ibiza-es-vedra-sea.jpg',
+              alt: 'The rock of Es Vedrà and its smaller neighbor off the coast of Ibiza, the sea turquoise below the cliffs',
             },
           ],
           kicker: 'Ibiza',
@@ -241,14 +236,10 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/alps-courchevel-chalet-gondola.jpg',
-            alt: 'A timber chalet in Courchevel, snow along its carved balconies, a gondola passing above the slopes',
+            src: '/images/villas/alps-modern-chalet-snow.jpg',
+            alt: 'A modern chalet of timber and glass among snow-covered firs, its tall gable windows looking down the slope',
           },
           more: [
-            {
-              src: '/images/villas/alps-modern-chalet-snow.jpg',
-              alt: 'A modern chalet of timber and glass among snow-covered firs, its tall gable windows looking down the slope',
-            },
             {
               src: '/images/villas/alps-chalet-living-fireplace.jpg',
               alt: 'The living and dining room of a timber chalet, a table laid by tall windows to the trees, sofas beyond the fireplace',
@@ -261,6 +252,21 @@ export const villas: WayPage = {
           kicker: 'Swiss & French Alps',
           title: 'Chalets for every season.',
           text: 'Timber chalets with open fires and wide mountain views, from Zermatt to Courchevel: snow at the door in winter, meadows and trails in summer.',
+        },
+        {
+          photo: {
+            src: '/images/villas/caribbean-white-villa-palms.jpg',
+            alt: 'A white villa with stepped roofs among palms on a sandy shore, its raised pool before the terraces, under a deep blue sky',
+          },
+          more: [
+            {
+              src: '/images/villas/caribbean-infinity-pool-ocean.jpg',
+              alt: 'An infinity pool mirroring the clouds and running out to a turquoise sea, a white pavilion at one side and a palm at the other',
+            },
+          ],
+          kicker: 'Bahamas & Caribbean',
+          title: 'Turquoise water, island ease.',
+          text: 'Hillside and beachfront villas among lush tropical gardens, with spectacular ocean views and the relaxed elegance of the islands.',
         },
       ],
       closing: 'A villa can be the whole journey, or a few quiet days at the end of one.',
@@ -275,7 +281,8 @@ export const villas: WayPage = {
       label: 'A day at the villa',
       title: 'You set the hours.',
       body: [
-        'Breakfast on the terrace, before anyone else is up. A long lunch in the shade of the olive trees. An afternoon that belongs to the pool, and candles on the table when the light goes.',
+        'Breakfast on the terrace overlooking the water. A leisurely lunch beneath the olive trees. An afternoon by your private pool. An intimate dinner under the stars.',
+        'Every day unfolds at your own pace, with the people who matter most.',
       ],
       // The four hours of the day, in the order the words name them.
       items: [
@@ -293,14 +300,14 @@ export const villas: WayPage = {
         },
         {
           photo: {
-            src: '/images/villas/day-afternoon-long-pool.jpg',
-            alt: 'A swimmer leaning on the edge of a long pool, golden fields and blue hills beyond',
+            src: '/images/villas/day-afternoon-pool-palms.jpg',
+            alt: 'A villa’s long pool in the late afternoon, a row of tall coconut palms mirrored in the water',
           },
         },
         {
           photo: {
-            src: '/images/villas/day-evening-candle.jpg',
-            alt: 'A candle, a glass of champagne and small ceramic bowls on a table outdoors in the evening',
+            src: '/images/villas/day-evening-table-candles.jpg',
+            alt: 'A small table laid for dinner at dusk on a terrace above the coast: white flowers, candles and wine glasses',
           },
         },
       ],
@@ -308,35 +315,36 @@ export const villas: WayPage = {
     {
       kind: 'split',
       label: 'Personalized service',
-      title: 'Looked after, privately.',
+      title: 'Every detail, thoughtfully arranged.',
       body: [
-        'Service arranged around you, from a private chef to the help that keeps the villa running, so the days are yours to spend as you like.',
-        'Tell us how you like to live, from the first coffee of the day to a dinner for the whole family, and the villa is made ready for it.',
+        'From private chefs and personalized dining experiences to housekeeping, transfers and thoughtful arrangements for special occasions, we help tailor your villa stay around the way you love to travel.',
+        'Every detail can be considered, leaving you free to simply enjoy your time together.',
       ],
       photos: [
         {
-          src: '/images/drive/italy-sicily-limoncello-cook.jpg',
-          alt: 'A cook’s hands pouring homemade limoncello from a jar into a wide pan',
+          src: '/images/villas/service-chef-plating.jpg',
+          alt: 'A chef in a dark apron finishing a plate with tweezers on a wooden board',
         },
         {
-          src: '/images/drive/italy-sicily-fresh-pasta-plate.jpg',
-          alt: 'A plate of fresh pasta with zucchini, a last spoonful being added',
+          src: '/images/villas/service-table-garden-flowers.jpg',
+          alt: 'A long table laid in a garden: blue-and-white plates on woven mats, linen napkins, lemons and low vases of flowers',
         },
       ],
     },
     {
       kind: 'split',
       flip: true,
-      label: 'Beyond the gate',
-      title: 'The region, at your door.',
+      label: 'Beyond the villa',
+      title: 'Discover what lies beyond.',
       body: [
-        'Days out planned around the villa: a guide for the old town, a tasting in the hills, a boat for the day, and tables in the village worth the walk.',
-        'And on the days you would rather stay in, the villa is reason enough.',
+        'Beyond the privacy of your villa, a world of extraordinary experiences awaits.',
+        'From private boat excursions and exclusive vineyard visits to authentic culinary discoveries, cultural encounters and personalized explorations, our trusted local experts can bring your destination to life.',
+        'Discover as much or as little as you wish. The choice is always yours.',
       ],
       photos: [
         {
-          src: '/images/drive/italy-ionian-sea-wooden-boat.jpg',
-          alt: 'A small wooden boat on the calm blue Ionian Sea, seen from a stone terrace',
+          src: '/images/villas/beyond-boat-faraglioni.jpg',
+          alt: 'The bow of a wooden motorboat heading for the Faraglioni rocks off Capri, white clouds over the blue sea',
         },
         {
           src: '/images/drive/italy-taormina-piazza-ix-aprile.jpg',
@@ -354,20 +362,20 @@ export const villas: WayPage = {
         {
           icon: 'chat',
           title: 'Let’s Get to Know You',
-          text: 'We begin with a conversation: who is traveling, when, and how you like to spend your days.',
+          text: 'Tell us who is traveling, where you dream of going and how you envision your perfect villa escape.',
         },
         {
           icon: 'key',
-          title: 'Finding Your Villa',
-          text: 'We suggest the villas that suit you best and settle every detail with you.',
+          title: 'Finding Your Perfect Villa',
+          text: 'Together with our trusted villa specialists, we identify exceptional properties and tailor the experience to your preferences.',
         },
         {
           icon: 'sun',
           title: 'Make Yourself at Home',
-          text: 'Arrive to a villa that is ready for you, and leave the rest to us.',
+          text: 'Arrive, unwind and enjoy your private retreat, with personalized arrangements and local support as agreed.',
         },
       ],
-      button: { label: 'Find a Villa', href: PRIVATE_TRAVEL_HREF },
+      button: { label: 'Find a Villa', href: VILLA_INQUIRY_HREF },
     },
     { kind: 'more' },
     {
@@ -376,7 +384,7 @@ export const villas: WayPage = {
         'Whether you already have a place in mind or are simply dreaming of a villa by the water, we would love to hear from you.',
         'Share your inspiration with us, and together, we’ll create something truly extraordinary.',
       ],
-      button: { label: 'Find a Villa', href: PRIVATE_TRAVEL_HREF },
+      button: { label: 'Find a Villa', href: VILLA_INQUIRY_HREF },
       // The day of the page ends here: the sun is down, the lights are on.
       photo: {
         src: '/images/villas/sunset-modern-villa-pool.jpg',

@@ -9,9 +9,9 @@
  * (`FormPayload`; `AcceptancePayload` for the booking conditions) to a webhook
  * (the client's list of 21 December 2026, B4):
  *
- *   ENQUIRY_WEBHOOK_URL    requests: the request pop-up and the /plan form; and
- *                          the acceptance of the booking conditions
- *                          (/accept-terms)
+ *   ENQUIRY_WEBHOOK_URL    requests: the request pop-up, the /plan form and
+ *                          the villa inquiry form; and the acceptance of the
+ *                          booking conditions (/accept-terms)
  *   SUBSCRIBE_WEBHOOK_URL  The Circle, journey flyers and "Notify me"
  *   WEBHOOK_SECRET         a shared secret the webhook checks (the older name
  *                          FORMS_WEBHOOK_SECRET is still read)
@@ -56,7 +56,8 @@ export type FormPayload = {
   kind: FormKind;
   /**
    * The form on the site: 'request' (the pop-up), 'plan' (the /plan form),
-   * 'circle', 'flyer', 'notify-departure' or 'notify-destination'.
+   * 'villa' (the villa inquiry form), 'circle', 'flyer', 'notify-departure'
+   * or 'notify-destination'.
    */
   form: string;
   name?: string;
@@ -82,7 +83,10 @@ export type FormPayload = {
    * comma itself, so this is for reading, not for splitting.
    */
   addOn?: string;
-  /** Flyer only: the guest also asked to join The Circle. */
+  /**
+   * The guest also asked for The Circle: with a flyer, or by ticking the villa
+   * inquiry form's newsletter box. Left out otherwise.
+   */
   joinCircle?: boolean;
   /** Flyer only: the flyer's address, once the journey has one. */
   flyerUrl?: string;

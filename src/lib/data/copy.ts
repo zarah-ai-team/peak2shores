@@ -594,9 +594,11 @@ export const horizon: HorizonJourney[] = [
     title: 'Royal Heritage & Timeless Traditions',
     line: 'Discover magnificent palaces, vibrant bazaars, centuries-old traditions and the extraordinary colors of Rajasthan, where India’s royal heritage comes beautifully to life.',
     photo: {
-      src: '/images/journal/india/02-jal-mahal-water-palace.jpg',
-      alt: 'Jal Mahal, the golden water palace in Jaipur, in its lake below green hills at sunset',
-      pos: '10% 50%',
+      src: '/images/journeys/jy-india-taj-mahal-sunrise.jpg',
+      alt: 'The Taj Mahal at sunrise, its dome and four minarets mirrored in the long water channel of its gardens',
+      // From its top: the sky above the dome keeps the spire whole in a
+      // tablet's wider cut and the card's label clear of the minarets.
+      pos: '50% 0%',
     },
   },
   // The Rhythm of Southern Africa is no longer in the making: it has its page

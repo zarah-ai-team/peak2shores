@@ -197,6 +197,25 @@ export function wayOf(value: string | undefined) {
   return wayPages.find((w) => w.title === value || w.hero.heading === value)?.title;
 }
 
+/** Private Villas, as the site names it: the way a villa inquiry is recorded under. */
+export function villasWay() {
+  return wayPages.find((w) => w.slug === 'villas')?.title;
+}
+
+/**
+ * The regions of Private Villas, by the name on each card and in the page's
+ * order: what the villa inquiry form offers as destinations.
+ */
+export function villaRegions(): string[] {
+  const page = wayPages.find((w) => w.slug === 'villas');
+  if (!page || !isKitPage(page)) return [];
+  return page.sections.flatMap((section) =>
+    section.kind === 'gallery' && section.large
+      ? section.items.flatMap((item) => item.kicker ?? [])
+      : [],
+  );
+}
+
 /** What the Experiences pages' collections ask about ("Iconic Sporting Events"). */
 function collectionTopics() {
   return wayPages.flatMap((way) =>

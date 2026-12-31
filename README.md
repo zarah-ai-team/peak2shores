@@ -182,7 +182,8 @@ phone link on the site appears when a real one is set.
 
 ## Forms and the API
 
-`POST /api/enquiry` takes requests (the request pop-up and the form on `/plan`).
+`POST /api/enquiry` takes requests (the request pop-up, the form on `/plan` and
+the villa inquiry form).
 `POST /api/subscribe` takes The Circle, journey flyers and "Notify me".
 `POST /api/acceptance` takes a guest's acceptance of the booking conditions
 (`/accept-terms`). All use
@@ -244,18 +245,19 @@ canonical URLs, Open Graph and the sitemap all read from it.
 
 ## Pages
 
-| Route              | Notes                                                       |
-| ------------------ | ----------------------------------------------------------- |
-| `/`                | The full canvas homepage, sections 01–09                    |
-| `/journeys`        | Filterable index (destination / when / who / what inspires) |
-| `/journeys/[slug]` | Statically generated per journey                            |
-| `/destinations`    | A scroll story per country, then the places still to come   |
-| `/experiences`     | Taste · Connect · Discover · Adventure; the ways to travel  |
-| `/our-story`       | Marc, and the four pillars                                  |
-| `/journal`         | Editorial index, entries marked in preparation              |
-| `/plan`            | Private travel, this year's departures, the enquiry form    |
-| `/credits`         | Photography attribution, generated from the manifest        |
-| `/accept-terms`    | Acceptance of the booking conditions, by the team's link    |
+| Route                         | Notes                                                       |
+| ----------------------------- | ----------------------------------------------------------- |
+| `/`                           | The full canvas homepage, sections 01–09                    |
+| `/journeys`                   | Filterable index (destination / when / who / what inspires) |
+| `/journeys/[slug]`            | Statically generated per journey                            |
+| `/destinations`               | A scroll story per country, then the places still to come   |
+| `/experiences`                | Taste · Connect · Discover · Adventure; the ways to travel  |
+| `/our-story`                  | Marc, and the four pillars                                  |
+| `/journal`                    | Editorial index, entries marked in preparation              |
+| `/plan`                       | Private travel, this year's departures, the enquiry form    |
+| `/experiences/villas/inquiry` | The villa inquiry form, from every "Find a Villa" button    |
+| `/credits`                    | Photography attribution, generated from the manifest        |
+| `/accept-terms`               | Acceptance of the booking conditions, by the team's link    |
 
 Plus `not-found`, `error`, `sitemap.xml`, `robots.txt`, icons and share images.
 

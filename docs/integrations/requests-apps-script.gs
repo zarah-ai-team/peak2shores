@@ -13,15 +13,18 @@
  * WHAT THE WEBSITE SENDS (src/lib/delivery.ts, FormPayload), one JSON object
  * per request:
  *   kind        'request' | 'circle' | 'flyer' | 'notify'  (the tab it goes to)
- *   form        which form: 'request' (the pop-up), 'plan', 'circle', 'flyer',
- *               'notify-departure', 'notify-destination'
+ *   form        which form: 'request' (the pop-up), 'plan', 'villa' (the villa
+ *               inquiry form), 'circle', 'flyer', 'notify-departure',
+ *               'notify-destination'
  *   name, email, phone, guests, message
  *   journey, journeySlug, date   a journey and its departure's dates
  *   way         the Experiences page ("Safari")
  *   topic       a featured voyage or event, a collection or a journey in the making
  *   destination a destination still to come ("Kenya & Tanzania")
  *   addOn       a journey's add-ons, comma-separated ("Rome extension, Continue to The Soul of Sicily")
- *   joinCircle, flyerUrl         flyer requests only
+ *   joinCircle  the guest also asked for The Circle: with a flyer, or by
+ *               ticking the villa inquiry form's newsletter box
+ *   flyerUrl    flyer requests only
  *   page, pageUrl                the page it was sent from
  *   source      where this visit came from ("Instagram (story)", "Direct")
  *   utm         { source, medium, campaign, content, term } of this visit
@@ -157,6 +160,7 @@ const COLUMNS = {
     ['Add-on', (p) => p.addOn],
     ['Message', (p) => p.message],
     ['Form', (p) => p.form],
+    ['Newsletter', (p) => (p.joinCircle ? 'Yes' : '')],
     ...ATTRIBUTION,
     ['Status', () => ''],
   ],
@@ -244,9 +248,10 @@ function handle(p) {
     // request that cannot get in is still recorded in the team's note.
     lock.waitLock(10000);
     saved = saveRow(p);
-    // A flyer guest who also joined The Circle goes on the Circle list too,
-    // unless the address is on it already.
-    if (p.kind === 'flyer' && p.joinCircle) {
+    // A guest who also asked for The Circle (with a flyer, or with the villa
+    // inquiry form's newsletter box) goes on the Circle list too, unless the
+    // address is on it already.
+    if ((p.kind === 'flyer' || p.kind === 'request') && p.joinCircle) {
       try {
         if (!inCircle(p.email)) circleSaved = saveRow(Object.assign({}, p, { kind: 'circle' }));
       } catch (err) {
@@ -738,7 +743,12 @@ function guestMail(p) {
   // A request.
   const about = aboutOf(p);
   return {
-    subject: 'Your request: ' + (p.journey || p.topic || p.destination || 'a Private Journey'),
+    subject:
+      'Your request: ' +
+      (p.journey ||
+        p.topic ||
+        p.destination ||
+        (p.form === 'villa' ? 'a Private Villa' : 'a Private Journey')),
     lines: [
       hello,
       '',
@@ -747,9 +757,19 @@ function guestMail(p) {
         '. It has reached us, and ' +
         SETTINGS.founder +
         ' will be in touch personally within two days.',
-      '',
-      'Should anything come to mind in the meantime, simply reply to this email.',
-    ].concat(sign),
+    ]
+      .concat(
+        // A villa inquiry with the newsletter box ticked: the guest is told so,
+        // and how to leave, as with a flyer.
+        p.joinCircle
+          ? [
+              '',
+              'You’re now also part of The Circle, so you’ll be among the first to hear of new journeys. To leave at any time, simply reply to this email.',
+            ]
+          : [],
+      )
+      .concat(['', 'Should anything come to mind in the meantime, simply reply to this email.'])
+      .concat(sign),
   };
 }
 
@@ -823,11 +843,13 @@ function aboutOf(p) {
   }
   if (p.topic) return [p.topic, p.date].filter(Boolean).join(', ');
   if (p.destination) return 'our journey to ' + p.destination;
+  if (p.form === 'villa') return 'a Private Villa';
   return p.way ? 'a Private Journey (' + p.way + ')' : 'a Private Journey';
 }
 
 function requestType(p) {
   if (p.form === 'plan') return p.journey ? 'Journey (long form)' : 'Private (long form)';
+  if (p.form === 'villa') return 'Villa';
   if (p.journey) return 'Journey';
   if (p.destination) return 'Coming soon: interest';
   return 'Private';

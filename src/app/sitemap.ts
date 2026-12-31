@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getJourneys, getPublishedArticles, getSiteSettings } from '@/lib/content';
 import { LEGAL } from '@/lib/data/legal';
 import { wayPages } from '@/lib/data/ways';
+import { VILLA_INQUIRY_HREF } from '@/lib/links';
 
 /* Rebuilt hourly, so a journey is listed within the hour of its release. */
 export const revalidate = 3600;
@@ -38,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/destinations', priority: 0.8 },
     { path: '/experiences', priority: 0.8 },
     ...wayPages.map((w) => ({ path: `/experiences/${w.slug}`, priority: 0.7 })),
+    { path: VILLA_INQUIRY_HREF, priority: 0.6 },
     { path: '/where-we-stay', priority: 0.7 },
     { path: '/our-story', priority: 0.7 },
     ...(articles.length ? [{ path: '/journal', priority: 0.6 }] : []),

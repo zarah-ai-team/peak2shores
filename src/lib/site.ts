@@ -3,7 +3,7 @@ import { PRIVATE_TRAVEL_HREF } from './links';
 
 /**
  * A WhatsApp number as wa.me takes it: digits only, with the country code
- * ("+1 786 253 5050" → "17862535050"), or null when unset or not a number.
+ * ("+1 (786) 722-6632" → "17867226632"), or null when unset or not a number.
  */
 function whatsappNumber(value: string | undefined): string | null {
   const digits = value?.replace(/\D/g, '') ?? '';
@@ -27,15 +27,15 @@ export const site = {
   groupSize: groupSizeLabel,
   email: 'welcome@peaks2shores.com',
   /**
-   * Confirmed by Marc, October 2026. (The old site's "Call" button dialled
-   * 250-5050 by mistake.) Shown as a one-tap link in the footer and in the
-   * Organization structured data.
+   * The dedicated business number, written as the client writes it (his note
+   * of 31 December 2026). Shown as a one-tap link in the footer, the menu and
+   * every contact line, and in the Organization structured data.
    */
-  phone: '+1 786 253 5050' as string | null,
-  phoneHref: '+17862535050' as string | null,
+  phone: '+1 (786) 722-6632' as string | null,
+  phoneHref: '+17867226632' as string | null,
   /**
    * WhatsApp, as the international number with digits only (e.g.
-   * '17862535050'), from NEXT_PUBLIC_WHATSAPP_NUMBER (.env.example). Unset
+   * '17867226632'), from NEXT_PUBLIC_WHATSAPP_NUMBER (.env.example). Unset
    * until Marc confirms which number takes WhatsApp; when set, a one-tap
    * WhatsApp link appears beside the phone number, and the request pop-up
    * offers "Prefer to chat? Message us on WhatsApp" (the client's list of 21
@@ -73,7 +73,7 @@ export const site = {
  * first message already naming Peaks2Shores, so both sides know who the
  * conversation is with; the request pop-up gives its own, naming the journey
  * and the date. (What the visitor sees as the chat's name comes from the
- * WhatsApp Business profile on Marc's number — set it to "Peaks2Shores"
+ * WhatsApp Business profile on the business number — set it to "Peaks2Shores"
  * with the logo as its photo.)
  */
 export function whatsappHref(

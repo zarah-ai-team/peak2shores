@@ -404,7 +404,7 @@ From his Drive, and his own choices, but for those marked "ours". Two files are 
 
 The Destinations page shows journey cards alone since then: where a row above says Destinations ("ITALY"), ("SWITZERLAND") or ("CROATIA"), the photograph is no longer there. `drive/croatia-dubrovnik-rooftops.jpg` and `drive/zimbabwe-victoria-falls-bridge.jpg` are now on no page.
 
-**The flyers.** `public/flyers/Peaks2Shores-….pdf` are the client's PDFs, unchanged, five of them so far. The photographs inside them are the client's own choice. One exception: The Rhythm of Southern Africa's gives its price on the first page and, on the last, its dates, its price and what goes with it (double and single occupancy, the flights, the minimum of 10 guests), set in the flyer's own typefaces (Gelasio and Poppins), its two short notes reworded for them; its photographs, links and other pages are as they were.
+**The flyers.** `public/flyers/Peaks2Shores-….pdf` are the client's PDFs, five of them so far. The photographs inside them are the client's own choice, and their pages are as they came, with two exceptions. Since 31 December 2026 the WhatsApp button on each last page opens the business number of that day. And two flyers carry their prices: The Rhythm of Southern Africa's gives its price on the first page and, on the last, its dates, its price and what goes with it (double and single occupancy, the flights, the minimum of 10 guests), set in the flyer's own typefaces (Gelasio and Poppins), its two short notes reworded for them; China Reimagined's does the same since 31 December 2026, with the price on the first page and, on the last, the four departures, the price and the same terms, its "Good to know" reworded for them. Their photographs, other links and other pages are as they were.
 
 ## The stays of China Reimagined, 27 December 2026
 
@@ -638,3 +638,27 @@ No page shows these any more: `journal/colombia/`: `05-la-enterradora-entrance`,
 | `villas/alps-chalet-dining-panorama.jpg` (new) | A dining room in pale timber, its windows open to the mountains | Unsplash, Fabian Kühne | Swiss & French Alps, fourth |
 
 No page shows these any more: `villas/`: `lake-maggiore-villa-aminta`, `sicily-villa-athena-temple`, `sicily-villa-athena-palms`, `sicily-lemon-courtyard`, `como-ossuccio-villa`, `como-boathouse`, `como-wooden-boats`, `tuscany-castelfalfi-farmhouse`, `tuscany-pienza-pool`, `umbria-assisi-window-pool`, `amalfi-positano-terrace`, `amalfi-positano-villa-terrace`, `riviera-saint-paul-garden`, `mallorca-cliff-villa`, `mallorca-golden-hour-pool`, `ibiza-villa-pine-hill`, `ibiza-white-courtyard`, `alps-courchevel-chalet`, `alps-chalet-interior`. `drive/switzerland-zermatt-chalets.jpg` has left the page as well. With no hotel's photograph on it, the page has no credits line of its own.
+
+## Private Villas and the card of India, 31 December 2026
+
+**Private Villas.** The page opens on `drive/france-alps-chalet-balcony-snow-dusk.jpg`, the balcony of a chalet in the snow at dusk, the client's own choice (2000 x 1304), a photograph for the season, in place of `home/way-villas-serengeti-pool.jpg`, which stays on the home page's card. The regions show two photographs each as a rule, and the Bahamas and the Caribbean are a region of their own. The new photographs are free stock (each in `credits.json`), 2000 x 1333 in the regions, 1400 x 1400 in "A day at the villa" and 1600 x 2000 beside "Personalized service" and "Beyond the villa".
+
+| File | Shows | Known origin | Where it is shown |
+| --- | --- | --- | --- |
+| `villas/tuscany-farmhouse-pool-evening.jpg` (new) | The stone farmhouse, its pool and the rolling hills in the evening | Pexels, matteo-milan: the photograph of `tuscany-farmhouse-pool-loungers.jpg`, its middle tones a little lighter | Tuscany & Umbria, third, after the villa from the air |
+| `villas/amalfi-terrace-rattan-sea.jpg` (new) | Rattan armchairs on a terrace in Positano, wisteria over it, the sea beyond the railing | Pexels, Meghan Marron (2160 x 3240), cut wide, its table cleared of a small dish | Amalfi Coast, first |
+| `villas/amalfi-terrace-railing-boats.jpg` (new) | A white terrace railing and a tree in flower above the sea and its boats | Pexels, Thao August-Lam (3697 x 5545), cut wide | Amalfi Coast, second |
+| `villas/ibiza-es-vedra-sea.jpg` (new) | The rock of Es Vedrà off the coast of Ibiza | Unsplash, Rodrigo Kugnharski (3916 x 2933) | Ibiza, second |
+| `villas/caribbean-white-villa-palms.jpg` (new) | A white villa among palms on a sandy shore, its pool before the terraces | Unsplash, Rosemary Media (5101 x 2874) | Bahamas & Caribbean, first |
+| `villas/caribbean-infinity-pool-ocean.jpg` (new) | An infinity pool running out to a turquoise sea | Unsplash, Rosemary Media (8192 x 5464) | Bahamas & Caribbean, second |
+| `villas/day-afternoon-pool-palms.jpg` (new) | A villa's long pool and a row of coconut palms | Unsplash, Hector Evertz (4990 x 3327), cut square | A day at the villa, third |
+| `villas/day-evening-table-candles.jpg` (new) | A small table laid for dinner at dusk, above the coast | Unsplash, Raissa Lara Lütolf, cut square around the table, its middle tones a little lighter | A day at the villa, fourth |
+| `villas/service-chef-plating.jpg` (new) | A chef finishing a plate | Pexels, cottonbro studio | "Every detail, thoughtfully arranged.", first |
+| `villas/service-table-garden-flowers.jpg` (new) | A long table laid in a garden | Unsplash, Bruno Ngarukiye | Beside it |
+| `villas/beyond-boat-faraglioni.jpg` (new) | The bow of a boat heading for the Faraglioni off Capri | Unsplash, Will Truettner (4841 x 7253), cut to the sea and the sky above the bow | "Discover what lies beyond.", first; `drive/italy-taormina-piazza-ix-aprile.jpg` stays beside it |
+
+The Swiss & French Alps open on `villas/alps-modern-chalet-snow.jpg` now, and Mallorca shows its first two photographs. No page shows these any more: `villas/`: `amalfi-positano-terrace-above-sea`, `tuscany-farmhouse-pool-loungers`, `mallorca-pool-above-sea`, `ibiza-white-villa-sofa-pool`, `ibiza-white-villa-loungers`, `alps-courchevel-chalet-gondola`, `day-afternoon-long-pool`, `day-evening-candle`; `drive/`: `italy-sicily-limoncello-cook`, `italy-sicily-fresh-pasta-plate`, `italy-ionian-sea-wooden-boat`. `am-h1.jpg` has left the page as well.
+
+**The villa inquiry (`/experiences/villas/inquiry`).** Beside the form, on wide screens, stands `villas/sunset-modern-villa-pool.jpg`, the photograph of the Villas page's closing band.
+
+**The card of India, among the upcoming journeys.** `journeys/jy-india-taj-mahal-sunrise.jpg` (new): the Taj Mahal at sunrise, mirrored in the water channel of its gardens. Pexels, AXP Photography (4899 x 3996), in `credits.json`; 2400 x 2174, its sky carried a little higher so that the card's label stands clear of the minarets. In place of `journal/india/02-jal-mahal-water-palace.jpg`, which stays in the Journal's book on India.

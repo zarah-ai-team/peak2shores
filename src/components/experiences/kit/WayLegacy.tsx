@@ -268,8 +268,8 @@ export async function WayLegacy({ way }: { way: WayLegacyPage }) {
 }
 
 /**
- * The ways to reach us that exist, as one sentence: "Call us on +1 786 253
- * 5050 or write to welcome@peaks2shores.com." WhatsApp and a time to book
+ * The ways to reach us that exist, as one sentence: "Call us on +1 (786)
+ * 722-6632 or write to welcome@peaks2shores.com." WhatsApp and a time to book
  * join it once site.ts has a number and a scheduling link; until then the
  * page does not offer them (Ishika's notes of 24 Nov 2026).
  */

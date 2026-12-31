@@ -62,7 +62,7 @@
     rgb(8 20 28 / 0.32) 100%
   );
 }
-/* `shade: 'pale'`: an almost white sky, as behind the villas' pool. The dark
+/* `shade: 'pale'`: an almost white sky, as above a pool in full sun. The dark
    goes as far down as the words do, which is much the same distance from the
    top on every screen, and lets go under them little by little (at once, its
    end drew a line across the sky), so the pool keeps its light. A phone's
@@ -83,7 +83,7 @@
     rgb(8 20 28 / 0.32) 100%
   );
 }
-/* Its button stands on the pale pool, where the light blue focus ring would be
+/* Its button stands on pale water, where the light blue focus ring would be
    lost: a navy band goes behind the ring. */
 .xp-hero.wy-hero.wk-hero-pale .btn:focus-visible {
   box-shadow: 0 0 0 0.4375rem rgb(14 47 66 / 0.85);
@@ -1673,8 +1673,9 @@
     letter-spacing: 0.1em;
   }
 }
-@media (max-width: 400px) {
-  /* The telephone number over the email address. */
+@media (max-width: 427.98px) {
+  /* The telephone number over the email address: side by side the two need
+     388px of line, which a 428px phone is the first to have. */
   .wk-cta-lines {
     flex-direction: column;
   }

@@ -318,7 +318,7 @@ Env vars (server only, set in the host's project settings):
 
 | Var                     | Purpose                                                                                                                                                                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ENQUIRY_WEBHOOK_URL`   | https endpoint for requests: the request pop-up and the /plan form                                                                                                                                           |
+| `ENQUIRY_WEBHOOK_URL`   | https endpoint for requests: the pop-up, /plan and the villa inquiry                                                                                                                                         |
 | `SUBSCRIBE_WEBHOOK_URL` | https endpoint for The Circle, flyers and "Notify me"; may be the same URL                                                                                                                                   |
 | `WEBHOOK_SECRET`        | shared secret: sent as the `X-Peaks2Shores-Secret` header and as `secret` in the body, and signs `X-Peaks2Shores-Signature: sha256=<HMAC-SHA256(body)>`. The older name `FORMS_WEBHOOK_SECRET` is still read |
 

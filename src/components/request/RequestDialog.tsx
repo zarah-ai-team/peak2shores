@@ -2,7 +2,12 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react';
 import { Dialog } from '@/components/ui/Dialog';
-import { defaultDialCountry, dialCodeOf, dialCodes } from '@/components/journeys/forms/dialCodes';
+import {
+  defaultDialCountry,
+  dialCodeOf,
+  dialCodes,
+  fullPhone,
+} from '@/components/journeys/forms/dialCodes';
 import { track } from '@/lib/analytics';
 import { formAttribution } from '@/lib/attribution';
 import {
@@ -75,14 +80,6 @@ type Sent = {
   /** "Message us on WhatsApp" about what was sent, for the undelivered result. */
   chat: string | null;
 };
-
-/** The number with its calling code: as typed when it starts with "+" or "00". */
-function fullPhone(country: string, number: string) {
-  const typed = number.trim();
-  if (typed.startsWith('+')) return typed;
-  if (typed.startsWith('00')) return `+${typed.slice(2)}`;
-  return `+${dialCodeOf(country)[2]} ${typed}`;
-}
 
 function check(values: Values): Errors {
   const errors: Errors = {};

@@ -267,3 +267,11 @@ export function defaultDialCountry(): string {
   }
   return FALLBACK[0];
 }
+
+/** A number with its calling code: as typed when it starts with "+" or "00". */
+export function fullPhone(country: string, number: string) {
+  const typed = number.trim();
+  if (typed.startsWith('+')) return typed;
+  if (typed.startsWith('00')) return `+${typed.slice(2)}`;
+  return `+${dialCodeOf(country)[2]} ${typed}`;
+}

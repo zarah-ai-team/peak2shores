@@ -9,12 +9,12 @@ calm light, no crowds, the right destination) and its provenance read from the
 source page itself. None of it was shot for Peaks2Shores; see
 `PHOTOGRAPHY-BRIEF.md` for what a commissioned shoot should replace first.
 
-- **163** frames from Unsplash under the
+- **170** frames from Unsplash under the
   [Unsplash License](https://unsplash.com/license): free for commercial use, no
   attribution required (credited here and on `/credits` anyway). The licence
   does not allow selling the photos unaltered or compiling them into a
   competing image service.
-- **13** frames and films from Pexels under the
+- **18** frames and films from Pexels under the
   [Pexels License](https://www.pexels.com/license/) (credited here and on
   `/credits`).
 - **16** frames remain from Wikimedia Commons.
@@ -153,6 +153,7 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `jy-dolce-sorrento` | journeys/jy-dolce-sorrento.jpg | [Unsplash](https://unsplash.com/photos/aerial-view-of-city-buildings-near-body-of-water-during-daytime-a61Cp6eFkPg) | Nick Fewings | Unsplash License |
 | `jy-dolce-sorrento-evening` | journeys/jy-dolce-sorrento-evening.jpg | [Unsplash](https://unsplash.com/photos/assorted-color-canoe-lot-docked-near-building-mDnvJvsrbUc) | Nick Fewings | Unsplash License |
 | `jy-dolce-valle-ditria-trulli` | journeys/jy-dolce-valle-ditria-trulli.jpg | [Unsplash](https://unsplash.com/photos/traditional-conical-roof-houses-in-a-rural-landscape-ep_AoZTfy_M) | Tania Lyahnovich | Unsplash License |
+| `jy-india-taj-mahal-sunrise` | journeys/jy-india-taj-mahal-sunrise.jpg | [Pexels](https://www.pexels.com/photo/pond-and-taj-mahal-behind-19149640/) | AXP Photography | Pexels License |
 | `jy-lazise-harbor` | journeys/jy-lazise-harbor.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Harbour_Lazise_2015-09-06_n2.jpg) | Marie-Lan Nguyen | CC BY 3.0 |
 | `jy-montreux-chillon` | journeys/jy-montreux-chillon.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon(Chillon_Castle)_on_the_Lake_Geneva_Shore_(Ank_Kumar)_05.jpg) | Ank Kumar | CC BY-SA 4.0 |
 | `jy-motor-valley-ferrari` | journeys/jy-motor-valley-ferrari.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Ferrari-Museum_Maranello_8.JPG) | Wistula | CC BY-SA 3.0 |
@@ -196,15 +197,23 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `villas-amalfi-positano-terrace` | villas/amalfi-positano-terrace.jpg | [Unsplash](https://unsplash.com/photos/terrace-with-table-overlooking-blue-sea-1zg85gkTEQI) | Jonathan Phelps | Unsplash License |
 | `villas-amalfi-positano-terrace-above-sea` | villas/amalfi-positano-terrace-above-sea.jpg | [Unsplash](https://unsplash.com/photos/terrace-with-table-overlooking-blue-sea-1zg85gkTEQI) | Jonathan Phelps | Unsplash License |
 | `villas-amalfi-positano-villa-terrace` | villas/amalfi-positano-villa-terrace.jpg | [Unsplash](https://unsplash.com/photos/terrace-overlooking-the-blue-ocean-with-lounge-chairs-iP6f8RUZIfo) | Vlada Biloboroda | Unsplash License |
+| `villas-amalfi-terrace-railing-boats` | villas/amalfi-terrace-railing-boats.jpg | [Pexels](https://www.pexels.com/photo/scenic-view-of-the-mediterranean-from-campania-36823295/) | Thao August-Lam | Pexels License |
+| `villas-amalfi-terrace-rattan-sea` | villas/amalfi-terrace-rattan-sea.jpg | [Pexels](https://www.pexels.com/photo/terrace-on-sea-coast-13418034/) | Meghan Marron | Pexels License |
+| `villas-beyond-boat-faraglioni` | villas/beyond-boat-faraglioni.jpg | [Unsplash](https://unsplash.com/photos/iofndl5hhJQ) | Will Truettner | Unsplash License |
+| `villas-caribbean-infinity-pool-ocean` | villas/caribbean-infinity-pool-ocean.jpg | [Unsplash](https://unsplash.com/photos/infinity-pool-overlooking-turquoise-ocean-OY5hB_hqOrU) | Rosemary Media | Unsplash License |
+| `villas-caribbean-white-villa-palms` | villas/caribbean-white-villa-palms.jpg | [Unsplash](https://unsplash.com/photos/white-modern-villa-with-swimming-pool-9gJ_pfIqNrE) | Rosemary Media | Unsplash License |
 | `villas-como-boathouse` | villas/como-boathouse.jpg | [Unsplash](https://unsplash.com/photos/a-house-with-a-gate-in-the-middle-of-a-body-of-water-wpVdMXXp-B8) | Benjamin Chambon | Unsplash License |
 | `villas-como-ossuccio-villa` | villas/como-ossuccio-villa.jpg | [Unsplash](https://unsplash.com/photos/a-house-on-a-hill-by-a-body-of-water-fix8XASpE44) | Steffen Lemmerzahl | Unsplash License |
 | `villas-como-ossuccio-villa-lakefront` | villas/como-ossuccio-villa-lakefront.jpg | [Unsplash](https://unsplash.com/photos/a-house-on-a-hill-by-a-body-of-water-fix8XASpE44) | Steffen Lemmerzahl | Unsplash License |
 | `villas-como-wooden-boats` | villas/como-wooden-boats.jpg | [Unsplash](https://unsplash.com/photos/a-couple-of-boats-that-are-sitting-in-the-water-mehjH3z5mIs) | Anto Grossolano | Unsplash License |
 | `villas-como-wooden-boats-village` | villas/como-wooden-boats-village.jpg | [Unsplash](https://unsplash.com/photos/a-couple-of-boats-that-are-sitting-in-the-water-mehjH3z5mIs) | Anto Grossolano | Unsplash License |
 | `villas-day-afternoon-long-pool` | villas/day-afternoon-long-pool.jpg | [Unsplash](https://unsplash.com/photos/blue-swimming-pool-near-green-grass-field-during-daytime-BgF2siDdWZI) | Bernard Hermant | Unsplash License |
+| `villas-day-afternoon-pool-palms` | villas/day-afternoon-pool-palms.jpg | [Unsplash](https://unsplash.com/photos/swimming-pool-at-tropical-villa-pAefuFxKI-4) | Hector Evertz | Unsplash License |
 | `villas-day-coffee-terrace` | villas/day-coffee-terrace.jpg | [Unsplash](https://unsplash.com/photos/a-table-with-a-plate-of-croissants-and-a-cup-of-coffee-on-3XF2O71bRBI) | Konrad Hofmann | Unsplash License |
 | `villas-day-evening-candle` | villas/day-evening-candle.jpg | [Unsplash](https://unsplash.com/photos/champagne-flute-on-table-Rlq8BdhBYp4) | Mel Maldonado-Turner | Unsplash License |
+| `villas-day-evening-table-candles` | villas/day-evening-table-candles.jpg | [Unsplash](https://unsplash.com/photos/two-clear-wine-glass-beside-tealight-candle-on-table-XsJJgnWXU-c) | Raissa Lara Lütolf (-Fasel) | Unsplash License |
 | `villas-day-lunch-olive-trees` | villas/day-lunch-olive-trees.jpg | [Unsplash](https://unsplash.com/photos/a-table-and-chairs-under-a-tree-frGS4Vfu8lo) | Natasha Meyer | Unsplash License |
+| `villas-ibiza-es-vedra-sea` | villas/ibiza-es-vedra-sea.jpg | [Unsplash](https://unsplash.com/photos/gray-and-brown-rock-formation-on-blue-sea-under-blue-sky-during-daytime-A1Y805L_CnE) | Rodrigo Kugnharski | Unsplash License |
 | `villas-ibiza-villa-pine-hill` | villas/ibiza-villa-pine-hill.jpg | [Unsplash](https://unsplash.com/photos/white-house-nestled-on-a-tree-covered-hillside-s9SDoSftFf4) | Mario Dominguez | Unsplash License |
 | `villas-ibiza-white-courtyard` | villas/ibiza-white-courtyard.jpg | [Unsplash](https://unsplash.com/photos/a-white-house-with-a-glass-table-in-front-of-it-MIhhtzH4Xw0) | Rawness Grow | Unsplash License |
 | `villas-ibiza-white-villa-gateway-pool` | villas/ibiza-white-villa-gateway-pool.jpg | [Unsplash](https://unsplash.com/photos/a-white-house-with-a-glass-table-in-front-of-it-MIhhtzH4Xw0) | Rawness Grow | Unsplash License |
@@ -218,9 +227,12 @@ source page itself. None of it was shot for Peaks2Shores; see
 | `villas-riviera-cap-dail-villas-sea` | villas/riviera-cap-dail-villas-sea.jpg | [Unsplash](https://unsplash.com/photos/yoR2dd32KBw) | Armand Khoury | Unsplash License |
 | `villas-riviera-saint-paul-garden` | villas/riviera-saint-paul-garden.jpg | [Unsplash](https://unsplash.com/photos/a-beautiful-garden-overlooking-a-town-and-hills-at-sunset-Nj84jbDw4Q0) | Rich Martello | Unsplash License |
 | `villas-riviera-var-villa-pool` | villas/riviera-var-villa-pool.jpg | [Unsplash](https://unsplash.com/photos/1YeeNbELp-Y) | elisadventure | Unsplash License |
+| `villas-service-chef-plating` | villas/service-chef-plating.jpg | [Pexels](https://www.pexels.com/photo/person-holding-fork-and-knife-slicing-vegetable-on-white-ceramic-plate-4253315/) | cottonbro studio | Pexels License |
+| `villas-service-table-garden-flowers` | villas/service-table-garden-flowers.jpg | [Unsplash](https://unsplash.com/photos/a-beautifully-set-outdoor-dining-table-with-floral-arrangements-fCeXqhv_6bo) | Bruno Ngarukiye | Unsplash License |
 | `villas-sicily-lemon-courtyard` | villas/sicily-lemon-courtyard.jpg | [Unsplash](https://unsplash.com/photos/a-lemon-tree-stands-in-a-courtyard-setting-diAStUhYDdw) | Sara Abilova | Unsplash License |
 | `villas-sunset-modern-villa-pool` | villas/sunset-modern-villa-pool.jpg | [Pexels](https://www.pexels.com/photo/luxury-oceanview-villa-with-infinity-pool-at-sunset-31817160/) | Ahmet ÇÖTÜR | Pexels License |
 | `villas-tuscany-castelfalfi-farmhouse` | villas/tuscany-castelfalfi-farmhouse.jpg | [Unsplash](https://unsplash.com/photos/brown-and-white-concrete-house-near-green-trees-under-blue-sky-during-daytime-lbZG3-qm2ac) | Moira Nazzari | Unsplash License |
+| `villas-tuscany-farmhouse-pool-evening` | villas/tuscany-farmhouse-pool-evening.jpg | [Pexels](https://www.pexels.com/photo/deckchairs-by-the-swimming-pool-18786201/) | matteo-milan | Pexels License |
 | `villas-tuscany-farmhouse-pool-loungers` | villas/tuscany-farmhouse-pool-loungers.jpg | [Pexels](https://www.pexels.com/photo/deckchairs-by-the-swimming-pool-18786201/) | matteo-milan | Pexels License |
 | `villas-tuscany-pienza-pool` | villas/tuscany-pienza-pool.jpg | [Unsplash](https://unsplash.com/photos/a-pool-surrounded-by-a-lush-green-hillside-o6kjBmYeV34) | Meg von Haartman | Unsplash License |
 | `villas-tuscany-villa-olive-groves-aerial` | villas/tuscany-villa-olive-groves-aerial.jpg | [Pexels](https://www.pexels.com/photo/aerial-view-of-tuscan-villa-and-olive-groves-38120266/) | kubranurcakiroglu | Pexels License |

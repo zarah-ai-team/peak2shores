@@ -9,6 +9,7 @@ import {
   privacyConsent,
   privacyConsentText,
 } from '@/lib/forms';
+import { VILLA_INQUIRY_HREF } from '@/lib/links';
 import {
   addOnOf,
   departureOf,
@@ -18,14 +19,26 @@ import {
   requestOrigin,
   sitePath,
   topicOf,
+  villaRegions,
+  villasWay,
   wayOf,
 } from '@/lib/requestInput';
+import {
+  VILLA_FORM,
+  VILLA_UNDECIDED,
+  villaBedrooms,
+  villaFlexibility,
+  villaLimits,
+  villaNewsletter,
+  villaParty,
+  villaWishes,
+} from '@/lib/villaInquiry';
 
 /**
  * Requests: the request pop-up, opened from every "Request your place",
  * "Plan a private journey" and "Bespoke private travel" button and the
- * Experiences pages' buttons (the client's list of 21 December 2026, B1), and
- * the long form on /plan.
+ * Experiences pages' buttons (the client's list of 21 December 2026, B1), the
+ * long form on /plan, and the villa inquiry form.
  *
  * - The pop-up sends `form: 'request'`, with what its button was about (a
  *   journey's `journeySlug` and `departure`, its `addOn`, or a `way`, `topic`,
@@ -34,6 +47,11 @@ import {
  *   the Privacy Policy tick box. Name and email are required.
  * - The /plan form sends no `form` field; its own fields are folded into the
  *   message.
+ * - The villa inquiry form (/experiences/villas/inquiry) sends `form: 'villa'`:
+ *   name, email and phone; the destinations, amenities and services ticked;
+ *   the dates and how far they can move; adults, children, bedrooms and a
+ *   budget; a message; `consent: true`, and `newsletter`, true only when that
+ *   box of its own was ticked. Its answers are folded into the message too.
  * - The journey pop-ups of before 21 December 2026 sent `form` 'enquiry',
  *   'group' or 'private'; a page still open from then is read as a request.
  *
@@ -104,12 +122,17 @@ export async function POST(request: Request) {
   const data = body.value;
 
   // Honeypot: a real browser never fills it. Answer exactly as a success
-  // would, so the bot learns nothing.
+  // would, so the bot learns nothing. The villa inquiry, a long form on a
+  // page of its own, never answers `delivered: true` here: should a browser
+  // ever fill the field for a person, "received" would be untrue, and the
+  // page offers the same details as an email instead.
   if (typeof data.website === 'string' && data.website.trim() !== '') {
-    return NextResponse.json({ ok: true, delivered: isDeliveryConfigured('enquiry') });
+    const delivered = data.form !== VILLA_FORM && isDeliveryConfigured('enquiry');
+    return NextResponse.json({ ok: true, delivered });
   }
 
   if (data.form === undefined) return planEnquiry(data, request);
+  if (data.form === VILLA_FORM) return villaInquiry(data, request);
   if (
     data.form === 'request' ||
     (typeof data.form === 'string' && OLD_JOURNEY_FORMS.has(data.form))
@@ -198,6 +221,113 @@ async function popupRequest(data: Record<string, unknown>, request: Request) {
     guests,
     hasMessage: Boolean(message),
     hasPhone: Boolean(phone),
+    page,
+    source: payload.source,
+    delivered: result.delivered,
+    at: payload.sentAt,
+  });
+
+  return answer(result, site.email);
+}
+
+/** The values sent that are among `allowed`, in the order of `allowed`. */
+function chosenFrom(sent: unknown, allowed: readonly string[]) {
+  const asked = Array.isArray(sent) ? sent.slice(0, 40) : [];
+  return allowed.filter((value) => asked.includes(value));
+}
+
+/** The value sent when it is one of `allowed`. */
+function oneOf(sent: unknown, allowed: readonly string[]) {
+  return typeof sent === 'string' && allowed.includes(sent) ? sent : undefined;
+}
+
+/** The whole number sent when it is from `min` to `max`. */
+function countOf(sent: unknown, min: number, max: number) {
+  return typeof sent === 'number' && Number.isInteger(sent) && sent >= min && sent <= max
+    ? sent
+    : undefined;
+}
+
+/**
+ * The villa inquiry form. Its own questions go to the team as the first lines
+ * of the message; a choice is kept only when it is one of the form's own
+ * (lib/villaInquiry, and the regions of Private Villas). What the guest typed
+ * (the dates, the budget, the message) goes to the team only. The newsletter
+ * has a box of its own: only a guest who ticked it is marked for The Circle,
+ * and only then does its sentence join the record of consent.
+ */
+async function villaInquiry(data: Record<string, unknown>, request: Request) {
+  const site = await getSiteSettings();
+
+  const name = text(data.name, limits.name) ?? '';
+  const email = text(data.email, limits.email) ?? '';
+  const phoneRaw = text(data.phone, limits.phone);
+  const phone = phoneRaw ? internationalPhone(phoneRaw) : null;
+
+  if (!name) return refuse('Please enter your name.');
+  if (!EMAIL_PATTERN.test(email)) {
+    return refuse('Please enter an email address like name@example.com.');
+  }
+  if (phoneRaw && !phone) {
+    return refuse(
+      'Please check the phone number. Use digits, and choose the country code beside it.',
+    );
+  }
+  if (data.consent !== true) return refuse(privacyConsent.unticked);
+
+  const destinations = chosenFrom(data.destinations, [...villaRegions(), VILLA_UNDECIDED]);
+  const dates = text(data.dates, villaLimits.dates);
+  const flexibility = oneOf(data.flexibility, villaFlexibility);
+  const adults = countOf(data.adults, 1, villaParty.adults);
+  const children = countOf(data.children, 0, villaParty.children);
+  const bedrooms = oneOf(data.bedrooms, villaBedrooms);
+  const budget = text(data.budget, villaLimits.budget);
+  const wishes = chosenFrom(data.wishes, villaWishes);
+  const notes = text(data.message, limits.notes);
+  const newsletter = data.newsletter === true;
+
+  const message = [
+    destinations.length > 0 && `Preferred destinations: ${destinations.join(', ')}`,
+    dates && `Approximate travel dates: ${dates}`,
+    flexibility && `Flexibility: ${flexibility}`,
+    adults !== undefined && `Adults: ${adults}`,
+    children !== undefined && `Children: ${children}`,
+    bedrooms && `Bedrooms: ${bedrooms}`,
+    budget && `Indicative accommodation budget: ${budget}`,
+    wishes.length > 0 && `Amenities and services: ${wishes.join(', ')}`,
+    notes,
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const page = sitePath(data.page) ?? VILLA_INQUIRY_HREF;
+
+  const payload: FormPayload = {
+    kind: 'request',
+    form: VILLA_FORM,
+    name,
+    email,
+    phone: phone ?? undefined,
+    guests: adults === undefined ? undefined : adults + (children ?? 0),
+    message: message || undefined,
+    way: villasWay(),
+    joinCircle: newsletter || undefined,
+    page,
+    pageUrl: `${requestOrigin(request, site.url)}${page}`,
+    ...readAttribution(data),
+    consent: newsletter ? `${privacyConsentText} ${villaNewsletter}` : privacyConsentText,
+    sentAt: new Date().toISOString(),
+  };
+  const result = await deliver('enquiry', payload);
+
+  // No personal data: the shape of the inquiry, the channel that brought the
+  // traveler in, and whether it went anywhere.
+  console.info('[peaks2shores] request received', {
+    form: VILLA_FORM,
+    destinations: destinations.length,
+    guests: payload.guests,
+    hasMessage: Boolean(notes),
+    hasPhone: Boolean(phone),
+    newsletter,
     page,
     source: payload.source,
     delivered: result.delivered,
