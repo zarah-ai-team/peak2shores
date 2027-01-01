@@ -3,7 +3,13 @@ import { getMedia, type MediaKey } from './media';
 import { site } from './site';
 
 /** Matches app/opengraph-image.alt.txt. */
-const siteShareAlt = `${site.name} — Luxury travel, personally curated. The Amalfi coast from the sea.`;
+const siteShareAlt = `${site.name} — From extraordinary peaks to breathtaking shores. A gravel trail through green alpine meadows above a mountain lake, snow-capped peaks beyond.`;
+
+/**
+ * The site's share image, app/opengraph-image.jpg. WhatsApp and Facebook keep a
+ * copy by address, so raise the number whenever the picture changes.
+ */
+const siteShareImage = '/opengraph-image.jpg?v=2';
 
 /**
  * Per-page metadata with the shared Open Graph and Twitter fields filled in.
@@ -38,7 +44,7 @@ export function pageMetadata({
   const images = [
     photo?.src
       ? { url: photo.src, alt: photo.alt ?? title }
-      : { url: '/opengraph-image.jpg', alt: siteShareAlt },
+      : { url: siteShareImage, width: 1200, height: 630, alt: siteShareAlt },
   ];
   return {
     title,
