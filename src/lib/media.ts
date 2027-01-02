@@ -1098,10 +1098,10 @@ export const media = {
   },
   'home-jr-dolce-vita': {
     label: 'Home slider · La Dolce Vita in Southern Italy',
-    brief: 'Marc’s choice of 24 Dec 2026: Hotel Punta Tragara and the Faraglioni from the air.',
-    tone: '#344754',
-    src: '/images/drive/italy-capri-punta-tragara-aerial.jpg',
-    alt: 'Hotel Punta Tragara on its cliff above the Faraglioni rocks, Capri',
+    brief: 'Capri from the water: a small boat beneath the arch of the Faraglioni. Wide.',
+    tone: '#3d7f98',
+    src: '/images/journeys/jy-dolce-capri-faraglioni-arch-boat.jpg',
+    alt: 'A small yellow boat passing beneath the arch of one of Capri’s Faraglioni, the island’s cliffs beyond',
   },
   'dv-fasano': {
     label: 'La Dolce Vita in Southern Italy · Fasano & the Valle d’Itria',
@@ -2000,13 +2000,6 @@ export const media = {
     src: '/images/drive/italy-capri-marina-grande.jpg',
     alt: 'Colorful waterfront and boats at Marina Grande on Capri, below limestone cliffs',
     pos: '40% 45%',
-  },
-  'dr-italy-capri-punta-tragara-aerial': {
-    label: 'Drive · italy capri punta tragara aerial',
-    brief: 'Marc’s Drive, 9 Dec 2026 round (R021).',
-    tone: '#344754',
-    src: '/images/drive/italy-capri-punta-tragara-aerial.jpg',
-    alt: 'Hotel Punta Tragara on its cliff above the Faraglioni rocks, Capri',
   },
   'dr-italy-cefalu-aerial': {
     label: 'Drive · italy cefalu aerial',

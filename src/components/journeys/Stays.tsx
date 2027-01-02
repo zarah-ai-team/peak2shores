@@ -52,6 +52,8 @@ type StayCard = {
   name: string;
   /** "Lucerne · 3 nights": the place as the journey labels the hotel (`label`, else `place`). */
   where: string;
+  /** That place alone, "Lucerne". */
+  place: string;
   /**
    * The hotel's card photograph (`hotelCardPhoto`), else the photograph of
    * its town; `pos` keeps its subject in the card's frame.
@@ -104,6 +106,7 @@ function addOnCard(journey: Journey): StayCard | undefined {
     key: `add-on-${stay.name}`,
     name: stay.name,
     where: whereLine(stay.place, nights(stay.nights)),
+    place: stay.place,
     hotel,
   };
 }
@@ -129,6 +132,7 @@ function cardsOf(journey: Journey): StayCard[] {
       key: `${h.place}-${h.name}`,
       name: h.name,
       where: whereLine(place, length),
+      place,
       photo: lead ? { src: lead.src, alt: lead.alt, pos: lead.pos } : placePhotos[h.place],
       url: hotel?.url ?? h.url,
       hotel,
@@ -401,7 +405,11 @@ function HotelPopup({
           index={index}
           go={go}
           onShown={() => setReady(true)}
-          label={`Photographs of ${hotel.name}: ${hotelTabLabels[current.id]}`}
+          label={
+            photos.every((p) => p.place)
+              ? `Photographs of ${card.place}`
+              : `Photographs of ${hotel.name}: ${hotelTabLabels[current.id]}`
+          }
         />
       )}
 

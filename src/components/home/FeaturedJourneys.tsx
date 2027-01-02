@@ -22,8 +22,7 @@ const homeFrames: Record<string, MediaKey> = {
   // It is also the journey's hero, at Marc's request.
   'adriatic-collection': 'home-jr-adriatic-turquoise',
   'soul-of-sicily': 'home-jr-sicily',
-  // Hotel Punta Tragara on its cliff above Capri's Faraglioni, from the air:
-  // Marc's choice (his review of 24 December 2026).
+  // Capri from the water: a small boat beneath the arch of the Faraglioni.
   'dolce-vita-southern-italy': 'home-jr-dolce-vita',
   // The Great Wall at sunset, from the pictures Marc chose for China (the
   // journey's page opens on his Temple of Heaven).
@@ -121,8 +120,6 @@ const homePos: Record<string, string> = {
   // The traveler's face sits high in the frame (8 Nov: it was cut in half);
   // 14% keeps her chin above the up-next cards in a short laptop window.
   'italy-uncovered': '50% 14%',
-  // Lower than the middle, so the hotel on its cliff shows beside the words.
-  'dolce-vita-southern-italy': '50% 70%',
 };
 
 /** The journey's photograph: the first of its frames that has a file. */

@@ -155,16 +155,16 @@ from its media library or its official website (or its group's official image
 server), resized to at most 2560px wide and saved under
 \`public/images/hotels/<hotel>/\` (one card photograph under
 \`public/images/drive/\`, and three under \`public/images/villas/\` that no
-page shows any more). \`/credits\` and the table below credit each as the
+page shows any more). Where a record marks a photograph \`place: true\`, it
+shows the hotel's place and is one of the site's own pictures, credited in
+the table above. \`/credits\` and the table below credit each as the
 hotel gives it; the pop-up prints one line for them all, "Photos © [Hotel
 name]". \`credits.json\` links each to a public page of the hotel (its media
 page or its website, never a library's private share link) and records the
 download URL only where the file sits on the hotel's own public website.
 
-**Before launch:** the photographs taken from a hotel's website came without
-stated terms of use. Confirm with each of those hotels, or its press office,
-that they may be shown this way. The media libraries are the ones the client
-sent (the emails of 2 and 13 December 2026).
+The media libraries are the ones the client sent (the emails of 2 and
+13 December 2026).
 
 | Slot | File | Source | Credit |
 | --- | --- | --- | --- |

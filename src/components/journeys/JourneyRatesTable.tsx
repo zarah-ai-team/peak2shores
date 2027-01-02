@@ -27,6 +27,8 @@ export type RateRow = {
   year: string;
   /** 'USD 14,950', or 'On request' until the price is supplied. */
   price: string;
+  /** Under 'On request': what follows a request, in a line. Left out under an amount. */
+  priceNote?: string;
   /** With the journey's extension, where this departure has a price for both. */
   withExtension?: string;
   /** Where it stands: Booking Now, Guaranteed or Sold Out. */
@@ -62,7 +64,8 @@ const count = (n: number) => `${n} ${n === 1 ? 'departure' : 'departures'}`;
  * offers: "Request your place" while booking now and "Secure your place"
  * once guaranteed, each opening the request pop-up on that departure; once
  * sold out, "Tell me if a place opens" (an email alone), "Explore other
- * journeys" and "Discover private travel".
+ * journeys" and "Discover private travel". While a price is on request, its
+ * cell says in a line under it what follows a request.
  *
  * One structure however many departures a journey has: a single departure is
  * the same table with one row. Above it, a filter by year, which appears by
@@ -156,8 +159,9 @@ export function JourneyRatesTable({
                     <small>{r.ends.day}</small>
                     {r.ends.place && <small className="rt-pl">{r.ends.place}</small>}
                   </td>
-                  <td className="rt-p" data-k={COLUMNS.price}>
+                  <td className={r.priceNote ? 'rt-p rt-p-n' : 'rt-p'} data-k={COLUMNS.price}>
                     {r.price}
+                    {r.priceNote && <small className="rt-pn">{r.priceNote}</small>}
                   </td>
                   <td className="rt-av" data-k={COLUMNS.availability}>
                     <AvailabilityTag status={r.status} limited={r.limited} />

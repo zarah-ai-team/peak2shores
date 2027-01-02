@@ -31,9 +31,8 @@ export const hotel: HotelRecord = {
   ],
   photos: shots('© Patria Palace', 'https://patriapalace.com/en/gallery', [
     /* Marc's front picture for the hotel (his review of 9 December 2026; his
-       file "Lecce Patricia Palace", taken to be the hotel's own, so credited
-       to it). It leads, on the card and in the pop-up, which opens on it, as
-       Borgo Egnazia's and Hotel Punta Tragara's open on theirs. */
+       file "Lecce Patricia Palace", credited to the hotel). It leads, on the
+       card and in the pop-up, which opens on it. */
     {
       src: '/images/drive/italy-lecce-rooftop-bar.jpg',
       alt: 'The rooftop bar at sunset, its lit stone counter beneath an awning and the Baroque facade of Santa Croce beyond',

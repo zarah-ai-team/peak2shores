@@ -249,16 +249,16 @@ from its media library or its official website (or its group's official image
 server), resized to at most 2560px wide and saved under
 `public/images/hotels/<hotel>/` (one card photograph under
 `public/images/drive/`, and three under `public/images/villas/` that no
-page shows any more). `/credits` and the table below credit each as the
+page shows any more). Where a record marks a photograph `place: true`, it
+shows the hotel's place and is one of the site's own pictures, credited in
+the table above. `/credits` and the table below credit each as the
 hotel gives it; the pop-up prints one line for them all, "Photos © [Hotel
 name]". `credits.json` links each to a public page of the hotel (its media
 page or its website, never a library's private share link) and records the
 download URL only where the file sits on the hotel's own public website.
 
-**Before launch:** the photographs taken from a hotel's website came without
-stated terms of use. Confirm with each of those hotels, or its press office,
-that they may be shown this way. The media libraries are the ones the client
-sent (the emails of 2 and 13 December 2026).
+The media libraries are the ones the client sent (the emails of 2 and
+13 December 2026).
 
 | Slot | File | Source | Credit |
 | --- | --- | --- | --- |
@@ -274,15 +274,6 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-ambasador-split-12` | hotels/ambasador-split/12-bar.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/dining) | All photographs are property of Hotel Ambasador |
 | `hotel-ambasador-split-13` | hotels/ambasador-split/13-salt-wall-lounge.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/hacelia-spa) | All photographs are property of Hotel Ambasador |
 | `hotel-ambasador-split-14` | hotels/ambasador-split/14-diocletians-palace-from-above.jpg | [ambasadorsplit.com](https://ambasadorsplit.com/en/our-story) | All photographs are property of Hotel Ambasador |
-| `hotel-anantara-palazzo-naiadi-rome-01` | hotels/anantara-palazzo-naiadi-rome/01-facade-at-dusk.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
-| `hotel-anantara-palazzo-naiadi-rome-02` | hotels/anantara-palazzo-naiadi-rome/02-facade-and-fountain.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/234821/) | Minor Hotels |
-| `hotel-anantara-palazzo-naiadi-rome-03` | hotels/anantara-palazzo-naiadi-rome/03-junior-suite.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
-| `hotel-anantara-palazzo-naiadi-rome-04` | hotels/anantara-palazzo-naiadi-rome/04-junior-suite-piazza-view.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
-| `hotel-anantara-palazzo-naiadi-rome-05` | hotels/anantara-palazzo-naiadi-rome/05-lobby-bar.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
-| `hotel-anantara-palazzo-naiadi-rome-06` | hotels/anantara-palazzo-naiadi-rome/06-seen-rooftop-bar.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
-| `hotel-anantara-palazzo-naiadi-rome-07` | hotels/anantara-palazzo-naiadi-rome/07-rooftop-pool.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
-| `hotel-anantara-palazzo-naiadi-rome-08` | hotels/anantara-palazzo-naiadi-rome/08-anantara-spa.jpg | [anantara.com](https://www.anantara.com/en/palazzo-naiadi-rome/gallery) | Anantara Hotels & Resorts |
-| `hotel-anantara-palazzo-naiadi-rome-09` | hotels/anantara-palazzo-naiadi-rome/09-rome-by-vespa.jpg | [media.minorhotels.com](https://media.minorhotels.com/en-GLO/assets/232279/) | Minor Hotels |
 | `hotel-bergwelt-grindelwald-12` | hotels/bergwelt-grindelwald/12-hotel-in-summer.jpg | [brandfolder.com](https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/t8tkfh5rpfkzgh284fxb89vw) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-13` | hotels/bergwelt-grindelwald/13-facade-and-balconies.jpg | [brandfolder.com](https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/f68pts7hx27k7kx4qxc6g) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-14` | hotels/bergwelt-grindelwald/14-lobby-and-reception.jpg | [brandfolder.com](https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/t9653jjxp2z27sq8nc3bj) | Bergwelt Grindelwald |
@@ -295,15 +286,6 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-bergwelt-grindelwald-21` | hotels/bergwelt-grindelwald/21-outdoor-pool-in-summer.jpg | [brandfolder.com](https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/c8fzskg3pnxfvksr9c36n) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-22` | hotels/bergwelt-grindelwald/22-spa-rest-room.jpg | [brandfolder.com](https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/8857bz2b82cjzmkfc45p33m) | Bergwelt Grindelwald |
 | `hotel-bergwelt-grindelwald-23` | hotels/bergwelt-grindelwald/23-eiger-above-the-roof.jpg | [brandfolder.com](https://brandfolder.com/thelivingcircle/bergwelt-grindelwald-press/#!asset/ktqq99bfgmnmwphvkvkbf26) | Bergwelt Grindelwald |
-| `hotel-borgo-egnazia-01` | hotels/borgo-egnazia/01-il-borgo-at-sunset.jpg | [egnazia-press.vercel.app](https://egnazia-press.vercel.app/en/gallery) | Borgo Egnazia |
-| `hotel-borgo-egnazia-02` | hotels/borgo-egnazia/02-la-corte-from-above.jpg | [egnazia-press.vercel.app](https://egnazia-press.vercel.app/en/gallery) | Borgo Egnazia |
-| `hotel-borgo-egnazia-03` | hotels/borgo-egnazia/03-la-corte-room.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/rooms/la-corte/) | Borgo Egnazia |
-| `hotel-borgo-egnazia-04` | hotels/borgo-egnazia/04-casetta-magnifica.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/rooms/il-borgo/) | Borgo Egnazia |
-| `hotel-borgo-egnazia-05` | hotels/borgo-egnazia/05-bar-and-lounge.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/food-and-drink/) | Borgo Egnazia |
-| `hotel-borgo-egnazia-06` | hotels/borgo-egnazia/06-restaurant.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/food-and-drink/) | Borgo Egnazia |
-| `hotel-borgo-egnazia-07` | hotels/borgo-egnazia/07-vair-spa-pool.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/?section=time-for-you&t=sport&rn=vair-spa) | Borgo Egnazia |
-| `hotel-borgo-egnazia-08` | hotels/borgo-egnazia/08-among-the-olive-groves.jpg | [egnazia-press.vercel.app](https://egnazia-press.vercel.app/en/gallery) | Borgo Egnazia |
-| `hotel-borgo-egnazia-09` | hotels/borgo-egnazia/09-puglian-countryside.jpg | [borgoegnazia.com](https://www.borgoegnazia.com/altri-servizi/) | Borgo Egnazia |
 | `hotel-cape-grace-cape-town-01` | hotels/cape-grace-cape-town/01-hotel-on-the-marina.jpg | [capegrace.com](https://www.capegrace.com/) | Cape Grace |
 | `hotel-cape-grace-cape-town-02` | hotels/cape-grace-cape-town/02-lobby-lounge.jpg | [capegrace.com](https://www.capegrace.com/media-centre/) | Cape Grace |
 | `hotel-cape-grace-cape-town-10` | hotels/cape-grace-cape-town/10-hotel-and-table-mountain-from-the-air.jpg | [capegrace.com](https://www.capegrace.com/media-centre/) | Cape Grace |
@@ -440,16 +422,6 @@ sent (the emails of 2 and 13 December 2026).
 | `hotel-patria-palace-lecce-06` | hotels/patria-palace-lecce/06-rooftop-at-dusk.jpg | [patriapalace.com](https://patriapalace.com/en/restaurant) | Patria Palace |
 | `hotel-patria-palace-lecce-07` | hotels/patria-palace-lecce/07-idume-spa.jpg | [patriapalace.com](https://patriapalace.com/en/spa/idume) | Patria Palace |
 | `hotel-patria-palace-lecce-08` | hotels/patria-palace-lecce/08-basilica-di-santa-croce.jpg | [patriapalace.com](https://patriapalace.com/en/gallery) | Patria Palace |
-| `hotel-quellenhof-lazise-01` | hotels/quellenhof-lazise/01-resort-pool.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-02` | hotels/quellenhof-lazise/02-suite-oliva.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-03` | hotels/quellenhof-lazise/03-suite-terrace-bathing-lake.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-04` | hotels/quellenhof-lazise/04-panorama-restaurant.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-05` | hotels/quellenhof-lazise/05-onda-spa.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-06` | hotels/quellenhof-lazise/06-bathing-lake.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-07` | hotels/quellenhof-lazise/07-arrival.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-08` | hotels/quellenhof-lazise/08-reception.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-09` | hotels/quellenhof-lazise/09-penthouse-pool-villa.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
-| `hotel-quellenhof-lazise-10` | hotels/quellenhof-lazise/10-bistro-la-piazza.jpg | [quellenhof-lazise.it](https://www.quellenhof-lazise.it/en/quellenhof-lazise/impressions) | Quellenhof Luxury Resort Lazise |
 | `hotel-ritz-carlton-xian-01` | hotels/ritz-carlton-xian/01-hotel-at-dusk.jpg | [ritzcarlton.com](https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/) | The Ritz-Carlton, Xi’an |
 | `hotel-ritz-carlton-xian-02` | hotels/ritz-carlton-xian/02-entrance-and-sculpture.jpg | [ritzcarlton.com](https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/) | The Ritz-Carlton, Xi’an |
 | `hotel-ritz-carlton-xian-03` | hotels/ritz-carlton-xian/03-lobby-staircase.jpg | [ritzcarlton.com](https://www.ritzcarlton.com/en/hotels/xiyrz-the-ritz-carlton-xian/overview/) | The Ritz-Carlton, Xi’an |

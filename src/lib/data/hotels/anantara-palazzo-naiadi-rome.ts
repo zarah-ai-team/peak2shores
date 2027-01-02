@@ -1,4 +1,4 @@
-import { shots, type HotelRecord } from '../hotelTypes';
+import type { HotelRecord } from '../hotelTypes';
 
 export const hotel: HotelRecord = {
   id: 'anantara-palazzo-naiadi-rome',
@@ -29,90 +29,34 @@ export const hotel: HotelRecord = {
       text: 'The hotel faces the Baths of Diocletian across Piazza della Repubblica, with the metro outside; the Spanish Steps, the Trevi Fountain and the Colosseum are close by, and the Monti district within walking distance.',
     },
   ],
+  /* Photographs of Rome, not of the hotel (`place: true`): free stock
+     photographs already on the site (Unsplash; credits.json, jy-dolce-rome-*).
+     Their `credit` says what they show and names no one, so the pop-up prints
+     no credit line (free stock is never credited on a page); their authors
+     stay on /credits. St. Peter's leads, on the card and in the pop-up; the
+     Colosseum, close by, stands under Nearby. A tab shows once a photograph
+     is filed under it. */
   photos: [
-    ...shots('© Minor Hotels', 'https://media.minorhotels.com/en-GLO/assets/232279/', [
-      {
-        src: '/images/hotels/anantara-palazzo-naiadi-rome/01-facade-at-dusk.jpg',
-        alt: 'The crescent facade of Anantara Palazzo Naiadi lit at dusk behind the Fountain of the Naiads on Piazza della Repubblica',
-        width: 2560,
-        height: 2098,
-        tab: 'hotel',
-        card: true,
-      },
-      {
-        src: '/images/hotels/anantara-palazzo-naiadi-rome/02-facade-and-fountain.jpg',
-        alt: 'The palazzo’s colonnaded crescent in the morning light, the Fountain of the Naiads before it',
-        width: 2560,
-        height: 1652,
-        tab: 'hotel',
-        source: 'https://media.minorhotels.com/en-GLO/assets/234821/',
-      },
-      {
-        src: '/images/hotels/anantara-palazzo-naiadi-rome/03-junior-suite.jpg',
-        alt: 'A Junior Suite with striped walls, a wide bed and an armchair by the tall window',
-        width: 2560,
-        height: 1707,
-        tab: 'rooms',
-      },
-    ]),
-    ...shots(
-      '© Anantara Hotels & Resorts',
-      'https://www.anantara.com/en/palazzo-naiadi-rome/gallery',
-      [
-        {
-          src: '/images/hotels/anantara-palazzo-naiadi-rome/04-junior-suite-piazza-view.jpg',
-          alt: 'A Junior Suite with a gilded mirror above the bed and a balcony door onto the piazza',
-          width: 1920,
-          height: 1037,
-          tab: 'rooms',
-        },
-      ],
-    ),
-    ...shots('© Minor Hotels', 'https://media.minorhotels.com/en-GLO/assets/232279/', [
-      {
-        src: '/images/hotels/anantara-palazzo-naiadi-rome/05-lobby-bar.jpg',
-        alt: 'The Lobby Bar beneath a curved, coffered wall, orange stools along the lit bar',
-        width: 2560,
-        height: 1720,
-        tab: 'dining',
-      },
-    ]),
-    ...shots(
-      '© Anantara Hotels & Resorts',
-      'https://www.anantara.com/en/palazzo-naiadi-rome/gallery',
-      [
-        {
-          src: '/images/hotels/anantara-palazzo-naiadi-rome/06-seen-rooftop-bar.jpg',
-          alt: 'The rooftop bar of SEEN by Olivier at night, its gold-lit counter beneath a canopy of flowers',
-          width: 1920,
-          height: 1037,
-          tab: 'dining',
-        },
-        {
-          src: '/images/hotels/anantara-palazzo-naiadi-rome/07-rooftop-pool.jpg',
-          alt: 'The rooftop pool beside the palazzo’s sculpted pediment, Rome’s rooftops beyond',
-          width: 1920,
-          height: 1037,
-          tab: 'spa',
-        },
-        {
-          src: '/images/hotels/anantara-palazzo-naiadi-rome/08-anantara-spa.jpg',
-          alt: 'A treatment room of the Anantara Spa, two massage beds between soft curtains and wood panels',
-          width: 1920,
-          height: 1037,
-          tab: 'spa',
-        },
-      ],
-    ),
-    ...shots('© Minor Hotels', 'https://media.minorhotels.com/en-GLO/assets/232279/', [
-      {
-        src: '/images/hotels/anantara-palazzo-naiadi-rome/09-rome-by-vespa.jpg',
-        alt: 'Guests riding Vespas, one with a sidecar, along a tree-lined street in Rome',
-        width: 2560,
-        height: 1707,
-        pos: '50% 25%',
-        tab: 'nearby',
-      },
-    ]),
+    {
+      src: '/images/journeys/jy-dolce-rome-st-peters.jpg',
+      alt: 'St. Peter’s Basilica and the obelisk of St. Peter’s Square under a clear blue sky',
+      width: 2560,
+      height: 1710,
+      tab: 'hotel',
+      card: true,
+      credit: 'Photo of Rome',
+      source: 'https://unsplash.com/photos/st-peters-basilica-in-vatican-city-61rBB5NXuUw',
+      place: true,
+    },
+    {
+      src: '/images/journeys/jy-dolce-rome-colosseum.jpg',
+      alt: 'The Colosseum in Rome in the blue hour before dawn, its arches lit from within under a cloudy sky',
+      width: 2560,
+      height: 1866,
+      tab: 'nearby',
+      credit: 'Photo of Rome',
+      source: 'https://unsplash.com/photos/colosseum-arena-photography-VFRTXGw1VjU',
+      place: true,
+    },
   ],
 };

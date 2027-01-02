@@ -28,10 +28,9 @@
  * Marc's review of 23 Nov 2026: on Swiss Elegance, Hotel Schweizerhof Luzern
  * replaces the Mandarin Oriental Palace in Lucerne, The Omnia replaces the
  * Grand Hotel Zermatterhof in Zermatt, and Villa e Palazzo Aminta replaces
- * Hotel La Palma in Stresa. Their photographs were taken from their own
- * websites (the owner's approval of 25 Nov; the hotels' own approval is
- * pending through Ishika); Hotel Schweizerhof Luzern's are from its media
- * page since 17 Dec 2026, its card still the one from its website.
+ * Hotel La Palma in Stresa. Their photographs are from their own
+ * websites; Hotel Schweizerhof Luzern's are from its media page since
+ * 17 Dec 2026, its card still the one from its website.
  * Villa e Palazzo Aminta's site offers its photographs at
  * 1024px (its view of the villa at 1600px), so they are shown at that size
  * until the hotel sends larger ones.
@@ -49,7 +48,8 @@
  * adriaticluxuryhotels.com). Where a hotel's site shows its town only in agency
  * photographs, Nearby shows a licensed photograph of the town instead
  * (`place: true`, with its own credit; Wikimedia Commons or the site's library).
- * The pop-up prints that credit only when it names someone.
+ * The pop-up prints that credit only when it names someone. The Quellenhof
+ * Luxury Resort Lazise shows such a photograph of Lazise alone.
  *
  * Each hotel is its own file, src/lib/data/hotels/<id>.ts, gathered below in
  * their order; the types and the `shots` helper are in hotelTypes.ts,
@@ -168,16 +168,12 @@ export const hotels: HotelRecord[] = [
      Marc's email of 27 Nov 2026, with his decisions of 28 Nov (Ishika's change
      list, item 7): Sorrento will most likely be the Hilton Sorrento Palace, and
      Capri stays Hotel Punta Tragara. Each "The Hotel" tab opens with Marc's own
-     description where he wrote one. Photographs from each hotel's official
-     website or press room: Borgo Egnazia's site and its press room
-     (egnazia-press.vercel.app, linked from its Media Hub), Patria Palace's own
-     site, and the Anantara's from the Minor Hotels newsroom media kit and
-     anantara.com. The Hilton Sorrento Palace's are from the library the client
+     description where he wrote one. Patria Palace's photographs are from its
+     own site; the Hilton Sorrento Palace's are from the library the client
      sent on 13 Dec 2026, each linked to the hotel's own site
-     (hiltonsorrentopalace.it). Hotel Punta Tragara's site
-     (manfredihotels.com) refuses automated readers, so its photographs are not
-     saved yet: it shows licensed photographs of Capri (`place: true`) until
-     the hotel or Liberty Italy supplies its own. */
+     (hiltonsorrentopalace.it). Borgo Egnazia, Hotel Punta Tragara and the
+     Anantara Palazzo Naiadi show photographs of their places (`place: true`):
+     the Valle d'Itria, Capri and Rome. */
   borgoEgnazia,
   patriaPalaceLecce,
   hiltonSorrentoPalace,

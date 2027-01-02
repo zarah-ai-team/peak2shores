@@ -29,35 +29,23 @@ export const hotel: HotelRecord = {
       text: 'Capri’s Piazzetta is a few minutes away, and the Faraglioni rise from the sea before the hotel.',
     },
   ],
-  /* Marc's picture of the hotel leads, on the card and in the pop-up (his
-     review of 9 December 2026: the picture linked under its description;
-     taken to be the hotel's own, so its line reads "Photos © Hotel Punta
-     Tragara"). Free stock photographs of Capri already on the site follow
-     (Unsplash; credits.json, jy-dolce-*): their `credit` says what they show
-     and names no one, so the pop-up prints no line for them (free stock is
-     never credited; Ishika, 13 December 2026; brought in line with the
-     client's list of 21 December 2026, A10). Their authors stay on
-     /credits. */
+  /* Photographs of Capri, not of the hotel (`place: true`): free stock
+     photographs already on the site (Unsplash; credits.json, jy-dolce-*).
+     Their `credit` says what they show and names no one, so the pop-up prints
+     no credit line (free stock is never credited on a page; Ishika,
+     13 December 2026; the client's list of 21 December 2026, A10). Their
+     authors stay on /credits. The Faraglioni lead, on the card and in the
+     pop-up, in a picture the journey's page shows nowhere else. */
   photos: [
     {
-      src: '/images/drive/italy-capri-punta-tragara-aerial.jpg',
-      alt: 'Hotel Punta Tragara from above, its terracotta terraces and pools on the cliff before the Faraglioni and the deep-blue sea',
-      width: 1600,
-      height: 1199,
+      src: '/images/journeys/jy-dolce-capri-faraglioni-arch-boat.jpg',
+      alt: 'A small yellow boat passing beneath the arch of one of Capri’s Faraglioni, the island’s cliffs beyond',
+      width: 2560,
+      height: 1765,
       tab: 'hotel',
       card: true,
-      credit: '© Hotel Punta Tragara',
-      source: 'https://www.manfredihotels.com/en/punta-tragara/',
-    },
-    {
-      src: '/images/journeys/jy-dolce-capri-faraglioni-from-above-tragara.jpg',
-      alt: 'The Faraglioni rising from the blue sea off Capri, seen from the pine-clad cliffs, boats around them',
-      width: 2560,
-      height: 1711,
-      tab: 'hotel',
       credit: 'Photo of Capri',
-      source:
-        'https://unsplash.com/photos/a-rocky-coast-line-with-faraglioni-in-the-background-bcZLfIGvMe8',
+      source: 'https://unsplash.com/photos/boat-near-island-swJhB7hq2XA',
       place: true,
     },
     {

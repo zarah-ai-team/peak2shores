@@ -25,7 +25,7 @@ import {
   type RateItem,
 } from '@/lib/data/journeyRates';
 import { LEGAL } from '@/lib/data/legal';
-import { priceOrRequest, usd } from '@/lib/journeyPrice';
+import { priceOrRequest, priceRequestNote, usd } from '@/lib/journeyPrice';
 import { journeyAvailabilityOf } from '@/lib/journeys';
 import { PRIVATE_TRAVEL_HREF } from '@/lib/links';
 import { OpenJourneyForm } from './forms/JourneyForms';
@@ -141,19 +141,25 @@ export function departureRuns(j: Journey) {
 
 /* The table's rows: each departure still to come, in date order, with its
    price in words ("USD 14,950", or "On request" until Marc supplies it)
-   and its status from its confirmed guests (with Limited Availability). */
+   and its status from its confirmed guests (with Limited Availability).
+   Under "On request" a line says what follows a request; a departure that is
+   sold out has nothing left to request, so it has no such line. */
 function rateRows(rates: JourneyRates): RateRow[] {
-  return upcoming(rates).map((d) => ({
-    id: `${d.start}/${d.end}`,
-    dates: datesOf(d),
-    starts: { ...dayOf(d.start), place: rates.begins },
-    ends: { ...dayOf(d.end), place: rates.ends },
-    year: d.start.slice(0, 4),
-    price: priceOrRequest(d.price),
-    withExtension: d.withExtension ? usd(d.withExtension) : undefined,
-    ...departureAvailability(d),
-    notes: (d.notes ?? []).map(datesWhole),
-  }));
+  return upcoming(rates).map((d) => {
+    const state = departureAvailability(d);
+    return {
+      id: `${d.start}/${d.end}`,
+      dates: datesOf(d),
+      starts: { ...dayOf(d.start), place: rates.begins },
+      ends: { ...dayOf(d.end), place: rates.ends },
+      year: d.start.slice(0, 4),
+      price: priceOrRequest(d.price),
+      priceNote: state.status === 'sold-out' ? undefined : priceRequestNote(d.price),
+      withExtension: d.withExtension ? usd(d.withExtension) : undefined,
+      ...state,
+      notes: (d.notes ?? []).map(datesWhole),
+    };
+  });
 }
 
 /**

@@ -168,10 +168,10 @@ export const journey: Journey = {
   days: 15,
   /* The four 2027 departures (dates.ts), each from the day of arrival in
      Beijing. The long line is worded as the client's hero words it (page
-     82), with the dates of his list of 31 December 2026 and Marc's "&"
-     before the last (26 December 2026). */
+     82), with the dates of dates.ts and Marc's "&" before the last
+     (26 December 2026). */
   departure: 'April, May, September & October 2027',
-  departureWindow: 'April 10, May 15, September 11 & October 16, 2027',
+  departureWindow: 'April 11, May 16, September 12 & October 17, 2027',
   departureISO: chinaDepartures[0].start,
   departureMonths: chinaDepartures.map((d) => d.start.slice(0, 7)),
   departures: chinaDepartures,

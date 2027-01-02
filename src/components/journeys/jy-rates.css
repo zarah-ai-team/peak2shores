@@ -31,6 +31,28 @@
   }
 }
 
+/* -- Under "On request" ---------------------------------------------------------
+   While a departure's price is on request, its cell says in a line what
+   follows a request: in the sans of the weekday under a date, a size larger
+   as it is a sentence, on two even lines where the column is wide. On a
+   phone the price then has the row to itself and the status stands under it,
+   so the sentence is not pressed into half the screen. */
+.jy .rt-p .rt-pn {
+  display: block;
+  max-width: 21rem;
+  margin-top: 0.375rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  .jy .rt-row > .rt-p-n {
+    grid-column: 1 / -1;
+  }
+}
+
 /* -- Without a published date -------------------------------------------------
    In place of the table, in the table's own lines (an ink rule above and
    below): the year in the serif, one line that the date is shared on

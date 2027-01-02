@@ -20,6 +20,15 @@ import type { MediaKey } from './media';
 export const PRICE_ON_REQUEST = 'On request';
 
 /**
+ * Under "On request" in a cell of the departures table: what follows a
+ * request, so that a guest knows the next step while the price is still to
+ * come (the client's note of 2 January 2027). The other slots that read "On
+ * request" stand beside a button that says the same.
+ */
+export const PRICE_ON_REQUEST_NEXT =
+  'Request your place, and we will reply personally within two days.';
+
+/**
  * The Journeys page's Month filter names the journeys without a published
  * month so. A journey's own `departure` is never this: without a date it
  * reads its year, "2027".

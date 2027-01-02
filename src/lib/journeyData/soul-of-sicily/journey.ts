@@ -404,8 +404,8 @@ export const journey: Journey = {
         // The Sassi below the cathedral, the picture the client sent for this section (12 December 2026).
         { media: 'dr-italy-matera-sassi-cathedral-ravine', label: 'Matera' },
         { media: 'dr-italy-amalfi-coast-village-aerial', label: 'Amalfi Coast' },
-        // Held near its top, so the wide tablet frame keeps both Faraglioni summits and the hotel.
-        { media: 'dr-italy-capri-punta-tragara-aerial', label: 'Capri', pos: '50% 10%' },
+        // Capri's Faraglioni at the end of their turquoise bay, the picture La Dolce Vita's page opens on.
+        { media: 'dv-hero', label: 'Capri', pos: '100% 45%' },
       ],
       facts: [],
       tables: [

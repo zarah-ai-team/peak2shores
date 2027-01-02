@@ -35,7 +35,7 @@ const tied = (range: string) =>
  * two departures break at "&": "May 22 – 29 &" over "October 16 – 23, 2027",
  * never after the second range's dash. A range too wide for its column on its
  * own still wraps inside itself, after its dash (`tied`; jy-top.css). After a
- * list of dates ("April 10, May 15, September 11") the "&" may leave the last
+ * list of dates ("April 11, May 16, September 12") the "&" may leave the last
  * one, so nothing is cut off where a reader's text is much larger. ("&" in
  * place of "or" since Marc's review of 26 December 2026.)
  */

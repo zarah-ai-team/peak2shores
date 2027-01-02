@@ -1,4 +1,4 @@
-import { PRICE_ON_REQUEST } from '@/lib/journeyTypes';
+import { PRICE_ON_REQUEST, PRICE_ON_REQUEST_NEXT } from '@/lib/journeyTypes';
 
 /**
  * How the site writes a price, in one place (Marc's review of 9 December
@@ -42,6 +42,14 @@ export function usd(amount: string | number): string {
 /** A price slot: the amount, "USD 14,950", or "On request" while there is none. */
 export function priceOrRequest(amount?: string | number | null): string {
   return amount === undefined || amount === null || amount === '' ? PRICE_ON_REQUEST : usd(amount);
+}
+
+/**
+ * The line under a price slot of the departures table: what follows a
+ * request, while the slot reads "On request"; nothing under an amount.
+ */
+export function priceRequestNote(amount?: string | number | null): string | undefined {
+  return priceOrRequest(amount) === PRICE_ON_REQUEST ? PRICE_ON_REQUEST_NEXT : undefined;
 }
 
 /** The words after a journey's price; they stay together where a line breaks. */
