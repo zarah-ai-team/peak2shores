@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode, Ref } from 'react';
 import { LEGAL } from '@/lib/data/legal';
-import { privacyConsent } from '@/lib/forms';
+import { newsletterConsentText, privacyConsent } from '@/lib/forms';
 
 /* The parts the request and "Notify me" pop-ups share, in the journey forms'
    look (journeys/forms/journey-forms.css, scoped to `.jf`). */
@@ -154,6 +154,37 @@ export function ConsentBox({
 }
 
 /**
+ * The newsletter tick box, under the Privacy Policy's: a box of its own,
+ * optional and never ticked in advance (the client's request of 31 December
+ * 2026). Its sentence is lib/forms' `newsletterConsentText`, which the route
+ * keeps as the record of that consent when the box is ticked.
+ */
+export function NewsletterBox({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <div className="jf-field">
+      <label className="jf-consent jf-news">
+        <input
+          type="checkbox"
+          name="newsletter"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+        />
+        <span>
+          {newsletterConsentText}
+          <span className="jf-opt"> (optional)</span>
+        </span>
+      </label>
+    </div>
+  );
+}
+
+/**
  * The honeypot. `hidden` takes it off the page, out of the accessibility
  * tree and out of the Tab ring; bots reading the markup still fill it, and
  * the routes drop a request where it has a value.
@@ -189,19 +220,28 @@ export function ChatIcon() {
   );
 }
 
-/** Read a route's answer: whether it was delivered, and whether the guest was emailed. */
-export async function readAnswer(
-  res: Response,
-): Promise<{ delivered: boolean; confirmation: boolean; flyerUrl?: string }> {
+/**
+ * Read a route's answer: whether it was delivered, whether the guest was
+ * emailed and, for a newsletter box that was ticked, what the mailing list
+ * made of it ('pending': the guest still has to confirm by email).
+ */
+export async function readAnswer(res: Response): Promise<{
+  delivered: boolean;
+  confirmation: boolean;
+  flyerUrl?: string;
+  newsletter?: 'subscribed' | 'pending';
+}> {
   try {
     const body: unknown = await res.json();
     if (!body || typeof body !== 'object') return { delivered: false, confirmation: false };
     const get = (key: string) => (key in body ? (body as Record<string, unknown>)[key] : undefined);
     const flyerUrl = get('flyerUrl');
+    const newsletter = get('newsletter');
     return {
       delivered: get('delivered') === true,
       confirmation: get('confirmation') === true,
       flyerUrl: typeof flyerUrl === 'string' ? flyerUrl : undefined,
+      newsletter: newsletter === 'subscribed' || newsletter === 'pending' ? newsletter : undefined,
     };
   } catch {
     return { delivered: false, confirmation: false };

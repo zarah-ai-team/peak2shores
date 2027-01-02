@@ -6,10 +6,13 @@ import {
   EMAIL_PATTERN,
   internationalPhone,
   journeyFormLimits as limits,
+  newsletterConsentText,
   privacyConsent,
   privacyConsentText,
 } from '@/lib/forms';
+import { acknowledgeGuest, isInquiryEmailOn, notifyTeam } from '@/lib/inquiryEmails';
 import { VILLA_INQUIRY_HREF } from '@/lib/links';
+import { newsletterAccepted, subscribeToCircle } from '@/lib/mailchimp';
 import {
   addOnOf,
   departureOf,
@@ -43,8 +46,9 @@ import {
  * - The pop-up sends `form: 'request'`, with what its button was about (a
  *   journey's `journeySlug` and `departure`, its `addOn`, or a `way`, `topic`,
  *   `date` or `destination`), the guest's name, email, phone, guests and
- *   message, the `page`, where the visit came from, and `consent: true` for
- *   the Privacy Policy tick box. Name and email are required.
+ *   message, the `page`, where the visit came from, `consent: true` for the
+ *   Privacy Policy tick box, and `newsletter`, true only when the newsletter
+ *   box of its own was ticked. Name and email are required.
  * - The /plan form sends no `form` field; its own fields are folded into the
  *   message.
  * - The villa inquiry form (/experiences/villas/inquiry) sends `form: 'villa'`:
@@ -59,6 +63,18 @@ import {
  * in src/lib/delivery.ts, which posts one payload (kind 'request') to
  * ENQUIRY_WEBHOOK_URL. What a button was about is kept only when it is one of
  * the site's own (lib/requestInput), since the guest's automatic reply names it.
+ *
+ * Beside the webhook, and only once each is set up (the client's request of 31
+ * December 2026; docs/integrations/mailchimp-setup.md), `handOn()` also:
+ * - emails the team about the request, and acknowledges it to the guest,
+ *   through Mailchimp Transactional (src/lib/inquiryEmails.ts). Off by
+ *   default. A request then counts as received when the webhook took it or the
+ *   team's note went out, and the guest is not written to twice;
+ * - adds the guest to the Mailchimp audience (src/lib/mailchimp.ts) when, and
+ *   only when, the newsletter box of the request pop-up or of the villa
+ *   inquiry form was ticked. No other request reaches Mailchimp's audience: a
+ *   request is not a sign-up, and the /plan form has no such box. The answer
+ *   then carries `newsletter`: 'subscribed' or 'pending'.
  *
  * The response is truthful about delivery:
  *   200 { ok: true, delivered: true, confirmation } — accepted and forwarded;
@@ -75,8 +91,12 @@ import {
  * Logs never carry the person's details.
  */
 
-/** Room for the webhook's 25 seconds (lib/delivery) and the checks around it. */
-export const maxDuration = 30;
+/**
+ * Room for the webhook's 25 seconds (lib/delivery), the guest's
+ * acknowledgement after it (4 seconds at most, lib/inquiryEmails) and the
+ * checks around them.
+ */
+export const maxDuration = 35;
 
 const PARTY = new Set(['Couple', 'Friends', 'Family', 'Solo']);
 
@@ -87,8 +107,34 @@ function refuse(error: string) {
   return NextResponse.json({ error }, { status: 422 });
 }
 
-function answer(result: Awaited<ReturnType<typeof deliver>>, email: string) {
-  if (!result.delivered && result.reason === 'failed') {
+/**
+ * Hands a request on: to the webhook as before and, beside it, to what
+ * Mailchimp is switched on for. `newsletter` is true only when the guest
+ * ticked a newsletter box of its own; without it the audience is not touched.
+ * While Mailchimp is not set up, this is `deliver()` and nothing more.
+ */
+async function handOn(payload: FormPayload, newsletter = false) {
+  const [result, team, circle] = await Promise.all([
+    deliver('enquiry', payload),
+    notifyTeam(payload),
+    subscribeToCircle(payload, { optIn: newsletter }),
+  ]);
+  // Received: in the Sheet (the webhook), or in the team's inbox.
+  const received = result.delivered || team === 'sent';
+  const replied = result.delivered && result.guestEmailed;
+  // Only a request that has reached us is acknowledged, and only once.
+  const guest = received ? await acknowledgeGuest(payload, { alreadyEmailed: replied }) : 'skipped';
+  return {
+    result,
+    received,
+    confirmation: replied || guest === 'sent',
+    newsletter: newsletterAccepted(circle) ? circle.outcome : undefined,
+  };
+}
+
+function answer(sent: Awaited<ReturnType<typeof handOn>>, email: string) {
+  const { result } = sent;
+  if (!sent.received && !result.delivered && result.reason === 'failed') {
     return NextResponse.json(
       { error: `That didn’t send. Please email ${email}.` },
       { status: 502 },
@@ -96,8 +142,9 @@ function answer(result: Awaited<ReturnType<typeof deliver>>, email: string) {
   }
   return NextResponse.json({
     ok: true,
-    delivered: result.delivered,
-    confirmation: result.delivered && result.guestEmailed,
+    delivered: sent.received,
+    confirmation: sent.confirmation,
+    ...(sent.newsletter ? { newsletter: sent.newsletter } : {}),
   });
 }
 
@@ -127,7 +174,8 @@ export async function POST(request: Request) {
   // ever fill the field for a person, "received" would be untrue, and the
   // page offers the same details as an email instead.
   if (typeof data.website === 'string' && data.website.trim() !== '') {
-    const delivered = data.form !== VILLA_FORM && isDeliveryConfigured('enquiry');
+    const delivered =
+      data.form !== VILLA_FORM && (isDeliveryConfigured('enquiry') || isInquiryEmailOn());
     return NextResponse.json({ ok: true, delivered });
   }
 
@@ -144,7 +192,10 @@ export async function POST(request: Request) {
 
 /**
  * The request pop-up. The refusals are the sentences the pop-up shows beside
- * its fields, for a browser that skipped those checks.
+ * its fields, for a browser that skipped those checks. The newsletter has a
+ * box of its own (the client's request of 31 December 2026): only a guest who
+ * ticked it is marked for The Circle, and only then does its sentence join the
+ * record of consent.
  */
 async function popupRequest(data: Record<string, unknown>, request: Request) {
   const [site, journeys] = await Promise.all([getSiteSettings(), getJourneys()]);
@@ -175,6 +226,7 @@ async function popupRequest(data: Record<string, unknown>, request: Request) {
     return refuse(`Please choose from 1 to ${site.maxGuests} guests, or tell us in your message.`);
   }
   if (data.consent !== true) return refuse(privacyConsent.unticked);
+  const newsletter = data.newsletter === true;
 
   // What the button was about: only the site's own values are kept.
   const date = journey
@@ -203,13 +255,15 @@ async function popupRequest(data: Record<string, unknown>, request: Request) {
     way: wayOf(text(data.way, 120)),
     topic: topicOf(text(data.topic, 200)),
     addOn,
+    joinCircle: newsletter || undefined,
     page,
     pageUrl: `${requestOrigin(request, site.url)}${page}`,
     ...readAttribution(data),
-    consent: privacyConsentText,
+    consent: newsletter ? `${privacyConsentText} ${newsletterConsentText}` : privacyConsentText,
     sentAt: new Date().toISOString(),
   };
-  const result = await deliver('enquiry', payload);
+  const sent = await handOn(payload, newsletter);
+  const { result } = sent;
 
   // No personal data: what the request was about, its shape, the channel
   // that brought the traveler in, and whether it went anywhere.
@@ -221,13 +275,14 @@ async function popupRequest(data: Record<string, unknown>, request: Request) {
     guests,
     hasMessage: Boolean(message),
     hasPhone: Boolean(phone),
+    newsletter,
     page,
     source: payload.source,
     delivered: result.delivered,
     at: payload.sentAt,
   });
 
-  return answer(result, site.email);
+  return answer(sent, site.email);
 }
 
 /** The values sent that are among `allowed`, in the order of `allowed`. */
@@ -317,7 +372,8 @@ async function villaInquiry(data: Record<string, unknown>, request: Request) {
     consent: newsletter ? `${privacyConsentText} ${villaNewsletter}` : privacyConsentText,
     sentAt: new Date().toISOString(),
   };
-  const result = await deliver('enquiry', payload);
+  const sent = await handOn(payload, newsletter);
+  const { result } = sent;
 
   // No personal data: the shape of the inquiry, the channel that brought the
   // traveler in, and whether it went anywhere.
@@ -334,7 +390,7 @@ async function villaInquiry(data: Record<string, unknown>, request: Request) {
     at: payload.sentAt,
   });
 
-  return answer(result, site.email);
+  return answer(sent, site.email);
 }
 
 /**
@@ -391,7 +447,8 @@ async function planEnquiry(data: Record<string, unknown>, request: Request) {
     consent: privacyConsentText,
     sentAt: new Date().toISOString(),
   };
-  const result = await deliver('enquiry', payload);
+  const sent = await handOn(payload);
+  const { result } = sent;
 
   console.info('[peaks2shores] request received', {
     form: 'plan',
@@ -405,5 +462,5 @@ async function planEnquiry(data: Record<string, unknown>, request: Request) {
     at: payload.sentAt,
   });
 
-  return answer(result, site.email);
+  return answer(sent, site.email);
 }

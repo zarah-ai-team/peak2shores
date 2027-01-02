@@ -10,6 +10,7 @@ import {
 } from '@/components/journeys/forms/dialCodes';
 import { track } from '@/lib/analytics';
 import { formAttribution } from '@/lib/attribution';
+import { rememberCircleJoined } from '@/lib/circle';
 import {
   EMAIL_PATTERN,
   failureMessage,
@@ -28,6 +29,7 @@ import {
   ConsentBox,
   Field,
   Honeypot,
+  NewsletterBox,
   readAnswer,
 } from './fields';
 import '@/components/journeys/forms/journey-forms.css';
@@ -53,6 +55,8 @@ type Values = {
   /** Each request's own message, by what it is about (`aboutKey`). */
   messages: Record<string, string>;
   consent: boolean;
+  /** The newsletter's own box: optional, and never ticked in advance. */
+  newsletter: boolean;
 };
 
 /** The fields a check can find wrong, in the order they stand in the form. */
@@ -75,6 +79,8 @@ type Sent = {
   about: string;
   email: string;
   confirmation: boolean;
+  /** What became of a ticked newsletter box; null when it was left clear or went nowhere. */
+  circle: 'joined' | 'pending' | null;
   subject: string;
   lines: [string, string][];
   /** "Message us on WhatsApp" about what was sent, for the undelivered result. */
@@ -139,13 +145,17 @@ function addOnIdOf(r: RequestOpen) {
  * country code and the number of guests (optional), a journey's add-ons as
  * tick boxes where it has any (its Rome extension; the one its button asked
  * about already ticked), and a message; then the Privacy Policy tick box, as
- * on every form of the site. Under the form,
- * "Prefer to chat? Message us on WhatsApp" (B2), when a number is set: no
- * call, only WhatsApp.
+ * on every form of the site, and under it the newsletter's own (the client's
+ * request of 31 December 2026): optional, never ticked in advance, and the
+ * only thing that puts a request's guest on The Circle's list. Under the
+ * form, "Prefer to chat? Message us on WhatsApp" (B2), when a number is set:
+ * no call, only WhatsApp.
  *
  * After sending, a thank-you in the panel. It says a confirmation is on its
  * way only when the route says the guest was emailed; when nothing could be
  * delivered it says so and offers the same details as a ready-written email.
+ * A ticked newsletter box is answered there too: on the list, or still to be
+ * confirmed by email.
  *
  * What is typed stays while the site is open, from page to page: the name,
  * email, phone and guests carry to every request, the message stays with
@@ -176,6 +186,7 @@ export function RequestDialog({
     addOns: request.addOn && addOnIdOf(request) ? [request.addOn.id] : [],
     messages: {},
     consent: false,
+    newsletter: false,
   }));
   const [errors, setErrors] = useState<Errors>({});
   /** True once a send has been tried: the checks then follow the typing. */
@@ -190,7 +201,7 @@ export function RequestDialog({
   // Each press of a button is a new request: the form opens afresh, keeping
   // what was typed. A result not yet seen (the panel was closed while it
   // sent) is shown first. A request about something else opens with the
-  // tick box clear and its own departure. A button that names an add-on
+  // tick boxes clear and its own departure. A button that names an add-on
   // ticks it; the add-ons ticked stay while it is the same journey.
   const key = aboutKey(request);
   const journeySlug = request.journey?.slug ?? '';
@@ -220,6 +231,7 @@ export function RequestDialog({
           departure: departure || (other ? '' : v.departure),
           addOns: addOn && !kept.includes(addOn) ? [...kept, addOn] : kept,
           consent: other ? false : v.consent,
+          newsletter: other ? false : v.newsletter,
         };
       });
     }
@@ -338,6 +350,7 @@ export function RequestDialog({
         ['Phone', phone],
         ['Guests', values.guests],
         ['Message', message.trim()],
+        ['Newsletter', values.newsletter ? 'Yes, please' : ''],
         ['Page', `${origin}${page}`],
       ] as [string, string][]
     ).filter(([, value]) => value);
@@ -347,6 +360,7 @@ export function RequestDialog({
       about,
       email: values.email.trim(),
       confirmation: false,
+      circle: null,
       subject,
       lines,
       chat: chatHref(request, date, about),
@@ -371,6 +385,8 @@ export function RequestDialog({
         guests: values.guests ? Number(values.guests) : undefined,
         message: message.trim() || undefined,
         consent: values.consent,
+        // The newsletter's own box: true only when the guest ticked it.
+        newsletter: values.newsletter,
         // The page the request came from, and where this visit (and the
         // first) came from: the client's list of 21 December 2026, B4.
         page,
@@ -383,7 +399,17 @@ export function RequestDialog({
         setStatus('error');
         return;
       }
-      const { delivered, confirmation } = await readAnswer(res);
+      const { delivered, confirmation, newsletter } = await readAnswer(res);
+      // The newsletter box, when it was ticked: on the list (the mailing list
+      // took it, or the request that carries it reached us), or waiting for
+      // the guest to confirm by email.
+      const circle =
+        newsletter === 'pending'
+          ? 'pending'
+          : newsletter === 'subscribed' || (delivered && values.newsletter)
+            ? 'joined'
+            : null;
+      if (circle) rememberCircleJoined();
       track('enquiry_sent', {
         form: 'request',
         journey: journey?.slug ?? 'private',
@@ -391,14 +417,15 @@ export function RequestDialog({
         delivered,
       });
       setTried(false);
+      setSent((s) => (s ? { ...s, confirmation: delivered && confirmation, circle } : s));
       if (delivered) {
-        setSent((s) => (s ? { ...s, confirmation } : s));
         // Sent: the next request starts afresh, with who the guest is kept.
         setValues((v) => ({
           ...v,
           addOns: [],
           messages: { ...v.messages, [key]: '' },
           consent: false,
+          newsletter: false,
         }));
         setStatus('sent');
       } else {
@@ -463,6 +490,13 @@ export function RequestDialog({
               {sent.confirmation && ` A confirmation is on its way to ${sent.email}.`} If anything
               changes before then, write to <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
+            {sent.circle && (
+              <p>
+                {sent.circle === 'pending'
+                  ? 'To receive The Circle, our newsletter, please confirm by the email we’ve just sent you.'
+                  : 'You’ll also receive The Circle, our newsletter.'}
+              </p>
+            )}
             <div className="jf-actions">
               <button type="button" className="jf-btn jf-btn-line" onClick={onClose}>
                 Close
@@ -479,6 +513,13 @@ export function RequestDialog({
               <a href={`mailto:${site.email}`}>{site.email}</a>: the button below opens a message
               with what you have written already filled in.
             </p>
+            {sent?.circle && (
+              <p>
+                {sent.circle === 'pending'
+                  ? 'Your sign-up for The Circle, our newsletter, did reach us: please confirm it by the email we’ve just sent you.'
+                  : 'Your sign-up for The Circle, our newsletter, did reach us.'}
+              </p>
+            )}
             <div className="jf-actions">
               <a href={mailto} className="jf-btn jf-btn-blue">
                 Email your request
@@ -677,13 +718,22 @@ export function RequestDialog({
                 </Field>
               </div>
 
-              <ConsentBox
-                inputRef={refs.consent}
-                checked={values.consent}
-                onChange={(checked) => set('consent', checked)}
-                error={errors.consent}
-                errorId={`${id('consent')}-error`}
-              />
+              {/* The Privacy Policy's box and, under it, the newsletter's own
+                  (the client's request of 31 December 2026): optional, and
+                  never ticked in advance. */}
+              <div className="rq-boxes">
+                <ConsentBox
+                  inputRef={refs.consent}
+                  checked={values.consent}
+                  onChange={(checked) => set('consent', checked)}
+                  error={errors.consent}
+                  errorId={`${id('consent')}-error`}
+                />
+                <NewsletterBox
+                  checked={values.newsletter}
+                  onChange={(checked) => set('newsletter', checked)}
+                />
+              </div>
 
               <Honeypot inputRef={honeypot} />
 

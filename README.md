@@ -10,6 +10,7 @@ npm run build    # production build (runs `images` first)
 npm run start    # serve the production build
 npm run lint     # eslint
 npm run typecheck
+npm test         # the forms, the webhook and Mailchimp, against stand-ins
 npm run format
 npm run images   # wire public/images/* into the media registry
 ```
@@ -220,6 +221,23 @@ A Circle sign-up carries its record of consent: the sentence beside the tick
 box, the page the form stood on and the time. There is nothing to confirm. The
 webhook adds the address to the Sheet's Circle tab and emails a plain welcome
 note, and a guest who wants to leave replies to it.
+
+Mailchimp is prepared beside the webhook and not connected
+(`docs/integrations/mailchimp-setup.md`). Once its variables are set, a guest
+who asked for the newsletter (a Circle sign-up, or a flyer, a request from the
+pop-up or a villa inquiry with its newsletter box ticked) is added to the
+Mailchimp audience by `src/lib/mailchimp.ts`: one contact per address, with
+tags, fields and a note of the consent, and never a change to a subscription
+that exists. That box stands under the Privacy Policy's on the three forms,
+optional and never ticked in advance; without the tick, and from a "Notify me"
+or the /plan form, nothing reaches the audience, and a flyer by itself joins
+nobody to The Circle. `src/lib/inquiryEmails.ts` can
+send a request's two emails through Mailchimp Transactional; it stays off until
+`MAILCHIMP_TRANSACTIONAL_ENABLED`, a key, a verified sender and a destination
+are all set. While nothing is set, no form behaves differently.
+
+`npm test` checks all of this with stand-ins for the webhook and Mailchimp
+(`tests/`, Node's own test runner, nothing to install).
 
 ## Security headers
 

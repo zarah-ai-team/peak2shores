@@ -92,6 +92,19 @@ export const circleConsent = {
 export const circleConsentText = `${circleConsent.before} ${circleConsent.policy.label}. ${circleConsent.after}`;
 
 /**
+ * The newsletter tick box of the request pop-up and of the journey flyer form
+ * (the client's request of 31 December 2026): a box of its own under the
+ * Privacy Policy's, optional and never ticked in advance. The forms show this
+ * sentence beside the box and post `newsletter: true` only when it is ticked;
+ * the routes then send the sentence on as the record of that consent, and only
+ * then is the guest put on the newsletter's list. The villa inquiry form's box
+ * reads the same (`villaNewsletter` in lib/villaInquiry): a test holds the two
+ * together.
+ */
+export const newsletterConsentText =
+  'I’d also like to receive The Circle, the Peaks2Shores newsletter. Unsubscribe at any time.';
+
+/**
  * The longest value each field of the journey pop-up forms may hold. The
  * fields stop there, and /api/enquiry cuts anything longer to the same size.
  */

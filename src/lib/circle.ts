@@ -32,10 +32,6 @@ export const rememberCirclePromptSeen = () => write(CIRCLE_PROMPT_KEY);
 export const circleJoined = () => read(CIRCLE_JOINED_KEY);
 export const rememberCircleJoined = () => write(CIRCLE_JOINED_KEY);
 
-/**
- * The line under the journey flyer's email field: the guest joins The Circle
- * with the flyer (the client's list of 21 December 2026, B3). Shown by
- * FlyerForm; worth sending with the flyer's record of consent.
- */
-export const flyerCircleLine =
-  'You’ll also receive The Circle, our occasional letter. Unsubscribe at any time.';
+// The journey flyer no longer joins anyone to The Circle by itself: its form
+// has a newsletter box of its own (the client's request of 31 December 2026;
+// `newsletterConsentText` in lib/forms).

@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { readJsonBody, sameOrigin, text, tooManyRequests } from '@/lib/api';
-import { flyerCircleLine } from '@/lib/circle';
 import { getJourneys, getSiteSettings } from '@/lib/content';
 import { deliver, isDeliveryConfigured, type FormKind, type FormPayload } from '@/lib/delivery';
 import { flyerUrlFor } from '@/lib/flyerLinks';
@@ -8,9 +7,11 @@ import {
   circleConsent,
   circleConsentText,
   EMAIL_PATTERN,
+  newsletterConsentText,
   privacyConsent,
   privacyConsentText,
 } from '@/lib/forms';
+import { isMailchimpConfigured, newsletterAccepted, subscribeToCircle } from '@/lib/mailchimp';
 import {
   departureOf,
   destinationOf,
@@ -27,9 +28,12 @@ import {
  * - 'circle' (or no kind, as the Circle sign-ups have always posted): join
  *   The Circle. `consent: true` for its tick box ("I agree to the Privacy
  *   Policy. Unsubscribe at any time.").
- * - 'flyer': a journey's flyer for an email. `journeySlug`, and `circle: true`
- *   when the guest also asked to join The Circle. The answer carries
- *   `flyerUrl` once the journey has a flyer (lib/flyerLinks).
+ * - 'flyer': a journey's flyer for an email. `journeySlug`, and
+ *   `newsletter: true` when the guest ticked the form's own newsletter box
+ *   (the client's request of 31 December 2026). A flyer alone joins nobody to
+ *   The Circle: the `joinCircle: true` the form posted for every flyer until
+ *   then is no longer read. The answer carries `flyerUrl` once the journey
+ *   has a flyer (lib/flyerLinks).
  * - 'notify': "Tell me if a place opens" on a sold-out departure
  *   (`journeySlug` and `departure`, its value or its dates), or "Notify me" on
  *   a destination still to come (`destination`, its name or key).
@@ -42,6 +46,17 @@ import {
  * src/lib/delivery.ts, which posts one payload to SUBSCRIBE_WEBHOOK_URL: the
  * Sheet's Circle, Flyers or Notify tab, and the guest's email from welcome@.
  * A "Notify me" is not a Circle sign-up: it is kept in its own tab.
+ *
+ * A newsletter sign-up also goes to the Mailchimp audience once that is set
+ * up (`subscribeToCircle()` in src/lib/mailchimp.ts, the client's request of
+ * 31 December 2026): the Circle's own form, and a flyer whose newsletter box
+ * was ticked. A flyer without the tick and a "Notify me" never reach
+ * Mailchimp. The answer then carries `newsletter`: 'subscribed', or 'pending'
+ * while Mailchimp waits for the guest to confirm by email.
+ *
+ * `delivered` says whether what the form is for was stored. A Circle sign-up
+ * counts when the webhook or Mailchimp took it. A flyer request counts when
+ * the webhook took it: its newsletter box is answered by `newsletter` alone.
  *
  * Responses mirror /api/enquiry: `{ ok: true, delivered, confirmation }`
  * (delivered: false means nothing was stored anywhere — set the env var
@@ -73,7 +88,11 @@ export async function POST(request: Request) {
 
   // Honeypot: answer as a success would, so the bot learns nothing.
   if (typeof data.website === 'string' && data.website.trim() !== '') {
-    return NextResponse.json({ ok: true, delivered: isDeliveryConfigured('subscription') });
+    const circle = (data.kind ?? 'circle') === 'circle';
+    return NextResponse.json({
+      ok: true,
+      delivered: isDeliveryConfigured('subscription') || (circle && isMailchimpConfigured()),
+    });
   }
 
   const kind = (data.kind ?? 'circle') as FormKind;
@@ -98,8 +117,14 @@ export async function POST(request: Request) {
   };
 
   let payload: FormPayload;
+  // For Mailchimp alone: the journey whose page a Circle sign-up was made on.
+  let pageJourney: string | undefined;
   if (kind === 'circle') {
     payload = { kind, form: 'circle', ...base, consent: circleConsentText };
+    const onJourney = /^\/journeys\/([\w-]+)$/.exec(page)?.[1];
+    if (onJourney && isMailchimpConfigured()) {
+      pageJourney = (await getJourneys()).find((j) => j.slug === onJourney)?.title;
+    }
   } else {
     const slug = text(data.journeySlug ?? data.slug, 120);
     const journey = slug ? (await getJourneys()).find((j) => j.slug === slug) : undefined;
@@ -109,7 +134,9 @@ export async function POST(request: Request) {
 
     if (kind === 'flyer') {
       if (!journey) return refuse(`Please choose a journey, or email ${site.email}.`);
-      const joinCircle = data.circle === true || data.joinCircle === true;
+      // The newsletter's own box (FlyerForm): optional, never ticked in
+      // advance, and the only thing that joins a flyer's guest to The Circle.
+      const joinCircle = data.newsletter === true;
       payload = {
         kind,
         form: 'flyer',
@@ -118,9 +145,9 @@ export async function POST(request: Request) {
         journeySlug: journey.slug,
         joinCircle,
         flyerUrl: flyerUrlFor(journey.slug, origin),
-        // The tick box's sentence, then the line under the field that says
-        // the guest joins The Circle (FlyerForm): the record of consent.
-        consent: joinCircle ? `${privacyConsentText} ${flyerCircleLine}` : privacyConsentText,
+        // The Privacy Policy box's sentence and, when it was ticked, the
+        // newsletter box's: the record of consent.
+        consent: joinCircle ? `${privacyConsentText} ${newsletterConsentText}` : privacyConsentText,
       };
     } else if (journey) {
       payload = {
@@ -148,7 +175,19 @@ export async function POST(request: Request) {
     }
   }
 
-  const result = await deliver('subscription', payload);
+  // The webhook as before and, beside it, Mailchimp: only for a sign-up the
+  // guest asked for themselves, which is the Circle's own form or a flyer with
+  // its newsletter box ticked. For a flyer without it, or a "Notify me",
+  // Mailchimp is not called.
+  const optIn = kind === 'circle' || (kind === 'flyer' && payload.joinCircle === true);
+  const [result, newsletter] = await Promise.all([
+    deliver('subscription', payload),
+    subscribeToCircle(payload, { optIn, journey: pageJourney }),
+  ]);
+  const signedUp = newsletterAccepted(newsletter);
+  // A Circle sign-up is stored once Mailchimp has it. A flyer request is not:
+  // only the webhook keeps that.
+  const received = result.delivered || (kind === 'circle' && signedUp);
 
   console.info('[peaks2shores] email form received', {
     form: payload.form,
@@ -157,10 +196,11 @@ export async function POST(request: Request) {
     page,
     source: payload.source,
     delivered: result.delivered,
+    newsletter: newsletter.outcome,
     at: payload.sentAt,
   });
 
-  if (!result.delivered && result.reason === 'failed') {
+  if (!received && !result.delivered && result.reason === 'failed') {
     return NextResponse.json(
       { error: `That didn’t go through. Please try again later, or email ${site.email}.` },
       { status: 502 },
@@ -168,8 +208,9 @@ export async function POST(request: Request) {
   }
   return NextResponse.json({
     ok: true,
-    delivered: result.delivered,
+    delivered: received,
     confirmation: result.delivered && result.guestEmailed,
+    ...(signedUp ? { newsletter: newsletter.outcome } : {}),
     ...(payload.flyerUrl ? { flyerUrl: payload.flyerUrl } : {}),
   });
 }

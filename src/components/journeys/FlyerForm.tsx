@@ -4,16 +4,33 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Tied } from '@/components/ui/Tied';
 import { track } from '@/lib/analytics';
 import { formAttribution } from '@/lib/attribution';
-import { flyerCircleLine, rememberCircleJoined } from '@/lib/circle';
-import { EMAIL_PATTERN, circleConsent, failureMessage, postForm } from '@/lib/forms';
+import { rememberCircleJoined, rememberCirclePromptSeen } from '@/lib/circle';
+import {
+  EMAIL_PATTERN,
+  circleConsent,
+  failureMessage,
+  newsletterConsentText,
+  postForm,
+} from '@/lib/forms';
 import { site } from '@/lib/site';
 
 type Status = 'idle' | 'sending' | 'done' | 'undelivered' | 'error';
 
 /**
+ * What became of the newsletter box: left clear, on the list, waiting for the
+ * guest to confirm by email, or ticked and not saved anywhere.
+ */
+type Circle = 'no' | 'joined' | 'pending' | 'unsaved';
+
+/**
  * "Download the journey flyer" (the client's list of 21 December 2026, B3), in
- * the band under Essential information: the guest leaves an email, gets the
- * PDF and joins The Circle, as the line under the field says.
+ * the band under Essential information: the guest leaves an email and gets the
+ * PDF.
+ *
+ * The Circle is a box of its own under the Privacy Policy's (the client's
+ * request of 31 December 2026): optional and never ticked in advance. A flyer
+ * alone is not a newsletter sign-up; only a guest who ticked the box joins
+ * The Circle, and `newsletter: true` is posted for nobody else.
  *
  * - With a flyer (`pdf`, from lib/flyerLinks): once the request is accepted
  *   the download is offered at once, and the guest's email carries the link
@@ -23,9 +40,9 @@ type Status = 'idle' | 'sending' | 'done' | 'undelivered' | 'error';
  *   Sheet's Flyers tab is the list to send it to. Never "coming soon".
  *
  * Posts to /api/subscribe as `kind: 'flyer'` (the request contract of this
- * round), with the journey, `joinCircle: true`, the page and where the visit
- * came from (lib/attribution). Like the site's other sign-ups it carries the
- * Privacy Policy tick box, required by the route.
+ * round), with the journey, `newsletter` (the box, ticked or not), the page
+ * and where the visit came from (lib/attribution). Like the site's other
+ * sign-ups it carries the Privacy Policy tick box, required by the route.
  *
  * Honest about delivery: when the route answers `delivered: false` (no
  * webhook set yet, or the static build) nothing was stored, so the band says
@@ -47,6 +64,9 @@ export function FlyerForm({
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   const [consented, setConsented] = useState(false);
+  /** The newsletter's own box: optional, and never ticked in advance. */
+  const [newsletter, setNewsletter] = useState(false);
+  const [circle, setCircle] = useState<Circle>('no');
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [errorText, setErrorText] = useState('');
@@ -57,6 +77,7 @@ export function FlyerForm({
   const resultRef = useRef<HTMLParagraphElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
+  const newsletterRef = useRef<HTMLInputElement>(null);
   const id = `fly-${useId().replace(/:/g, '')}`;
   const unticked = tried && !consented;
   const failed = status === 'error' && !unticked;
@@ -84,6 +105,9 @@ export function FlyerForm({
       emailRef.current?.focus();
       return;
     }
+    // The box as it stands on the page, as the Privacy Policy's is read above.
+    const wants = newsletterRef.current?.checked ?? newsletter;
+    if (wants !== newsletter) setNewsletter(wants);
     setStatus('sending');
     try {
       const res = await postForm('/api/subscribe', {
@@ -91,7 +115,7 @@ export function FlyerForm({
         email: address,
         journey: title,
         journeySlug: slug,
-        joinCircle: true,
+        newsletter: wants,
         consent: ticked,
         page: window.location.pathname,
         ...formAttribution(),
@@ -107,13 +131,27 @@ export function FlyerForm({
         delivered?: boolean;
         confirmation?: boolean;
         flyerUrl?: string;
+        newsletter?: string;
       };
       const delivered = data.delivered !== false;
       setEmailed(data.confirmation === true);
       if (typeof data.flyerUrl === 'string' && /^(https:\/\/|\/(?!\/))/.test(data.flyerUrl)) {
         setHref(data.flyerUrl);
       }
-      if (delivered) rememberCircleJoined();
+      // The newsletter box: on the list when the mailing list took it or the
+      // flyer request that carries it was stored; 'pending' while the guest
+      // still has to confirm by email.
+      const joined: Circle = !wants
+        ? 'no'
+        : data.newsletter === 'pending'
+          ? 'pending'
+          : data.newsletter === 'subscribed' || delivered
+            ? 'joined'
+            : 'unsaved';
+      setCircle(joined);
+      if (joined === 'joined' || joined === 'pending') rememberCircleJoined();
+      // Offered here and left clear: the Circle's pop-up does not ask again.
+      else if (joined === 'no') rememberCirclePromptSeen();
       track('flyer_download', { journey: title, flyer_ready: ready ? 'yes' : 'no', delivered });
       setStatus(delivered ? 'done' : 'undelivered');
     } catch {
@@ -136,6 +174,38 @@ export function FlyerForm({
 
   if (status === 'done' || status === 'undelivered') {
     const done = status === 'done';
+    const welcome =
+      circle === 'joined'
+        ? 'Welcome to The Circle.'
+        : circle === 'pending'
+          ? 'To join The Circle, please confirm by the email we’ve just sent you.'
+          : '';
+    const emailUs = <a href={`mailto:${site.email}`}>{site.email}</a>;
+    // Under the flyer: what else happened, and nothing when nothing did.
+    const note = done ? (
+      ready && emailed ? (
+        <>
+          We’ve also sent the link to {email.trim()}.{welcome && ` ${welcome}`}
+        </>
+      ) : (
+        welcome
+      )
+    ) : ready ? (
+      circle === 'unsaved' ? (
+        <>We couldn’t save your email just now. To join The Circle, email {emailUs}.</>
+      ) : (
+        welcome
+      )
+    ) : (
+      <>
+        Please email{' '}
+        <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Journey flyer: ${title}`)}`}>
+          {site.email}
+        </a>{' '}
+        and we’ll send you the flyer as soon as it is ready.
+        {circle === 'unsaved' ? ' Please mention The Circle there too.' : welcome && ` ${welcome}`}
+      </>
+    );
     return (
       <div className="ess-fly" data-state="sent">
         <div className="ess-fly-txt">
@@ -152,30 +222,7 @@ export function FlyerForm({
         </div>
         <div className="ess-fly-box">
           {download}
-          <p className="ess-fly-n">
-            {done ? (
-              ready && emailed ? (
-                <>We’ve also sent the link to {email.trim()}. Welcome to The Circle.</>
-              ) : (
-                <>Welcome to The Circle.</>
-              )
-            ) : ready ? (
-              <>
-                We couldn’t save your email just now, so nothing will reach your inbox. To join The
-                Circle, email <a href={`mailto:${site.email}`}>{site.email}</a>.
-              </>
-            ) : (
-              <>
-                Please email{' '}
-                <a
-                  href={`mailto:${site.email}?subject=${encodeURIComponent(`Journey flyer: ${title}`)}`}
-                >
-                  {site.email}
-                </a>{' '}
-                and we’ll send you the flyer as soon as it is ready.
-              </>
-            )}
-          </p>
+          {note && <p className="ess-fly-n">{note}</p>}
         </div>
       </div>
     );
@@ -217,7 +264,7 @@ export function FlyerForm({
               }
             }}
             placeholder="Your email"
-            aria-describedby={`${id}-circle${failed ? ` ${id}-error` : ''}`}
+            aria-describedby={failed ? `${id}-error` : undefined}
             aria-invalid={failed ? true : undefined}
             className="ess-fly-in"
           />
@@ -244,7 +291,7 @@ export function FlyerForm({
         </form>
 
         {/* The Privacy Policy box, as under every Circle field, then the
-            line that says the guest joins The Circle with the flyer. */}
+            newsletter's own: optional, and never ticked in advance. */}
         <div className="ess-fly-c">
           <label className="ess-fly-tick">
             <span className="ess-fly-box-i">
@@ -278,9 +325,25 @@ export function FlyerForm({
               </a>
             </span>
           </label>
-          <p className="ess-fly-circle" id={`${id}-circle`}>
-            {flyerCircleLine}
-          </p>
+          <label className="ess-fly-tick ess-fly-news">
+            <span className="ess-fly-box-i">
+              <input
+                ref={newsletterRef}
+                type="checkbox"
+                name="newsletter"
+                autoComplete="off"
+                checked={newsletter}
+                onChange={(e) => setNewsletter(e.target.checked)}
+              />
+              <svg aria-hidden focusable="false" viewBox="0 0 20 20">
+                <path d="M5.5 10.5l3 3 6-7" />
+              </svg>
+            </span>
+            <span>
+              {newsletterConsentText}
+              <span className="ess-fly-opt"> (optional)</span>
+            </span>
+          </label>
         </div>
         <p id={`${id}-error`} role="alert" className="ess-fly-e">
           {unticked

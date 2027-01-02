@@ -22,8 +22,9 @@
  *   topic       a featured voyage or event, a collection or a journey in the making
  *   destination a destination still to come ("Kenya & Tanzania")
  *   addOn       a journey's add-ons, comma-separated ("Rome extension, Continue to The Soul of Sicily")
- *   joinCircle  the guest also asked for The Circle: with a flyer, or by
- *               ticking the villa inquiry form's newsletter box
+ *   joinCircle  the guest also asked for The Circle, by ticking the newsletter
+ *               box of the flyer form, the request pop-up or the villa inquiry
+ *               form. A flyer alone joins nobody.
  *   flyerUrl    flyer requests only
  *   page, pageUrl                the page it was sent from
  *   source      where this visit came from ("Instagram (story)", "Direct")
@@ -759,8 +760,8 @@ function guestMail(p) {
         ' will be in touch personally within two days.',
     ]
       .concat(
-        // A villa inquiry with the newsletter box ticked: the guest is told so,
-        // and how to leave, as with a flyer.
+        // A request with its newsletter box ticked (the pop-up, the villa
+        // inquiry): the guest is told so, and how to leave, as with a flyer.
         p.joinCircle
           ? [
               '',

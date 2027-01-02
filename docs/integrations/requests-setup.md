@@ -2,7 +2,7 @@
 
 This sets up what happens behind every form on the website (the client’s list of 21 December 2026, B1, B3, B4 and B5):
 
-- each request goes into **one Google Sheet**, on its own tab: **Requests** (the request pop-up, the /plan form and the villa inquiry form), **Circle**, **Flyers** and **Notify**. A guest who asks for a flyer and joins The Circle with it is written to **Flyers** and to **Circle**; a villa inquiry with the newsletter box ticked is written to **Requests** (column **Newsletter**: Yes) and to **Circle**;
+- each request goes into **one Google Sheet**, on its own tab: **Requests** (the request pop-up, the /plan form and the villa inquiry form), **Circle**, **Flyers** and **Notify**. A guest who asks for a flyer and ticks its newsletter box is written to **Flyers** (column **Join The Circle**: Yes) and to **Circle**; without the tick, to **Flyers** alone. A request from the pop-up or a villa inquiry with the newsletter box ticked is written to **Requests** (column **Newsletter**: Yes) and to **Circle**;
 - the guest gets an **automatic reply from welcome@peaks2shores.com**, once per form and per journey every six hours (see [Limits](#limits));
 - **welcome@** gets an email with every detail: the journey, the date, the page it came from and the source (for example Instagram). Replying to that email answers the guest;
 - a guest’s **acceptance of the booking conditions** (Marc’s review of 26 December 2026) goes onto the tab **Acceptances**, with a confirmation to the guest and a note to welcome@. The payment link is sent only after that: see [step 9](#9-let-a-guest-accept-the-booking-conditions).
@@ -172,7 +172,7 @@ One JSON object per request, the same for every form but the acceptance (`src/li
 | `topic`                                       | a featured voyage or event, a collection, or a journey in the making                                                          |
 | `destination`                                 | a destination still to come (“Kenya & Tanzania”)                                                                              |
 | `addOn`                                       | the journey’s add-ons the guest asked about, by name; more than one are joined with commas (“Continue to The Soul of Sicily”) |
-| `joinCircle`, `flyerUrl`                      | whether the guest also joins The Circle (a flyer; a villa inquiry’s newsletter box), and the flyer’s link                     |
+| `joinCircle`, `flyerUrl`                      | whether the guest ticked the newsletter box (a flyer, the request pop-up, a villa inquiry), and the flyer’s link              |
 | `page`, `pageUrl`                             | the page it was sent from                                                                                                     |
 | `source`                                      | where this visit came from, for example “Instagram (story)” or “Direct”                                                       |
 | `utm`                                         | this visit’s `source`, `medium`, `campaign`, `content` and `term`                                                             |

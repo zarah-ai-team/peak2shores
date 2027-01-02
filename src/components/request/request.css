@@ -12,6 +12,21 @@
   min-height: 5.75rem;
 }
 
+/* The Privacy Policy's box and, under it, the newsletter's own (the client's
+   request of 31 December 2026): a pair, closer to each other than the form's
+   fields are. The newsletter's sentence runs to two lines in a narrow panel,
+   so its box keeps to the first of them. */
+.jf.rq .rq-boxes {
+  display: grid;
+  gap: 0.25rem;
+}
+.jf.rq .rq-boxes .jf-news {
+  align-items: flex-start;
+  padding-block: 0.6875rem;
+  /* Two lines of a like length, never "(optional)" alone on the second. */
+  text-wrap: balance;
+}
+
 /* "Prefer to chat? Message us on WhatsApp" (B2): a quiet line under the
    form, on the pale blue of the panel's top line, the glyph in the deeper
    brand blue. */

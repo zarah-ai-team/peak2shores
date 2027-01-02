@@ -31,6 +31,11 @@
  * When the URL for a form is not set, nothing is sent and the result says so
  * (`delivered: false`), so the route stays truthful about what happened.
  * `.env.example` at the repo root lists the variables.
+ *
+ * Beside the webhook, and only once they are set up, the routes also hand a
+ * newsletter sign-up to Mailchimp (./mailchimp.ts) and a request's two emails
+ * to Mailchimp Transactional (./inquiryEmails.ts). Neither changes what the
+ * webhook receives. See docs/integrations/mailchimp-setup.md.
  */
 import { createHmac } from 'node:crypto';
 
@@ -84,8 +89,9 @@ export type FormPayload = {
    */
   addOn?: string;
   /**
-   * The guest also asked for The Circle: with a flyer, or by ticking the villa
-   * inquiry form's newsletter box. Left out otherwise.
+   * The guest also asked for The Circle, by ticking the newsletter box of the
+   * flyer form, the request pop-up or the villa inquiry form. False on a flyer
+   * without the tick; left out otherwise.
    */
   joinCircle?: boolean;
   /** Flyer only: the flyer's address, once the journey has one. */

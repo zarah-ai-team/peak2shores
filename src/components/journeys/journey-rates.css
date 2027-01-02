@@ -1007,7 +1007,8 @@
 }
 /* The Privacy Policy box (as under the site's Circle fields: edged in the
    muted ink, navy once ticked, the error red after a send without it), then
-   The Circle's line. */
+   the newsletter's own box on a line of its own (the client's request of 31
+   December 2026): optional, and never ticked in advance. */
 .jy .ess-fly .ess-fly-c {
   display: flex;
   flex-wrap: wrap;
@@ -1083,8 +1084,20 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.jy .ess-fly .ess-fly-circle {
-  margin: 0;
+/* The newsletter's sentence runs to two lines in a narrow band: its box keeps
+   to the first of them. */
+.jy .ess-fly .ess-fly-news {
+  flex-basis: 100%;
+  align-items: flex-start;
+  text-wrap: balance;
+}
+.jy .ess-fly .ess-fly-news .ess-fly-box-i {
+  margin-top: 0.0625rem;
+}
+@media (pointer: coarse) {
+  .jy .ess-fly .ess-fly-news {
+    padding-block: 0.75rem;
+  }
 }
 .jy .ess-fly .ess-fly-e {
   margin: 0.5rem 0 0;
